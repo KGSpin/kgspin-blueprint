@@ -81,6 +81,8 @@ coverage.xml
 venv/
 env/
 ENV/
+# `uv run` writes a lock file in a clone; this repository does not ship one
+uv.lock
 
 # Node / JS / TS
 node_modules/
