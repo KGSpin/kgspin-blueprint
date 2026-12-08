@@ -1,0 +1,110 @@
+# A minimal CONFORMANT v6.3.3 domain bundle — the v6.3.2 fixture plus EVERY
+# field schema v6.3.3 adds, and with the ONE renamed field written under its NEW
+# name.
+#
+# It exists to make three claims executable at once:
+#   * the dictionary reads as "a skeleton of a valid file" (MODEL.md sect. 2) —
+#     every value below is the dictionary's own example for that field;
+#   * the three lever CONTENT lists are REACHABLE by the gate. A switch whose
+#     content nothing exercises is exactly the ACTS-ADMITS reading v6.8 recorded:
+#     the lever reports as wired and changes no binding;
+#   * BOTH SIEVE SPELLINGS conform. `generic_endpoint_sieve` is written here in
+#     the 6.3.3 BLOCK form and `citation_shape_sieve` in the 6.3.2 BARE ENUM
+#     form, in the same file, because "the bare enum stays legal" is a claim and
+#     a fixture that used only one spelling would not test it.
+#
+identity:
+  bundle_schema_version: "6.3.3"
+  linguistic_pack: linguistic/en@6
+  name: fixture
+  domain: fixture
+  domain_version: "1.0.0"
+  description: "A fixture domain used only to exercise the v6.3 gates."
+ontology:
+  suppress:
+    - {tokens: {ref: linguistic/vocabulary/office_titles}, use: suppress}
+  PERSON:
+    stoplist:
+      - {tokens: {ref: linguistic/vocabulary/statute_terms}, match: whole_surface}
+    CORPORATE_LEADER:
+      definition: "An individual holding an executive, officer, or board position at a company."
+      evidence_weights: {spacy: 0.6, keyword: 0.9}
+      examples:
+        positive:
+          - "Dr. Lisa Su has served as our Chair and CEO since 2014."
+        negative:
+          - "Mr. Smith, advisor, assisted in drafting this document."
+      anchors:
+        - {tokens: {ref: linguistic/vocabulary/office_titles}, position: adjacent}
+      keywords:
+        - {tokens: "designated officer", require_proper_modifier: true}
+      stoplist:
+        - {tokens: ["the undersigned"], match: whole_surface}
+      negation:
+        - {tokens: {ref: linguistic/semantics/negation_markers}, position: preceding, window: 3}
+      master_data: master/leaders@current
+      hub_eligible: false
+      span_completion: enabled
+      confidence_floor: 0.5
+relationships:
+  is_employed_by:
+    definition: "A person serves a company in any employed capacity."
+    subject_types: [CORPORATE_LEADER]
+    object_types: [COMPANY]
+    symmetric: false
+    protagonist_role: object
+    relation_kind: standard
+    signal_strength: 0.3
+    anchors:
+      - {tokens: "serves as"}
+    negation:
+      - {tokens: {ref: linguistic/semantics/negation_markers}, position: preceding, window: 3}
+    examples:
+      positive: ["Dr. Lisa Su has served as our Chair and CEO since 2014."]
+      negative: ["Mr. Smith, advisor, assisted in drafting this document."]
+    precision:
+      # NEW IN 6.3.3 — the BLOCK spelling, carrying the lexicon the sieve reads.
+      generic_endpoint_sieve:
+        enabled: enabled
+        generic_noun_lexicon: [memory, services, solutions, products, technologies]
+      licensing_cue:
+        enabled: enabled
+        # RENAMED IN 6.3.3 from `window_tokens`.
+        cue_window_tokens: 8
+        # NEW IN 6.3.3 — without these the window looks for nothing.
+        inversion_cues: ["rather than relying on", "as an alternative to", "compared with"]
+      # The 6.3.2 BARE ENUM spelling, still legal, in the same file as the block.
+      citation_shape_sieve: enabled
+    self_loop: refuse
+    formation:
+      enumeration: enabled
+      subject_gate: enabled
+      subject_coreference: protagonist
+      object_typing_by_role: enabled
+  cites:
+    # A second rel exists for ONE reason: `reject_pattern` cannot ride on the
+    # bare-enum sieve above, and a new field the fixture does not carry is a
+    # field the acceptance test never sees.
+    definition: "A document refers to another work by citation."
+    subject_types: [CORPORATE_LEADER]
+    object_types: [COMPANY]
+    symmetric: false
+    protagonist_role: subject
+    relation_kind: standard
+    signal_strength: 0.3
+    anchors:
+      - {tokens: "as described in"}
+    examples:
+      positive: ["As described in the registrant's 2024 annual report."]
+      negative: ["Mr. Smith, advisor, assisted in drafting this document."]
+    precision:
+      citation_shape_sieve:
+        enabled: enabled
+        reject_pattern: ["\\bet al\\.?", "^\\[[0-9]+\\]$"]
+protagonist:
+  declaration_type: CORPORATE_LEADER
+  self_reference:
+    - {tokens: "fixture"}          # CEO 2026-09-11: a LOWERCASE bare head noun.
+    # Was `the Fixture` until the anchor-head-noun amendment, which refuses a
+    # capitalised token AND a determiner-led one. A fixture whose job is to be
+    # conformant has to move with the rule it is conformant to.

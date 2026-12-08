@@ -1,0 +1,523 @@
+version: 7.0.0
+description: 'en-linguistic 7.0.0 restated as typed named lists (FLEET-ADR-114; CTO I9): the blocks this pack contributes
+  to the pin list [''linguistic/global@1.0.0'', ''linguistic/en@7.0.0''], as the compiler emits them (no content change).
+  Source pack digest f2d0b9b60af26dc8; the source file is unchanged and stays a CANDIDATE, unratified.'
+lists:
+  abbreviations:
+    type: words
+    entries:
+    - Assn
+    - D.D.S
+    - Dept
+    - E.U
+    - Esq
+    - Ft
+    - Gov
+    - Intl
+    - J.D
+    - M.B.A
+    - M.D
+    - Mt
+    - 'No'
+    - Ph
+    - Ph.D
+    - S.A
+    - St
+    - U.K
+    - U.S
+    - U.S.A
+    - Vol
+    - approx
+    - etc
+    - vs
+  agent_markers:
+    type: words
+    entries:
+    - by
+  agreement_pronouns:
+    type: map
+    of: words
+    entries:
+      PERSON:
+      - he
+      - she
+      - him
+      - her
+      - himself
+      - herself
+      NOT_PERSON:
+      - it
+      - itself
+      - its
+      UNCONSTRAINED:
+      - they
+      - their
+      - them
+      - themselves
+  all_capitals_patterns:
+    type: pattern
+    entries:
+    - key: all_capitals
+      pattern: ^[^\p{Ll}]*\p{Lu}[^\p{Ll}]*$
+      meaning: Written wholly in capitals.
+      enabled: true
+  anaphora_tokens:
+    type: words
+    entries:
+    - he
+    - hers
+    - herself
+    - him
+    - himself
+    - i
+    - it
+    - itself
+    - me
+    - mine
+    - myself
+    - ours
+    - ourselves
+    - she
+    - theirs
+    - them
+    - themselves
+    - they
+    - us
+    - we
+    - you
+    - yours
+    - yourself
+    - yourselves
+  auxiliaries:
+    type: words
+    entries:
+    - am
+    - are
+    - be
+    - been
+    - being
+    - is
+    - was
+    - were
+  brand_symbols:
+    type: words
+    entries:
+    - ™
+    - ®
+    - ©
+    - ℠
+    - (R)
+    - (TM)
+    - (SM)
+  category_heads:
+    type: words
+    entries:
+    - plan
+    - plans
+    - product
+    - products
+    - program
+    - programs
+    - rebate
+    - rebates
+    - securities
+    - security
+    - service
+    - services
+    - unit
+    - units
+  clause_punctuation:
+    type: map
+    of: words
+    entries:
+      candidate_gap:
+      - ','
+      - ;
+      - ':'
+      - (
+      - )
+      - '
+
+        '
+      clause_licence:
+      - ;
+      - ':'
+      - (
+      - )
+      clause_cut:
+      - ;
+      - ':'
+      appositive_delimiter:
+      - ','
+      clause_insertion:
+      - ','
+  company_cue_words:
+    type: words
+    entries:
+    - Association
+    - Bancorp
+    - Bank
+    - Company
+    - Partners
+  copulas:
+    type: words
+    entries:
+    - are
+    - is
+    - was
+    - were
+  corporate_industry_nouns:
+    type: words
+    entries:
+    - Pharmaceutical
+    - Pharmaceuticals
+    - Securities
+  corporate_name_components:
+    type: words
+    entries:
+    - Technologies
+    - Ventures
+    - Capital
+    - Holdings
+    - Solutions
+    - Global
+    - Biopharma
+  definite_determiners:
+    type: words
+    entries:
+    - her
+    - his
+    - its
+    - my
+    - our
+    - that
+    - the
+    - their
+    - these
+    - this
+    - those
+    - whose
+    - your
+  definition_markers:
+    type: map
+    of: words
+    entries:
+      open:
+      - (
+      - ("
+      - (the "
+      close:
+      - )
+      - '")'
+      phrase:
+      - hereinafter
+      - hereinafter referred to as
+      - collectively
+  dependency_roles:
+    type: map
+    of: words
+    entries:
+      subject:
+      - nsubj
+      - nsubjpass
+      - nsubj:pass
+      passive_subject:
+      - nsubjpass
+      - nsubj:pass
+      object:
+      - dobj
+      - obj
+      passive_agent:
+      - agent
+      - obl:agent
+      prepositional_object:
+      - pobj
+      preposition:
+      - prep
+      aside_seat_choice:
+      - appos
+      - acl
+      - relcl
+      aside_dependency_seating:
+      - appos
+      - acl
+      - relcl
+      - acl:relcl
+      aside:
+      - appos
+      - acl
+      - relcl
+      - acl:relcl
+      conjunct:
+      - conj
+      possessor:
+      - poss
+      - nmod:poss
+      copula_complement:
+      - attr
+      subject_seat:
+      - nsubj
+      - agent
+      - obl:agent
+      object_seat:
+      - nsubjpass
+      - nsubj:pass
+      - dobj
+      - obj
+      - pobj
+      - attr
+      - acl
+      auxiliary_passive:
+      - auxpass
+      - aux:pass
+      relative_clause:
+      - relcl
+      - acl:relcl
+      clausal_modifier:
+      - acl
+      inherits_subject:
+      - xcomp
+      - conj
+      apposition:
+      - appos
+      governor_climb:
+      - pobj
+      - prep
+      - dobj
+      name_part:
+      - compound
+      - flat
+      - flat:name
+      - amod
+      - nummod
+      - nmod
+      determiner:
+      - det
+      verb_tags:
+      - VERB
+      auxiliary_tags:
+      - AUX
+      pronoun_tags:
+      - PRON
+      adposition_tags:
+      - ADP
+      noun_tags:
+      - NOUN
+      - PROPN
+  function_verbs:
+    type: words
+    entries:
+    - can
+    - could
+    - did
+    - do
+    - does
+    - had
+    - has
+    - have
+    - may
+    - might
+    - must
+    - shall
+    - should
+    - will
+    - would
+  function_words:
+    type: words
+    entries:
+    - a
+    - an
+    - and
+    - are
+    - as
+    - at
+    - by
+    - for
+    - from
+    - if
+    - in
+    - is
+    - its
+    - of
+    - 'on'
+    - or
+    - the
+    - these
+    - to
+    - was
+    - were
+    - with
+  indefinite_determiners:
+    type: words
+    entries:
+    - a
+    - an
+    - another
+    - any
+    - each
+    - either
+    - enough
+    - every
+    - few
+    - fewer
+    - less
+    - little
+    - many
+    - more
+    - most
+    - much
+    - neither
+    - 'no'
+    - several
+    - some
+  interrogatives:
+    type: words
+    entries:
+    - how
+    - what
+    - when
+    - where
+    - which
+    - who
+    - whom
+    - whose
+    - why
+  list_delimiters:
+    type: words
+    entries:
+    - and
+    - as well as
+    - or
+    - plus
+    - versus
+    - vs
+  mutations:
+    type: words
+    entries: []
+  name_connectives:
+    type: words
+    entries:
+    - and
+    - for
+    - of
+    - the
+  name_particles:
+    type: words
+    entries:
+    - al
+    - bin
+    - da
+    - de
+    - del
+    - den
+    - der
+    - di
+    - du
+    - el
+    - ibn
+    - la
+    - le
+    - ten
+    - ter
+    - van
+    - von
+  name_token_patterns:
+    type: pattern
+    entries:
+    - key: name_token
+      pattern: ^(?:&|[\p{L}'’.\-&]*\p{L}[\p{L}'’.\-&]*)$
+      meaning: Letters with apostrophes, hyphens, periods and ampersands only, with at least one letter (or a lone "&"); a
+        token holding a digit or any other character is not part of a written name.
+      enabled: true
+  negation_markers:
+    type: words
+    entries:
+    - not
+    - no longer
+    - formerly
+    - former
+    - previously
+    - ceased to
+    - ceased
+  non_terminal_period_patterns:
+    type: pattern
+    entries:
+    - key: initial
+      pattern: ^\p{Lu}\.$
+      meaning: A single capital and its period is an initial.
+      enabled: true
+    - key: dotted_initials
+      pattern: ^(?:\p{L}\.){2,}$
+      meaning: Two or more single letters, each followed by a period ("D.C.", "U.S."), are dotted initials, so the period
+        after the last one is not a sentence end.
+      enabled: true
+  office_titles:
+    type: words
+    entries:
+    - CEO
+    - CFO
+    - COO
+    - CTO
+    - chair
+    - chairman
+    - chairwoman
+    - chief executive officer
+    - chief financial officer
+    - chief operating officer
+    - chief technology officer
+    - controller
+    - counsel
+    - director
+    - executive
+    - executive vice president
+    - officer
+    - president
+    - principal executive officer
+    - senior vice president
+    - vice president
+  office_titles.adjacency_requires:
+    type: single
+    value: name_evidence
+  past_participle:
+    type: map
+    of: words
+    entries:
+      Tense:
+      - Past
+      VerbForm:
+      - Part
+  possessive_clitics:
+    type: words
+    entries:
+    - '''s'
+    - ’s
+  proper_noun_patterns:
+    type: pattern
+    entries:
+    - key: capitalised
+      pattern: ^\p{Lu}
+      meaning: The first character is a capital letter; a token that opens with punctuation ("(Acme") is not written as a
+        name.
+      enabled: true
+    - key: inner_capital
+      pattern: ^[\p{L}\p{N}].*\p{Lu}
+      meaning: The first character is a letter or a digit and a capital follows it ("iPad", "macOS", "3M", "1Password"); a
+        token that opens with punctuation is not written as a name.
+      enabled: true
+  relative_pronoun:
+    type: map
+    of: words
+    entries:
+      PronType:
+      - Rel
+  statute_terms:
+    type: words
+    entries:
+    - Act
+    - Statute
+    - Regulation
+    - Directive
+    - Ordinance
+  word_order:
+    type: single
+    value: SVO

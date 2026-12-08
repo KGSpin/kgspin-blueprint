@@ -1,0 +1,35 @@
+schema_version: 2
+extractor: fan_out_deep
+name: fan-out-deep
+version: v1
+description: >
+  Deep Fan-out — the heaviest zero-token relationship-first path.
+  GLiNER + the relation model (relex by default; see relation_model) + NLI + pairwise per anchor window, plus the
+  L-Module 5-rule decomposition for type coalescence. Slowest fan-out
+  variant; richest edge + entity coverage. ADR §6 canonical S/M/L
+  matrix entry (fan_out × deep) — exercises the 4 Phase-D adapter
+  shells (GLiNER, the relation model (relex by default; see relation_model), NLI, pairwise) live.
+
+# Preprocessor domain scope — see references/pipelines/README.md
+# "Preprocessor applicability" for the convention. The ixbrl / xbrl
+# entries apply to iXBRL-encoded HTML; they detect their input shape
+# and no-op for other HTML.
+preprocessors:
+  - name: ixbrl_strip
+    phase: pre
+    description: Strip inline XBRL metadata from iXBRL-encoded HTML; no-op for other inputs
+    file_types: [.html, .htm]
+  - name: xbrl_taxonomy_strip
+    phase: pre
+    description: Strip XBRL taxonomy blocks (xbrli, xbrldi) from iXBRL-encoded HTML; no-op for other inputs
+    file_types: [.html, .htm]
+  - name: html_entity_decode
+    phase: post
+    description: Decode HTML entities and strip residual formatting artifacts
+    file_types: [.html, .htm]
+
+linguistic_schema: v7.1
+
+
+diagnostics:
+  ux_label: Deep Fan-out

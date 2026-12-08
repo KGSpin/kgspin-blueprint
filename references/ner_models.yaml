@@ -1,0 +1,219 @@
+# ============================================================================
+# REGISTERED NER MODELS — the models a bundle's `ner_models` (schema v6.3.29)
+# and a genre's `ner_models_override` may pin, and the closed PARENT VOCABULARY
+# a model label may map to.
+#
+#
+#
+#
+#
+# `overrides_sha256` = sha256(json.dumps(load_overrides, sort_keys=True,
+# separators=(",", ":"), ensure_ascii=False).encode("utf-8")) — kgspin-core's
+# loader computes the same digest and refuses a mismatch at load.
+#
+#
+# en_ner_bc5cdr_md is held until its corpus licence is reviewed. A model runs
+# only when a bundle declares it, so leaving it out of a bundle is the switch.
+# ============================================================================
+registry_schema: 1
+owner: kgspin-blueprint; consumer kgspin-core NerModelRegistry
+overrides_digest: sha256 over json.dumps(load_overrides, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
+  as utf-8
+parent_vocabulary:
+  base:
+    source: en_core_web_sm 3.8.0 ner.labels (the F11 set, capabilities/vocabularies.py SPACY_PARENT_VOCABULARY)
+      — the parents every v6.3 schema version admits
+    parents:
+    - CARDINAL
+    - DATE
+    - EVENT
+    - FAC
+    - GPE
+    - LANGUAGE
+    - LAW
+    - LOC
+    - MONEY
+    - NORP
+    - ORDINAL
+    - ORG
+    - PERCENT
+    - PERSON
+    - PRODUCT
+    - QUANTITY
+    - TIME
+    - WORK_OF_ART
+  ruled: []
+  reserved:
+  - parent: OTHER
+    since: 6.3.29
+    rule: no model label may map to it; every sub-type declares a non-NER typing mechanism (anchors, structured_fields,
+      a relationship seat, agentic_only)
+    ruling: 'OTHER is a parent at the NER-model level; a type under it is typed only through anchors and
+      other entity and relationship rules, or by an agentic flow alone'
+models:
+- name: en_core_web_sm
+  version: 3.8.0
+  artifact_url: https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+  artifact_kind: wheel
+  artifact_sha256: 1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85
+  language: en
+  roles:
+  - syntax
+  - ner
+  labels:
+  - CARDINAL
+  - DATE
+  - EVENT
+  - FAC
+  - GPE
+  - LANGUAGE
+  - LAW
+  - LOC
+  - MONEY
+  - NORP
+  - ORDINAL
+  - ORG
+  - PERCENT
+  - PERSON
+  - PRODUCT
+  - QUANTITY
+  - TIME
+  - WORK_OF_ART
+  labels_read:
+    spacy_version: 3.8.14
+  label_kinds:
+    CARDINAL:
+      kind: metadata
+      definition: Numerals that do not fall under another type
+    DATE:
+      kind: metadata
+      definition: Absolute or relative dates or periods
+    EVENT:
+      kind: entity
+      definition: Named hurricanes, battles, wars, sports events, etc.
+    FAC:
+      kind: entity
+      definition: Buildings, airports, highways, bridges, etc.
+    GPE:
+      kind: entity
+      definition: Countries, cities, states
+    LANGUAGE:
+      kind: entity
+      definition: Any named language
+    LAW:
+      kind: entity
+      definition: Named documents made into laws.
+    LOC:
+      kind: entity
+      definition: Non-GPE locations, mountain ranges, bodies of water
+    MONEY:
+      kind: metadata
+      definition: Monetary values, including unit
+    NORP:
+      kind: entity
+      definition: Nationalities or religious or political groups
+    ORDINAL:
+      kind: metadata
+      definition: '"first", "second", etc.'
+    ORG:
+      kind: entity
+      definition: Companies, agencies, institutions, etc.
+    PERCENT:
+      kind: metadata
+      definition: Percentage, including "%"
+    PERSON:
+      kind: entity
+      definition: People, including fictional
+    PRODUCT:
+      kind: entity
+      definition: Objects, vehicles, foods, etc. (not services)
+    QUANTITY:
+      kind: metadata
+      definition: Measurements, as of weight or distance
+    TIME:
+      kind: metadata
+      definition: Times smaller than a day
+    WORK_OF_ART:
+      kind: entity
+      definition: Titles of books, songs, etc.
+  label_kinds_read:
+    definitions_spacy_version: 3.8.16
+    kinds: 'entity: may be proposed as an entity / parent type; metadata: shown with its definition, never
+      proposed'
+  load_overrides: {}
+  overrides_sha256: 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+  license: MIT
+  attribution_notice: "Copyright 2021 ExplosionAI GmbH\n\nPermission is hereby granted, free of charge,\
+    \ to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"\
+    ), to deal in\nthe Software without restriction, including without limitation the rights to\nuse,\
+    \ copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to\
+    \ permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\
+    \nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial\
+    \ portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS\
+    \ OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR\
+    \ PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\
+    \ CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\
+    \ FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\
+    \n# OntoNotes 5\n\n* Author: Ralph Weischedel, Martha Palmer, Mitchell Marcus, Eduard Hovy, Sameer\
+    \ Pradhan, Lance Ramshaw, Nianwen Xue, Ann Taylor, Jeff Kaufman, Michelle Franchini, Mohammed El-Bachouti,\
+    \ Robert Belvin, Ann Houston\n* URL: https://catalog.ldc.upenn.edu/LDC2013T19\n* License: commercial\
+    \ (licensed by Explosion)\n\n```\n```\n\n\n\n\n# ClearNLP Constituent-to-Dependency Conversion\n\n\
+    * Author: Emory University\n* URL: https://github.com/clir/clearnlp-guidelines/blob/master/md/components/dependency_conversion.md\n\
+    * License: Citation provided for reference, no code packaged with model\n\n```\n```\n\n\n\n\n# WordNet\
+    \ 3.0\n\n* Author: Princeton University\n* URL: https://wordnet.princeton.edu/\n* License: WordNet\
+    \ 3.0 License\n\n```\nWordNet Release 3.0\n\nThis software and database is being provided to you,\
+    \ the LICENSEE, by  \nPrinceton University under the following license.  By obtaining, using  \nand/or\
+    \ copying this software and database, you agree that you have  \nread, understood, and will comply\
+    \ with these terms and conditions.:  \n  \nPermission to use, copy, modify and distribute this software\
+    \ and  \ndatabase and its documentation for any purpose and without fee or  \nroyalty is hereby granted,\
+    \ provided that you agree to comply with  \nthe following copyright notice and statements, including\
+    \ the disclaimer,  \nand that the same appear on ALL copies of the software, database and  \ndocumentation,\
+    \ including modifications that you make for internal  \nuse or for distribution.  \n  \nWordNet 3.0\
+    \ Copyright 2006 by Princeton University.  All rights reserved.  \n  \nTHIS SOFTWARE AND DATABASE\
+    \ IS PROVIDED \"AS IS\" AND PRINCETON  \nUNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS\
+    \ OR  \nIMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, PRINCETON  \nUNIVERSITY MAKES NO REPRESENTATIONS\
+    \ OR WARRANTIES OF MERCHANT-  \nABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE  \n\
+    OF THE LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT  \nINFRINGE ANY THIRD PARTY PATENTS,\
+    \ COPYRIGHTS, TRADEMARKS OR  \nOTHER RIGHTS.  \n  \nThe name of Princeton University or Princeton\
+    \ may not be used in  \nadvertising or publicity pertaining to distribution of the software  \nand/or\
+    \ database.  Title to copyright in this software, database and  \nany associated documentation shall\
+    \ at all times remain with  \nPrinceton University and LICENSEE agrees to preserve same.```\n\n\n\n\
+    \n"
+  attribution_notice_sha256: 085067d66372d9603f82df861bb69b8dbbf2f82e1696fa7e328702b235fc1d61
+  attribution_notice_basis: 'verbatim: the package''s dist-info LICENSE then LICENSES_SOURCES'
+- name: en_ner_bc5cdr_md
+  version: 0.5.4
+  artifact_url: https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_bc5cdr_md-0.5.4.tar.gz
+  artifact_kind: sdist
+  artifact_sha256: ffc73130a710edf851206199720cb2c744a043e032f5da6ba4bb36863deca778
+  language: en
+  roles:
+  - ner
+  roles_note: 'the package carries a parser, but only `ner` is registered: a syntax model change moves
+    every offset, and no measurement covers it'
+  labels:
+  - CHEMICAL
+  - DISEASE
+  labels_read:
+    spacy_version: 3.8.16
+  load_overrides:
+    components.ner.model.tok2vec.embed.include_static_vectors: true
+    components.tok2vec.model.embed.include_static_vectors: true
+  overrides_sha256: 2a5f9b06b0deff9789d3b50a4072348f243f520970c38b2aefd46bed5f4decf3
+  overrides_why: the model's config.cfg stores include_static_vectors = "True" (a string) in the ner tok2vec
+    and the shared tok2vec; spaCy 3.8 refuses the string (measured 2026-10-21)
+  license: CC-BY-SA-3.0
+  attribution_notice: 'en_ner_bc5cdr_md 0.5.4 (scispaCy model). Author: Allen Institute for Artificial
+    Intelligence <ai2-info@allenai.org>, https://allenai.github.io/SciSpaCy/. Licensed under the Creative
+    Commons Attribution-ShareAlike 3.0 licence (CC BY-SA 3.0), https://creativecommons.org/licenses/by-sa/3.0/.
+    Training sources declared by the package: BC5CDR, OntoNotes 5, Common Crawl, GENIA 1.0.
+
+    '
+  attribution_notice_sha256: 1a3a9a996762a09f274e353cd5f5d7de16389a37322f55b591a544ff4434374e
+  attribution_notice_basis: 'COMPOSED from the package metadata (author, url, licence, sources): the package
+    ships no notice file.'
+  corpus_terms:
+  - corpus: BC5CDR (BioCreative V CDR)
+    status: unreviewed
+    owner: unassigned
+  customer_facing: blocked until its corpus licence is reviewed

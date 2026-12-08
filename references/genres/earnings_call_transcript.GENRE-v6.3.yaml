@@ -1,0 +1,25 @@
+# ============================================================================
+# EARNINGS CALL TRANSCRIPT — GENRE INSTANCE (v6.3), SKELETON
+#
+#
+# ============================================================================
+identity:
+  genre_schema_version: "6.3"
+  # First revision. The genre has never existed before this file.
+  version: "0.1"
+  name: earnings_call_transcript
+  description: "Verbatim transcripts of a scheduled call in which an issuer's officers present results and answer analysts: speaker-labelled turns, prepared remarks then questions."
+  status: skeleton
+
+processed_by: []
+
+self_reference: null
+
+ingest:
+  normalizer: null
+  plugins: []
+  text_of_record: stored
+  note: >-
+    THE DECLARED EMPTY CHAIN. No source is chosen, so the form's
+    format (vendor HTML, PDF, JSON) is unknown and naming a normalizer would be a
+    guess. Declared the day a lander pulls the form.

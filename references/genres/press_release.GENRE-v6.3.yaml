@@ -1,0 +1,39 @@
+# ============================================================================
+# PRESS RELEASE — GENRE INSTANCE (v6.3), SKELETON
+#
+# Every document form the engine may meet has a genre, if only as a skeleton.
+# A SKELETON
+# carries SEMANTICS ONLY: what the document form is, the declared ingest chain,
+# and whether a self-reference in it resolves to anyone. It declares NO structure
+# (no `layout_signals`, no `extraction_start_signal`, no `text_normalization`)
+# and NO tuned value, because nobody has read this corpus for its layout, and a
+# domain's `sections:` toggles would point at invented regions. It exists so a
+# corpus can be BOUND to its genre (in a registry) before anyone
+# designs the genre. `identity.status: skeleton` says exactly that.
+#
+# WHY THIS GENRE EXISTS. A form the engine is expected to ingest. Today it arrives only inside an 8-K filing (Exhibit 99.1), which is bound as a whole to sec_filing; no lander splits the exhibit out or pulls a newswire.
+# ============================================================================
+identity:
+  genre_schema_version: "6.3"
+  # First revision. The genre has never existed before this file.
+  version: "0.1"
+  name: press_release
+  description: "Announcements an organisation issues for publication: headline, dateline, body prose, and a boilerplate about-the-issuer paragraph."
+  status: skeleton
+
+# EMPTY IS A GAP RECORDED, NOT A DEFAULT MANUFACTURED (the schema's words for
+# this slot). Which flow serves the form is a composition decision, not a
+# skeleton's.
+processed_by: []
+
+# NULL (only the blog and documentation genres inject). OPEN QUESTION: the issuer writes a release, and the rule's own test ("a company-authored genre") would make it `document_author`.
+self_reference: null
+
+ingest:
+  normalizer: html_to_text@UNREGISTERED
+  plugins: []
+  text_of_record: stored
+  note: >-
+    Published as a web page (newswire or the issuer's newsroom) and, inside an
+    8-K, as an HTML exhibit, so the HTML-to-text normalizer. NO LANDER PULLS THIS
+    FORM ON ITS OWN YET. Version held at UNREGISTERED.

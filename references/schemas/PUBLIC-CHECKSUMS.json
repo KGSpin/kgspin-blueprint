@@ -1,0 +1,19 @@
+{
+ "artifact": "public-schema-checksums",
+ "generator": "scripts/schema/public_schema.py",
+ "version": "6.3.48",
+ "files": {
+  "v6.3.48.yaml": {
+   "sha256": "fa6e9d9f318b9d73d6f6bcdd942d2f8dd5d4d9acedda2e12f919921a4e3b1e15",
+   "from_record_sha256": "a7f61000724243e514388570c16d8d91d216342ec2746838210a105a37deeb13"
+  },
+  "v6.3.48.surface.json": {
+   "sha256": "b250ca0aa50571b7aa139e19b046863dd65e41cef83ceb0d7bb4e683f658e95c",
+   "from_record_sha256": "9fb457165bcce011e91c4dd127a0013c2d46ebf4079d37fb0a6ea8eaf15fbc30"
+  },
+  "v6.3.48.entry-grammar.json": {
+   "sha256": "56b0acaf8a355025ed72f53c4c79eb2a29cda3875f2eee73476843d1f972f842",
+   "from_record_sha256": "b708b7b88dfdc4f5585c33fb7f7b65268f944b317db2bcab50590792a2a697f9"
+  }
+ }
+}

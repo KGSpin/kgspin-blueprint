@@ -1,0 +1,57 @@
+version: 1.1.0
+description: 'The en defaults include (FLEET-ADR-114 decision 5): every list field the 6.3.48 schema declares, set to its
+  reference into the 7.0.0 line (global@1.0.0 + en@7.0.0, candidates, unratified). Derived from the dictionary''s field table
+  (core''s read-site inventory), never chosen by hand. A bundle includes it in one line and may override any field. Fields
+  with no list in that line stay unset: determiners, list_introducers. The parser''s dependency roles sit under the model
+  declaration (ner_models.dependency_roles, T1b).'
+fields:
+  vocabulary:
+    corporate_legal_forms:
+    - ref: linguistic/global@1.0.0#corporate_legal_forms
+    corporate_legal_forms_position:
+      ref: linguistic/global@1.0.0#corporate_legal_forms.position
+    office_titles:
+    - ref: linguistic/en@7.0.0#office_titles
+    office_titles_adjacency_requires:
+      ref: linguistic/en@7.0.0#office_titles.adjacency_requires
+    function_words:
+    - ref: linguistic/en@7.0.0#function_words
+    definite_determiners:
+    - ref: linguistic/en@7.0.0#definite_determiners
+    indefinite_determiners:
+    - ref: linguistic/en@7.0.0#indefinite_determiners
+    abbreviations:
+    - ref: linguistic/en@7.0.0#abbreviations
+    honorifics:
+    - ref: linguistic/global@1.0.0#honorifics
+    list_delimiters:
+    - ref: linguistic/en@7.0.0#list_delimiters
+    name_connectives:
+    - ref: linguistic/en@7.0.0#name_connectives
+    agent_markers:
+    - ref: linguistic/en@7.0.0#agent_markers
+    copulas:
+    - ref: linguistic/en@7.0.0#copulas
+    brand_symbols:
+    - ref: linguistic/en@7.0.0#brand_symbols
+    proper_noun_patterns:
+    - ref: linguistic/en@7.0.0#proper_noun_patterns
+    non_terminal_period_patterns:
+    - ref: linguistic/en@7.0.0#non_terminal_period_patterns
+    name_token_patterns:
+    - ref: linguistic/en@7.0.0#name_token_patterns
+    all_capitals_patterns:
+    - ref: linguistic/en@7.0.0#all_capitals_patterns
+    clause_punctuation:
+      ref: linguistic/en@7.0.0#clause_punctuation
+    possessive_clitics:
+    - ref: linguistic/en@7.0.0#possessive_clitics
+    word_order:
+      ref: linguistic/en@7.0.0#word_order
+    past_participle:
+      ref: linguistic/en@7.0.0#past_participle
+    relative_pronoun:
+      ref: linguistic/en@7.0.0#relative_pronoun
+  ner_models:
+    dependency_roles:
+      ref: linguistic/en@7.0.0#dependency_roles

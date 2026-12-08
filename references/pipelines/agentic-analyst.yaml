@@ -1,0 +1,95 @@
+schema_version: 2
+extractor: agentic_analyst
+name: agentic-analyst
+version: v1
+description: >
+  Agentic Analyst — LLM chunked extraction with cross-chunk entity-map
+  carryover. The extractor issues one LLM call per chunk, threading a
+  running entity map between calls so surface forms merge across chunk
+  boundaries.
+
+  Two templates. Placeholders populated by AgenticAnalystExtractor:
+
+  ``h_module_prompt_template`` is the SYSTEM prompt (sent once, cached
+  per-backend):
+      {main_entity}, {entity_block}, {rel_block}, {valid_predicates}
+
+  ``l_module_prompt_template`` is the PER-CHUNK prompt:
+      {entity_map}   — JSON list of (text, type) pairs carried forward
+      {chunk_id}     — stable identifier for the chunk
+      {chunk_text}   — the chunk's text content
+
+# Preprocessor domain scope — see references/pipelines/README.md
+# "Preprocessor applicability" for the convention. The ixbrl / xbrl
+# entries apply to iXBRL-encoded HTML; they detect their input shape
+# and no-op for other HTML. Historical primary use case documented in
+# the README.
+preprocessors:
+  - name: ixbrl_strip
+    phase: pre
+    description: Strip inline XBRL metadata from iXBRL-encoded HTML; no-op for other inputs
+    file_types: [.html, .htm]
+  - name: xbrl_taxonomy_strip
+    phase: pre
+    description: Strip XBRL taxonomy blocks (xbrli, xbrldi) from iXBRL-encoded HTML; no-op for other inputs
+    file_types: [.html, .htm]
+  - name: html_entity_decode
+    phase: post
+    description: Decode HTML entities and strip residual formatting artifacts
+    file_types: [.html, .htm]
+
+h_module_prompt_template: |
+  You are a deterministic knowledge-graph extractor running chunk-by-
+  chunk over a long document about the MAIN ENTITY below. The user
+  prompt for each chunk will give you the running entity map and the
+  chunk text; merge the chunk's entities into the running map and
+  emit every relationship the chunk asserts.
+
+  MAIN ENTITY: {main_entity}
+
+  VALID ENTITY TYPES:
+  {entity_block}
+
+  VALID RELATIONSHIP TYPES:
+  {rel_block}
+
+  VALID PREDICATES: {valid_predicates}
+
+  For every chunk, respond with a single JSON object and nothing else.
+  The object MUST have exactly these two keys:
+
+    "entities": a list of objects, each with:
+        "text"        — surface form
+        "entity_type" — one of the VALID ENTITY TYPES
+        "confidence"  — float in [0, 1]
+
+    "relationships": a list of objects, each with:
+        "subject"   — {{ "text": ..., "entity_type": ... }}
+        "object"    — {{ "text": ..., "entity_type": ... }}
+        "predicate" — short verb phrase present in the text
+        "evidence"  — the sentence that asserts this relation
+        "confidence" — float in [0, 1]
+
+  Rules:
+    - Preserve every entity from the running map. If you see the same
+      surface form again, do NOT emit a duplicate; re-reference it.
+    - Do not invent facts not stated in the chunk.
+    - Return valid JSON only. No prose, no markdown, no code fences.
+
+l_module_prompt_template: |
+  RUNNING ENTITY MAP (carry forward):
+  {entity_map}
+
+  CHUNK ({chunk_id}):
+  {chunk_text}
+
+# max_tokens intentionally unset — the backend uses Gemini's default
+# output budget, which is far larger than any hard cap we would pick.
+temperature: 0.0
+chunk_max_chars: 12000
+chunk_overlap: 0.05
+retry_on_parse_error: 1
+
+diagnostics:
+  historical_name: llm_multi_stage
+  ux_label: Agentic Analyst

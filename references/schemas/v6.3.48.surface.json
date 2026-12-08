@@ -1,0 +1,3184 @@
+{
+  "artifact": "kgspin-domain-bundle-surface",
+  "export_format": 5,
+  "schema_version": "6.3.48",
+  "surface_contract": "v1",
+  "source": "references/schemas/v6.3.48.yaml",
+  "generator": "scripts/schema/public_schema.py (over scripts/schema/export_surface.py)",
+  "purpose": "WHO may change each slot of the domain-bundle schema. the judge and the editor refuse an amendment on any other surface. Read this rather than re-deriving the tunable set re-deriving it is what this artifact exists to stop.",
+  "surfaces": {
+    "TUNABLE": {
+      "count": 82,
+      "slots": [
+        "gliner_label_aliases",
+        "identity_resolution",
+        "identity_resolution/null_prior",
+        "identity_resolution/null_prior/weight",
+        "identity_resolution/null_prior_by_genre",
+        "identity_resolution/null_prior_by_genre/<GENRE_ID>",
+        "identity_resolution/null_prior_by_genre/<GENRE_ID>/weight",
+        "list_vote",
+        "list_vote/min_margin",
+        "ontology",
+        "ontology/<SPACY_TYPE>",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/anchors",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/confidence_floor",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/model_label_drop",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/model_label_drop/<LABEL>",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/keywords",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/model_label",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negation",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
+        "ontology/<SPACY_TYPE>/anchors",
+        "ontology/<SPACY_TYPE>/keywords",
+        "ontology/<SPACY_TYPE>/negation",
+        "ontology/<SPACY_TYPE>/stoplist",
+        "ontology/suppress",
+        "protagonist",
+        "protagonist/self_reference",
+        "relation_model",
+        "relation_model/entity_threshold",
+        "relation_model/labels_per_pair",
+        "relation_model/relation_threshold",
+        "relationship_defaults",
+        "relationship_defaults/seat_choice",
+        "relationship_defaults/seat_choice/weights",
+        "relationships",
+        "relationships/<REL_NAME>/anchors",
+        "relationships/<REL_NAME>/anchors/bind",
+        "relationships/<REL_NAME>/anchors/bind/object",
+        "relationships/<REL_NAME>/anchors/bind/role_types",
+        "relationships/<REL_NAME>/anchors/bind/subject",
+        "relationships/<REL_NAME>/confidence_floor",
+        "relationships/<REL_NAME>/contradictors",
+        "relationships/<REL_NAME>/cue_fold",
+        "relationships/<REL_NAME>/cues",
+        "relationships/<REL_NAME>/cues/threshold",
+        "relationships/<REL_NAME>/cues/tokens",
+        "relationships/<REL_NAME>/cues/tokens/ref",
+        "relationships/<REL_NAME>/cues/tokens/stem",
+        "relationships/<REL_NAME>/cues/tokens/token",
+        "relationships/<REL_NAME>/cues/tokens/weight",
+        "relationships/<REL_NAME>/evidence_weights",
+        "relationships/<REL_NAME>/formation",
+        "relationships/<REL_NAME>/formation/structural_token_min_lower_occurrences",
+        "relationships/<REL_NAME>/formation/subject_clause_gap_tokens",
+        "relationships/<REL_NAME>/model_label",
+        "relationships/<REL_NAME>/negation",
+        "relationships/<REL_NAME>/negation/position",
+        "relationships/<REL_NAME>/negation/window",
+        "relationships/<REL_NAME>/precision",
+        "relationships/<REL_NAME>/precision/citation_shape_sieve",
+        "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+        "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern",
+        "relationships/<REL_NAME>/precision/generic_endpoint_sieve",
+        "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+        "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
+        "relationships/<REL_NAME>/precision/licensing_cue",
+        "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens",
+        "relationships/<REL_NAME>/precision/licensing_cue/enabled",
+        "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
+        "relationships/<REL_NAME>/seat_choice",
+        "relationships/<REL_NAME>/seat_choice/weights",
+        "relationships/<REL_NAME>/seat_prior_seeding_floor",
+        "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+        "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+        "relationships/<REL_NAME>/seats",
+        "relationships/<REL_NAME>/seats/object",
+        "relationships/<REL_NAME>/seats/object/confidence_floor",
+        "relationships/<REL_NAME>/seats/object/dominance_ratio",
+        "relationships/<REL_NAME>/seats/subject",
+        "relationships/<REL_NAME>/seats/subject/confidence_floor",
+        "relationships/<REL_NAME>/seats/subject/dominance_ratio",
+        "relationships/<REL_NAME>/signal_strength"
+      ]
+    },
+    "BOOTSTRAP_ONLY": {
+      "count": 118,
+      "slots": [
+        "compound_formation",
+        "compound_formation/enabled",
+        "compound_formation/from",
+        "compound_formation/predicate",
+        "compound_formation/to",
+        "embedded_master_factors",
+        "embedded_master_factors/by_genre",
+        "embedded_master_factors/common_alias_penalty",
+        "embedded_master_factors/naked_bound",
+        "embedded_master_factors/tail_common_penalty",
+        "gliner_label_mode",
+        "identity",
+        "identity/analyst_persona",
+        "identity/bundle_schema_version",
+        "identity/description",
+        "identity/domain",
+        "identity/domain_version",
+        "identity/kind",
+        "identity/name",
+        "identity/provenance/authored_by",
+        "identity/provenance/bootstrap_edit",
+        "identity/provenance/calibration",
+        "identity/provenance/calibration/lineage",
+        "identity/provenance/calibration/matrix_sha256",
+        "identity/provenance/calibration/n",
+        "identity/provenance/calibration/split_id",
+        "identity/provenance/ported_leaves",
+        "identity/provenance/sensitivity",
+        "identity/provenance/sensitivity/arm_id",
+        "identity/provenance/sensitivity/bed_id",
+        "identity/provenance/session",
+        "identity_resolution/null_prior/arm",
+        "identity_resolution/null_prior/weight_source",
+        "identity_resolution/null_prior_by_genre/<GENRE_ID>/arm",
+        "identity_resolution/null_prior_by_genre/<GENRE_ID>/weight_source",
+        "include",
+        "ner_models/dependency_roles",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/agentic_only",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/definition",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negative_examples",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/positive_examples",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/span_completion",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/structured_fields",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/surface_policy",
+        "protagonist/declaration_type",
+        "protagonist/declared_name_min_chars",
+        "relation_model/backend",
+        "relation_model/model",
+        "relation_model/revision",
+        "relationship_defaults/seat_choice/anchor_attachment_seat",
+        "relationship_defaults/seat_choice/anchor_complement_seat",
+        "relationship_defaults/seat_choice/anchor_possessor_seat",
+        "relationship_defaults/seat_choice/list_member_seat",
+        "relationship_defaults/seat_choice/lone_candidate_keeps_type",
+        "relationship_defaults/seat_choice/possessive_seat",
+        "relationships/<REL_NAME>",
+        "relationships/<REL_NAME>/definition",
+        "relationships/<REL_NAME>/direction",
+        "relationships/<REL_NAME>/embedded_master",
+        "relationships/<REL_NAME>/embedded_master_by_genre",
+        "relationships/<REL_NAME>/excludes",
+        "relationships/<REL_NAME>/formation/co_member_pairs",
+        "relationships/<REL_NAME>/formation/enumeration",
+        "relationships/<REL_NAME>/formation/object_typing_by_role",
+        "relationships/<REL_NAME>/formation/subject_coreference",
+        "relationships/<REL_NAME>/formation/subject_gate",
+        "relationships/<REL_NAME>/formation/subject_typing_by_role",
+        "relationships/<REL_NAME>/hierarchy",
+        "relationships/<REL_NAME>/hierarchy/parent_seat",
+        "relationships/<REL_NAME>/negative_examples",
+        "relationships/<REL_NAME>/object_types",
+        "relationships/<REL_NAME>/positive_examples",
+        "relationships/<REL_NAME>/protagonist_role",
+        "relationships/<REL_NAME>/reading_order_first_seat",
+        "relationships/<REL_NAME>/relation_kind",
+        "relationships/<REL_NAME>/seat_choice/anchor_attachment_seat",
+        "relationships/<REL_NAME>/seat_choice/anchor_complement_seat",
+        "relationships/<REL_NAME>/seat_choice/anchor_possessor_seat",
+        "relationships/<REL_NAME>/seat_choice/list_member_seat",
+        "relationships/<REL_NAME>/seat_choice/lone_candidate_keeps_type",
+        "relationships/<REL_NAME>/seat_choice/passive_voice",
+        "relationships/<REL_NAME>/seat_choice/possessive_seat",
+        "relationships/<REL_NAME>/self_loop",
+        "relationships/<REL_NAME>/status",
+        "relationships/<REL_NAME>/subject_types",
+        "scenarios",
+        "scenarios/questions",
+        "sections",
+        "sections/<SECTION_NAME>",
+        "sections/<SECTION_NAME>/features",
+        "sections/<SECTION_NAME>/key_value_templates",
+        "vocabulary",
+        "vocabulary/abbreviations",
+        "vocabulary/agent_markers",
+        "vocabulary/all_capitals_patterns",
+        "vocabulary/brand_symbols",
+        "vocabulary/clause_punctuation",
+        "vocabulary/copulas",
+        "vocabulary/corporate_legal_forms",
+        "vocabulary/corporate_legal_forms_position",
+        "vocabulary/definite_determiners",
+        "vocabulary/determiners",
+        "vocabulary/function_words",
+        "vocabulary/honorifics",
+        "vocabulary/indefinite_determiners",
+        "vocabulary/list_delimiters",
+        "vocabulary/list_introducers",
+        "vocabulary/name_connectives",
+        "vocabulary/name_token_patterns",
+        "vocabulary/non_terminal_period_patterns",
+        "vocabulary/office_titles",
+        "vocabulary/office_titles_adjacency_requires",
+        "vocabulary/past_participle",
+        "vocabulary/possessive_clitics",
+        "vocabulary/proper_noun_patterns",
+        "vocabulary/relative_pronoun",
+        "vocabulary/word_order"
+      ]
+    },
+    "AGENTIC": {
+      "count": 4,
+      "slots": [
+        "agentic",
+        "agentic/post_prompt",
+        "agentic/pre_prompt",
+        "relationships/<REL_NAME>/extraction_hints"
+      ]
+    },
+    "DEPLOYMENT": {
+      "count": 6,
+      "slots": [
+        "identity/linguistic_pack",
+        "identity/linguistic_packs",
+        "ner_models",
+        "ner_models/merge",
+        "ner_models/models",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_data"
+      ]
+    },
+    "STRUCTURAL": {
+      "count": 13,
+      "slots": [
+        "identity/provenance",
+        "identity/provenance/compiled_at",
+        "identity/provenance/derivation_ref",
+        "relationships/<REL_NAME>/formation/acquirer_clause_licence",
+        "relationships/<REL_NAME>/formation/claim_precedence",
+        "relationships/<REL_NAME>/formation/clause_subject_precedence",
+        "relationships/<REL_NAME>/formation/list_member_birth",
+        "relationships/<REL_NAME>/formation/list_unit_claim",
+        "relationships/<REL_NAME>/formation/object_seat",
+        "relationships/<REL_NAME>/formation/possessive_is_rel_marker",
+        "relationships/<REL_NAME>/formation/possessor_parent",
+        "relationships/<REL_NAME>/formation/structural_token_endpoint",
+        "relationships/<REL_NAME>/formation/type_signature"
+      ]
+    },
+    "REFERENCE": {
+      "count": 36,
+      "slots": [
+        "linguistic_packs/vocabulary/abbreviations",
+        "linguistic_packs/vocabulary/agent_markers",
+        "linguistic_packs/vocabulary/agreement_pronouns",
+        "linguistic_packs/vocabulary/all_capitals_patterns",
+        "linguistic_packs/vocabulary/anaphora_tokens",
+        "linguistic_packs/vocabulary/auxiliaries",
+        "linguistic_packs/vocabulary/brand_symbols",
+        "linguistic_packs/vocabulary/category_heads",
+        "linguistic_packs/vocabulary/clause_punctuation",
+        "linguistic_packs/vocabulary/company_cue_words",
+        "linguistic_packs/vocabulary/copulas",
+        "linguistic_packs/vocabulary/corporate_industry_nouns",
+        "linguistic_packs/vocabulary/corporate_legal_forms",
+        "linguistic_packs/vocabulary/corporate_name_components",
+        "linguistic_packs/vocabulary/definite_determiners",
+        "linguistic_packs/vocabulary/definition_markers",
+        "linguistic_packs/vocabulary/dependency_roles",
+        "linguistic_packs/vocabulary/function_verbs",
+        "linguistic_packs/vocabulary/function_words",
+        "linguistic_packs/vocabulary/honorifics",
+        "linguistic_packs/vocabulary/indefinite_determiners",
+        "linguistic_packs/vocabulary/interrogatives",
+        "linguistic_packs/vocabulary/list_delimiters",
+        "linguistic_packs/vocabulary/mutations",
+        "linguistic_packs/vocabulary/name_connectives",
+        "linguistic_packs/vocabulary/name_particles",
+        "linguistic_packs/vocabulary/name_token_patterns",
+        "linguistic_packs/vocabulary/negation_markers",
+        "linguistic_packs/vocabulary/non_terminal_period_patterns",
+        "linguistic_packs/vocabulary/office_titles",
+        "linguistic_packs/vocabulary/past_participle",
+        "linguistic_packs/vocabulary/possessive_clitics",
+        "linguistic_packs/vocabulary/proper_noun_patterns",
+        "linguistic_packs/vocabulary/relative_pronoun",
+        "linguistic_packs/vocabulary/statute_terms",
+        "linguistic_packs/vocabulary/word_order"
+      ]
+    }
+  },
+  "amendable_surface": "TUNABLE",
+  "authorisation_stamp": "identity.provenance.bootstrap_edit",
+  "slots": {
+    "agentic": {
+      "surface": "AGENTIC",
+      "why": "Container. the extraction engine has no read site for it at all. MEASURED, and the measurement is a finding: the block is NOT carried into `bundle.json` `compile_v63` emits no `agentic` key so that read site is never fed and core's own fallback applies (\"Absent block = the two guardrail slots render empty\"). AGENTIC is still the surface",
+      "overrides": {}
+    },
+    "agentic/post_prompt": {
+      "surface": "AGENTIC",
+      "why": "Guardrail PROSE at the POST-payload position; same destination, same measured gap.",
+      "overrides": {}
+    },
+    "agentic/pre_prompt": {
+      "surface": "AGENTIC",
+      "why": "Guardrail PROSE at the PRE-payload position. Oracle-destined; read by the extraction engine nowhere. It does not currently reach the oracle either",
+      "overrides": {}
+    },
+    "compound_formation": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Container of a FORMATION SWITCH for an existing predicate, chosen at bootstrap. Not an editor lever: a tuning round turns it on as an ARM (an arm artifact, or a governed bootstrap edit), never by a per-case edit, and it can never add a predicate predicates come from bootstrap only.",
+      "overrides": {}
+    },
+    "compound_formation/enabled": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The switch. OFF at bootstrap; a tuning round turns it on as an arm.",
+      "overrides": {}
+    },
+    "compound_formation/from": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The seat the compound's LEAD fills",
+      "overrides": {}
+    },
+    "compound_formation/predicate": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Which existing predicate the compound forms; a bootstrap choice, because choosing a predicate is choosing the bundle's vocabulary.",
+      "overrides": {}
+    },
+    "compound_formation/to": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The seat the compound's REMAINDER fills",
+      "overrides": {}
+    },
+    "embedded_master_factors": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Bootstrap values, not tuning levers in v1: the floor is the one knob.",
+      "overrides": {}
+    },
+    "embedded_master_factors/by_genre": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Not a tuning lever in v1: the relationship floor is the one knob. Tuning it later needs a schema version that re-classes it.",
+      "overrides": {}
+    },
+    "embedded_master_factors/common_alias_penalty": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Not a tuning lever in v1: the relationship floor is the one knob. Tuning it later needs a schema version that re-classes it.",
+      "overrides": {},
+      "failure_modes": {
+        "cells": {
+          "value": {
+            "raise": [
+              "FN-MEN-BELOWFLOOR"
+            ]
+          }
+        }
+      }
+    },
+    "embedded_master_factors/naked_bound": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Not a tuning lever in v1: the relationship floor is the one knob. Tuning it later needs a schema version that re-classes it.",
+      "overrides": {},
+      "failure_modes": {
+        "cells": {
+          "value": {
+            "raise": [
+              "FN-MEN-BELOWFLOOR"
+            ]
+          }
+        }
+      }
+    },
+    "embedded_master_factors/tail_common_penalty": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Tuning it later needs a schema version that re-classes it.",
+      "overrides": {},
+      "failure_modes": {
+        "cells": {
+          "value": {
+            "raise": [
+              "FP-GND-WRONG"
+            ],
+            "lower": [
+              "FN-GND-UNLINKED"
+            ]
+          }
+        }
+      }
+    },
+    "gliner_label_aliases": {
+      "surface": "TUNABLE",
+      "why": "The zero-shot label TEXT is the whole contract with the typer; the type id is the world-graph join key and never changes, so the text is the lever. Read by kgspin-core at `execution/gliner_label_aliases.py`, reached from `agents/backends/gliner/__init__.py:93`, `execution/discovery_typing.py:232` and `execution/slug_fan_out.py:1071`. The schema declaration is the contract and the two land independently.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "One zero-shot label text per type; a per-surface edit the editor makes from one FP/FN.",
+      "failure_modes": {
+        "add": [
+          "FN-MEN-MISSED",
+          "FN-CAT-NONE",
+          "FN-MEN-LABELSILENT"
+        ],
+        "remove": [
+          "FP-CAT-WRONG"
+        ]
+      }
+    },
+    "gliner_label_mode": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.43: the slot is a setting, not a lever: whether GLiNER is asked for the type ids (with aliases) or for the declared plain labels; once set right, new data should not change it. Its `failure_modes` stay as descriptive data. Until 6.3.42 it was TUNABLE, on this reasoning, whose engine read is unchanged: Whether GLiNER is asked for the type ids (two passes with aliases) or for the declared plain labels (one pass). Measured on the tech seed: the plain set finds 26 of 59 offerings and 23 of 24 leaders where the bare ids find 0 and 0.",
+      "overrides": {},
+      "failure_modes": {
+        "set": [
+          "FN-MEN-MISSED",
+          "FP-CAT-WRONG"
+        ]
+      }
+    },
+    "identity": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Container. The domain's identity block is authored once at bootstrap and moved only by a migration step.",
+      "overrides": {}
+    },
+    "identity/analyst_persona": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Domain PROSE: the reader role a consumer's question-answering prompt speaks as over this domain's graphs. Authored at bootstrap; a sweep has nothing to measure it against.",
+      "overrides": {}
+    },
+    "identity/bundle_schema_version": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Read at flow/native_bundle.py:133 to gate the v6.3.2/6.3.3 blocks, but a version is chosen by a migration step, never proposed by a sweep.",
+      "overrides": {}
+    },
+    "identity/description": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Domain PROSE, and it is read flow/native_bundle.py:873 defaults the agentic persona to it. Prose is bootstrap-authored and never judge-proposed.",
+      "overrides": {}
+    },
+    "identity/domain": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Read at flow/native_bundle.py:150 and carried into preprocessing context; the slug identifies the domain rather than configuring it.",
+      "overrides": {}
+    },
+    "identity/domain_version": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Read at flow/native_bundle.py:121 and it names the landed compiled directory; bumped by a migration step.",
+      "overrides": {}
+    },
+    "identity/kind": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "What the instance IS, chosen when it is bootstrapped. No engine read: the landing gate reads it (scripts/v63/conformance.py is_conformance_bed) to scope the single-authority lint, and the compiled artifact does not carry it.",
+      "overrides": {}
+    },
+    "identity/linguistic_pack": {
+      "surface": "DEPLOYMENT",
+      "why": "Bound at compile. Core reads the compiler-built `linguistic_pack` block (flow/native_bundle.py:759), never this URI; the pin is governance, not content.",
+      "overrides": {}
+    },
+    "identity/linguistic_packs": {
+      "surface": "DEPLOYMENT",
+      "why": "Bound at compile. Core reads the compiler-built `linguistic_packs` block, never these pins; the pins are governance, not content.",
+      "overrides": {}
+    },
+    "identity/name": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The domain's name. Core's only read is the refusal banner (flow/native_bundle.py:728); renaming a domain is not a tuning move.",
+      "overrides": {}
+    },
+    "identity/provenance": {
+      "surface": "STRUCTURAL",
+      "why": "Container. The derivation record: two of its three leaves are compiler-stamped and the block is rewritten by every emission.",
+      "overrides": {}
+    },
+    "identity/provenance/authored_by": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "States who/why for sanctioned manual work. it carries no engine content.",
+      "overrides": {}
+    },
+    "identity/provenance/bootstrap_edit": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "NEW IN 6.3.5. The stamp that AUTHORISES a non-TUNABLE amendment, so it is written by the human or the migration making that edit.",
+      "overrides": {}
+    },
+    "identity/provenance/calibration": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "NEW IN 6.3.23. Written by the CALIBRATION STEP, never by the editor: the authorisation for a change to a `tuning_mode: calibrated` slot.",
+      "overrides": {}
+    },
+    "identity/provenance/calibration/lineage": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Always `measured`: what a calibration makes of the values it sets.",
+      "overrides": {}
+    },
+    "identity/provenance/calibration/matrix_sha256": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The sha256 of the decision matrix the values were calibrated on.",
+      "overrides": {}
+    },
+    "identity/provenance/calibration/n": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "How many decisions the matrix counts; a calibration on n = 0 is not one.",
+      "overrides": {}
+    },
+    "identity/provenance/calibration/split_id": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Which split of the corpus the matrix was drawn from (the held-out split is never the calibration split).",
+      "overrides": {}
+    },
+    "identity/provenance/compiled_at": {
+      "surface": "STRUCTURAL",
+      "why": "Issued-only: compiler-stamped. Hand-writing one is already a gate error (MODEL.md sect. 2).",
+      "overrides": {}
+    },
+    "identity/provenance/derivation_ref": {
+      "surface": "STRUCTURAL",
+      "why": "Issued-only: compiler-stamped.",
+      "overrides": {}
+    },
+    "identity/provenance/ported_leaves": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "A lineage record of where a ported leaf came from; authored by the promotion that ports it, never swept.",
+      "overrides": {}
+    },
+    "identity/provenance/sensitivity": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "NEW IN 6.3.23. the authorisation for a change to a `tuning_mode: policy` slot. AMENDED IN PLACE",
+      "overrides": {}
+    },
+    "identity/provenance/sensitivity/arm_id": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Documented in the field description.",
+      "overrides": {}
+    },
+    "identity/provenance/sensitivity/bed_id": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Documented in the field description.",
+      "overrides": {}
+    },
+    "identity/provenance/session": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Written by a GUARDED TUNING SESSION, never by the editor: the provisional authorisation for calibrated leaves a session measured, which yields to a calibration stamp unconditionally.",
+      "overrides": {}
+    },
+    "identity_resolution": {
+      "surface": "TUNABLE",
+      "why": "Container of the identity-at-the-seat levers. the container's presence is the instance's declaration that identity is resolved as a distribution at the seat rather than by the first alias that matches.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container with a MIXED interior; every child carries its own mode. This value governs only a leaf that resolves to the container itself (an unmodelled interior key) — a block-level shape change, so policy."
+    },
+    "identity_resolution/null_prior": {
+      "surface": "TUNABLE",
+      "why": "Container of the null-hypothesis prior at the identity seat: whether it is armed (BOOTSTRAP_ONLY), where its weight comes from (BOOTSTRAP_ONLY) and, when declared, the weight itself (TUNABLE).",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container with a MIXED interior; every child carries its own mode. This value governs only a leaf that resolves to the container itself (an unmodelled interior key) — a block-level shape change, so policy."
+    },
+    "identity_resolution/null_prior/arm": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Documented in the field description.",
+      "overrides": {},
+      "failure_modes": {
+        "enable": [
+          "FP-MEN-NONREF"
+        ]
+      }
+    },
+    "identity_resolution/null_prior/weight": {
+      "surface": "TUNABLE",
+      "why": "The null hypothesis's weight in the identity distribution. TUNABLE in `.value`; `.lineage` is BOOTSTRAP_ONLY by the override below.",
+      "overrides": {
+        "lineage": "BOOTSTRAP_ONLY"
+      },
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "The prior's mass at the seat; a probability measurable from the matrix.",
+      "failure_modes": {
+        "cells": {
+          "value": {
+            "raise": [
+              "FP-REF-CONFLATED"
+            ],
+            "lower": [
+              "FP-REF-SPLIT"
+            ]
+          }
+        }
+      }
+    },
+    "identity_resolution/null_prior/weight_source": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Where the prior's weight comes from is a provenance decision, not a lever",
+      "overrides": {},
+      "failure_modes": {
+        "set": [
+          "FN-GND-UNLINKED"
+        ]
+      }
+    },
+    "identity_resolution/null_prior_by_genre": {
+      "surface": "TUNABLE",
+      "why": "The same prior, per genre of record: a genre whose mentions often name no master can arm it, or weigh it, differently.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container with a MIXED interior; every child carries its own mode. This value governs only a leaf that resolves to the container itself (an unmodelled interior key) — a block-level shape change, so policy."
+    },
+    "identity_resolution/null_prior_by_genre/<GENRE_ID>": {
+      "surface": "TUNABLE",
+      "why": "One genre's null-prior record.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container with a MIXED interior; every child carries its own mode. This value governs only a leaf that resolves to the container itself (an unmodelled interior key) — a block-level shape change, so policy."
+    },
+    "identity_resolution/null_prior_by_genre/<GENRE_ID>/arm": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Documented in the field description.",
+      "overrides": {}
+    },
+    "identity_resolution/null_prior_by_genre/<GENRE_ID>/weight": {
+      "surface": "TUNABLE",
+      "why": "The null hypothesis's weight in the identity distribution. TUNABLE in `.value`; `.lineage` is BOOTSTRAP_ONLY by the override below.",
+      "overrides": {
+        "lineage": "BOOTSTRAP_ONLY"
+      },
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "The prior's mass at the seat; a probability measurable from the matrix.",
+      "failure_modes": {
+        "cells": {
+          "value": {
+            "raise": [
+              "FP-REF-CONFLATED"
+            ],
+            "lower": [
+              "FP-REF-SPLIT"
+            ]
+          }
+        }
+      }
+    },
+    "identity_resolution/null_prior_by_genre/<GENRE_ID>/weight_source": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Where the prior's weight comes from is a provenance decision, not a lever",
+      "overrides": {}
+    },
+    "include": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The files a bundle includes are chosen by its author; never a tuning move.",
+      "overrides": {}
+    },
+    "linguistic_packs/vocabulary/abbreviations": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/agent_markers": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/agreement_pronouns": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/all_capitals_patterns": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/anaphora_tokens": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/auxiliaries": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/brand_symbols": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/category_heads": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/clause_punctuation": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/company_cue_words": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/copulas": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/corporate_industry_nouns": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/corporate_legal_forms": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/global@1.0.0",
+        "file": "references/common/linguistic/candidates/global-linguistic-v1.0.0.yaml",
+        "pack_sha256": "297968e24dddc1f9c4d117ac5aff60fe1e98b88998f6f935ae9418bd4118cb29",
+        "pinned_lists": [
+          {
+            "name": "gleif-elf-code-list",
+            "version": "1.6",
+            "sha256": "c55edc421e49ce362457f772d6bfa41f5fc63ecaadea74db5735722625506ef4",
+            "file": "references/common/linguistic/sources/elf-code-list-v1.6.csv"
+          },
+          {
+            "name": "wordnet",
+            "version": "3.0",
+            "sha256": "70b39ac062ee60665c2bf6d507095f2832e1b212555b4090ef5a9b40ea37ace0",
+            "file": "references/common/linguistic/sources/wordnet-3.0/manifest.json",
+            "use": "F7: an all-names entry whose spelling is a lemma is disabled"
+          }
+        ]
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/corporate_name_components": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/definite_determiners": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/definition_markers": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/dependency_roles": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/function_verbs": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/function_words": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/honorifics": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/global@1.0.0",
+        "file": "references/common/linguistic/candidates/global-linguistic-v1.0.0.yaml",
+        "pack_sha256": "297968e24dddc1f9c4d117ac5aff60fe1e98b88998f6f935ae9418bd4118cb29",
+        "pinned_lists": [
+          {
+            "name": "faker",
+            "version": "40.36.0",
+            "sha256": "86a369a2a1ad654098d7649b0601778f45258e5f6cf7682690ad481dc79692ee",
+            "file": "references/common/linguistic/sources/faker-40.36.0/manifest.json",
+            "use": "honorifics of every language but en (titles from prefixes*, suffixes from suffixes*; MIT; not an authority, N4)"
+          }
+        ]
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/indefinite_determiners": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/interrogatives": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/list_delimiters": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/mutations": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/name_connectives": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/name_particles": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/name_token_patterns": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/negation_markers": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/non_terminal_period_patterns": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/office_titles": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/past_participle": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/possessive_clitics": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/proper_noun_patterns": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/relative_pronoun": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/statute_terms": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "linguistic_packs/vocabulary/word_order": {
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      },
+      "why": "a block of a reference file (a pack); a suggested edit is a tuning warning, resolved by a pack edit"
+    },
+    "list_vote": {
+      "surface": "TUNABLE",
+      "why": "Container of the list expected-type vote's bundle-level levers. The vote's RULE is STRUCTURAL (`evidence_family_defaults.sibling.applies_when.type_source`); its margin is a lever.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container with one calibrated child; this value governs only a leaf that resolves to the container itself (an unmodelled interior key) — a block-level shape change, so policy."
+    },
+    "list_vote/min_margin": {
+      "surface": "TUNABLE",
+      "why": "The bootstrap 0.4 is a prior, not an estimate: its one empirical reference is one list (margin about 0.72).",
+      "overrides": {
+        "lineage": "BOOTSTRAP_ONLY"
+      },
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "A threshold on a measured share (dominant minus runner-up); its level is read off a measured distribution of list margins, so calibrated.",
+      "failure_modes": {
+        "cells": {
+          "value": {
+            "raise": [
+              "FN-CAT-NONE"
+            ],
+            "lower": [
+              "FP-CAT-WRONG"
+            ]
+          }
+        }
+      }
+    },
+    "ner_models": {
+      "surface": "DEPLOYMENT",
+      "why": "The models are INSTALLED, not tuned: each record pins a registry artifact an operator provisions (references/ner_models.yaml, the references/normalizers.yaml precedent). Changing a pin is a bundle version bump and an extraction change (the re-extract detector prices it).",
+      "overrides": {}
+    },
+    "ner_models/dependency_roles": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The declared parser's dependency labels: they change with the declared `syntax` model and are set once with it. Never a tuning move.",
+      "overrides": {}
+    },
+    "ner_models/merge": {
+      "surface": "DEPLOYMENT",
+      "why": "The semantic precedence between two models' hits on one span is part of which engine runs, so it is pinned with the models. The MECHANICAL span rule (exact / containment / crossing) is a flow knob, not this.",
+      "overrides": {}
+    },
+    "ner_models/models": {
+      "surface": "DEPLOYMENT",
+      "why": "Each record is a pin of a registry artifact; see the container.",
+      "overrides": {}
+    },
+    "ontology": {
+      "surface": "TUNABLE",
+      "why": "Container of the type-side levers; every child reaches the engine through `ontology.effective_lists` (flow/native_bundle.py:165-168).",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container with a MIXED interior; every child carries its own mode. This value governs only a leaf that resolves to the container itself (an unmodelled interior key) — a block-level shape change, so policy."
+    },
+    "ontology/<SPACY_TYPE>": {
+      "surface": "TUNABLE",
+      "why": "A parent node. Its key reaches the engine as `ontology.children_by_parent` (flow/native_bundle.py:511, :527, :589) and its lists flow down to every child.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Declaring a spaCy parent is structural (it shapes children_by_parent); its lists are local."
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: that a domain type exists (declaring one). Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: An extracted domain type. Declaring one is a lever: the key becomes a child in `ontology.children_by_parent` (flow/native_bundle.py:511) and an effective-list row.",
+      "overrides": {}
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/agentic_only": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "A definition of how a type may be typed at all, not a magnitude: Authored at bootstrap, never swept.",
+      "overrides": {}
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/anchors": {
+      "surface": "TUNABLE",
+      "why": "Type-scoped assert entries; read at flow/native_bundle.py:166 through the effective list.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Type-scoped anchor entries, one token per entry; the editor's list.",
+      "failure_modes": {
+        "add": [
+          "FN-MEN-MISSED"
+        ]
+      }
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/confidence_floor": {
+      "surface": "TUNABLE",
+      "why": "F3, the per-type admission floor; read at flow/native_bundle.py:249.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "The per-type admission floor; a threshold on a measured score, set from the matrix with counts.",
+      "failure_modes": {
+        "raise": [
+          "FP-MEN-NONREF"
+        ],
+        "lower": [
+          "FN-MEN-BELOWFLOOR"
+        ]
+      }
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/definition": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Domain PROSE. MEASURED",
+      "overrides": {}
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights": {
+      "surface": "TUNABLE",
+      "why": "Per-family reliability, read at flow/native_bundle.py:522. TUNABLE in a cell's `.value`; see `surface_overrides` for `.lineage`.",
+      "overrides": {
+        "*.lineage": "BOOTSTRAP_ONLY",
+        "*.subtype_prior.lineage": "BOOTSTRAP_ONLY"
+      },
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "Per-family reliability P(type | family fired); `.value` and `.normalization` are set from the decision matrix.",
+      "failure_modes": {
+        "cells": {
+          "anchor.value": {
+            "raise": [
+              "FN-MEN-BELOWFLOOR"
+            ]
+          },
+          "capitalization.value": {
+            "raise": [
+              "FN-MEN-MISSED"
+            ]
+          },
+          "embedded_master.value": {
+            "raise": [
+              "FN-GND-UNLINKED"
+            ]
+          },
+          "gliner.value": {
+            "raise": [
+              "FN-MEN-BELOWFLOOR"
+            ]
+          },
+          "keyword.value": {
+            "raise": [
+              "FN-MEN-BELOWFLOOR"
+            ]
+          },
+          "master_data.value": {
+            "raise": [
+              "FN-GND-UNLINKED"
+            ]
+          },
+          "role.value": {
+            "raise": [
+              "FN-CAT-NONE",
+              "FP-CAT-WRONG"
+            ]
+          },
+          "seat_prior.value": {
+            "raise": [
+              "FN-CAT-NONE"
+            ],
+            "lower": [
+              "FP-CAT-WRONG"
+            ]
+          },
+          "sibling.value": {
+            "lower": [
+              "FP-CAT-WRONG"
+            ]
+          },
+          "spacy.normalization": {
+            "raise": [
+              "FN-MEN-BELOWFLOOR"
+            ]
+          },
+          "spacy.value": {
+            "raise": [
+              "FN-MEN-BELOWFLOOR"
+            ]
+          },
+          "type_signature.value": {
+            "raise": [
+              "FN-CAT-NONE",
+              "FP-CAT-WRONG"
+            ]
+          }
+        }
+      }
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/model_label_drop": {
+      "surface": "TUNABLE",
+      "why": "The dropped-label family's KEYED cell: one row per (dropped model label x type).",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "Container of the per-label rows; each row is a calibrated weight."
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/model_label_drop/<LABEL>": {
+      "surface": "TUNABLE",
+      "why": "How strongly this dropped label, on the same span as a candidate's mention, votes against this type.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "The weight of one dropped label's vote against this type; set by the calibrator from its marker.",
+      "failure_modes": {
+        "raise": [
+          "FP-CAT-WRONG"
+        ],
+        "lower": [
+          "FN-CAT-NONE"
+        ]
+      }
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/keywords": {
+      "surface": "TUNABLE",
+      "why": "Type-scoped capture entries; read at flow/native_bundle.py:165 through the effective list.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Type-scoped capture entries; the editor's list.",
+      "failure_modes": {
+        "add": [
+          "FN-MEN-MISSED"
+        ]
+      }
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_data": {
+      "surface": "DEPLOYMENT",
+      "why": "A URI naming a master SNAPSHOT. the RECORDS still arrive at run time (`ctx.services[\"master_data\"]`). FROM 6.3.32 the compile also RECORDS the snapshot it resolved in `compile_provenance.master_snapshots`. BELOW 6.3.31, MEASURED: absent from `bundle.json`. The schema forbids seeding records from yaml.",
+      "overrides": {}
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/model_label": {
+      "surface": "TUNABLE",
+      "why": "The zero-shot label TEXT is the whole contract with GLiNER; the type id is the world-graph join key and never changes, so the text is the lever. On the tech seed one plain label finds 15 of 59 gold offerings where the bare id finds 0.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Documented in the field description.",
+      "failure_modes": {
+        "set": [
+          "FN-MEN-MISSED",
+          "FP-CAT-WRONG",
+          "FN-MEN-LABELSILENT"
+        ]
+      }
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negation": {
+      "surface": "TUNABLE",
+      "why": "Type-scoped negation cues; read at flow/native_bundle.py:168 through the effective list.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Type-scoped negation cues; the editor's list.",
+      "failure_modes": {
+        "add": [
+          "FP-CAT-WRONG"
+        ]
+      },
+      "read_events": [
+        "type_negation/anchor_marker_negated"
+      ]
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negative_examples": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Domain content for a rater or auditor prompt: surfaces a human read as NOT this type. Not a stoplist — no engine reads it.",
+      "overrides": {}
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/positive_examples": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Domain content for a rater or auditor prompt: surfaces a human read as this type. Not an extraction list — no engine reads it, so it can neither admit nor type a mention.",
+      "overrides": {}
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/span_completion": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.43: the slot is a setting, not a lever: whether a truncated span of this type may be completed before admission; once set right, new data should not change it. Its `failure_modes` stay as descriptive data. Until 6.3.42 it was TUNABLE, on this reasoning, whose engine read is unchanged: F1 entity side; read at flow/native_bundle.py:209 and:224.",
+      "overrides": {},
+      "failure_modes": {
+        "enable": [
+          "FN-SPN-NAMECUT"
+        ],
+        "disable": [
+          "FP-SPN-OVERRUN"
+        ]
+      }
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist": {
+      "surface": "TUNABLE",
+      "why": "Type-scoped suppression; read at flow/native_bundle.py:167 through the effective list.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Type-scoped suppression; the editor's list.",
+      "failure_modes": {
+        "add": [
+          "FP-MEN-NONREF",
+          "FP-PRD-UNLICENSED"
+        ]
+      },
+      "read_events": [
+        "entityhood_veto/stoplist_refused",
+        "suppression/stoplist_suppression_evidence"
+      ]
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/structured_fields": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Which structured record field of a document form seats the type is a fact about the source, authored at bootstrap and never swept.",
+      "overrides": {}
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/surface_policy": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.43: the slot is a setting, not a lever: the canonical surface of a compound mention of this type and what each decoration becomes; once set right, new data should not change it. Its `failure_modes` stay as descriptive data. Until 6.3.42 it was TUNABLE, on this reasoning, whose engine read is unchanged: the measurement that motivated it is a sweep, not a calibration: on the tech seed `maker_retaining` for the product type drops wrong-type typings 103 -> 88 with no correct typing and no edge lost, against core's fallback.",
+      "overrides": {},
+      "failure_modes": {
+        "set": [
+          "FN-SPN-SUFFIX",
+          "FP-SPN-SUFFIX",
+          "FN-SPN-MAKER",
+          "FP-SPN-MAKER",
+          "FN-SPN-HONORIFIC",
+          "FP-SPN-HONORIFIC",
+          "FN-SPN-ROLE",
+          "FP-SPN-ROLE",
+          "FP-REF-SPLIT"
+        ]
+      }
+    },
+    "ontology/<SPACY_TYPE>/anchors": {
+      "surface": "TUNABLE",
+      "why": "Assert anchors, unioned into the child's effective list and read at flow/native_bundle.py:166.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Assert entries, one token per entry; the editor's list.",
+      "failure_modes": {
+        "add": [
+          "FN-MEN-MISSED"
+        ]
+      }
+    },
+    "ontology/<SPACY_TYPE>/keywords": {
+      "surface": "TUNABLE",
+      "why": "Capture keywords, unioned into the child's effective list and read at flow/native_bundle.py:165.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Capture keywords, one token per entry; the editor's list.",
+      "failure_modes": {
+        "add": [
+          "FN-MEN-MISSED"
+        ]
+      }
+    },
+    "ontology/<SPACY_TYPE>/negation": {
+      "surface": "TUNABLE",
+      "why": "Negation cues, unioned into the child's effective list and read at flow/native_bundle.py:168.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Negation cues, one token per entry; the editor's list.",
+      "failure_modes": {
+        "add": [
+          "FP-CAT-WRONG"
+        ]
+      },
+      "read_events": [
+        "type_negation/anchor_marker_negated"
+      ]
+    },
+    "ontology/<SPACY_TYPE>/stoplist": {
+      "surface": "TUNABLE",
+      "why": "Suppression, unioned into the child's effective list and read at flow/native_bundle.py:167.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Suppression, one token per entry; the editor's list.",
+      "failure_modes": {
+        "add": [
+          "FP-MEN-NONREF"
+        ]
+      },
+      "read_events": [
+        "entityhood_veto/stoplist_refused",
+        "suppression/stoplist_suppression_evidence"
+      ]
+    },
+    "ontology/suppress": {
+      "surface": "TUNABLE",
+      "why": "F2, the type-less veto list; read at flow/native_bundle.py:283.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "The type-less veto list; one entry per edit, the editor's.",
+      "failure_modes": {
+        "add": [
+          "FP-MEN-NONREF"
+        ]
+      }
+    },
+    "protagonist": {
+      "surface": "TUNABLE",
+      "why": "Container. Main-entity machinery, read at flow/native_bundle.py:548 and :586.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container with a MIXED interior; every child carries its own mode. This value governs only a leaf that resolves to the container itself (an unmodelled interior key) — a block-level shape change, so policy."
+    },
+    "protagonist/declaration_type": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: which domain type the declared main entity is. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: Read at flow/native_bundle.py:586 and cross-checked against `ontology.children_by_parent` at:589.",
+      "overrides": {},
+      "failure_modes": {
+        "set": [
+          "FN-REF-UNBOUND"
+        ]
+      }
+    },
+    "protagonist/declared_name_min_chars": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "A structural floor on what core will search the text for. It is not a magnitude a sweep should move: one character is an initial or a list marker, never a name. The guards that carry precision are structural (word boundary, containment in a longer candidate, lower-case form of a capitalized name).",
+      "overrides": {},
+      "read_events": [
+        "protagonist_declaration/name_below_minimum_length"
+      ]
+    },
+    "protagonist/self_reference": {
+      "surface": "TUNABLE",
+      "why": "Entry list (use=resolve); read at flow/native_bundle.py:549. `resolve` outranks `suppress`, so this is a live precision lever.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Self-reference tokens, one surface per entry; the editor's list.",
+      "failure_modes": {
+        "set": [
+          "FN-REF-UNBOUND"
+        ]
+      }
+    },
+    "relation_model": {
+      "surface": "TUNABLE",
+      "why": "Container of the relation model's declaration: which backend and model score the relation labels (set once), and the levers that decide which scored relations are kept (tuned).",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container with a mixed interior (set-once model choice, calibrated thresholds); this value governs only a leaf that resolves to the container itself (an unmodelled interior key), a block-level shape change, so policy."
+    },
+    "relation_model/backend": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Which relation model family runs; a deployment fact chosen once with the model, never swept (the score scale and the readable keys change with it).",
+      "overrides": {}
+    },
+    "relation_model/entity_threshold": {
+      "surface": "TUNABLE",
+      "why": "The span score a supplied span must reach to stay in the decode mask; a measurable operating point, swept.",
+      "overrides": {
+        "lineage": "BOOTSTRAP_ONLY"
+      },
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "A threshold on the model's own span score; its level is read off a measured score distribution, so calibrated.",
+      "failure_modes": {
+        "cells": {
+          "value": {
+            "raise": [
+              "FP-MEN-NONREF"
+            ],
+            "lower": [
+              "FN-MEN-BELOWFLOOR"
+            ]
+          }
+        }
+      }
+    },
+    "relation_model/labels_per_pair": {
+      "surface": "TUNABLE",
+      "why": "How many of a pair's scored labels are kept; a lever on how many relations one pair may carry, swept.",
+      "overrides": {
+        "lineage": "BOOTSTRAP_ONLY"
+      },
+      "tuning_mode": "local",
+      "tuning_mode_why": "How many scored labels one span pair may keep; a count chosen against the bundle's own relations, not a level read off a score distribution.",
+      "failure_modes": {
+        "cells": {
+          "value": {
+            "raise": [
+              "FN-PRD-BELOWFLOOR"
+            ],
+            "lower": [
+              "FP-PRD-SENSE"
+            ]
+          }
+        }
+      }
+    },
+    "relation_model/model": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Which model checkpoint runs; chosen once with the backend, never swept.",
+      "overrides": {}
+    },
+    "relation_model/relation_threshold": {
+      "surface": "TUNABLE",
+      "why": "The relation score a scored label must reach to be kept; a measurable precision/recall operating point, swept.",
+      "overrides": {
+        "lineage": "BOOTSTRAP_ONLY"
+      },
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "A threshold on the model's own relation score; its level is read off a measured score distribution, so calibrated.",
+      "failure_modes": {
+        "cells": {
+          "value": {
+            "raise": [
+              "FP-PRD-SENSE"
+            ],
+            "lower": [
+              "FN-PRD-BELOWFLOOR"
+            ]
+          }
+        }
+      }
+    },
+    "relation_model/revision": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Which revision of the model's weights runs; pinned once with the model, never swept.",
+      "overrides": {}
+    },
+    "relationship_defaults": {
+      "surface": "TUNABLE",
+      "why": "Defaults every predicate reads unless its own block overrides them.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container of the predicate-independent relationship defaults; a block-level shape change, so policy."
+    },
+    "relationship_defaults/seat_choice": {
+      "surface": "TUNABLE",
+      "why": "The weighted seat choice: every candidate in a hit's stretch competes for both seats by weighted seat signals. Its weights are swept; its seat declarations are the predicate's meaning.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container with a mixed interior (calibrated weights, bootstrap-only seat declarations); this value governs only a leaf that resolves to the container itself, a block-level shape change, so policy."
+    },
+    "relationship_defaults/seat_choice/anchor_attachment_seat": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The predicate's meaning: which seat its noun frame fills. Set once, not swept.",
+      "overrides": {}
+    },
+    "relationship_defaults/seat_choice/anchor_complement_seat": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The predicate's meaning: which seat its noun frame fills. Set once, not swept.",
+      "overrides": {}
+    },
+    "relationship_defaults/seat_choice/anchor_possessor_seat": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The predicate's meaning: which seat its noun frame fills. Set once, not swept.",
+      "overrides": {}
+    },
+    "relationship_defaults/seat_choice/list_member_seat": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The predicate's meaning: which seat a list's members fill. Set once, not swept.",
+      "overrides": {}
+    },
+    "relationship_defaults/seat_choice/lone_candidate_keeps_type": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "not a calibration.",
+      "overrides": {}
+    },
+    "relationship_defaults/seat_choice/possessive_seat": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The predicate's meaning: which seat a possessor fills. Set once, not swept.",
+      "overrides": {}
+    },
+    "relationship_defaults/seat_choice/weights": {
+      "surface": "TUNABLE",
+      "why": "How much each seat signal counts toward a seat's mass",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "Per-signal weights of a seat's mass; set by the sweep against graded seats.",
+      "failure_modes": {
+        "raise": [
+          "FN-PRD-UNBOUND"
+        ],
+        "lower": [
+          "FP-ARG-ATTACHMENT"
+        ]
+      }
+    },
+    "relationships": {
+      "surface": "TUNABLE",
+      "why": "Container of the edge-side levers; every child is read per predicate from `relationships` (flow/native_bundle.py:342-696).",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container with a MIXED interior; every child carries its own mode. This value governs only a leaf that resolves to the container itself (an unmodelled interior key) — a block-level shape change, so policy."
+    },
+    "relationships/<REL_NAME>": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: that a predicate exists (declaring one; relation types come only from bootstrap). Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: A predicate declaration. The key itself is the lever: flow/native_bundle.py iterates `relationships` for every edge-side read.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/anchors": {
+      "surface": "TUNABLE",
+      "why": "Terms evidencing the rel itself; read at flow/native_bundle.py:475 and reachability-checked at :661.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Terms evidencing the predicate, one token per entry; the editor's list.",
+      "failure_modes": {
+        "add": [
+          "FN-PRD-TRIGGER",
+          "FN-PRD-CONSTRUCTION"
+        ],
+        "remove": [
+          "FP-PRD-UNLICENSED",
+          "FP-PRD-SENSE"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/anchors/bind": {
+      "surface": "TUNABLE",
+      "why": "The dependency constraint on the two seats of the binding this anchor forms. A lever",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "The dependency constraint of one anchor entry; part of the entry."
+    },
+    "relationships/<REL_NAME>/anchors/bind/object": {
+      "surface": "TUNABLE",
+      "why": "Which dependency shapes may fill the OBJECT seat. Read from the same entry.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Object-seat dependency kinds of one anchor entry.",
+      "failure_modes": {
+        "set": [
+          "FN-PRD-UNBOUND",
+          "FP-ARG-ATTACHMENT"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/anchors/bind/role_types": {
+      "surface": "TUNABLE",
+      "why": "Whether the bound object also VOTES on its own type. A lever with a measurable arm",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Whether one entry's bound object votes on its type; part of the entry.",
+      "failure_modes": {
+        "set": [
+          "FN-PRD-UNBOUND"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/anchors/bind/subject": {
+      "surface": "TUNABLE",
+      "why": "Which dependency shapes may fill the SUBJECT seat. Read from the anchor entry core is handed in `relationships[<REL>].anchors[i].bind`.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Subject-seat dependency kinds of one anchor entry.",
+      "failure_modes": {
+        "set": [
+          "FN-PRD-CONSTRUCTION",
+          "FN-PRD-UNBOUND",
+          "FP-ARG-ATTACHMENT"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/confidence_floor": {
+      "surface": "TUNABLE",
+      "why": "NEW IN 6.3.8; KEYED BY REL-EVIDENCE SOURCE IN 6.3.9. The per-PREDICATE admission floor the edge-side twin of `ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.confidence_floor`. A lever, and the one the rel-first path needs most: a cue claim and a type signature both produce edges with a confidence, and until this slot existed the only number that could refuse a weak one was a type floor on an ENDPOINT, which refuses the wrong thing. EACH CELL OF THE MAP IS A LEVER IN ITS OWN RIGHT and is declared so in `surface_overrides:` above",
+      "overrides": {
+        "anchor": "TUNABLE",
+        "cue_claim": "TUNABLE",
+        "mass": "TUNABLE",
+        "model_proposal": "TUNABLE"
+      },
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "Per-predicate, per-source admission floor; a threshold on a measured score.",
+      "failure_modes": {
+        "cells": {
+          "anchor": {
+            "lower": [
+              "FN-PRD-BELOWFLOOR"
+            ]
+          },
+          "cue_claim": {
+            "raise": [
+              "FP-PRD-UNLICENSED"
+            ],
+            "lower": [
+              "FN-PRD-BELOWFLOOR"
+            ]
+          },
+          "mass": {
+            "raise": [
+              "FP-PRD-UNLICENSED"
+            ],
+            "lower": [
+              "FN-PRD-BELOWFLOOR"
+            ]
+          },
+          "model_proposal": {
+            "lower": [
+              "FN-PRD-BELOWFLOOR"
+            ]
+          }
+        }
+      }
+    },
+    "relationships/<REL_NAME>/contradictors": {
+      "surface": "TUNABLE",
+      "why": "Tokens that, standing in a hit's sentence, speak against the predicate there.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Contradictor tokens bound to this predicate, one token per entry; the editor's list.",
+      "failure_modes": {
+        "add": [
+          "FP-PRD-UNLICENSED"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/cue_fold": {
+      "surface": "TUNABLE",
+      "why": "One flow knob (`surface_fold`) used to fold every predicate's anchors and decide identity merging at once; per predicate, some anchors fold safely (\"acquired\" -> \"acquires\") and others fold badly (\"acquisition\" inside a company name, a \"purchase\" sense). TUNABLE by this schema's surface declaration",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "no probability to calibrate.",
+      "failure_modes": {
+        "add": [
+          "FN-PRD-TRIGGER"
+        ],
+        "remove": [
+          "FP-PRD-UNLICENSED"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/cues": {
+      "surface": "TUNABLE",
+      "why": "The whole block is the rel-first lever set. Read per predicate from `relationships[<REL>].cues` and summed per sentence by core's span-claim step, which ledgers `offers_span_claim / applied` with the cues it found and the sum.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container with a MIXED interior; every child carries its own mode. This value governs only a leaf that resolves to the container itself (an unmodelled interior key) — a block-level shape change, so policy."
+    },
+    "relationships/<REL_NAME>/cues/threshold": {
+      "surface": "TUNABLE",
+      "why": "THE decision boundary of the rel-first path; swept on the same grid as the weights it is compared against.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "THE decision boundary of the rel-first path; a measurable precision/recall operating point.",
+      "failure_modes": {
+        "raise": [
+          "FP-PRD-UNLICENSED"
+        ],
+        "lower": [
+          "FN-PRD-TRIGGER",
+          "FN-PRD-BELOWFLOOR"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/cues/tokens": {
+      "surface": "TUNABLE",
+      "why": "The cue VOCABULARY. Content, tuned like a stoplist",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "The cue vocabulary, one word per entry; the editor's list.",
+      "failure_modes": {
+        "add": [
+          "FN-PRD-TRIGGER"
+        ],
+        "remove": [
+          "FP-PRD-SENSE"
+        ]
+      },
+      "read_events": [
+        "cue_lever/cue_weight_added"
+      ]
+    },
+    "relationships/<REL_NAME>/cues/tokens/ref": {
+      "surface": "TUNABLE",
+      "why": "NEW IN 6.3.8. WHICH pack list a cue resolves to is a lever in exactly the sense `anchors[].tokens.ref` is: What the list CONTAINS is the pack's, and the pack mutates only through the governed proposal channel.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Which pack list one cue entry resolves to.",
+      "failure_modes": {
+        "add": [
+          "FN-PRD-TRIGGER"
+        ],
+        "remove": [
+          "FP-PRD-SENSE"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/cues/tokens/stem": {
+      "surface": "TUNABLE",
+      "why": "Whether the token matches its morphological family. A lever: it is the difference between `include` matching `including` and not.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Whether one cue token matches its morphological family.",
+      "failure_modes": {
+        "enable": [
+          "FN-PRD-TRIGGER"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/cues/tokens/token": {
+      "surface": "TUNABLE",
+      "why": "One cue word. A lever in its own right: adding or removing a token changes which sentences clear the threshold.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "One cue word.",
+      "failure_modes": {
+        "add": [
+          "FN-PRD-TRIGGER"
+        ],
+        "remove": [
+          "FP-PRD-SENSE"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/cues/tokens/weight": {
+      "surface": "TUNABLE",
+      "why": "Documented in the field description.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "One cue token's weight; P(edge | token fired) is measurable, and it sums against the calibrated threshold beside trigger.weight.",
+      "failure_modes": {
+        "raise": [
+          "FN-PRD-TRIGGER"
+        ],
+        "lower": [
+          "FP-PRD-SENSE"
+        ]
+      },
+      "read_events": [
+        "cue_lever/cue_weight_added"
+      ]
+    },
+    "relationships/<REL_NAME>/definition": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Domain PROSE. Carried, and read at flow/native_bundle.py:489 into the prompt payload which is exactly why a sweep must not author it.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/direction": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "A structural property of the predicate's MEANING: `competes_with` has no singular direction and never will, so this is a definition, never a sweep. Read today through the anchor-scan view",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/embedded_master": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "It changes span BIRTH (replay class `rerun:full`), so an arm that flips it is an arm artifact or a governed bootstrap edit, never a per-case edit.",
+      "overrides": {},
+      "failure_modes": {
+        "set": [
+          "FN-MEN-MISSED",
+          "FN-PRD-CONSTRUCTION",
+          "FP-MEN-NONREF",
+          "FP-SPN-OVERRUN",
+          "FP-SPN-MAKER"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/embedded_master_by_genre": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The same bootstrap decision, per genre of record: a genre where a mastered name heads a product run (news, papers) can differ from one where it does not.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/evidence_weights": {
+      "surface": "TUNABLE",
+      "why": "NEW IN 6.3.35. The edge-side twin of `ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.evidence_weights`. A lever in each cell's `.value`: `.lineage` is BOOTSTRAP_ONLY: a measured value is written as `lineage: measured`.",
+      "overrides": {
+        "*.lineage": "BOOTSTRAP_ONLY"
+      },
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "Per-predicate reliability of each edge producer",
+      "failure_modes": {
+        "cells": {
+          "anchor.value": {
+            "raise": [
+              "FN-PRD-BELOWFLOOR"
+            ],
+            "lower": [
+              "FP-PRD-UNLICENSED"
+            ]
+          },
+          "bind.value": {
+            "raise": [
+              "FN-PRD-BELOWFLOOR"
+            ]
+          },
+          "cue_claim.value": {
+            "raise": [
+              "FN-PRD-BELOWFLOOR"
+            ]
+          },
+          "embedded_master.value": {
+            "raise": [
+              "FN-PRD-BELOWFLOOR"
+            ],
+            "lower": [
+              "FP-PRD-UNLICENSED"
+            ]
+          },
+          "model_proposal.value": {
+            "raise": [
+              "FN-PRD-BELOWFLOOR"
+            ]
+          }
+        }
+      }
+    },
+    "relationships/<REL_NAME>/excludes": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: which predicates cannot both hold of one pair. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: Pairwise predicate exclusion; read at flow/native_bundle.py:622 and validated at:633.",
+      "overrides": {},
+      "failure_modes": {
+        "add": [
+          "FP-PRD-UNLICENSED"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/extraction_hints": {
+      "surface": "AGENTIC",
+      "why": "A5-ratified enum flags. MEASURED: the three mentions are the capability declaration in capabilities/vocabularies.py:6,15,119.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/formation": {
+      "surface": "TUNABLE",
+      "why": "F7, ONE policy block; read per predicate at flow/native_bundle.py:416 and consumed by execution/_native_formation.py:129.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container of the formation modes."
+    },
+    "relationships/<REL_NAME>/formation/acquirer_clause_licence": {
+      "surface": "STRUCTURAL",
+      "why": "It selects WHICH SEATING RULE governs the agent: armed, the subject seat is taken only by the subject the sentence's own clause licenses, and a model proposal whose agent the clause does not license is refused. Unarmed, neither check runs. A sweep that flipped it would change who an edge's subject can be, not how confident the edge is.",
+      "overrides": {},
+      "read_events": [
+        "clause_licence/clause_licence_read",
+        "subject_outside_clause",
+        "model_proposal_agent_unlicensed"
+      ]
+    },
+    "relationships/<REL_NAME>/formation/claim_precedence": {
+      "surface": "STRUCTURAL",
+      "why": "An invariant, not a lever: it decides which of two competing readings of ONE clause is formed at all. Core RR-B2-1, \"both schema_default: STRUCTURAL like co_member_invariant\".",
+      "overrides": {},
+      "read_events": [
+        "rel_endpoint_binding/claim_precedence"
+      ]
+    },
+    "relationships/<REL_NAME>/formation/clause_subject_precedence": {
+      "surface": "STRUCTURAL",
+      "why": "An invariant, not a lever: it decides WHO fills the subject seat, before any score is read. A sweep that could flip it would re-admit the reversed deals it exists to close core RR-B2-1, \"both schema_default: STRUCTURAL like co_member_invariant\".",
+      "overrides": {},
+      "read_events": [
+        "endpoint_direction/clause_subject"
+      ]
+    },
+    "relationships/<REL_NAME>/formation/co_member_pairs": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: whether co-listed members of a type relate under this predicate. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: co-listed companies in a competitor sentence are peers, co-listed products are one maker's portfolio. Which cells cross is therefore domain content measured per cell, not an invariant read by kgspin-core at the `re_observe` collapse and validated at load (`flow/native_bundle.py::_check_formation_map`).",
+      "overrides": {},
+      "failure_modes": {
+        "cells": {
+          "<DOMAIN_TYPE>": {
+            "enable": [
+              "FN-PRD-UNBOUND"
+            ],
+            "disable": [
+              "FP-PRD-UNLICENSED"
+            ]
+          }
+        }
+      },
+      "read_events": [
+        "co_member_pairs/co_member_provisional",
+        "co_member_pairs/co_member_kept",
+        "co_member_pairs/co_member_retracted"
+      ]
+    },
+    "relationships/<REL_NAME>/formation/enumeration": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.43: the slot is a setting, not a lever: whether one enumerated object list forms one binding per member or one on the head of the list; once set right, new data should not change it. Its `failure_modes` stay as descriptive data. Until 6.3.42 it was TUNABLE, on this reasoning, whose engine read is unchanged: Read inside the formation block at flow/native_bundle.py:421.",
+      "overrides": {},
+      "failure_modes": {
+        "enable": [
+          "FN-MEN-MISSED",
+          "FN-PRD-UNBOUND"
+        ]
+      },
+      "read_events": [
+        "enumeration_applied/enumeration"
+      ]
+    },
+    "relationships/<REL_NAME>/formation/list_member_birth": {
+      "surface": "STRUCTURAL",
+      "why": "It changes which candidates EXIST, not how one is scored, and it is bounded by rules that are the schema's to state. A sweep that armed it on a predicate without a claimed list would birth candidates nothing declared.",
+      "overrides": {},
+      "read_events": [
+        "list_member_birth"
+      ]
+    },
+    "relationships/<REL_NAME>/formation/list_unit_claim": {
+      "surface": "STRUCTURAL",
+      "why": "It selects WHICH FORMER RUNS for the predicate, not a parameter of one: armed, the cue-claimed list former births one edge per list member the cue claims; unarmed, no list unit opens for the predicate at all. A sweep that flipped it would change what an edge MEANS (a claimed list member versus nothing), the same reason `object_seat` is STRUCTURAL. Authored with a stamp, never swept.",
+      "overrides": {},
+      "read_events": [
+        "list_unit_claim"
+      ]
+    },
+    "relationships/<REL_NAME>/formation/object_seat": {
+      "surface": "STRUCTURAL",
+      "why": "It selects the SEATING ALGORITHM, not a parameter of one. Two named algorithms with different arity - one edge versus one edge per typed offering in the span - and a sweep that moved between them would change what an edge MEANS rather than how many form.",
+      "overrides": {},
+      "failure_modes": {
+        "set": [
+          "FN-PRD-UNBOUND"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/formation/object_typing_by_role": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.43: the slot is a setting, not a lever: whether the object seat's type is taken from the anchor-object role that matched; once set right, new data should not change it. Its `failure_modes` stay as descriptive data. Until 6.3.42 it was TUNABLE, on this reasoning, whose engine read is unchanged: Read inside the formation block at flow/native_bundle.py:421.",
+      "overrides": {},
+      "failure_modes": {
+        "enable": [
+          "FN-CAT-NONE",
+          "FP-CAT-WRONG"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/formation/possessive_is_rel_marker": {
+      "surface": "STRUCTURAL",
+      "why": "Not a magnitude and not a switch over one rule: it re-reads a POSSESSIVE in the subject seat as marking the RELATIONSHIP rather than as marking an entity, which changes what the subject seat contains. Authored with a stamp, never swept.",
+      "overrides": {},
+      "failure_modes": {
+        "enable": [
+          "FP-MEN-NONREF",
+          "FN-PRD-UNBOUND"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/formation/possessor_parent": {
+      "surface": "STRUCTURAL",
+      "why": "It selects WHO FILLS THE PARENT SEAT: armed, the possessor of the trigger's clause (\"X's wholly owned subsidiary\") takes the seat the registrant would otherwise default into. A sweep that flipped it would change which entity is the parent, not how confident the edge is.",
+      "overrides": {},
+      "read_events": [
+        "possessor_parent_displaced"
+      ]
+    },
+    "relationships/<REL_NAME>/formation/structural_token_endpoint": {
+      "surface": "STRUCTURAL",
+      "why": "It decides WHETHER AN EDGE OF THIS PREDICATE MAY EXIST with an endpoint whose surface has a structural-token shape (a heading word, a section label, a role fragment, a code fragment): armed, the edge is refused at admission whichever producer formed it. An admission rule, not a score.",
+      "overrides": {},
+      "read_events": [
+        "structural_token_endpoint"
+      ]
+    },
+    "relationships/<REL_NAME>/formation/structural_token_min_lower_occurrences": {
+      "surface": "TUNABLE",
+      "why": "A magnitude of an armed rule, not a rule: how often the document must write a capitalised single token in lower case before the token reads as a heading word.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "An occurrence floor; no probability to measure, swept.",
+      "read_events": [
+        "structural_token_endpoint"
+      ]
+    },
+    "relationships/<REL_NAME>/formation/subject_clause_gap_tokens": {
+      "surface": "TUNABLE",
+      "why": "A magnitude of an armed rule, not a rule: how many words may stand between the subject and the trigger inside one clause.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "A gap bound in tokens; no probability to measure, swept.",
+      "failure_modes": {
+        "raise": [
+          "FN-PRD-UNBOUND"
+        ],
+        "lower": [
+          "FP-ARG-ATTACHMENT"
+        ]
+      },
+      "read_events": [
+        "subject_outside_clause"
+      ]
+    },
+    "relationships/<REL_NAME>/formation/subject_coreference": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.43: the slot is a setting, not a lever: which referent a self-reference in this predicate's subject seat resolves to (the protagonist, a type set, or none); once set right, new data should not change it. Its `failure_modes` stay as descriptive data. Until 6.3.42 it was TUNABLE, on this reasoning, whose engine read is unchanged: Read inside the formation block at flow/native_bundle.py:421/:436.",
+      "overrides": {},
+      "failure_modes": {
+        "enable": [
+          "FN-REF-UNBOUND",
+          "FN-PRD-UNBOUND"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/formation/subject_gate": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.43: the slot is a setting, not a lever: whether the subject seat must clear a specificity gate before a binding forms; once set right, new data should not change it. Its `failure_modes` stay as descriptive data. Until 6.3.42 it was TUNABLE, on this reasoning, whose engine read is unchanged: Read inside the formation block at flow/native_bundle.py:421.",
+      "overrides": {},
+      "failure_modes": {
+        "enable": [
+          "FP-MEN-NONREF"
+        ],
+        "disable": [
+          "FN-PRD-UNBOUND"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/formation/subject_typing_by_role": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.43: the slot is a setting, not a lever: whether an unsettled candidate before the trigger may take the subject seat on the seat prior; once set right, new data should not change it. Its `failure_modes` stay as descriptive data. Until 6.3.42 it was TUNABLE, on this reasoning, whose engine read is unchanged: A switch over one seating rule, authored per predicate where the domain knows an unsettled name before the anchor is the agent and swept, like the object arm's switch, because the ungated arm measured both kinds of endpoint (25 edges gained on five filings, among them names the filing lists and non-entities such as `Project Engineer`). Validated at load by `execution/_native_formation.py` FORMATION_FEATURES_FIXWIN_B.",
+      "overrides": {},
+      "failure_modes": {
+        "enable": [
+          "FN-CAT-NONE",
+          "FN-REF-UNBOUND"
+        ]
+      },
+      "read_events": [
+        "endpoint_type_binding/subject_typing_by_prior"
+      ]
+    },
+    "relationships/<REL_NAME>/formation/type_signature": {
+      "surface": "STRUCTURAL",
+      "why": "It carries a CROSS-PREDICATE invariant enforced at compile: two flagged predicates admitting the same (subject type, object type) pair are REFUSED.",
+      "overrides": {},
+      "failure_modes": {
+        "enable": [
+          "FN-PRD-CONSTRUCTION"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/hierarchy": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "A statement of the predicate's MEANING, set once at bootstrap: whether one seat is the parent of the other.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/hierarchy/parent_seat": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The seat the parent takes; part of the hierarchy statement, set with it at bootstrap.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/model_label": {
+      "surface": "TUNABLE",
+      "why": "The zero-shot label TEXT the relation model (relex by default; see relation_model) is asked for the predicate; the predicate id is the join key and never changes, so the text is the lever.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "All-or-nothing across the predicates and sent to the relation model (relex by default; see relation_model) as one label set, so a label is swept as an arm, not nudged per case.",
+      "failure_modes": {
+        "set": [
+          "FN-PRD-BELOWFLOOR",
+          "FP-PRD-SENSE"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/negation": {
+      "surface": "TUNABLE",
+      "why": "Negation cues bound to this rel's anchor matches; read at flow/native_bundle.py:696.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Negation cues bound to this predicate, one token per entry.",
+      "failure_modes": {
+        "add": [
+          "FP-POL-NONASSERTED"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/negation/position": {
+      "surface": "TUNABLE",
+      "why": "DECLARED IN PLACE: Declared so a list element's leaf has a typed sub-slot (core's sweep writer types a list leaf only against one).",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Which side of the rel anchor match one negation cue binds; an entry's own setting.",
+      "failure_modes": {
+        "add": [
+          "FP-POL-NONASSERTED"
+        ]
+      },
+      "read_events": [
+        "type_negation/anchor_marker_negated"
+      ]
+    },
+    "relationships/<REL_NAME>/negation/window": {
+      "surface": "TUNABLE",
+      "why": "DECLARED IN PLACE: Declared so a list element's leaf has a typed sub-slot.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "How far from the rel anchor match one negation cue may stand; an entry's own setting.",
+      "failure_modes": {
+        "add": [
+          "FP-POL-NONASSERTED"
+        ]
+      },
+      "read_events": [
+        "type_negation/anchor_marker_negated"
+      ]
+    },
+    "relationships/<REL_NAME>/negative_examples": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Domain content for a rater or auditor prompt: edges a human read as NOT stating this relation. No engine reads it.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/object_types": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: which types may be the object. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: The object seat's endpoint types; read at flow/native_bundle.py:481 as `target`. THE ONLY endpoint spelling from v6.3.5.",
+      "overrides": {},
+      "failure_modes": {
+        "add": [
+          "FN-PRD-SELECTION"
+        ],
+        "remove": [
+          "FP-PRD-UNLICENSED",
+          "FP-PRD-SENSE"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/positive_examples": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Domain content for a rater or auditor prompt: edges a human read as stating this relation. No engine reads it.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/precision": {
+      "surface": "TUNABLE",
+      "why": "F1 edge side, the whole block; read per predicate at flow/native_bundle.py:343 and consumed by execution/_native_precision.py:139.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container with a MIXED interior; every child carries its own mode. This value governs only a leaf that resolves to the container itself (an unmodelled interior key) — a block-level shape change, so policy."
+    },
+    "relationships/<REL_NAME>/precision/citation_shape_sieve": {
+      "surface": "TUNABLE",
+      "why": "Read inside the precision block at flow/native_bundle.py:348.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container: `enabled` (policy) and `reject_pattern` (local); the sieve's presence is policy.",
+      "failure_modes": {
+        "set": [
+          "FP-LAY-NONCONTENT"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled": {
+      "surface": "TUNABLE",
+      "why": "The sieve's switch; normalised at flow/native_bundle.py:352.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "A precision sieve's switch; structural, swept.",
+      "failure_modes": {
+        "enable": [
+          "FP-LAY-NONCONTENT"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern": {
+      "surface": "TUNABLE",
+      "why": "Domain vocabulary (regexes), tuned; rides in the block read at flow/native_bundle.py:343.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Domain regexes, one pattern per entry; the editor's list.",
+      "failure_modes": {
+        "set": [
+          "FP-LAY-NONCONTENT"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/precision/generic_endpoint_sieve": {
+      "surface": "TUNABLE",
+      "why": "Read inside the precision block at flow/native_bundle.py:348.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container: `enabled` (policy) and the lexicon (local); the sieve's presence is policy.",
+      "failure_modes": {
+        "set": [
+          "FP-PRD-UNLICENSED"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled": {
+      "surface": "TUNABLE",
+      "why": "The sieve's switch; normalised at flow/native_bundle.py:352.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "A precision sieve's switch; structural, swept.",
+      "failure_modes": {
+        "enable": [
+          "FP-PRD-UNLICENSED"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon": {
+      "surface": "TUNABLE",
+      "why": "Domain vocabulary, tuned like a stoplist; rides in the block read at flow/native_bundle.py:343.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Domain nouns, one per entry; tuned like a stoplist.",
+      "failure_modes": {
+        "add": [
+          "FP-PRD-UNLICENSED"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/precision/licensing_cue": {
+      "surface": "TUNABLE",
+      "why": "Read inside the precision block at flow/native_bundle.py:348; consumed by execution/_licensing_clause_window.py:249.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container: window and switch (policy), inversion cues (local)."
+    },
+    "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens": {
+      "surface": "TUNABLE",
+      "why": "The window width in tokens; rides in the block read at flow/native_bundle.py:343.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "A window width in tokens; no probability to measure, swept.",
+      "failure_modes": {
+        "raise": [
+          "FN-PRD-BELOWFLOOR"
+        ],
+        "lower": [
+          "FP-PRD-UNLICENSED"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/precision/licensing_cue/enabled": {
+      "surface": "TUNABLE",
+      "why": "The cue window's switch; normalised at flow/native_bundle.py:352.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "The licensing-cue sieve's switch; structural, swept.",
+      "failure_modes": {
+        "enable": [
+          "FP-PRD-UNLICENSED"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues": {
+      "surface": "TUNABLE",
+      "why": "Domain vocabulary, tuned; rides in the block read at flow/native_bundle.py:343.",
+      "overrides": {},
+      "tuning_mode": "local",
+      "tuning_mode_why": "Domain vocabulary, one cue per entry.",
+      "failure_modes": {
+        "add": [
+          "FP-ARG-INVERTED"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/protagonist_role": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: which side the document's main entity takes. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: Read at flow/native_bundle.py:486; it decides direction where the two seats share a type.",
+      "overrides": {},
+      "failure_modes": {
+        "set": [
+          "FP-ARG-ATTACHMENT"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/reading_order_first_seat": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.43: the slot is a setting, not a lever: which seat the first type-eligible candidate in reading order takes when nothing else decides direction; once set right, new data should not change it. Its `failure_modes` stay as descriptive data. Until 6.3.42 it was TUNABLE, on this reasoning, whose engine read is unchanged: TUNABLE by this schema's surface declaration.",
+      "overrides": {},
+      "failure_modes": {
+        "set": [
+          "FP-ARG-INVERTED"
+        ]
+      },
+      "read_events": [
+        "endpoint_direction/reading_order"
+      ]
+    },
+    "relationships/<REL_NAME>/relation_kind": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: the predicate's invariant class (standard vs cross_hub). Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: F11 structural invariant class; read at flow/native_bundle.py:464.",
+      "overrides": {},
+      "failure_modes": {
+        "set": [
+          "FP-PRD-SENSE"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/seat_choice": {
+      "surface": "TUNABLE",
+      "why": "The weighted seat choice: every candidate in a hit's stretch competes for both seats by weighted seat signals. Its weights are swept; its seat declarations are the predicate's meaning.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container with a mixed interior (calibrated weights, bootstrap-only seat declarations); this value governs only a leaf that resolves to the container itself, a block-level shape change, so policy."
+    },
+    "relationships/<REL_NAME>/seat_choice/anchor_attachment_seat": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The predicate's meaning: which seat its noun frame fills. Set once, not swept.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/seat_choice/anchor_complement_seat": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The predicate's meaning: which seat its noun frame fills. Set once, not swept.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/seat_choice/anchor_possessor_seat": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The predicate's meaning: which seat its noun frame fills. Set once, not swept.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/seat_choice/list_member_seat": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The predicate's meaning: which seat a list's members fill. Set once, not swept.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/seat_choice/lone_candidate_keeps_type": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "not a calibration.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/seat_choice/passive_voice": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The predicate's meaning: what a passive clause does to its seats. Set once in the bundle",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/seat_choice/possessive_seat": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The predicate's meaning: which seat a possessor fills. Set once, not swept.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/seat_choice/weights": {
+      "surface": "TUNABLE",
+      "why": "How much each seat signal counts toward a seat's mass",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "Per-signal weights of a seat's mass; set by the sweep against graded seats.",
+      "failure_modes": {
+        "raise": [
+          "FN-PRD-UNBOUND"
+        ],
+        "lower": [
+          "FP-ARG-ATTACHMENT"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/seat_prior_seeding_floor": {
+      "surface": "TUNABLE",
+      "why": "the seat-prior seeding guard becomes \"a tunable threshold on a per rel or rel->ent basis\". A jargon-heavy relation (tech `builds_on`: the object names a method few models type) may seed its seat from weak context; a generic one (a 10-K `competes_with`) keeps the corroboration today's guard demands. Which predicates sit where is domain content measured per predicate and seat, so the floor is the domain's lever, not an engine constant. TUNABLE by this schema's surface declaration.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Container of the per-seat seeding floors"
+    },
+    "relationships/<REL_NAME>/seat_prior_seeding_floor/object": {
+      "surface": "TUNABLE",
+      "why": "The object seat's floor.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "A summed-agreeing-mass threshold on the seat prior's cast; no probability to measure, swept.",
+      "failure_modes": {
+        "raise": [
+          "FP-ARG-ATTACHMENT"
+        ],
+        "lower": [
+          "FN-PRD-UNBOUND"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/seat_prior_seeding_floor/subject": {
+      "surface": "TUNABLE",
+      "why": "The subject seat's floor.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "A summed-agreeing-mass threshold on the seat prior's cast; no probability to measure, swept.",
+      "failure_modes": {
+        "raise": [
+          "FP-ARG-ATTACHMENT"
+        ],
+        "lower": [
+          "FN-PRD-UNBOUND"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/seats": {
+      "surface": "TUNABLE",
+      "why": "Per-seat typing overrides (element T of core's R&D design): the type distribution is judged AT the seat the candidate would fill.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "Container of per-seat floors and dominance ratios, all calibrated."
+    },
+    "relationships/<REL_NAME>/seats/object": {
+      "surface": "TUNABLE",
+      "why": "The object seat's own overrides. Absent = the seat inherits.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "Container of the object seat's calibrated overrides."
+    },
+    "relationships/<REL_NAME>/seats/object/confidence_floor": {
+      "surface": "TUNABLE",
+      "why": "Per-type floor a object-seat candidate must reach to be seated here.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "Per-seat floor; a threshold on a measured seat score.",
+      "failure_modes": {
+        "cells": {
+          "<DOMAIN_TYPE>": {
+            "raise": [
+              "FP-ARG-ATTACHMENT"
+            ],
+            "lower": [
+              "FN-PRD-UNBOUND"
+            ]
+          }
+        }
+      },
+      "read_events": [
+        "seat_verdict"
+      ]
+    },
+    "relationships/<REL_NAME>/seats/object/dominance_ratio": {
+      "surface": "TUNABLE",
+      "why": "The dominance threshold the object seat's type distribution must clear to settle.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "Per-seat dominance threshold; a measurable margin between the top two types.",
+      "failure_modes": {
+        "raise": [
+          "FP-ARG-ATTACHMENT"
+        ],
+        "lower": [
+          "FN-PRD-UNBOUND"
+        ]
+      },
+      "read_events": [
+        "seat_verdict"
+      ]
+    },
+    "relationships/<REL_NAME>/seats/subject": {
+      "surface": "TUNABLE",
+      "why": "The subject seat's own overrides. Absent = the seat inherits.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "Container of the subject seat's calibrated overrides."
+    },
+    "relationships/<REL_NAME>/seats/subject/confidence_floor": {
+      "surface": "TUNABLE",
+      "why": "Per-type floor a subject-seat candidate must reach to be seated here.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "Per-seat floor; a threshold on a measured seat score.",
+      "failure_modes": {
+        "cells": {
+          "<DOMAIN_TYPE>": {
+            "raise": [
+              "FP-ARG-ATTACHMENT"
+            ],
+            "lower": [
+              "FN-PRD-UNBOUND"
+            ]
+          }
+        }
+      },
+      "read_events": [
+        "seat_verdict"
+      ]
+    },
+    "relationships/<REL_NAME>/seats/subject/dominance_ratio": {
+      "surface": "TUNABLE",
+      "why": "The dominance threshold the subject seat's type distribution must clear to settle.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "Per-seat dominance threshold; a measurable margin between the top two types.",
+      "failure_modes": {
+        "raise": [
+          "FP-ARG-ATTACHMENT"
+        ],
+        "lower": [
+          "FN-PRD-UNBOUND"
+        ]
+      },
+      "read_events": [
+        "seat_verdict"
+      ]
+    },
+    "relationships/<REL_NAME>/self_loop": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: whether the predicate may hold of an entity and itself. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: F6; read at flow/native_bundle.py:370.",
+      "overrides": {},
+      "failure_modes": {
+        "disable": [
+          "FP-ARG-ATTACHMENT"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/signal_strength": {
+      "surface": "TUNABLE",
+      "why": "Per-rel prior; read at flow/native_bundle.py:478. On the sensitivity roster, uniform 0.3 in production.",
+      "overrides": {},
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Per-predicate prior, swept on the sensitivity roster (uniform 0.3 in production); a policy constant.",
+      "failure_modes": {
+        "raise": [
+          "FN-PRD-BELOWFLOOR"
+        ],
+        "lower": [
+          "FP-PRD-UNLICENSED"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/status": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "NEW IN 6.3.8. A GOVERNANCE fact about the predicate, not a lever over it: whether this predicate is claimed to work. MEASURED: no read site in kgspin-core the engine forms an edge of a declared predicate whatever this says so it is emphatically not TUNABLE, and it is not prose either.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/subject_types": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: which types may be the subject. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: The subject seat's endpoint types; read at flow/native_bundle.py:480 as `source`. THE ONLY endpoint spelling from v6.3.5.",
+      "overrides": {},
+      "failure_modes": {
+        "add": [
+          "FN-PRD-SELECTION"
+        ],
+        "remove": [
+          "FP-PRD-UNLICENSED",
+          "FP-PRD-SENSE"
+        ]
+      }
+    },
+    "scenarios": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Container of the domain's demo question set: bootstrap-authored domain content that no engine reads and no sweep can measure.",
+      "overrides": {}
+    },
+    "scenarios/questions": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Domain content for a consumer's prompt: the questions a reader of this domain asks of its graphs. Authored at bootstrap from the domain's own predicates; never tuned.",
+      "overrides": {}
+    },
+    "sections": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Container. Carried verbatim and read at flow/native_bundle.py:883 -> flow/spine_bindings.py:661, but this schema's own rule is that sections are bootstrap/HITL-authored in the GENRE file with NO section-level tuning.",
+      "overrides": {}
+    },
+    "sections/<SECTION_NAME>": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "A section name declared by the genre registry — the genre file authors it, not a sweep.",
+      "overrides": {}
+    },
+    "sections/<SECTION_NAME>/features": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Engine-read (flow/native_bundle.py:883 -> spine_bindings.py:661) and therefore a candidate for TUNABLE, but this schema declares 'NO section-level tuning or gold' in the same breath as it declares the field. The schema's own rule wins",
+      "overrides": {}
+    },
+    "sections/<SECTION_NAME>/key_value_templates": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Structural: the key vocabulary of a `Key: Value` block is a fact about the document form, not a lever a sweep moves. Read by kgspin-core as `key_value_metadata_templates` at flow/spine_bindings.py:998 through `awaiting_artifact_key`, UNSERVED on v6.3: no sentence is shaped `key_value_block` and a filing's cover-page key/value matter is read as prose. Core's parser is execution/metadata_kv_blocks.py (`build_kv_template_index`).",
+      "overrides": {},
+      "failure_modes": {
+        "add": [
+          "FN-MEN-MISSED"
+        ]
+      }
+    },
+    "vocabulary": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Container of the lists the engine reads; each field states its entry type and its readers.",
+      "overrides": {}
+    },
+    "vocabulary/abbreviations": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/agent_markers": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/all_capitals_patterns": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/brand_symbols": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/clause_punctuation": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/copulas": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/corporate_legal_forms": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/corporate_legal_forms_position": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/definite_determiners": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/determiners": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/function_words": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/honorifics": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/indefinite_determiners": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/list_delimiters": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/list_introducers": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/name_connectives": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/name_token_patterns": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/non_terminal_period_patterns": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/office_titles": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/office_titles_adjacency_requires": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/past_participle": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/possessive_clitics": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/proper_noun_patterns": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/relative_pronoun": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    },
+    "vocabulary/word_order": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning.",
+      "overrides": {}
+    }
+  },
+  "retired": [
+    {
+      "key": "co_member_invariant",
+      "path": "relationships.<REL_NAME>.formation.co_member_invariant",
+      "disposition": "DEPRECATED",
+      "destination": null,
+      "since": "6.3.26",
+      "legal_through": "6.3.25",
+      "reason": "a co-member pair is decided at the `re_observe` collapse by `relationships.<REL_NAME>.formation.co_member_pairs` (TUNABLE, per entity type; absent = refuse, the identical behaviour). Declare a `co_member_pairs` cell instead; an absent map is what `refuse` meant.",
+      "ruling": "design DESIGN-20261006-co-member-pairs-mention-list-id APPROVED (\"the behaviour lives at the relationship -> entity level\")"
+    },
+    {
+      "key": "symmetric",
+      "path": "relationships.<REL_NAME>.symmetric",
+      "disposition": "DEPRECATED",
+      "destination": null,
+      "since": "6.3.28",
+      "legal_through": "6.3.27",
+      "reason": "Direction is a definition, stated by `relationships.<REL_NAME>.direction` (`directed | undirected`, BOOTSTRAP_ONLY, required). Write `direction: undirected` for `symmetric: true` and `direction: directed` for `symmetric: false`; the 6.3.27 alias is gone.",
+      "ruling": "compiles to `direction: undirected` for one schema version (6.3.27) with a deprecation note, then is refused\")"
+    },
+    {
+      "key": "window_tokens",
+      "path": "relationships.<REL_NAME>.precision.licensing_cue.window_tokens",
+      "disposition": "RENAMED",
+      "destination": "cue_window_tokens",
+      "since": "6.3.3",
+      "legal_through": "6.3.2",
+      "reason": "window_tokens and sentence_size_estimate are dead\"). The two are different things in different artifacts and only one of them is alive, so v6.8's parity classifier read this live domain field as BLOCKED. The domain field is the one that moved, because the pipeline knob is dead and dead names are not renamed.",
+      "ruling": "WINDOW-TOKENS-NAME-COLLISION follow-on"
+    },
+    {
+      "key": "dominance_ratio",
+      "path": "identity_resolution.dominance_ratio",
+      "disposition": "DEPRECATED",
+      "destination": null,
+      "since": "6.3.37",
+      "legal_through": "6.3.36",
+      "reason": "The leader-over-runner-up ratio at which an identity binds, of the parked element I; no reader in core.",
+      "ruling": "park I\"); keep null_prior / null_prior_by_genre, which core reads."
+    },
+    {
+      "key": "families",
+      "path": "identity_resolution.families",
+      "disposition": "DEPRECATED",
+      "destination": null,
+      "since": "6.3.37",
+      "legal_through": "6.3.36",
+      "reason": "The seven identity-family vote weights (agreement, contrast, declared, head_noun, legal_suffix, recency, surname) of the parked element I; no reader in core.",
+      "ruling": "park I\"); keep null_prior / null_prior_by_genre, which core reads."
+    },
+    {
+      "key": "max_candidates_per_mention",
+      "path": "identity_resolution.max_candidates_per_mention",
+      "disposition": "DEPRECATED",
+      "destination": null,
+      "since": "6.3.37",
+      "legal_through": "6.3.36",
+      "reason": "The candidate bound of the parked element I's identity scoring; no reader in core.",
+      "ruling": "park I\"); keep null_prior / null_prior_by_genre, which core reads."
+    },
+    {
+      "key": "recency_window_sentences",
+      "path": "identity_resolution.recency_window_sentences",
+      "disposition": "DEPRECATED",
+      "destination": null,
+      "since": "6.3.37",
+      "legal_through": "6.3.36",
+      "reason": "The window the `recency` identity family counts in, of the parked element I; no reader in core.",
+      "ruling": "park I\"); keep null_prior / null_prior_by_genre, which core reads."
+    },
+    {
+      "key": "fingerprint_disposition",
+      "path": "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.fingerprint_disposition",
+      "disposition": "DEPRECATED",
+      "destination": null,
+      "since": "6.3.4",
+      "legal_through": "6.3.3",
+      "reason": "slot absent from every instance.",
+      "ruling": "Documented in the field description."
+    },
+    {
+      "key": "hub_eligible",
+      "path": "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.hub_eligible",
+      "disposition": "DEPRECATED",
+      "destination": null,
+      "since": "6.3.4",
+      "legal_through": "6.3.3",
+      "reason": "Unimplemented placeholder, no reader, not carried into the compiled artifact.",
+      "ruling": "Documented in the field description."
+    },
+    {
+      "key": "minimum_settled_siblings",
+      "path": "evidence_family_defaults.sibling.applies_when.minimum_settled_siblings",
+      "disposition": "DEPRECATED",
+      "destination": null,
+      "since": "6.3.42",
+      "legal_through": "6.3.41",
+      "reason": "A dictionary row (`schema_default`, STRUCTURAL) no instance writes, retired with the settled-majority rule it guarded; its quorum floor carries forward as `minimum_members`, counted over members with own evidence.",
+      "ruling": "Documented in the field description."
+    },
+    {
+      "key": "linguistic_pack",
+      "path": "identity.linguistic_pack",
+      "disposition": "DEPRECATED",
+      "destination": null,
+      "since": "6.3.44",
+      "legal_through": "6.3.43",
+      "reason": "One pack pin cannot name the global pack and a language pack together; the 6.3.44 line pins a pack LIST.",
+      "ruling": "Documented in the field description."
+    },
+    {
+      "key": "linguistic_packs",
+      "path": "identity.linguistic_packs",
+      "disposition": "DEPRECATED",
+      "destination": null,
+      "since": "6.3.47",
+      "legal_through": "6.3.46",
+      "reason": "A bundle says what it uses: no pack pins, plain includes.",
+      "ruling": "Documented in the field description."
+    },
+    {
+      "key": "dependency_roles",
+      "path": "dependency_roles",
+      "disposition": "RENAMED",
+      "destination": "ner_models.dependency_roles",
+      "since": "6.3.48",
+      "legal_through": "6.3.47",
+      "reason": "The labels are the declared parser's, not the language's: they change with the `syntax` model and are set once with it, so they sit under the model declaration, and a genre that replaces the declaration (`ner_models_override`) replaces them with it. The content survives unchanged, so this is a move and not a deprecation: `scripts/v63/migration.py` writes the top-level value at `ner_models.dependency_roles`. `under: \".\"` scopes the entry to the top level, so the new place is never read as the old one.",
+      "ruling": "dependency_roles under the model declaration)"
+    },
+    {
+      "key": "examples",
+      "path": "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.examples AND relationships.<REL_NAME>.examples",
+      "disposition": "DEPRECATED",
+      "destination": null,
+      "since": "6.3.5",
+      "legal_through": "6.3.4",
+      "reason": "Fingerprint compile input",
+      "ruling": "This keeps happening.\""
+    },
+    {
+      "key": "object_type",
+      "path": "relationships.<REL_NAME>.object_type",
+      "disposition": "RENAMED",
+      "destination": "object_types",
+      "since": "6.3.5",
+      "legal_through": "6.3.4",
+      "reason": "both spellings in every landed instance, only the list in every compiled artifact. See the `subject_type` entry above.",
+      "ruling": "a single type is a one-element array; carrying both spellings is tech debt\""
+    },
+    {
+      "key": "subject_type",
+      "path": "relationships.<REL_NAME>.subject_type",
+      "disposition": "RENAMED",
+      "destination": "subject_types",
+      "since": "6.3.5",
+      "legal_through": "6.3.4",
+      "reason": "Endpoint types are the ARRAY only; a single type is a one-element array, and carrying both spellings is tech debt. The two have never disagreed in any landed instance and could not have been noticed if they had: MEASURED, `compile_v63` carries only the LIST into `bundle.json` (the scalar occurs 0 times in the landed financial-v6.3.4 artifact), so no consumer has ever been handed the scalar — which is why the v8.0 grid measured its 12 rows FLAT. The content survives, so this is a rename and not a deprecation: `scripts/v63/migration.py` converts a scalar-only rel to the list form and strips the scalar where both exist.",
+      "ruling": "a single type is a one-element array; carrying both spellings is tech debt\""
+    },
+    {
+      "key": "definitive",
+      "path": "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.anchors[].assert.definitive",
+      "disposition": "DEPRECATED",
+      "destination": null,
+      "since": "6.3.8",
+      "legal_through": "6.3.7",
+      "reason": "A single family may never settle a type on its own. `definitive` was the one slot that could, and it was declared for exactly the case this version re-expresses as evidence weight.",
+      "ruling": "priors and scoreless families at 0.5, \"counts, never wins alone\""
+    },
+    {
+      "key": "trigger",
+      "path": "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.anchors[].trigger",
+      "disposition": "DEPRECATED",
+      "destination": null,
+      "since": "6.3.8",
+      "legal_through": "6.3.7",
+      "reason": "A mark's RELATIONSHIP claim is a CUE ENTRY, not a role on an anchor. The weight moves with the declaration to `relationships.<REL_NAME>.cues.tokens[]`, as a `{ref, weight}` record against the same pack list the anchor entry already refs.",
+      "ruling": "Documented in the field description."
+    }
+  ],
+  "stats": {
+    "slots": 223,
+    "retired": 18,
+    "slots_tunable": 82,
+    "slots_bootstrap_only": 118,
+    "slots_agentic": 4,
+    "slots_deployment": 6,
+    "slots_structural": 13,
+    "slots_reference": 36
+  },
+  "bind_kinds": {
+    "version": "v2",
+    "surface": "STRUCTURAL",
+    "ruling": "AMENDED 2026-09-11: the object vocabulary gains `dobj`. APPEND-ONLY no existing kind is renamed, removed or redescribed, so nothing previously valid becomes invalid and every landed artifact stamped 6.3.6 still conforms. a version number can no longer answer \"does 6.3.6 admit dobj?\" without also naming a date. kgspin-core's ANCHOR_BIND_KINDS mirrors this table and its drift test re-reads the archive, so core goes RED until it adds its one entry: AMENDED IN A NEW VERSION 2026-09-17: Added in 6.3.12 rather than in place, so 6.3.11 and earlier REFUSE both kinds.",
+    "seats": {
+      "subject": [
+        {
+          "kind": "nsubj_via_head_verb",
+          "description": "The subject seat is the `nsubj` of the verb that HEADS the anchor match."
+        },
+        {
+          "kind": "appos_left",
+          "description": "The subject seat is an appositive standing to the LEFT of the anchor match."
+        },
+        {
+          "kind": "protagonist",
+          "description": "The subject seat is the declared main entity, however it was surfaced (`protagonist.self_reference` resolves it)."
+        },
+        {
+          "kind": "after_anchor",
+          "description": "NEW IN 6.3.12. The subject seat is the FIRST candidate after the anchor settled in the subject types the child written after its anchor (\"<parent>'s principal subsidiary is <child>\"). STRUCTURAL no parse. The unconstrained object rule, on the subject seat. Authority"
+        }
+      ],
+      "object": [
+        {
+          "kind": "prep_of",
+          "description": "The object seat is the object of an `of`-headed prepositional phrase attached to the anchor match."
+        },
+        {
+          "kind": "appos_right",
+          "description": "The object seat is an appositive standing to the RIGHT of the anchor match."
+        },
+        {
+          "kind": "colon_list",
+          "description": "The object seat is a member of a colon-introduced list the anchor match heads (\"products include: X, Y\")."
+        },
+        {
+          "kind": "enumeration",
+          "description": "The object seat is a member of a coordinated enumeration the anchor match heads (\"X, Y and Z\"). Fan-out across the members is governed by `relationships.<REL_NAME>.formation.enumeration`."
+        },
+        {
+          "kind": "nsubj",
+          "description": "The object seat is the `nsubj` of the anchor match's clause"
+        },
+        {
+          "kind": "dobj",
+          "description": "The object seat is the DIRECT OBJECT of the verb the anchor match heads legacy's `object_patterns` dependency shape, fed to `stitcher.walk_anchor_object`. Distinct from `enumeration`, which is the reason the kind is needed rather than a synonym: `enumeration`'s head rule is \"the first candidate after the anchor\" the UNCONSTRAINED rule That is the 76% spray the slot exists to remove, arriving through the slot itself."
+        },
+        {
+          "kind": "before_anchor",
+          "description": "NEW IN 6.3.12. The object seat is the RIGHTMOST candidate before the anchor settled in the object types, or the registrant when a declared self-reference stands before the anchor and no such candidate does. STRUCTURAL no parse. The unconstrained subject rule, on the object seat. Authority"
+        }
+      ]
+    }
+  },
+  "roles": {
+    "version": "v1",
+    "surface": "STRUCTURAL",
+    "ruling": "[assert, trigger]`; the schema validates a role sub-block per declared use and rejects unsupported combinations. ACCEPTED.\" Upstream authority: the drift test re-reads this archive.",
+    "roles": {
+      "assert": {
+        "sugar": "anchors",
+        "description": "The entry's tokens are evidence that the surface they adorn IS the type the entry is declared under. This is what an `anchors:` entry has always meant, so a `use:` list naming `assert` with no `assert:` sub-block behaves exactly as the same entry did before 6.3.7.",
+        "fields": []
+      }
+    },
+    "combinations": []
+  },
+  "tuning_modes": {
+    "contract": "v1",
+    "stamps": {
+      "calibrated": {
+        "stamp": "identity.provenance.calibration",
+        "fields": [
+          "matrix_sha256",
+          "n",
+          "split_id",
+          "lineage"
+        ],
+        "lineage": "measured"
+      },
+      "policy": {
+        "stamp": "identity.provenance.sensitivity",
+        "fields": [
+          "bed_id",
+          "arm_id"
+        ]
+      },
+      "local": {
+        "stamp": null,
+        "refuses": [
+          "identity.provenance.calibration",
+          "identity.provenance.sensitivity"
+        ]
+      }
+    },
+    "bootstrap_stamp": "identity.provenance.bootstrap_edit",
+    "modes": {
+      "calibrated": {
+        "count": 22,
+        "slots": [
+          "identity_resolution/null_prior/weight",
+          "identity_resolution/null_prior_by_genre/<GENRE_ID>/weight",
+          "list_vote/min_margin",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/confidence_floor",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/model_label_drop",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/model_label_drop/<LABEL>",
+          "relation_model/entity_threshold",
+          "relation_model/relation_threshold",
+          "relationship_defaults/seat_choice/weights",
+          "relationships/<REL_NAME>/confidence_floor",
+          "relationships/<REL_NAME>/cues/threshold",
+          "relationships/<REL_NAME>/cues/tokens/weight",
+          "relationships/<REL_NAME>/evidence_weights",
+          "relationships/<REL_NAME>/seat_choice/weights",
+          "relationships/<REL_NAME>/seats",
+          "relationships/<REL_NAME>/seats/object",
+          "relationships/<REL_NAME>/seats/object/confidence_floor",
+          "relationships/<REL_NAME>/seats/object/dominance_ratio",
+          "relationships/<REL_NAME>/seats/subject",
+          "relationships/<REL_NAME>/seats/subject/confidence_floor",
+          "relationships/<REL_NAME>/seats/subject/dominance_ratio"
+        ]
+      },
+      "policy": {
+        "count": 32,
+        "slots": [
+          "identity_resolution",
+          "identity_resolution/null_prior",
+          "identity_resolution/null_prior_by_genre",
+          "identity_resolution/null_prior_by_genre/<GENRE_ID>",
+          "list_vote",
+          "ontology",
+          "ontology/<SPACY_TYPE>",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/model_label",
+          "protagonist",
+          "relation_model",
+          "relationship_defaults",
+          "relationship_defaults/seat_choice",
+          "relationships",
+          "relationships/<REL_NAME>/cue_fold",
+          "relationships/<REL_NAME>/cues",
+          "relationships/<REL_NAME>/formation",
+          "relationships/<REL_NAME>/formation/structural_token_min_lower_occurrences",
+          "relationships/<REL_NAME>/formation/subject_clause_gap_tokens",
+          "relationships/<REL_NAME>/model_label",
+          "relationships/<REL_NAME>/precision",
+          "relationships/<REL_NAME>/precision/citation_shape_sieve",
+          "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+          "relationships/<REL_NAME>/precision/generic_endpoint_sieve",
+          "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+          "relationships/<REL_NAME>/precision/licensing_cue",
+          "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens",
+          "relationships/<REL_NAME>/precision/licensing_cue/enabled",
+          "relationships/<REL_NAME>/seat_choice",
+          "relationships/<REL_NAME>/seat_prior_seeding_floor",
+          "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+          "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+          "relationships/<REL_NAME>/signal_strength"
+        ]
+      },
+      "local": {
+        "count": 28,
+        "slots": [
+          "gliner_label_aliases",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/anchors",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/keywords",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negation",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
+          "ontology/<SPACY_TYPE>/anchors",
+          "ontology/<SPACY_TYPE>/keywords",
+          "ontology/<SPACY_TYPE>/negation",
+          "ontology/<SPACY_TYPE>/stoplist",
+          "ontology/suppress",
+          "protagonist/self_reference",
+          "relation_model/labels_per_pair",
+          "relationships/<REL_NAME>/anchors",
+          "relationships/<REL_NAME>/anchors/bind",
+          "relationships/<REL_NAME>/anchors/bind/object",
+          "relationships/<REL_NAME>/anchors/bind/role_types",
+          "relationships/<REL_NAME>/anchors/bind/subject",
+          "relationships/<REL_NAME>/contradictors",
+          "relationships/<REL_NAME>/cues/tokens",
+          "relationships/<REL_NAME>/cues/tokens/ref",
+          "relationships/<REL_NAME>/cues/tokens/stem",
+          "relationships/<REL_NAME>/cues/tokens/token",
+          "relationships/<REL_NAME>/negation",
+          "relationships/<REL_NAME>/negation/position",
+          "relationships/<REL_NAME>/negation/window",
+          "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern",
+          "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
+          "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues"
+        ]
+      }
+    },
+    "total": 82
+  }
+}

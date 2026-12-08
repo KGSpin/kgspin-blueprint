@@ -1,0 +1,27 @@
+# ============================================================================
+# REGISTERED GENRE NORMALIZERS — the names a genre's `ingest:` chain may pin.
+#
+#
+# WHAT THE VALIDATOR DOES WITH IT (`scripts/v63/normalizer_registry.py`): every
+# `ingest.normalizer` and every `ingest.plugins[]` entry on a genre must be a
+# pinned `name@MAJOR.MINOR.PATCH` listed below. `@UNREGISTERED` is accepted only
+# for an exact entry in `references/normalizers-grandfathered.yaml`.
+#
+#
+# ============================================================================
+registry_schema: 1
+owner: the demo app (lane N1)
+normalizers:
+  - name: pdf_extract.pymupdf
+    version: 1.28.0
+    engine: pymupdf
+    source: >-
+      DESIGN-20261005 "Names (binding for N1/N2)"; N1 sprint plan step 2. 1.28.0 is
+      the pymupdf installed in the demo app's venv on 2026-10-05 — the engine
+      that produced every arXiv text of record so far.
+  - name: pdf_extract.docling
+    version: 2.95.0
+    engine: docling
+    source: >-
+      DESIGN-20261005 "Names (binding for N1/N2)"; N1 sprint plan step 2. Docling
+      2.95.0 has been the pinned opt-in batch engine since 2026-08-07.

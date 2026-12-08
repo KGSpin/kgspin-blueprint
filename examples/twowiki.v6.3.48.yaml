@@ -1,0 +1,1721 @@
+include:
+- include: linguistic/en-defaults@1.1.0
+identity:
+  bundle_schema_version: 6.3.48
+  name: twowiki
+  domain: twowiki
+  domain_version: 6.3.48
+  description: '2WikiMultiHopQA benchmark domain: the semantic skeleton only. Every
+    entity-category label of the declared model is declared as a bare parent, because
+    the compiler refuses a kept label without a declared parent; no label is privileged.
+    It declares no sub-type, no predicate, no anchor and no master source; the declared
+    NER model''s labels (each with its category and definition, carried by the compile)
+    are the bootstrap''s input. A bootstrap input, not a deployed bundle.'
+ontology:
+  PERSON:
+    stoplist: []
+    INDIVIDUAL_PERSON:
+      definition: A named human being who may hold multiple roles including family
+        relationships, professional positions, creative works, and other personal
+        attributes.
+      evidence_weights:
+        anchor:
+          value: 0.95
+          lineage: bootstrap
+        embedded_master:
+          value: 0.5
+          lineage: bootstrap
+        gliner:
+          value: 0.9
+          lineage: bootstrap
+        keyword:
+          value: 0.9
+          lineage: bootstrap
+        master_data:
+          value: 0.8
+          lineage: bootstrap
+        role:
+          value: 0.5
+          lineage: bootstrap
+        seat_prior:
+          value: 0.5
+          lineage: bootstrap
+        spacy:
+          value: 0.7
+          lineage: bootstrap
+          normalization: 0.5
+          subtype_prior:
+            value: 1.0
+            lineage: bootstrap
+        type_signature:
+          value: 0.5
+          lineage: bootstrap
+      anchors:
+      - tokens:
+        - boyar
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - brother
+        - brothers
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - daughter
+        - daughters
+        birth: true
+        birth_max_tokens: 4
+        case: insensitive
+        match: word_boundary
+        position: leading
+      - tokens:
+        - professor
+        - professors
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - sister
+        - sisters
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - national
+        - nationals
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - award
+        - awards
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - sibling
+        - siblings
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - person
+        - persons
+        birth: true
+        birth_max_tokens: 4
+        case: insensitive
+        match: word_boundary
+        position: leading
+      - tokens:
+        - director
+        - directors
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - wife
+        - wives
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - award winner
+        - award winners
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - deceased
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - patient
+        - patients
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - student
+        - students
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - graduate
+        - graduates
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - spouse
+        - spouses
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - firstborn
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - father
+        - fathers
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - husband
+        - husbands
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - royal wife
+        - royal wives
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      keywords: []
+      stoplist:
+      - tokens:
+        - he
+        case: insensitive
+        match: whole_surface
+      - tokens:
+        - she
+        case: insensitive
+        match: whole_surface
+      negation: []
+      span_completion: enabled
+      confidence_floor: 0.5
+      model_label: individual person
+  NORP:
+    stoplist: []
+    NATIONALITY_WORD:
+      definition: A word describing a nationality or national origin, such as 'American',
+        'Pakistani', 'Indian', 'German' etc.
+      evidence_weights:
+        anchor:
+          value: 0.85
+          lineage: bootstrap
+        embedded_master:
+          value: 0.5
+          lineage: bootstrap
+        gliner:
+          value: 0.7
+          lineage: bootstrap
+        keyword:
+          value: 0.9
+          lineage: bootstrap
+        master_data:
+          value: 0.8
+          lineage: bootstrap
+        role:
+          value: 0.5
+          lineage: bootstrap
+        seat_prior:
+          value: 0.5
+          lineage: bootstrap
+        spacy:
+          value: 0.7
+          lineage: bootstrap
+          normalization: 0.5
+          subtype_prior:
+            value: 1.0
+            lineage: bootstrap
+        type_signature:
+          value: 0.5
+          lineage: bootstrap
+      anchors:
+      - tokens:
+        - nationality
+        - nationalities
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - dual nationality
+        - dual nationalities
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      keywords: []
+      stoplist: []
+      negation: []
+      span_completion: enabled
+      confidence_floor: 0.5
+      model_label: nationality
+  OTHER:
+    stoplist: []
+    AWARD:
+      definition: A recognition or honor given for achievement in a particular field.
+      evidence_weights:
+        anchor:
+          value: 0.85
+          lineage: bootstrap
+        embedded_master:
+          value: 0.5
+          lineage: bootstrap
+        gliner:
+          value: 0.8
+          lineage: bootstrap
+        keyword:
+          value: 0.9
+          lineage: bootstrap
+        master_data:
+          value: 0.8
+          lineage: bootstrap
+        role:
+          value: 0.5
+          lineage: bootstrap
+        seat_prior:
+          value: 0.5
+          lineage: bootstrap
+        spacy:
+          value: 0.7
+          lineage: bootstrap
+          normalization: 0.5
+          subtype_prior:
+            value: 0.0
+            lineage: bootstrap
+        type_signature:
+          value: 0.5
+          lineage: bootstrap
+      anchors:
+      - tokens:
+        - award
+        - awards
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - prize
+        - prizes
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - honor
+        - honors
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - medal
+        - medals
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - recognition
+        - recognitions
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - trophy
+        - trophies
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      keywords: []
+      stoplist: []
+      negation: []
+      span_completion: enabled
+      confidence_floor: 0.5
+      agentic_only: true
+    MEDICAL_CONDITION:
+      definition: A named disease, injury or other medical cause of death.
+      evidence_weights:
+        anchor:
+          value: 0.85
+          lineage: bootstrap
+        embedded_master:
+          value: 0.5
+          lineage: bootstrap
+        gliner:
+          value: 0.7
+          lineage: bootstrap
+        keyword:
+          value: 0.9
+          lineage: bootstrap
+        master_data:
+          value: 0.8
+          lineage: bootstrap
+        role:
+          value: 0.5
+          lineage: bootstrap
+        seat_prior:
+          value: 0.5
+          lineage: bootstrap
+        spacy:
+          value: 0.7
+          lineage: bootstrap
+          normalization: 0.5
+          subtype_prior:
+            value: 0.0
+            lineage: bootstrap
+        type_signature:
+          value: 0.5
+          lineage: bootstrap
+      anchors:
+      - tokens:
+        - disease
+        - diseases
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - cause of death
+        - causes of death
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - illness
+        - illnesses
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - medical condition
+        - medical conditions
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      keywords: []
+      stoplist: []
+      negation: []
+      span_completion: enabled
+      confidence_floor: 0.5
+      agentic_only: true
+  ORG:
+    stoplist: []
+    ORG:
+      definition: 'Any organisation: a company, institution, agency, band or other
+        organised group. Use a more specific type when one fits.'
+      evidence_weights:
+        anchor:
+          value: 0.85
+          lineage: bootstrap
+        embedded_master:
+          value: 0.5
+          lineage: bootstrap
+        gliner:
+          value: 0.8
+          lineage: bootstrap
+        keyword:
+          value: 0.9
+          lineage: bootstrap
+        master_data:
+          value: 0.8
+          lineage: bootstrap
+        role:
+          value: 0.5
+          lineage: bootstrap
+        seat_prior:
+          value: 0.5
+          lineage: bootstrap
+        spacy:
+          value: 0.7
+          lineage: bootstrap
+          normalization: 0.5
+          subtype_prior:
+            value: 1.0
+            lineage: bootstrap
+        type_signature:
+          value: 0.5
+          lineage: bootstrap
+      anchors:
+      - tokens:
+        - village
+        - villages
+        birth: true
+        birth_max_tokens: 4
+        case: insensitive
+        match: word_boundary
+        position: leading
+      - tokens:
+        - company
+        - companies
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - police force
+        - police forces
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - organization
+        - organizations
+        birth: true
+        birth_max_tokens: 4
+        case: insensitive
+        match: word_boundary
+        position: leading
+      - tokens:
+        - content company
+        - content companies
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - university
+        - universities
+        birth: true
+        birth_max_tokens: 4
+        case: insensitive
+        match: word_boundary
+        position: leading
+      - tokens:
+        - institution
+        - institutions
+        birth: true
+        birth_max_tokens: 4
+        case: insensitive
+        match: word_boundary
+        position: leading
+      - tokens:
+        - school
+        - schools
+        birth: true
+        birth_max_tokens: 4
+        case: insensitive
+        match: word_boundary
+        position: leading
+      keywords: []
+      stoplist:
+      - tokens:
+        - republican
+        case: insensitive
+        match: whole_surface
+      - tokens:
+        - film studio
+        case: insensitive
+        match: whole_surface
+      negation: []
+      span_completion: enabled
+      confidence_floor: 0.5
+      model_label: organization
+  WORK_OF_ART:
+    stoplist: []
+    WORK_OF_ART:
+      definition: 'Any titled creative work: a film, programme, song, album, book
+        or periodical. Use a more specific type when one fits.'
+      evidence_weights:
+        anchor:
+          value: 1.0
+          lineage: bootstrap
+        embedded_master:
+          value: 0.5
+          lineage: bootstrap
+        gliner:
+          value: 0.9
+          lineage: bootstrap
+        keyword:
+          value: 0.9
+          lineage: bootstrap
+        master_data:
+          value: 0.8
+          lineage: bootstrap
+        role:
+          value: 0.5
+          lineage: bootstrap
+        seat_prior:
+          value: 0.5
+          lineage: bootstrap
+        spacy:
+          value: 0.7
+          lineage: bootstrap
+          normalization: 0.5
+          subtype_prior:
+            value: 1.0
+            lineage: bootstrap
+        type_signature:
+          value: 0.5
+          lineage: bootstrap
+      anchors:
+      - tokens:
+        - film
+        - films
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - game show
+        - game shows
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - magazine
+        - magazines
+        birth: true
+        birth_max_tokens: 4
+        case: insensitive
+        match: word_boundary
+        position: leading
+      - tokens:
+        - singer
+        - singers
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - songwriter
+        - songwriters
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - comedian
+        - comedians
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - song
+        - songs
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - album
+        - albums
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - edition
+        - editions
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - webcast
+        - webcasts
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - short film
+        - short films
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - creative work
+        - creative works
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - show
+        - shows
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - editor
+        - editors
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - single
+        - singles
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - published work
+        - published works
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - entertainment magazine
+        - entertainment magazines
+        birth: true
+        birth_max_tokens: 4
+        case: insensitive
+        match: word_boundary
+        position: leading
+      keywords: []
+      stoplist:
+      - tokens:
+        - girl of the ozarks
+        - girl of the ozark
+        case: insensitive
+        match: whole_surface
+      negation: []
+      span_completion: enabled
+      confidence_floor: 0.45
+      model_label: work of art
+  GPE:
+    stoplist: []
+    GPE:
+      definition: Any named country, region, city or town. Use a more specific type
+        when one fits.
+      evidence_weights:
+        anchor:
+          value: 0.85
+          lineage: bootstrap
+        embedded_master:
+          value: 0.5
+          lineage: bootstrap
+        gliner:
+          value: 0.8
+          lineage: bootstrap
+        keyword:
+          value: 0.9
+          lineage: bootstrap
+        master_data:
+          value: 0.8
+          lineage: bootstrap
+        role:
+          value: 0.5
+          lineage: bootstrap
+        seat_prior:
+          value: 0.5
+          lineage: bootstrap
+        spacy:
+          value: 0.7
+          lineage: bootstrap
+          normalization: 0.5
+          subtype_prior:
+            value: 1.0
+            lineage: bootstrap
+        type_signature:
+          value: 0.5
+          lineage: bootstrap
+      anchors:
+      - tokens:
+        - city
+        - cities
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - university
+        - universities
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - recording studio
+        - recording studios
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - country
+        - countries
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      keywords: []
+      stoplist:
+      - tokens:
+        - sutherland
+        case: insensitive
+        match: whole_surface
+      negation: []
+      span_completion: enabled
+      confidence_floor: 0.5
+      model_label: city or town
+  PRODUCT:
+    stoplist: []
+    COMMERCIAL_OFFERING:
+      definition: A named product or brand of goods that is made and sold.
+      evidence_weights:
+        anchor:
+          value: 0.85
+          lineage: bootstrap
+        embedded_master:
+          value: 0.5
+          lineage: bootstrap
+        gliner:
+          value: 0.7
+          lineage: bootstrap
+        keyword:
+          value: 0.9
+          lineage: bootstrap
+        master_data:
+          value: 0.8
+          lineage: bootstrap
+        role:
+          value: 0.5
+          lineage: bootstrap
+        seat_prior:
+          value: 0.5
+          lineage: bootstrap
+        spacy:
+          value: 0.7
+          lineage: bootstrap
+          normalization: 0.5
+          subtype_prior:
+            value: 1.0
+            lineage: bootstrap
+        type_signature:
+          value: 0.5
+          lineage: bootstrap
+      anchors: []
+      keywords: []
+      stoplist: []
+      negation: []
+      span_completion: enabled
+      confidence_floor: 0.5
+      model_label: commercial offering
+  FAC:
+    stoplist: []
+    NAMED_SITE:
+      definition: A named building, camp, prison, cemetery, palace or other site.
+      evidence_weights:
+        anchor:
+          value: 0.85
+          lineage: bootstrap
+        embedded_master:
+          value: 0.5
+          lineage: bootstrap
+        gliner:
+          value: 0.7
+          lineage: bootstrap
+        keyword:
+          value: 0.9
+          lineage: bootstrap
+        master_data:
+          value: 0.8
+          lineage: bootstrap
+        role:
+          value: 0.5
+          lineage: bootstrap
+        seat_prior:
+          value: 0.5
+          lineage: bootstrap
+        spacy:
+          value: 0.7
+          lineage: bootstrap
+          normalization: 0.5
+          subtype_prior:
+            value: 1.0
+            lineage: bootstrap
+        type_signature:
+          value: 0.5
+          lineage: bootstrap
+      anchors:
+      - tokens:
+        - building
+        - buildings
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      - tokens:
+        - abbey
+        birth: true
+        birth_max_tokens: 4
+        position: leading
+      keywords: []
+      stoplist:
+      - tokens:
+        - sutherland
+        case: insensitive
+        match: whole_surface
+      negation: []
+      span_completion: enabled
+      confidence_floor: 0.5
+      model_label: named site
+  suppress: []
+relationship_defaults:
+  seat_choice:
+    list_member_seat: object
+    lone_candidate_keeps_type: true
+    weights:
+      anchor_attachment:
+        value: 0.5
+      anchor_complement:
+        value: 0.5
+      anchor_possessor:
+        value: 0.5
+      aside:
+        value: 0.0
+      attributive:
+        value: 0.5
+      birth_anchor:
+        value: 0.5
+      clause_licence:
+        value: 1.0
+      contradictor:
+        value: 0.5
+      coordination:
+        value: 0.5
+      cue:
+        value: 0.5
+      filer_unwritten:
+        value: 0.0
+      list_member:
+        value: 0.5
+      position:
+        value: 0.3
+      possessive:
+        value: 1.0
+      possessive_clitic:
+        value: 0.5
+      role:
+        value: 1.0
+      type:
+        value: 0.4
+      type_signature:
+        value: 0.5
+relationships:
+  directed_by:
+    definition: When a work is directed by a person, that person directed it (a film,
+      a television programme or a stage work).
+    subject_types:
+    - WORK_OF_ART
+    object_types:
+    - INDIVIDUAL_PERSON
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.2
+    anchors: []
+    negation: []
+    model_label: directed by
+  produced_by:
+    definition: When a work is produced by a person, that person was its producer.
+    subject_types:
+    - WORK_OF_ART
+    object_types:
+    - INDIVIDUAL_PERSON
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: produced by
+  has_nationality:
+    definition: When a person, work or organisation has a nationality, it belongs
+      to that nation or comes from it.
+    subject_types:
+    - INDIVIDUAL_PERSON
+    - WORK_OF_ART
+    - ORG
+    object_types:
+    - NATIONALITY_WORD
+    - GPE
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.2
+    anchors: []
+    negation: []
+    model_label: has nationality
+  composed_by:
+    definition: When a work is composed by a person, that person wrote its music (a
+      song, a score, an opera).
+    subject_types:
+    - WORK_OF_ART
+    object_types:
+    - INDIVIDUAL_PERSON
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: composed by
+  performed_by:
+    definition: When a work is performed by a person or group, that person or group
+      performs or recorded it.
+    subject_types:
+    - WORK_OF_ART
+    object_types:
+    - INDIVIDUAL_PERSON
+    - ORG
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: performed by
+  created_by:
+    definition: When a work is created by a person, that person created or wrote it
+      (a show, a book, a series).
+    subject_types:
+    - WORK_OF_ART
+    object_types:
+    - INDIVIDUAL_PERSON
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: created by
+  published_by:
+    definition: When a work is published by an organisation, that organisation published
+      it.
+    subject_types:
+    - WORK_OF_ART
+    object_types:
+    - ORG
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.1
+    anchors: []
+    negation: []
+    model_label: published by
+  founded_by:
+    definition: When an organization is founded by a person, it means that person
+      was the primary creator or establisher of the organization.
+    subject_types:
+    - ORG
+    object_types:
+    - INDIVIDUAL_PERSON
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.2
+    anchors: []
+    negation: []
+    model_label: founded by
+  educated_at:
+    definition: When a person is educated at an institution, it means they received
+      formal education or training there.
+    subject_types:
+    - INDIVIDUAL_PERSON
+    object_types:
+    - ORG
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: educated at
+  born_in:
+    definition: When a person was born in a place, that place (a city or a country)
+      is the person's place of birth.
+    subject_types:
+    - INDIVIDUAL_PERSON
+    object_types:
+    - GPE
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: born in
+  died_in:
+    definition: When a person died in a place, that place is the person's place of
+      death.
+    subject_types:
+    - INDIVIDUAL_PERSON
+    object_types:
+    - GPE
+    - NAMED_SITE
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.2
+    anchors: []
+    negation: []
+    model_label: died in
+  sibling_of:
+    definition: When a person is a sibling of another person, it means they share
+      one or both parents.
+    subject_types:
+    - INDIVIDUAL_PERSON
+    object_types:
+    - INDIVIDUAL_PERSON
+    direction: undirected
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: sibling of
+  child_of:
+    definition: When a person is a child of another person, it means the object person
+      is their biological or adoptive parent.
+    subject_types:
+    - INDIVIDUAL_PERSON
+    object_types:
+    - INDIVIDUAL_PERSON
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.05
+    anchors: []
+    negation: []
+    model_label: child of
+  spouse_of:
+    definition: When a person is a spouse of another person, it means they are married
+      to each other.
+    subject_types:
+    - INDIVIDUAL_PERSON
+    object_types:
+    - INDIVIDUAL_PERSON
+    direction: undirected
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.2
+    anchors: []
+    negation: []
+    model_label: spouse of
+  received_award:
+    definition: When a person, organisation or work received an award, that award
+      was given to it.
+    subject_types:
+    - INDIVIDUAL_PERSON
+    - ORG
+    - WORK_OF_ART
+    object_types:
+    - AWARD
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: received award
+  member_of:
+    definition: When a person is a member of an organization, it means they belong
+      to or participate in that group.
+    subject_types:
+    - INDIVIDUAL_PERSON
+    object_types:
+    - ORG
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: member of
+  employed_by:
+    definition: When a person is employed by an organization, it means they work for
+      that organization in a professional capacity.
+    subject_types:
+    - INDIVIDUAL_PERSON
+    object_types:
+    - ORG
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: employed by
+  based_in:
+    definition: When an organisation is based in a place, that place is where it is
+      headquartered or operates from.
+    subject_types:
+    - ORG
+    object_types:
+    - GPE
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: based in
+  starred_in:
+    definition: When a person starred in a work, that person played a leading role
+      in it.
+    subject_types:
+    - INDIVIDUAL_PERSON
+    object_types:
+    - WORK_OF_ART
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.2
+    anchors: []
+    negation: []
+    model_label: starred in
+  teacher_of:
+    definition: When a person is a teacher of another person, it means they provided
+      formal instruction or mentorship.
+    subject_types:
+    - INDIVIDUAL_PERSON
+    object_types:
+    - INDIVIDUAL_PERSON
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: teacher of
+  presented_by:
+    definition: When a work is presented by a person, that person hosts or fronts
+      it.
+    subject_types:
+    - WORK_OF_ART
+    object_types:
+    - INDIVIDUAL_PERSON
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: presented by
+  edited_by:
+    definition: When a work is edited by a person, that person is its editor.
+    subject_types:
+    - WORK_OF_ART
+    object_types:
+    - INDIVIDUAL_PERSON
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: edited by
+  manufactured_by:
+    definition: When a product is manufactured by an organisation, that organisation
+      makes it.
+    subject_types:
+    - COMMERCIAL_OFFERING
+    object_types:
+    - ORG
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: manufactured by
+  died_of:
+    definition: When a person died of a medical condition, that condition is the cause
+      of the person's death.
+    subject_types:
+    - INDIVIDUAL_PERSON
+    object_types:
+    - MEDICAL_CONDITION
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: died of
+  buried_in:
+    definition: When a person is buried in a place, that place holds the person's
+      grave.
+    subject_types:
+    - INDIVIDUAL_PERSON
+    object_types:
+    - NAMED_SITE
+    - GPE
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: buried in
+  detained_in:
+    definition: When a person was detained in a site, the person was held there as
+      a prisoner.
+    subject_types:
+    - INDIVIDUAL_PERSON
+    object_types:
+    - NAMED_SITE
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.3
+    evidence_weights:
+      anchor:
+        value: 1.0
+        lineage: bootstrap
+      cue_claim:
+        value: 1.0
+        lineage: bootstrap
+      model_proposal:
+        value: 0.6
+        lineage: bootstrap
+      bind:
+        value: 1.0
+        lineage: bootstrap
+      embedded_master:
+        value: 1.0
+        lineage: bootstrap
+    confidence_floor:
+      mass: 0.3
+    anchors: []
+    negation: []
+    model_label: detained in
+protagonist:
+  declared_name_min_chars: 2
+ner_models:
+  merge: vote
+  models:
+  - name: en_core_web_sm
+    version: 3.8.0
+    artifact_sha256: 1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85
+    language: en
+    roles:
+    - syntax
+    - ner
+    load_overrides: {}
+    overrides_sha256: 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+    label_map:
+      CARDINAL: drop
+      DATE: drop
+      EVENT: drop
+      FAC: FAC
+      GPE: GPE
+      LANGUAGE: drop
+      LAW: drop
+      LOC: drop
+      MONEY: drop
+      NORP: NORP
+      ORDINAL: drop
+      ORG: ORG
+      PERCENT: drop
+      PERSON: PERSON
+      PRODUCT: PRODUCT
+      QUANTITY: drop
+      TIME: drop
+      WORK_OF_ART: WORK_OF_ART
+gliner_label_mode: plain_set

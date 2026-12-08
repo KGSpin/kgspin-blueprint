@@ -1,0 +1,1760 @@
+{
+  "artifact": "entry_grammar",
+  "export_format": 1,
+  "schema_version": "6.3.48",
+  "generator": "scripts/schema/export_entry_grammar.py",
+  "provenance": {
+    "schema_sha256": "fa6e9d9f318b9d73d6f6bcdd942d2f8dd5d4d9acedda2e12f919921a4e3b1e15",
+    "surface_export_sha256": "b250ca0aa50571b7aa139e19b046863dd65e41cef83ceb0d7bb4e683f658e95c",
+    "readers": {
+      "scripts/v63/adornments.py": "Documented in the field description.",
+      "scripts/v63/anchor_birth.py": "Documented in the field description.",
+      "scripts/v63/bind.py": "Documented in the field description.",
+      "scripts/v63/cues.py": "Documented in the field description.",
+      "scripts/v63/roles.py": "Documented in the field description.",
+      "scripts/v63/zero_determiner.py": "Documented in the field description.",
+      "scripts/v63/self_reference_case.py": "Documented in the field description."
+    }
+  },
+  "slots": [
+    {
+      "path": "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.anchors",
+      "tier": "type",
+      "sugar": "anchors",
+      "use": "assert",
+      "guidance": "Assert entries for this type (construct + adornments - see the spaCy-tier reference above). NEW IN 6.3.37 - an entry may declare `birth - true | false` (default false) and `birth_max_tokens - 1..6` (default 4). With birth on, the entry BIRTHS the adjacent capitalised run that no detector proposes, at most `birth_max_tokens` tokens long, typed by this type; the side is the entry's `position` (trailing, the run before the anchor; leading, the run after). REFUSED - `birth` with `position - adjacent`; `birth_max_tokens` without `birth - true` or outside 1..6; either on a relationship's anchors; either below 6.3.37 (`scripts/v63/anchor_birth.py`).",
+      "entry_construct": {
+        "forms": [
+          "literal",
+          "record",
+          "ref"
+        ],
+        "bare_string_sugar": true,
+        "record_token_key": "tokens",
+        "ref_form": "{ref: linguistic/<list>}"
+      },
+      "adornments": {
+        "position": {
+          "legal": [
+            "leading",
+            "trailing",
+            "adjacent"
+          ],
+          "default": null,
+          "default_basis": "absent_means",
+          "declared_since": null,
+          "guidance": "Where the anchor token must stand relative to the mention. ABSENT: the token is matched inside the mention's own surface at a word boundary, wherever it stands. `leading` / `trailing`: the token opens / closes the mention (decidable from the surface). `adjacent`: the token stands next to the mention outside its surface (an office title beside a name). Set it when the token's side is what makes it evidence; leave it absent when the token anywhere in the name is evidence. Required (`leading` or `trailing`) with `birth: true`.",
+          "meaning_when_absent": "the token is matched inside the mention's own surface at a word boundary, wherever it stands; with a `position` it is matched adjacent on that side"
+        },
+        "surface": {
+          "legal": [
+            "keep",
+            "strip"
+          ],
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": null,
+          "guidance": "What the admitted name keeps of the anchor token. `keep` (default): the token stays in the surface. `strip`: it is taken off the admitted surface (the anchor still matches the surface before stripping). Set `strip` when the token is a mark or affix that is not part of the name (a legal suffix, a trademark sign). `replace` is not legal (reserved, not drafted; core refuses it at load)."
+        },
+        "role": {
+          "legal": [
+            "delimiter"
+          ],
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": null,
+          "guidance": "`delimiter`: the entry's tokens TERMINATE a capture rather than take part in it — a mark adjoining the name (`Ryzen™`), matched by character adjacency instead of a token boundary. Set it for symbol marks glued to a name; leave it absent for word tokens."
+        },
+        "match": {
+          "legal": [
+            "word_boundary",
+            "exact",
+            "compositional"
+          ],
+          "default": "word_boundary",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "How the token must meet the mention's surface. `word_boundary` (default): as a whole token or contiguous token run. `exact`: the token IS the whole surface. `compositional`: a substring test, matching inside a longer word. Set `exact` when only the bare token names the type; `compositional` only when the token is a sub-word component; otherwise leave the default."
+        },
+        "case": {
+          "legal": [
+            "sensitive",
+            "insensitive",
+            "positional"
+          ],
+          "default": "insensitive",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "Whether capitalisation counts. `insensitive` (default): it is ignored. `sensitive`: it counts — core reads it on the anchor-BIRTH path only; ordinary anchor matching folds case. `positional`: case is a signal only mid-sentence (a sentence or line start, a heading, a table cell or a Title-Case line carries none), and only a CAPITALISED mid-sentence occurrence matches. Set `positional` for a word that is a name only when written capitalised."
+        },
+        "bind": {
+          "legal": {
+            "ref": "bind_kinds"
+          },
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": "6.3.6",
+          "guidance": "The dependency shapes allowed to fill each seat of the binding a RELATIONSHIP anchor forms (see `relationships.<REL_NAME>.anchors.bind`). Refused on a type anchor, which forms no edge."
+        },
+        "assert": {
+          "legal": {
+            "free_form": true
+          },
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": null,
+          "guidance": "The `assert` role block. Its one field, `definitive`, is RETRACTED since 6.3.8 (a single family may never settle a type on its own) and refused; the role is otherwise the anchors sugar's own `use`."
+        },
+        "birth": {
+          "legal": [
+            true,
+            false
+          ],
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": "6.3.37",
+          "guidance": "`true`: this anchor PROPOSES the run beside it as a candidate, as a detector does, typed by the anchor's class (one anchor vote per entry per name, weighted by `evidence_weights.<T>.anchor`, raw score 1.0). The side is the entry's `position` (trailing: the run before the anchor; leading: the run after). The proposal joins a detector's mention of the same name or stands alone, and the overlap clustering and the ordinary dominance test decide. Default false. Set it when the anchor is reliable evidence of the name beside it. Refused without `position: leading | trailing`, and on a relationship anchor.",
+          "read_events": [
+            "anchor_producer/joined_detector_mention",
+            "anchor_producer/stood_alone",
+            "anchor_producer/duplicate_vote_dropped"
+          ]
+        },
+        "birth_max_tokens": {
+          "legal": {
+            "int": [
+              1,
+              6
+            ]
+          },
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": "6.3.37",
+          "guidance": "The longest run (in tokens, 1..6) a birth may take. Default 4. Set it higher when this domain's marked names are longer than four words; lower to keep births to short names. Refused unless the entry declares `birth: true`."
+        }
+      },
+      "conditionals": [
+        {
+          "if": {
+            "birth": true
+          },
+          "then": "requires",
+          "requires": {
+            "position": [
+              "leading",
+              "trailing"
+            ]
+          },
+          "code": "validator.anchor_birth.position"
+        },
+        {
+          "if": {
+            "birth": "*",
+            "position": "adjacent"
+          },
+          "then": "refused",
+          "code": "validator.anchor_birth.adjacent"
+        },
+        {
+          "if": {
+            "birth_max_tokens": "*"
+          },
+          "then": "requires",
+          "requires": {
+            "birth": true
+          },
+          "code": "validator.anchor_birth.orphan"
+        },
+        {
+          "if": {
+            "birth": "!bool"
+          },
+          "then": "refused",
+          "code": "validator.anchor_birth.value"
+        },
+        {
+          "if": {
+            "bind": "*"
+          },
+          "then": "refused",
+          "code": "validator.bind.where"
+        },
+        {
+          "if": {
+            "assert": {
+              "definitive": "*"
+            }
+          },
+          "then": "refused",
+          "code": "validator.role.retracted"
+        },
+        {
+          "if": {
+            "trigger": "*"
+          },
+          "then": "refused",
+          "code": "validator.role.retracted"
+        }
+      ]
+    },
+    {
+      "path": "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.keywords",
+      "tier": "type",
+      "sugar": "keywords",
+      "use": "capture",
+      "guidance": "Capture entries for this type (see spaCy-tier reference).",
+      "entry_construct": {
+        "forms": [
+          "literal",
+          "record",
+          "ref"
+        ],
+        "bare_string_sugar": true,
+        "record_token_key": "tokens",
+        "ref_form": "{ref: linguistic/<list>}"
+      },
+      "adornments": {
+        "require_proper_modifier": {
+          "legal": [
+            true,
+            false
+          ],
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": null,
+          "guidance": "`true` | `false`. Admitted on a keywords (capture) entry. GROUNDING GAP: do not set it expecting a behaviour."
+        },
+        "capture_patterns": {
+          "legal": {
+            "free_form": true
+          },
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": null,
+          "guidance": "A dependency-walk spec. Admitted on a keywords (capture) entry. GROUNDING GAP: do not set it expecting a behaviour."
+        },
+        "match": {
+          "legal": [
+            "word_boundary",
+            "exact",
+            "compositional"
+          ],
+          "default": "word_boundary",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "As on anchors: `word_boundary` (default), `exact`, `compositional`."
+        },
+        "case": {
+          "legal": [
+            "sensitive",
+            "insensitive",
+            "positional"
+          ],
+          "default": "insensitive",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "As on anchors: `insensitive` (default), `sensitive`, `positional` (only a CAPITALISED mid-sentence occurrence matches)."
+        }
+      },
+      "conditionals": []
+    },
+    {
+      "path": "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.negation",
+      "tier": "type",
+      "sugar": "negation",
+      "use": "negate",
+      "guidance": "Type-scoped negation cues (see spaCy-tier reference).",
+      "entry_construct": {
+        "forms": [
+          "literal",
+          "record",
+          "ref"
+        ],
+        "bare_string_sugar": true,
+        "record_token_key": "tokens",
+        "ref_form": "{ref: linguistic/<list>}"
+      },
+      "adornments": {
+        "position": {
+          "legal": [
+            "preceding",
+            "following"
+          ],
+          "default": "preceding",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "Which side of the anchor match the negation cue stands on: `preceding` (default) or `following`. The cue is BOUND to the anchor match it modifies (\"formerly\" before an office title), never a standalone phrase."
+        },
+        "window": {
+          "legal": {
+            "free_form": true
+          },
+          "default": 3,
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "How many tokens from the anchor match the negation cue may stand. Default 3. Widen it for prose that puts the cue further from the anchor; narrow it to stop unrelated words negating."
+        }
+      },
+      "conditionals": []
+    },
+    {
+      "path": "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.stoplist",
+      "tier": "type",
+      "sugar": "stoplist",
+      "use": "suppress",
+      "guidance": "Type-scoped suppression (see spaCy-tier reference). Effective set = parent ∪ type; vetoes OR idempotently; duplicate lint. With it true, a capitalised mid-sentence occurrence escapes the entry only when NO determiner precedes it, so \"the Apple\" is suppressed and \"Apple ships\" is not. It is REFUSED at validate and compile unless the same entry declares `case - positional` (the sieve refines the positional reading), on any list but a domain type's stoplist, and below 6.3.36 (`scripts/v63/zero_determiner.py`).",
+      "entry_construct": {
+        "forms": [
+          "literal",
+          "record",
+          "ref"
+        ],
+        "bare_string_sugar": true,
+        "record_token_key": "tokens",
+        "ref_form": "{ref: linguistic/<list>}"
+      },
+      "adornments": {
+        "match": {
+          "legal": [
+            "whole_surface",
+            "compositional",
+            "exact"
+          ],
+          "default": "whole_surface",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "How the entry must meet the candidate's surface to suppress it. `whole_surface` (default): the entry is the whole candidate. `compositional`: a component of a larger surface — DEMOTES the veto to outvotable suppression evidence. `exact`: an exact-surface match (the old descriptor blocklist). Alias resolution in the document outranks suppression."
+        },
+        "case": {
+          "legal": [
+            "sensitive",
+            "insensitive",
+            "positional"
+          ],
+          "default": "insensitive",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "`insensitive` (default), `sensitive`, or `positional`: a positional entry still suppresses at a no-signal position (sentence or line start, heading, table cell, Title-Case line), lets a CAPITALISED mid-sentence occurrence through as a candidate, and keeps a LOWERCASE mid-sentence one suppressed (the generic use)."
+        },
+        "zero_determiner": {
+          "legal": [
+            true,
+            false
+          ],
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": "6.3.36",
+          "guidance": "`true`: the zero-determiner sieve — the entry suppresses the word only in its generic, determiner-less use. Default false. Domain-type tier only; refused unless the entry declares `case: positional`."
+        }
+      },
+      "conditionals": [
+        {
+          "if": {
+            "zero_determiner": true
+          },
+          "then": "requires",
+          "requires": {
+            "case": "positional"
+          },
+          "code": "validator.zero_determiner.case"
+        }
+      ]
+    },
+    {
+      "path": "ontology.<SPACY_TYPE>.anchors",
+      "tier": "parent",
+      "sugar": "anchors",
+      "use": "assert",
+      "guidance": "Assert anchors inherited by every child (rare at parent tier).",
+      "entry_construct": {
+        "forms": [
+          "literal",
+          "record",
+          "ref"
+        ],
+        "bare_string_sugar": true,
+        "record_token_key": "tokens",
+        "ref_form": "{ref: linguistic/<list>}"
+      },
+      "adornments": {
+        "position": {
+          "legal": [
+            "leading",
+            "trailing",
+            "adjacent"
+          ],
+          "default": null,
+          "default_basis": "absent_means",
+          "declared_since": null,
+          "guidance": "Where the anchor token must stand relative to the mention. ABSENT: the token is matched inside the mention's own surface at a word boundary, wherever it stands. `leading` / `trailing`: the token opens / closes the mention (decidable from the surface). `adjacent`: the token stands next to the mention outside its surface (an office title beside a name). Set it when the token's side is what makes it evidence; leave it absent when the token anywhere in the name is evidence. Required (`leading` or `trailing`) with `birth: true`.",
+          "meaning_when_absent": "the token is matched inside the mention's own surface at a word boundary, wherever it stands; with a `position` it is matched adjacent on that side"
+        },
+        "surface": {
+          "legal": [
+            "keep",
+            "strip"
+          ],
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": null,
+          "guidance": "What the admitted name keeps of the anchor token. `keep` (default): the token stays in the surface. `strip`: it is taken off the admitted surface (the anchor still matches the surface before stripping). Set `strip` when the token is a mark or affix that is not part of the name (a legal suffix, a trademark sign). `replace` is not legal (reserved, not drafted; core refuses it at load)."
+        },
+        "role": {
+          "legal": [
+            "delimiter"
+          ],
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": null,
+          "guidance": "`delimiter`: the entry's tokens TERMINATE a capture rather than take part in it — a mark adjoining the name (`Ryzen™`), matched by character adjacency instead of a token boundary. Set it for symbol marks glued to a name; leave it absent for word tokens."
+        },
+        "match": {
+          "legal": [
+            "word_boundary",
+            "exact",
+            "compositional"
+          ],
+          "default": "word_boundary",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "How the token must meet the mention's surface. `word_boundary` (default): as a whole token or contiguous token run. `exact`: the token IS the whole surface. `compositional`: a substring test, matching inside a longer word. Set `exact` when only the bare token names the type; `compositional` only when the token is a sub-word component; otherwise leave the default."
+        },
+        "case": {
+          "legal": [
+            "sensitive",
+            "insensitive",
+            "positional"
+          ],
+          "default": "insensitive",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "Whether capitalisation counts. `insensitive` (default): it is ignored. `sensitive`: it counts — core reads it on the anchor-BIRTH path only; ordinary anchor matching folds case. `positional`: case is a signal only mid-sentence (a sentence or line start, a heading, a table cell or a Title-Case line carries none), and only a CAPITALISED mid-sentence occurrence matches. Set `positional` for a word that is a name only when written capitalised."
+        },
+        "bind": {
+          "legal": {
+            "ref": "bind_kinds"
+          },
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": "6.3.6",
+          "guidance": "The dependency shapes allowed to fill each seat of the binding a RELATIONSHIP anchor forms (see `relationships.<REL_NAME>.anchors.bind`). Refused on a type anchor, which forms no edge."
+        },
+        "assert": {
+          "legal": {
+            "free_form": true
+          },
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": null,
+          "guidance": "The `assert` role block. Its one field, `definitive`, is RETRACTED since 6.3.8 (a single family may never settle a type on its own) and refused; the role is otherwise the anchors sugar's own `use`."
+        },
+        "birth": {
+          "legal": [
+            true,
+            false
+          ],
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": "6.3.37",
+          "guidance": "`true`: this anchor PROPOSES the run beside it as a candidate, as a detector does, typed by the anchor's class (one anchor vote per entry per name, weighted by `evidence_weights.<T>.anchor`, raw score 1.0). The side is the entry's `position` (trailing: the run before the anchor; leading: the run after). The proposal joins a detector's mention of the same name or stands alone, and the overlap clustering and the ordinary dominance test decide. Default false. Set it when the anchor is reliable evidence of the name beside it. Refused without `position: leading | trailing`, and on a relationship anchor.",
+          "read_events": [
+            "anchor_producer/joined_detector_mention",
+            "anchor_producer/stood_alone",
+            "anchor_producer/duplicate_vote_dropped"
+          ]
+        },
+        "birth_max_tokens": {
+          "legal": {
+            "int": [
+              1,
+              6
+            ]
+          },
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": "6.3.37",
+          "guidance": "The longest run (in tokens, 1..6) a birth may take. Default 4. Set it higher when this domain's marked names are longer than four words; lower to keep births to short names. Refused unless the entry declares `birth: true`."
+        }
+      },
+      "conditionals": [
+        {
+          "if": {
+            "birth": true
+          },
+          "then": "requires",
+          "requires": {
+            "position": [
+              "leading",
+              "trailing"
+            ]
+          },
+          "code": "validator.anchor_birth.position"
+        },
+        {
+          "if": {
+            "birth": "*",
+            "position": "adjacent"
+          },
+          "then": "refused",
+          "code": "validator.anchor_birth.adjacent"
+        },
+        {
+          "if": {
+            "birth_max_tokens": "*"
+          },
+          "then": "requires",
+          "requires": {
+            "birth": true
+          },
+          "code": "validator.anchor_birth.orphan"
+        },
+        {
+          "if": {
+            "birth": "!bool"
+          },
+          "then": "refused",
+          "code": "validator.anchor_birth.value"
+        },
+        {
+          "if": {
+            "bind": "*"
+          },
+          "then": "refused",
+          "code": "validator.bind.where"
+        },
+        {
+          "if": {
+            "assert": {
+              "definitive": "*"
+            }
+          },
+          "then": "refused",
+          "code": "validator.role.retracted"
+        },
+        {
+          "if": {
+            "trigger": "*"
+          },
+          "then": "refused",
+          "code": "validator.role.retracted"
+        }
+      ]
+    },
+    {
+      "path": "ontology.<SPACY_TYPE>.keywords",
+      "tier": "parent",
+      "sugar": "keywords",
+      "use": "capture",
+      "guidance": "Capture keywords inherited by every child.",
+      "entry_construct": {
+        "forms": [
+          "literal",
+          "record",
+          "ref"
+        ],
+        "bare_string_sugar": true,
+        "record_token_key": "tokens",
+        "ref_form": "{ref: linguistic/<list>}"
+      },
+      "adornments": {
+        "require_proper_modifier": {
+          "legal": [
+            true,
+            false
+          ],
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": null,
+          "guidance": "`true` | `false`. Admitted on a keywords (capture) entry. GROUNDING GAP: do not set it expecting a behaviour."
+        },
+        "capture_patterns": {
+          "legal": {
+            "free_form": true
+          },
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": null,
+          "guidance": "A dependency-walk spec. Admitted on a keywords (capture) entry. GROUNDING GAP: do not set it expecting a behaviour."
+        },
+        "match": {
+          "legal": [
+            "word_boundary",
+            "exact",
+            "compositional"
+          ],
+          "default": "word_boundary",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "As on anchors: `word_boundary` (default), `exact`, `compositional`."
+        },
+        "case": {
+          "legal": [
+            "sensitive",
+            "insensitive",
+            "positional"
+          ],
+          "default": "insensitive",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "As on anchors: `insensitive` (default), `sensitive`, `positional` (only a CAPITALISED mid-sentence occurrence matches)."
+        }
+      },
+      "conditionals": []
+    },
+    {
+      "path": "ontology.<SPACY_TYPE>.negation",
+      "tier": "parent",
+      "sugar": "negation",
+      "use": "negate",
+      "guidance": "Negation cues bound to anchor matches (use=negate). Generic cues ref the pack assertion cues; domain cues are literals.",
+      "entry_construct": {
+        "forms": [
+          "literal",
+          "record",
+          "ref"
+        ],
+        "bare_string_sugar": true,
+        "record_token_key": "tokens",
+        "ref_form": "{ref: linguistic/<list>}"
+      },
+      "adornments": {
+        "position": {
+          "legal": [
+            "preceding",
+            "following"
+          ],
+          "default": "preceding",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "Which side of the anchor match the negation cue stands on: `preceding` (default) or `following`. The cue is BOUND to the anchor match it modifies (\"formerly\" before an office title), never a standalone phrase."
+        },
+        "window": {
+          "legal": {
+            "free_form": true
+          },
+          "default": 3,
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "How many tokens from the anchor match the negation cue may stand. Default 3. Widen it for prose that puts the cue further from the anchor; narrow it to stop unrelated words negating."
+        }
+      },
+      "conditionals": []
+    },
+    {
+      "path": "ontology.<SPACY_TYPE>.stoplist",
+      "tier": "parent",
+      "sugar": "stoplist",
+      "use": "suppress",
+      "guidance": "Suppression inherited by EVERY child at compile (children append their own; union across parent -> child).",
+      "entry_construct": {
+        "forms": [
+          "literal",
+          "record",
+          "ref"
+        ],
+        "bare_string_sugar": true,
+        "record_token_key": "tokens",
+        "ref_form": "{ref: linguistic/<list>}"
+      },
+      "adornments": {
+        "match": {
+          "legal": [
+            "whole_surface",
+            "compositional",
+            "exact"
+          ],
+          "default": "whole_surface",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "How the entry must meet the candidate's surface to suppress it. `whole_surface` (default): the entry is the whole candidate. `compositional`: a component of a larger surface — DEMOTES the veto to outvotable suppression evidence. `exact`: an exact-surface match (the old descriptor blocklist). Alias resolution in the document outranks suppression."
+        },
+        "case": {
+          "legal": [
+            "sensitive",
+            "insensitive",
+            "positional"
+          ],
+          "default": "insensitive",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "`insensitive` (default), `sensitive`, or `positional`: a positional entry still suppresses at a no-signal position (sentence or line start, heading, table cell, Title-Case line), lets a CAPITALISED mid-sentence occurrence through as a candidate, and keeps a LOWERCASE mid-sentence one suppressed (the generic use)."
+        },
+        "zero_determiner": {
+          "legal": [
+            true,
+            false
+          ],
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": "6.3.36",
+          "guidance": "`true`: the zero-determiner sieve — the entry suppresses the word only in its generic, determiner-less use. Default false. Domain-type tier only; refused unless the entry declares `case: positional`."
+        }
+      },
+      "conditionals": [
+        {
+          "if": {
+            "zero_determiner": "*"
+          },
+          "then": "refused",
+          "code": "validator.zero_determiner.where"
+        }
+      ]
+    },
+    {
+      "path": "ontology.suppress",
+      "tier": "label",
+      "sugar": "suppress",
+      "use": "suppress",
+      "guidance": "NEW IN 6.3.2 (F2). TYPE-LESS VETO ENTRIES - a surface matched here never graduates to a candidate of ANY type. The entry construct and the legal adornments are the ones declared in the spaCy-tier reference above; the discriminator is the existing `use` value `suppress`, so this introduces no new anchor-object semantics. PRECEDENCE IS UNCHANGED AND LOAD-BEARING - `resolve` OUTRANKS `suppress`, so a document-scoped self-reference or a registered alias still resolves even when its surface is suppressed here. Positive typing evidence does NOT outrank it - a veto is a veto, which is the difference between this and a compositional stoplist entry. Force-TYPING is not the same mechanism and is not here - a trailing `corporate_legal_suffixes` anchor with the `assert` discriminator on the COMPANY type already does it.",
+      "entry_construct": {
+        "forms": [
+          "literal",
+          "record",
+          "ref"
+        ],
+        "bare_string_sugar": true,
+        "record_token_key": "tokens",
+        "ref_form": "{ref: linguistic/<list>}"
+      },
+      "adornments": {
+        "match": {
+          "legal": [
+            "whole_surface",
+            "compositional",
+            "exact"
+          ],
+          "default": "whole_surface",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "As on stoplist, for the type-less veto list `ontology.suppress`: `whole_surface` (default), `compositional` (outvotable evidence), `exact`."
+        },
+        "case": {
+          "legal": [
+            "sensitive",
+            "insensitive",
+            "positional"
+          ],
+          "default": "insensitive",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "As on stoplist: `insensitive` (default), `sensitive`, `positional`."
+        }
+      },
+      "conditionals": []
+    },
+    {
+      "path": "protagonist.self_reference",
+      "tier": "protagonist",
+      "sugar": "self_reference",
+      "use": "resolve",
+      "guidance": "Entries (use=resolve, referent=protagonist) - pack refs + domain literals. Document-scoped designations register DYNAMICALLY via the charter mechanic. resolve OUTRANKS suppress.",
+      "entry_construct": {
+        "forms": [
+          "literal",
+          "record",
+          "ref"
+        ],
+        "bare_string_sugar": true,
+        "record_token_key": "tokens",
+        "ref_form": "{ref: linguistic/<list>}"
+      },
+      "adornments": {
+        "referent": {
+          "legal": [
+            "protagonist"
+          ],
+          "default": "protagonist",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "What the entry resolves TO: `protagonist`, the declared main entity (the only value). Resolution outranks suppression."
+        },
+        "match": {
+          "legal": [
+            "word_boundary",
+            "exact",
+            "compositional",
+            "whole_surface"
+          ],
+          "default": "whole_surface",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "How the entry must meet the mention: `whole_surface` (default), `word_boundary`, `exact`, `compositional`."
+        },
+        "case": {
+          "legal": [
+            "sensitive",
+            "insensitive"
+          ],
+          "default": "insensitive",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "`insensitive` (default) or `sensitive`; from 6.3.48 `positional` is not legal here."
+        }
+      },
+      "conditionals": []
+    },
+    {
+      "path": "relationships.<REL_NAME>.anchors",
+      "tier": "relationship",
+      "sugar": "anchors",
+      "use": "assert",
+      "guidance": "Assert entries - terms evidencing THE REL ITSELF (see spaCy-tier reference). A token may also anchor a type - two markers, two claim classes, one declared source; legitimate, not double-counting.",
+      "entry_construct": {
+        "forms": [
+          "literal",
+          "record",
+          "ref"
+        ],
+        "bare_string_sugar": true,
+        "record_token_key": "tokens",
+        "ref_form": "{ref: linguistic/<list>}"
+      },
+      "adornments": {
+        "position": {
+          "legal": [
+            "leading",
+            "trailing",
+            "adjacent"
+          ],
+          "default": null,
+          "default_basis": "absent_means",
+          "declared_since": null,
+          "guidance": "Where the anchor token must stand relative to the mention. ABSENT: the token is matched inside the mention's own surface at a word boundary, wherever it stands. `leading` / `trailing`: the token opens / closes the mention (decidable from the surface). `adjacent`: the token stands next to the mention outside its surface (an office title beside a name). Set it when the token's side is what makes it evidence; leave it absent when the token anywhere in the name is evidence. Required (`leading` or `trailing`) with `birth: true`.",
+          "meaning_when_absent": "the token is matched inside the mention's own surface at a word boundary, wherever it stands; with a `position` it is matched adjacent on that side"
+        },
+        "surface": {
+          "legal": [
+            "keep",
+            "strip"
+          ],
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": null,
+          "guidance": "What the admitted name keeps of the anchor token. `keep` (default): the token stays in the surface. `strip`: it is taken off the admitted surface (the anchor still matches the surface before stripping). Set `strip` when the token is a mark or affix that is not part of the name (a legal suffix, a trademark sign). `replace` is not legal (reserved, not drafted; core refuses it at load)."
+        },
+        "role": {
+          "legal": [
+            "delimiter"
+          ],
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": null,
+          "guidance": "`delimiter`: the entry's tokens TERMINATE a capture rather than take part in it — a mark adjoining the name (`Ryzen™`), matched by character adjacency instead of a token boundary. Set it for symbol marks glued to a name; leave it absent for word tokens."
+        },
+        "match": {
+          "legal": [
+            "word_boundary",
+            "exact",
+            "compositional"
+          ],
+          "default": "word_boundary",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "How the token must meet the mention's surface. `word_boundary` (default): as a whole token or contiguous token run. `exact`: the token IS the whole surface. `compositional`: a substring test, matching inside a longer word. Set `exact` when only the bare token names the type; `compositional` only when the token is a sub-word component; otherwise leave the default."
+        },
+        "case": {
+          "legal": [
+            "sensitive",
+            "insensitive",
+            "positional"
+          ],
+          "default": "insensitive",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "Whether capitalisation counts. `insensitive` (default): it is ignored. `sensitive`: it counts — core reads it on the anchor-BIRTH path only; ordinary anchor matching folds case. `positional`: case is a signal only mid-sentence (a sentence or line start, a heading, a table cell or a Title-Case line carries none), and only a CAPITALISED mid-sentence occurrence matches. Set `positional` for a word that is a name only when written capitalised."
+        },
+        "bind": {
+          "legal": {
+            "ref": "bind_kinds"
+          },
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": "6.3.6",
+          "guidance": "NEW IN 6.3.6. Per ENTRY, optional. Constrains WHICH dependency shapes may fill each seat of a binding this anchor match forms. ABSENT OR EMPTY = UNCONSTRAINED (today's behaviour, unchanged) - which is why every landed anchor keeps behaving exactly as it did. The kind vocabularies are CLOSED, declared in `bind_contract:` above, and an unknown kind is REFUSED BY NAME at validate and at compile.",
+          "fields": {
+            "subject": {
+              "value": "list from enum nsubj_via_head_verb | appos_left | protagonist | after_anchor",
+              "surface": "TUNABLE",
+              "declared_since": null,
+              "guidance": "ANY-OF list of subject kinds. A binding is admitted if the subject seat matches ANY of them. Absent or empty = unconstrained for this seat. Vocabulary CLOSED - `bind_contract.subject`. `after_anchor` is NEW IN 6.3.12 and refused below it."
+            },
+            "object": {
+              "value": "list from enum prep_of | appos_right | colon_list | enumeration | nsubj | dobj | before_anchor",
+              "surface": "TUNABLE",
+              "declared_since": null,
+              "guidance": "ANY-OF list of object kinds. A binding is admitted if the object seat matches ANY of them. Absent or empty = unconstrained for this seat. `nsubj` is here and NOT in the subject vocabulary - it is the OBJECT-FIRST case. Vocabulary CLOSED - `bind_contract.object`."
+            },
+            "role_types": {
+              "value": "boolean",
+              "surface": "TUNABLE",
+              "declared_since": null,
+              "guidance": "NEW IN 6.3.6. DEFAULT false. When true, the bound object emits an `observe_type` vote for THIS relationship's `object_types`, under evidence family `role` weighted by `ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.evidence_weights.role` (default in `evidence_family_defaults:` above, filled by the compiler). Only meaningful alongside an object binding - `true` with no `bind.object` WARNS rather than refusing, because the two edits are legitimately orderable and the warning says what the setting currently does, which is nothing."
+            }
+          }
+        },
+        "assert": {
+          "legal": {
+            "free_form": true
+          },
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": null,
+          "guidance": "The `assert` role block. Its one field, `definitive`, is RETRACTED since 6.3.8 (a single family may never settle a type on its own) and refused; the role is otherwise the anchors sugar's own `use`."
+        },
+        "birth": {
+          "legal": [
+            true,
+            false
+          ],
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": "6.3.37",
+          "guidance": "`true`: this anchor PROPOSES the run beside it as a candidate, as a detector does, typed by the anchor's class (one anchor vote per entry per name, weighted by `evidence_weights.<T>.anchor`, raw score 1.0). The side is the entry's `position` (trailing: the run before the anchor; leading: the run after). The proposal joins a detector's mention of the same name or stands alone, and the overlap clustering and the ordinary dominance test decide. Default false. Set it when the anchor is reliable evidence of the name beside it. Refused without `position: leading | trailing`, and on a relationship anchor.",
+          "read_events": [
+            "anchor_producer/joined_detector_mention",
+            "anchor_producer/stood_alone",
+            "anchor_producer/duplicate_vote_dropped"
+          ]
+        },
+        "birth_max_tokens": {
+          "legal": {
+            "int": [
+              1,
+              6
+            ]
+          },
+          "default": null,
+          "default_basis": "no_default",
+          "declared_since": "6.3.37",
+          "guidance": "The longest run (in tokens, 1..6) a birth may take. Default 4. Set it higher when this domain's marked names are longer than four words; lower to keep births to short names. Refused unless the entry declares `birth: true`."
+        }
+      },
+      "conditionals": [
+        {
+          "if": {
+            "birth": "*"
+          },
+          "then": "refused",
+          "code": "validator.anchor_birth.where"
+        },
+        {
+          "if": {
+            "birth_max_tokens": "*"
+          },
+          "then": "refused",
+          "code": "validator.anchor_birth.where"
+        },
+        {
+          "if": {
+            "assert": {
+              "definitive": "*"
+            }
+          },
+          "then": "refused",
+          "code": "validator.role.retracted"
+        },
+        {
+          "if": {
+            "trigger": "*"
+          },
+          "then": "refused",
+          "code": "validator.role.retracted"
+        }
+      ]
+    },
+    {
+      "path": "relationships.<REL_NAME>.cues.tokens",
+      "tier": "relationship",
+      "sugar": null,
+      "use": null,
+      "guidance": "NEW IN 6.3.7. The cue records, each a token with its weight and an optional stemming flag. DOMAIN VOCABULARY, TUNED. Entries are CLASS WORDS ONLY - an instance identifier here is a G-F gate violation, exactly as it is in `precision.generic_endpoint_sieve.generic_noun_lexicon`. A DUPLICATE TOKEN IS REFUSED rather than summed twice: two records for one token read as two cues and score as one under the distinct-token contract, and which weight applied would depend on authoring order. TWO SPELLINGS FROM 6.3.8, and EXACTLY ONE PER RECORD: a literal `token:`, or a `ref:` naming a pack list. The ref spelling is what the retracted `trigger` role leaves behind - the ®/™/℠ mark is a cue like any other, its surfaces are a LANGUAGE FACT the pack owns, and a domain that re-typed them here would be the second copy of a list this repo has already paid for twice. A record with BOTH is refused (which one is the cue), a record with NEITHER is refused (a weight attached to nothing), and a ref that resolves to no values is refused (a cue that matches nothing, scoring nothing, reading exactly like a cue that works). THE REF'S WEIGHT IS ONE WEIGHT FOR THE WHOLE LIST, not one per resolved surface, and the distinct-token contract is what makes that the only coherent reading: a sentence carrying ® and ™ carries ONE mark cue, because the record is the cue and the list is its spelling.",
+      "entry_construct": {
+        "forms": [
+          "record"
+        ],
+        "record_keys": [
+          "token",
+          "ref",
+          "stem",
+          "weight"
+        ],
+        "bare_string_sugar": false,
+        "bare_string_refused_by": "blueprint scripts/v63/cues.py `_record` (a non-record is refused)",
+        "defaults_cite": "Documented in the field description."
+      },
+      "adornments": {},
+      "fields": {
+        "token": {
+          "value": "string",
+          "surface": "TUNABLE",
+          "declared_since": null,
+          "guidance": "NEW IN 6.3.7. The cue word, lowercase, matched at a word boundary and case-insensitively against the sentence. A MULTI-WORD cue is legal and matches as a contiguous token run; a cue that is a phrase is the thing this block replaces, so one is a smell rather than an error and the gate says nothing about it.",
+          "required": false,
+          "default": null,
+          "default_basis": "no_default"
+        },
+        "ref": {
+          "value": "uri",
+          "surface": "TUNABLE",
+          "declared_since": null,
+          "guidance": "NEW IN 6.3.8. A pack list URI whose resolved surfaces are this record's cue, INSTEAD OF `token:`. Exactly one of the two per record. Resolved at compile by `scripts/v63/refs.py`, exactly as an anchor entry's `{tokens: {ref: ...}}` is, so the compiled artifact carries surfaces and no consumer ever resolves a URI. `stem:` is not legal beside it: a pack list is a closed set of literal surfaces and stemming a mark is not a thing.",
+          "required": false,
+          "default": null,
+          "default_basis": "no_default"
+        },
+        "stem": {
+          "value": "boolean",
+          "surface": "TUNABLE",
+          "declared_since": null,
+          "guidance": "NEW IN 6.3.7. DEFAULT false. When true the token matches its inflectional family (`include` -> `includes`, `including`; `product` -> `products`), which is why the vocabulary can be written in the singular. When false the token matches as written. Declared per token rather than per set because `line` must NOT stem (`lines`, `lined` and `lining` are different words in filing prose) while `include` must.",
+          "required": false,
+          "default": false,
+          "default_basis": "ratified"
+        },
+        "weight": {
+          "value": "float 0-1",
+          "surface": "TUNABLE",
+          "declared_since": null,
+          "guidance": "NEW IN 6.3.7. What the token's PRESENCE contributes to the sentence's sum for this predicate. Counted once per sentence. A weight at or above `threshold` is the deliberate statement that this cue alone claims the sentence.",
+          "required": true,
+          "default": null,
+          "default_basis": "required"
+        }
+      },
+      "conditionals": [
+        {
+          "if": {
+            "spellings": [
+              "token",
+              "ref"
+            ]
+          },
+          "then": "requires",
+          "requires": {
+            "exactly_one_of": [
+              "token",
+              "ref"
+            ]
+          },
+          "code": "validator.cues.spelling"
+        },
+        {
+          "if": {
+            "weight": "absent"
+          },
+          "then": "refused",
+          "code": "validator.cues.required"
+        }
+      ]
+    },
+    {
+      "path": "relationships.<REL_NAME>.negation",
+      "tier": "relationship",
+      "sugar": "negation",
+      "use": "negate",
+      "guidance": "Negation cues bound to THIS rel's anchor matches (use=negate; see spaCy-tier reference). Generic cues ref the pack assertion cues; the rel adds domain-specific literals. Never standalone phrases - \"formerly\" preceding an anchor, not \"formerly served as\".",
+      "entry_construct": {
+        "forms": [
+          "literal",
+          "record",
+          "ref"
+        ],
+        "bare_string_sugar": true,
+        "record_token_key": "tokens",
+        "ref_form": "{ref: linguistic/<list>}"
+      },
+      "adornments": {
+        "position": {
+          "legal": [
+            "preceding",
+            "following"
+          ],
+          "default": "preceding",
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "Which side of the anchor match the negation cue stands on: `preceding` (default) or `following`. The cue is BOUND to the anchor match it modifies (\"formerly\" before an office title), never a standalone phrase."
+        },
+        "window": {
+          "legal": {
+            "free_form": true
+          },
+          "default": 3,
+          "default_basis": "ratified",
+          "declared_since": null,
+          "guidance": "How many tokens from the anchor match the negation cue may stand. Default 3. Widen it for prose that puts the cue further from the anchor; narrow it to stop unrelated words negating."
+        }
+      },
+      "conditionals": []
+    }
+  ],
+  "bind_kinds": {
+    "subject": [
+      {
+        "kind": "nsubj_via_head_verb",
+        "description": "The subject seat is the `nsubj` of the verb that HEADS the anchor match.",
+        "declared_since": null
+      },
+      {
+        "kind": "appos_left",
+        "description": "The subject seat is an appositive standing to the LEFT of the anchor match.",
+        "declared_since": null
+      },
+      {
+        "kind": "protagonist",
+        "description": "The subject seat is the declared main entity, however it was surfaced (`protagonist.self_reference` resolves it).",
+        "declared_since": null
+      },
+      {
+        "kind": "after_anchor",
+        "description": "NEW IN 6.3.12. The subject seat is the FIRST candidate after the anchor settled in the subject types the child written after its anchor (\"<parent>'s principal subsidiary is <child>\"). STRUCTURAL no parse. The unconstrained object rule, on the subject seat. Authority",
+        "declared_since": null
+      }
+    ],
+    "object": [
+      {
+        "kind": "prep_of",
+        "description": "The object seat is the object of an `of`-headed prepositional phrase attached to the anchor match.",
+        "declared_since": null
+      },
+      {
+        "kind": "appos_right",
+        "description": "The object seat is an appositive standing to the RIGHT of the anchor match.",
+        "declared_since": null
+      },
+      {
+        "kind": "colon_list",
+        "description": "The object seat is a member of a colon-introduced list the anchor match heads (\"products include: X, Y\").",
+        "declared_since": null
+      },
+      {
+        "kind": "enumeration",
+        "description": "The object seat is a member of a coordinated enumeration the anchor match heads (\"X, Y and Z\"). Fan-out across the members is governed by `relationships.<REL_NAME>.formation.enumeration`.",
+        "declared_since": null
+      },
+      {
+        "kind": "nsubj",
+        "description": "The object seat is the `nsubj` of the anchor match's clause",
+        "declared_since": null
+      },
+      {
+        "kind": "dobj",
+        "description": "The object seat is the DIRECT OBJECT of the verb the anchor match heads legacy's `object_patterns` dependency shape, fed to `stitcher.walk_anchor_object`. Distinct from `enumeration`, which is the reason the kind is needed rather than a synonym: `enumeration`'s head rule is \"the first candidate after the anchor\" the UNCONSTRAINED rule That is the 76% spray the slot exists to remove, arriving through the slot itself.",
+        "declared_since": null
+      },
+      {
+        "kind": "before_anchor",
+        "description": "NEW IN 6.3.12. The object seat is the RIGHTMOST candidate before the anchor settled in the object types, or the registrant when a declared self-reference stands before the anchor and no such candidate does. STRUCTURAL no parse. The unconstrained subject rule, on the object seat. Authority",
+        "declared_since": null
+      }
+    ]
+  },
+  "compositions": [
+    {
+      "id": "type_mass_vs_type_floor",
+      "status": "confirmed",
+      "confirmation": {
+        "by": "Documented in the field description.",
+        "verdict": "confirmed",
+        "core_ref": "Documented in the field description.",
+        "note": "Documented in the field description."
+      },
+      "read_site": [
+        "src/kgspin_core/algebra/calibration.py:390-400 (cell {value, lineage}: calibrated = value x raw); :440-448 (bare float); :270-296 (normalization replaces raw); :341-343 (an undeclared sibling cell takes the family default_weight 0.5)",
+        "src/kgspin_core/algebra/observation.py:91 (agreeing_votes); :642-647 (agreeing mass vs type floor, strict)",
+        "src/kgspin_core/algebra/observation.py:855-868, :1009-1024 (dominance test)"
+      ],
+      "formula": "For each marker of family F for type T: calibrated = evidence_weights.<T>.<F>.value x raw, where raw is the cell's `normalization` when declared, else the marker's raw score (a spaCy subtype vote's raw score is the child's `subtype_prior.value`); an undeclared `sibling` cell uses core's SIBLING_NEUTRAL_WEIGHT 0.5. Agreeing mass(T) = sum over agreeing families of each family's strongest calibrated vote for T (mass-only votes, which do not count toward the quorum, excluded).",
+      "inputs": [
+        "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.evidence_weights",
+        "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.confidence_floor"
+      ],
+      "flow_inputs": [
+        "policy.quorum_min_families",
+        "policy.dominance.test",
+        "policy.dominance.threshold"
+      ],
+      "comparison": "Quorum: count of agreeing families >= policy.quorum_min_families AND agreeing mass(T) > confidence_floor(T) (strict; no floor declared = passes). Dominance over the pooled distribution (types passed over and the candidate's same-family siblings removed): ratio = top / runner-up (uncontested when runner-up is 0) or share = top / total; decisive when dominance > threshold and |dominance - threshold| > 1e-6.",
+      "outcome": "TYPED as the first type in mass order that meets the quorum and the floor, when decisive; AMBIGUOUS (near_tie, tie, margin) when not; abstain UNKNOWN (quorum_not_met / agreeing_mass_below_floor) when no type meets the quorum."
+    },
+    {
+      "id": "relation_evidence_vs_confidence_floor",
+      "status": "confirmed",
+      "confirmation": {
+        "by": "Documented in the field description.",
+        "verdict": "corrected",
+        "core_ref": "Documented in the field description.",
+        "correction": "cue_claim's carried confidence depends on the producing path (claim_spans / type_signature / list_unit); `ontology.<...>.<T>.evidence_weights.type_signature` added to inputs"
+      },
+      "read_site": [
+        "src/kgspin_core/flow/_rel_producers.py:40-43 (producer order), :121-141 (collapse), :144-146 (admitted)",
+        "src/kgspin_core/flow/spine_bindings.py:16820 (_admit_by_collapse)",
+        "src/kgspin_core/flow/spine_bindings.py:24996 (per-source floor, when no collapse is declared)",
+        "src/kgspin_core/flow/spine_bindings.py:21089, :21103 (claim_spans confidence); :21476-21480 (type_signature confidence); :22136, :22141 (list_unit confidence)"
+      ],
+      "formula": "Collapse (6.3.35): mass = sum over producers P in (anchor, bind, cue_claim, embedded_master, model_proposal) present on the edge of evidence_weights.P x confidence(P); a strength producer (anchor, bind, embedded_master) carries confidence 1.0 unless the predicate declares `signal_strength`; one vote per producer (its strongest). cue_claim's confidence is the edge's carried confidence: min(1, total / threshold) on claim_spans; min(1, type_signature weight + total) on the type-signature and list-unit producers.",
+      "inputs": [
+        "relationships.<REL_NAME>.evidence_weights",
+        "relationships.<REL_NAME>.confidence_floor",
+        "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.evidence_weights"
+      ],
+      "comparison": "mass >= confidence_floor.mass (no epsilon). Without a declared collapse: the edge's carried confidence >= confidence_floor.<source> for its evidence source (model_proposal | cue_claim | anchor).",
+      "outcome": "admitted, or refused `rel_confidence_floor`."
+    },
+    {
+      "id": "cue_weights_vs_cue_threshold",
+      "status": "confirmed",
+      "confirmation": {
+        "by": "Documented in the field description.",
+        "verdict": "corrected",
+        "core_ref": "Documented in the field description.",
+        "correction": "outcome: min(1, total / threshold) is the claim_spans producer's confidence only"
+      },
+      "read_site": [
+        "src/kgspin_core/execution/_cue_claim.py:525 (score_sentence), :575-583 (total)",
+        "src/kgspin_core/execution/_cue_claim.py:227-229 (CueScore.claimed)"
+      ],
+      "formula": "total = sum of cues.tokens[i].weight over the declared cue tokens found in the sentence (entity spans and proper-noun runs masked; each cue counted at most once; a `ref` token counted once for all its spellings; `stem` widens the match), rounded to 6 places. Negation is not a term of this sum (it is an anchor `use: negate`).",
+      "inputs": [
+        "relationships.<REL_NAME>.cues"
+      ],
+      "comparison": "total >= cues.threshold",
+      "outcome": "the sentence is CLAIMED by the predicate's cue. The claim's confidence is min(1, total / threshold) on the claim_spans producer only; the type-signature and list-unit producers carry min(1, type_signature weight + total) (see relation_evidence_vs_confidence_floor)."
+    },
+    {
+      "id": "list_vote",
+      "status": "confirmed",
+      "confirmation": {
+        "by": "Documented in the field description.",
+        "verdict": "corrected",
+        "core_ref": "core re-checks the lines at its T7 on the final tree)",
+        "correction": "read sites now implemented; own evidence = own CALIBRATED POOLED mass (every live typing marker except seat_prior and sibling); tie-break; raw score round(loo, 6), no marker at loo 0; outcome events; bound over unbound"
+      },
+      "read_site": [
+        "src/kgspin_core/algebra/observation.py:375 (pooled_masses: own evidence)",
+        "src/kgspin_core/flow/spine_bindings.py:21775 (_list_vote_for), called at :14685",
+        "src/kgspin_core/execution/_list_unit.py:473 (NOT_OWN_EVIDENCE), :509 (member_type_shares), :519 (list_expected_type; :538 below minimum_members, :540 below min_margin), :545 (leave_one_out_shares), :574 (sibling_markers)",
+        "src/kgspin_core/flow/native_bundle.py:2550 (list_vote_min_margin)",
+        "src/kgspin_core/flow/spine_bindings.py:21787 (_list_vote_unit: unit events), :22618 (member finding)"
+      ],
+      "formula": "Own evidence of member i = its own CALIBRATED POOLED mass: every live typing marker except `seat_prior` and `sibling` (keyword, anchor, master_data and any other family live at the trigger step), calibrated by evidence_weights.<T>.<F>, deduplicated and pooled exactly as observe() pools (family_collapsed: per type, each family's strongest vote, summed). share_i(T) = pooled_i(T) / sum pooled_i, for members with own evidence (positive pooled mass); EV(T) = mean of share_i(T) over those members; dominant D = argmax EV, ties broken by sorted type name (a tie is margin 0); margin = EV(D) - EV(runner-up). Each member j (with or without own evidence) whose leave-one-out EV_-j(D) is above 0 receives a `sibling` marker for D with raw score = round(EV_-j(D), 6), calibrated as evidence_weights.<D>.sibling.value x raw. A member of a predicate-bound unit takes its vote from that unit only.",
+      "inputs": [
+        "list_vote.min_margin",
+        "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.evidence_weights",
+        "evidence_family_defaults.sibling.applies_when.minimum_members"
+      ],
+      "comparison": "Guards: count of members with own evidence >= minimum_members, AND margin >= list_vote.min_margin. The marker then enters type_mass_vs_type_floor as one more family, which counts toward the quorum. (Measured by core on the Dedrone fixture: at sibling weight 0.5 the list's vote alone cannot clear a 0.5 strict floor, since 0.5 x loo <= 0.5.)",
+      "outcome": "The unit casts the vote on every member, or casts nothing: `sibling_vote/below_minimum_members` (with `why: no_member_evidence` when no member has own evidence), `sibling_vote/below_min_margin`, or `sibling_vote/no_observation_step` (a flow with no observation step casts nothing). `sibling_vote/list_type_disagrees_with_seat` once per BOUND unit whose dominant type is outside the object seat's types (family-aware). `sibling_vote/list_member_typed_against_list` per member whose FINAL verdict at `admit` differs from D (family-aware; an untyped final verdict counts as differing)."
+    },
+    {
+      "id": "relationship_typing_one_vote",
+      "status": "confirmed",
+      "confirmation": {
+        "by": "Documented in the field description.",
+        "verdict": "confirmed",
+        "core_ref": "Documented in the field description.",
+        "note": "`counted` holds at most one of role / seat_prior per type: ONE agreeing family, counting toward the quorum (D1); a tie keeps the quorum-counting family, then the alphabetically first"
+      },
+      "read_site": [
+        "src/kgspin_core/algebra/observation.py:91 (grouping RELATIONSHIP_TYPING_FAMILIES = {role, seat_prior}); :97 (one_relationship_vote); :494 (applied once in observe(), after the provenance dedupe)",
+        "src/kgspin_core/algebra/observation.py:508 (_pool, defined :336; dominance reads :944, :965); :516-522 (families_by_type); :721 (_settling; reads :725, agreeing_votes :133 at :726); :621 (verdict.counted written)",
+        "src/kgspin_core/flow/_seat_verdict.py:118 (the seat verdict calls observe())",
+        "src/kgspin_core/flow/spine_bindings.py:24468 (_agreeing_seat_mass)",
+        "Documented in the field description."
+      ],
+      "formula": "For one name and one type T, ALL relationship typing evidence — every role vote (`rel_role:<REL>`, family `role`) and every seat prior (`seat_prior:<REL>:<seat>`, family `seat_prior`), from any hit of any relationship — counts as ONE vote: relationship_typing(T) = max(role raw x evidence_weights.<T>.role.value, seat_prior raw x evidence_weights.<T>.seat_prior.value), the strongest after its weight. Applied at observation under the weights in force (both markers are still cast and exported). The role vote fires only when the seat allows exactly one type; the seat prior votes each allowed type at that type's own row.",
+      "inputs": [
+        "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.evidence_weights"
+      ],
+      "comparison": "The group enters type_mass_vs_type_floor as ONE agreeing family with ONE share of the mass (it counts toward the quorum); the bind reads the final type.",
+      "outcome": "The stronger of the two counts; the weaker is ledgered `rel_typing_vote/weaker_vote_not_counted`. A seat with no candidate on independent evidence gets no vote (`rel_typing_vote/no_candidate_on_independent_evidence`); a voted candidate the bind does not seat is ledgered `rel_typing_vote/voted_candidate_not_seated`.",
+      "guidance": "Raising the weaker of `evidence_weights.<T>.role` and `evidence_weights.<T>.seat_prior` changes nothing until it passes the stronger one; to move relationship typing for T, move the stronger row (or raise the weaker above it).",
+      "read_events": [
+        "rel_typing_vote/weaker_vote_not_counted",
+        "rel_typing_vote/no_candidate_on_independent_evidence",
+        "rel_typing_vote/voted_candidate_not_seated"
+      ]
+    }
+  ],
+  "reference_blocks": [
+    {
+      "path": "linguistic_packs.vocabulary.abbreviations",
+      "block": "abbreviations",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.agent_markers",
+      "block": "agent_markers",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.agreement_pronouns",
+      "block": "agreement_pronouns",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.all_capitals_patterns",
+      "block": "all_capitals_patterns",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.anaphora_tokens",
+      "block": "anaphora_tokens",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.auxiliaries",
+      "block": "auxiliaries",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.brand_symbols",
+      "block": "brand_symbols",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.category_heads",
+      "block": "category_heads",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.clause_punctuation",
+      "block": "clause_punctuation",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.company_cue_words",
+      "block": "company_cue_words",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.copulas",
+      "block": "copulas",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.corporate_industry_nouns",
+      "block": "corporate_industry_nouns",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.corporate_legal_forms",
+      "block": "corporate_legal_forms",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/global@1.0.0",
+        "file": "references/common/linguistic/candidates/global-linguistic-v1.0.0.yaml",
+        "pack_sha256": "297968e24dddc1f9c4d117ac5aff60fe1e98b88998f6f935ae9418bd4118cb29",
+        "pinned_lists": [
+          {
+            "name": "gleif-elf-code-list",
+            "version": "1.6",
+            "sha256": "c55edc421e49ce362457f772d6bfa41f5fc63ecaadea74db5735722625506ef4",
+            "file": "references/common/linguistic/sources/elf-code-list-v1.6.csv"
+          },
+          {
+            "name": "wordnet",
+            "version": "3.0",
+            "sha256": "70b39ac062ee60665c2bf6d507095f2832e1b212555b4090ef5a9b40ea37ace0",
+            "file": "references/common/linguistic/sources/wordnet-3.0/manifest.json",
+            "use": "F7: an all-names entry whose spelling is a lemma is disabled"
+          }
+        ]
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.corporate_name_components",
+      "block": "corporate_name_components",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.definite_determiners",
+      "block": "definite_determiners",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.definition_markers",
+      "block": "definition_markers",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.dependency_roles",
+      "block": "dependency_roles",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.function_verbs",
+      "block": "function_verbs",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.function_words",
+      "block": "function_words",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.honorifics",
+      "block": "honorifics",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/global@1.0.0",
+        "file": "references/common/linguistic/candidates/global-linguistic-v1.0.0.yaml",
+        "pack_sha256": "297968e24dddc1f9c4d117ac5aff60fe1e98b88998f6f935ae9418bd4118cb29",
+        "pinned_lists": [
+          {
+            "name": "faker",
+            "version": "40.36.0",
+            "sha256": "86a369a2a1ad654098d7649b0601778f45258e5f6cf7682690ad481dc79692ee",
+            "file": "references/common/linguistic/sources/faker-40.36.0/manifest.json",
+            "use": "honorifics of every language but en (titles from prefixes*, suffixes from suffixes*; MIT; not an authority, N4)"
+          }
+        ]
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.indefinite_determiners",
+      "block": "indefinite_determiners",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.interrogatives",
+      "block": "interrogatives",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.list_delimiters",
+      "block": "list_delimiters",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.mutations",
+      "block": "mutations",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.name_connectives",
+      "block": "name_connectives",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.name_particles",
+      "block": "name_particles",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.name_token_patterns",
+      "block": "name_token_patterns",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.negation_markers",
+      "block": "negation_markers",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.non_terminal_period_patterns",
+      "block": "non_terminal_period_patterns",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.office_titles",
+      "block": "office_titles",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.past_participle",
+      "block": "past_participle",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.possessive_clitics",
+      "block": "possessive_clitics",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.proper_noun_patterns",
+      "block": "proper_noun_patterns",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.relative_pronoun",
+      "block": "relative_pronoun",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.statute_terms",
+      "block": "statute_terms",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    },
+    {
+      "path": "linguistic_packs.vocabulary.word_order",
+      "block": "word_order",
+      "surface": "REFERENCE",
+      "source": {
+        "pack": "linguistic/en@7.0.0",
+        "file": "references/common/linguistic/candidates/en-linguistic-v7.0.0.yaml",
+        "pack_sha256": "f2d0b9b60af26dc8ca75430d176905e59ac339b18239e84f230c74e66c36ef20",
+        "pinned_lists": []
+      }
+    }
+  ],
+  "entry_effects": {
+    "version": "v1",
+    "kinds": [
+      {
+        "kind": "anchors",
+        "paths": [
+          "ontology.<SPACY_TYPE>.anchors",
+          "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.anchors",
+          "relationships.<REL_NAME>.anchors"
+        ],
+        "effect": "votes",
+        "removes_when": [
+          {
+            "position": "adjacent"
+          },
+          {
+            "surface": "strip"
+          }
+        ]
+      },
+      {
+        "kind": "keywords",
+        "paths": [
+          "ontology.<SPACY_TYPE>.keywords",
+          "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.keywords"
+        ],
+        "effect": "votes"
+      },
+      {
+        "kind": "cues",
+        "paths": [
+          "relationships.<REL_NAME>.cues.tokens"
+        ],
+        "effect": "votes"
+      },
+      {
+        "kind": "stoplist",
+        "paths": [
+          "ontology.<SPACY_TYPE>.stoplist",
+          "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.stoplist"
+        ],
+        "effect": "removes",
+        "applies_when": {
+          "match": "whole_surface"
+        }
+      },
+      {
+        "kind": "suppress",
+        "paths": [
+          "ontology.suppress"
+        ],
+        "effect": "removes"
+      },
+      {
+        "kind": "self_reference",
+        "paths": [
+          "protagonist.self_reference"
+        ],
+        "effect": "removes"
+      }
+    ]
+  }
+}

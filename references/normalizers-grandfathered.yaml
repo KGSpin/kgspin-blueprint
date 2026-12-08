@@ -1,0 +1,106 @@
+# ============================================================================
+# GRANDFATHERED `@UNREGISTERED` CHAIN COMPONENTS — the only ones the validator accepts.
+#
+#     python -m scripts.v63.normalizer_registry occurrences
+# and written into this file by hand-review; no generator writes it, because a
+# generator that could re-take it would grandfather whatever it found.
+#
+# THE LIST ONLY SHRINKS. `scripts/v63/normalizer_registry.py` refuses:
+#   * an `@UNREGISTERED` with no exact entry here   normalizer_unregistered_not_grandfathered
+#   * an entry whose genre file has since changed   normalizer_grandfather_stale
+#   * an entry the genre file no longer carries      normalizer_grandfather_unused
+# REMOVING AN ENTRY IS HOW A GENRE GETS REGISTERED: pin a name from
+# references/normalizers.yaml (a genre version bump) and delete its rows here.
+# `tests/test_genre_normalizer_registration.py` pins the set below as an upper
+# bound, so an ADDED row is a red test, not a quiet widening.
+#
+#
+#   rows:      the five `references/genres/sec_filing.GENRE-v6.3.yaml` rows below (ingest.normalizer and
+#              ingest.plugins[0..3]); the (genre, field, value) set is UNCHANGED, the list did not widen.
+#   new sha:   39208c8a8f9509f1d73f90ccfa3ea277bda2a02021c7da863febb619195df588  (sec_filing 6.3.3)
+#              the `ingest:` block is byte-equal, so the grandfathered values are the same values. This
+#              is the `normalizer_grandfather_stale` refusal's "re-confirm the entry in review" path.
+#   date:      2026-11-03.
+#   retires:   when the SEC normalizer chain is registered (N1's follow-on): those five rows are deleted
+#              then and `sec_filing` pins registered names (a genre version bump).
+#   also:      the five references/genres/candidates/sec_filing.GENRE-v6.3.4.yaml rows (genre_sha256
+#              only shrinks.
+#     new sha: 4b9c78fdaac6732d99a32e5d0a5ba100f901fd676cc3be17796fab99669620cc  (sec_filing 6.3.4)
+#     reason:  6.3.3 -> 6.3.4 adds two `exhibit` heading patterns (the Item 15 title alone; "Index to
+#              Exhibits") for the GE / APD index misses; the `ingest:` block is byte-equal, so the
+#              grandfathered values are the same values. Same (genre, field, value) set; nothing added.
+#              patterns accept an exhibit number in parentheses, "(97)". `ingest:` byte-equal again.
+#              final sha: 4e3afc07185225e029c73339eeadc5999c826827ebed55d343b5ee200bdd9ebe  (sec_filing 6.3.4 as amended;
+#              is scoped to the exhibit index block (`index_open_patterns`, `index_heading_pattern`,
+#              `ingest:` byte-equal. final sha: b3bbb946f78d70652aaa508ee2bffc154aad84f2721299f637eb7b81e7e4ce23
+#            proper-noun scrub), same five rows.
+#     old sha: b3bbb946f78d70652aaa508ee2bffc154aad84f2721299f637eb7b81e7e4ce23  (sec_filing 6.3.4 as landed)
+#     new sha: be0ee36b25aa741a9c7fbcf03101a571afaf4d3d1efdd6f5a52613d4dcf23585  (sec_filing 6.3.4, provenance scrubbed)
+#     reason:  six comments and the `form_items` note lose the five tuning filings' tickers (counts kept); the
+#              `ingest:` block is byte-equal (parsed, measured), so the grandfathered values are the same values.
+#              Same (genre, field, value) set; nothing added.
+#            parsed leaf moves, `ingest.note` (the closed repository's name becomes the role word), and
+#            `ingest.normalizer` / `ingest.plugins[…]` are value-equal (parsed, measured), so the grandfathered values
+#            are the same values. Same (genre, field, value) set; nothing added.
+#   2026-12-07: news_article and clinical_trial re-confirmed. Their comments and `ingest.note` lose the
+#              names of people and internal components; `ingest.normalizer` and `ingest.plugins` are
+#              value-equal (parsed, measured), so the grandfathered values are the same values. Same
+#              (genre, field, value) set; nothing added.
+#     new sha: 061eb0550a8b22a7a347df33d45a33fabc4f0a1d979995b9e8677c483bf6caf8  (news_article)
+#     new sha: 5a0d2700b01f15baa72f2383ec499fc1e576af51c83270ab6f6503030ed146c9  (clinical_trial)
+#   2026-12-07 (second pass): the other shipped genres re-confirmed the same way. Comments and `note` text
+#              lose the names of people, internal decision records and internal components; every
+#              other parsed value is equal (measured), so the grandfathered values are the same values.
+#              Same (genre, field, value) set; nothing added.
+#     new sha: b38babd6bcfc044a2c82ff70964c96517abb7ec29a1da878630e721f85e76e7a  (sec_filing)
+#     new sha: 2c41d0f89d4126772b2b19c5fea1b08c438444600373f3fb64d36eaa1965613e  (journal_article)
+#     new sha: ba56f1d5b0f367a440e5444a7b924bd2f8d632ecdaa5c4934ea7089768bfb2d5  (corporate_blog)
+#     new sha: 0606d9a3be4de3b730bcd1ef7ef3993ef1e73a7f0a7635df276c5aa417c0dcbc  (press_release)
+#     new sha: 1b4aafcc4a74683ed0cfa0a58cf29956b03c9a464952ec27258c7725c05a90e9  (corporate_documentation)
+# ============================================================================
+taken: "2026-10-05"
+entries:
+  - genre: references/genres/clinical_trial.GENRE-v6.3.yaml
+    field: ingest.normalizer
+    value: "ctgov_json_to_text@UNREGISTERED"
+    genre_sha256: 5a0d2700b01f15baa72f2383ec499fc1e576af51c83270ab6f6503030ed146c9
+  - genre: references/genres/corporate_blog.GENRE-v6.3.yaml
+    field: ingest.normalizer
+    value: "html_to_text@UNREGISTERED"
+    genre_sha256: ba56f1d5b0f367a440e5444a7b924bd2f8d632ecdaa5c4934ea7089768bfb2d5
+  - genre: references/genres/corporate_documentation.GENRE-v6.3.yaml
+    field: ingest.normalizer
+    value: "html_to_text@UNREGISTERED"
+    genre_sha256: 1b4aafcc4a74683ed0cfa0a58cf29956b03c9a464952ec27258c7725c05a90e9
+  - genre: references/genres/journal_article.GENRE-v6.3.yaml
+    field: ingest.normalizer
+    value: "xml_to_text@UNREGISTERED"
+    genre_sha256: 2c41d0f89d4126772b2b19c5fea1b08c438444600373f3fb64d36eaa1965613e
+  - genre: references/genres/news_article.GENRE-v6.3.yaml
+    field: ingest.normalizer
+    value: "html_to_text@UNREGISTERED"
+    genre_sha256: 061eb0550a8b22a7a347df33d45a33fabc4f0a1d979995b9e8677c483bf6caf8
+  - genre: references/genres/press_release.GENRE-v6.3.yaml
+    field: ingest.normalizer
+    value: "html_to_text@UNREGISTERED"
+    genre_sha256: 0606d9a3be4de3b730bcd1ef7ef3993ef1e73a7f0a7635df276c5aa417c0dcbc
+  - genre: references/genres/sec_filing.GENRE-v6.3.yaml
+    field: ingest.normalizer
+    value: "sec_edgar@UNREGISTERED"
+    genre_sha256: b38babd6bcfc044a2c82ff70964c96517abb7ec29a1da878630e721f85e76e7a
+  - genre: references/genres/sec_filing.GENRE-v6.3.yaml
+    field: ingest.plugins[0]
+    value: "ixbrl_strip@UNREGISTERED"
+    genre_sha256: b38babd6bcfc044a2c82ff70964c96517abb7ec29a1da878630e721f85e76e7a
+  - genre: references/genres/sec_filing.GENRE-v6.3.yaml
+    field: ingest.plugins[1]
+    value: "xbrl_taxonomy_strip@UNREGISTERED"
+    genre_sha256: b38babd6bcfc044a2c82ff70964c96517abb7ec29a1da878630e721f85e76e7a
+  - genre: references/genres/sec_filing.GENRE-v6.3.yaml
+    field: ingest.plugins[2]
+    value: "html_to_text@UNREGISTERED"
+    genre_sha256: b38babd6bcfc044a2c82ff70964c96517abb7ec29a1da878630e721f85e76e7a
+  - genre: references/genres/sec_filing.GENRE-v6.3.yaml
+    field: ingest.plugins[3]
+    value: "html_entity_decode@UNREGISTERED"
+    genre_sha256: b38babd6bcfc044a2c82ff70964c96517abb7ec29a1da878630e721f85e76e7a

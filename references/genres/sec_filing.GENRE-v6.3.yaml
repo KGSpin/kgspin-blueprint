@@ -1,0 +1,264 @@
+# ============================================================================
+# SEC FILING — GENRE INSTANCE (v6.3)
+#
+# A genre is a DOCUMENT FORM that points OUTWARD: which pipeline serves it,
+# which domains make sense for it (advisory), and where its structurally
+# significant regions begin and end. The reference direction is strictly
+# genre -> outward: nothing here appears in a bundle, a pack or a pipeline file.
+#
+# THE SECTION NAMES HERE ARE THE AUTHORITY. A domain's `sections:` block
+# attaches feature toggles to these names and may not invent its own.
+#
+# SHAPE vs NAME, the distinction this file turns on: a SHAPE is an
+# engine-recognizable structure (the engine owns the enum); a NAME is this
+# genre's own vocabulary for a region. Two regions may share a shape —
+# `signature_page` and `certification_block` are both `signature_block`-shaped —
+# and remain different sections, because a domain may want to toggle features on
+# one and not the other.
+#
+# GROUNDING. Every section below is a region kgspin-core already recognizes
+# structurally, or one the financial lineage already names. Nothing is authored
+# speculatively; where a section is a reading rather than a citation it says so.
+# ============================================================================
+identity:
+  genre_schema_version: "6.3"
+  # The GENRE'S OWN revision, not the schema's. First value: this file's
+  # structure is unchanged from the 2026-08-28 authoring, and the bump to 6.3.1
+  # records that it is now a VERSIONED runtime input that core loads, digests and
+  # stamps into the five-part provenance key — which is a change in what the file
+  # IS, even though no section moved.
+  # 6.3.2 (2026-09-22): the sections gain real `heading_patterns` and
+  # `heading_consumes_tokens`, and `form_items` joins as the region every other
+  # numbered Item of the form opens. Until this revision the file declared no
+  # pattern at all, so no heading could be consumed or even named on plain text.
+  # 6.3.3 (2026-11-02): the five patterned sections declare their STRUCTURAL CLASS
+  # (form, never meaning) and the genre declares how each class is read
+  # (`section_classes`). Exhibits are NOT one class: `exhibit` declares
+  # sub-regions by exhibit number instead. No pattern, shape or section moved;
+  # `table_of_contents` stays unclassed (prose).
+  # 6.3.4 (2026-11-03): the `exhibit` section also opens on the Item 15 TITLE
+  # standing alone (the form prints the Part IV heading without "Item 15." on some
+  # filings) and on the inverted exhibit-index heading "Index to Exhibits". Form
+  # words only. An exhibit number written in parentheses, "(97)", opens a
+  # sub-region, but only inside the exhibit index block (`index_open_patterns`),
+  # never in a financial table.
+  version: "6.3.4"
+  name: sec_filing
+  description: "US securities filings: exhibits, tables of contents, tabular financials, and signature pages."
+
+# fan_out_balanced is the SEC-filing default by its own declaration ("Rel-first
+# extraction; the SEC-filing default"). Listing one pipeline is a routing, not a
+# restriction: an unlisted pairing runs and is recorded.
+processed_by:
+  - fan_out_balanced
+
+# ---------------------------------------------------------------------------
+# THE DECLARED INGEST CHAIN. Normalization is a genre
+# feature: it is a fact about the DOCUMENT FORM, not about the domain. The
+# clinical legacy bundle carried this identical four-plugin chain because it read
+# the same HTML — which is the argument for the slot living here in one sentence.
+#
+# EVERY VERSION BELOW IS `@UNREGISTERED`, AND THAT IS THE HONEST STATE. The
+# engine registry has no entry for any of these components yet.
+# `@UNREGISTERED` says "named, not yet minted" without writing a
+# version that would read as a real pin and resolve to nothing —
+# `scripts/v63/ingest.py` reports DECLARED-AND-UNRESOLVABLE as its own state,
+# distinct from undeclared and from pinned, and the gate report carries the row.
+#
+# WHERE THE NAMES COME FROM, since a placeholder with a source is worth more than
+# an invented one: the NORMALIZER name and version are those the ingest code
+# uses (`sec_edgar`, `v1.2026-05-01`). The four PLUGIN names and their `1.0.0`
+# versions are the legacy financial bundle's `preprocessors:` block, in its
+# declared order. They are recorded with `@UNREGISTERED` rather than `@1.0.0` because
+# what is unknown is not the version legacy ran, it is whether the REGISTRY
+# entry that will exist bears that version. SUPERSEDED the moment the
+# components are registered; that is a one-line edit per entry.
+#
+# ORDER IS CONTENT. An entity decode before a tag strip is a different chain from
+# the reverse. This is legacy's order: strip iXBRL, strip the XBRL taxonomy,
+# convert to text, then decode entities (legacy ran the last one `phase: post`).
+# ---------------------------------------------------------------------------
+ingest:
+  normalizer: sec_edgar@UNREGISTERED
+  plugins:
+    - ixbrl_strip@UNREGISTERED
+    - xbrl_taxonomy_strip@UNREGISTERED
+    - html_to_text@UNREGISTERED
+    - html_entity_decode@UNREGISTERED
+  text_of_record: stored
+  note: >-
+    Normalizer sec_edgar@v1.2026-05-01; the four plugin names and order from the
+    legacy financial bundle's `preprocessors:` block. Versions held at
+    UNREGISTERED until the components are registered.
+
+# ADVISORY only. An unlisted (domain, genre) pair runs and is recorded, never
+# refused — so this is a default pairing, not a gate.
+eligible_domains:
+  - financial
+
+layout_signals:
+
+  signature_block:
+    shape: signature_block
+    note: >-
+      Officers sign for the registrant. Recognized by
+      execution/signature_blocks.py, which emits one parseable synthetic
+      sentence per signatory and assigns no types itself — the section that
+      motivated the shape class.
+    # The form's own heading over the signature page (a line reading
+    # "SIGNATURES" / "Signatures" alone). Measured on the five reference filings:
+    # 1, 1, 2, 1 and 2 lines (a table-of-contents entry counts).
+    heading_patterns: ["(?i)^signatures$"]
+    heading_consumes_tokens: true
+    section_class: signature
+
+  exhibit:
+    shape: prose
+    note: >-
+      Attached agreements and instruments. Named by the domain dictionary's own
+      sections example, and by core's exhibit recognizers. Prose-shaped: the
+      exhibit's STRUCTURE is ordinary running text, and what differs is which
+      features a domain wants running over it.
+    # Form 10-K Item 15 (Exhibits and Financial Statement Schedules) and the
+    # exhibit index line. Measured: 2 heading lines on each of the five filings
+    # (the index entry and the body heading). On one of them the annual report follows
+    # Item 15 as its exhibit, so the region runs to the signature page — the
+    # form's structure, stated rather than corrected with an instance pattern.
+    # 6.3.4: also the Item 15 TITLE on a line of its own,
+    # "Exhibits and Financial Statement Schedules" / "Exhibits, Financial
+    # Statement Schedules" (the form's own heading for Item 15, printed without
+    # the "Item 15." number by some filers), and the exhibit index heading in its
+    # inverted form, "Index to Exhibits". Both are the form's words, anchored to
+    # the whole line. The title also appears as a table-of-contents entry right
+    # after the "Item 15." entry, inside a region that entry already opened.
+    heading_patterns: ["(?i)^item\\s+15\\.", "(?i)^exhibit index$",
+                       "(?i)^exhibits?(?:,| and) financial statement schedules\\.?$",
+                       "(?i)^index to exhibits$"]
+    heading_consumes_tokens: true
+    # EXHIBITS ARE NOT ONE CLASS. The
+    # region splits at each exhibit-number line of the index (Regulation S-K Item
+    # 601 numbering: "21", "31.1", "*4.26", "10(a)", "101.INS"); the label is the
+    # exhibit's MAJOR number. Precedence: an exhibit the Item 7 text or the Item 8
+    # text incorporates by reference reads as that Item does (form_items -> prose,
+    # financial_statements -> table); else the boilerplate exhibit types
+    # (instruments 4, material contracts 10, subsidiaries 21, consents 23,
+    # certifications 31/32, XBRL 101) are `boilerplate` -> skip; else `prose`, so
+    # text is never silently dropped (an annual report filed as Exhibit 13, or
+    # following the index as on an integrated filing, reads as prose). Text before
+    # the first exhibit-number line (the Item 15 preamble) is prose (unclassed).
+    # The patterns name exhibit NUMBERS and the form's own words, no filer's text.
+    # AN INDEX ROW IS A NUMBER FOLLOWED BY A DESCRIPTION: a
+    # bare number line opens a sub-region only when the next non-empty line is a
+    # DESCRIPTION LINE (starts with a letter or a digit and holds at least three
+    # words of two or more letters), so a page number or a table cell does not.
+    # The same row on ONE line (number, whitespace, a description that opens with a
+    # capital letter) is `inline_heading_pattern`.
+    # 6.3.4: an exhibit
+    # number may be written in parentheses, "(10)", "(97)" — a common notation for
+    # Item 601 numbers — but in running text a parenthesised number is also an
+    # accounting NEGATIVE amount. So the parenthesised form is accepted ONLY inside
+    # the exhibit INDEX BLOCK: opened by one of the exhibit index headings below
+    # (Item 15, its title alone, "Exhibit Index", "Index to Exhibits"), closed at the
+    # end of the region or at the first entry numbered LOWER than the one before
+    # (an exhibit index lists Item 601 numbers in ascending order). Everywhere else
+    # only the bare number with a description line opens a sub-region.
+    sub_regions:
+      heading_pattern: "(?i)^\\*{0,2}(?:exhibit\\s+)?(?P<label>\\d{1,3})(?:[.(][0-9A-Za-z]{1,4}\\)?)*\\*{0,2}$"
+      next_line_pattern: "^(?=[A-Za-z0-9])(?:.*?\\b[A-Za-z][A-Za-z'’-]+\\b){3}"
+      inline_heading_pattern: "^\\*{0,2}(?:(?i:exhibit)\\s+)?(?P<label>\\d{1,3})(?:[.(][0-9A-Za-z]{1,4}\\)?)*\\*{0,2}\\s+(?=[A-Z])(?:.*?\\b[A-Za-z][A-Za-z'’-]+\\b){3}"
+      index_open_patterns: ["(?i)^item\\s+15\\.", "(?i)^exhibit index$",
+                            "(?i)^exhibits?(?:,| and) financial statement schedules\\.?$",
+                            "(?i)^index to exhibits$"]
+      index_heading_pattern: "^\\*{0,2}\\((?P<label>\\d{1,3})\\)(?:[.(][0-9A-Za-z]{1,4}\\)?)*\\*{0,2}$"
+      index_inline_heading_pattern: "^\\*{0,2}\\((?P<label>\\d{1,3})\\)(?:[.(][0-9A-Za-z]{1,4}\\)?)*\\*{0,2}\\s+(?=[A-Z])(?:.*?\\b[A-Za-z][A-Za-z'’-]+\\b){3}"
+      class_by_label:
+        "4": boilerplate
+        "10": boilerplate
+        "21": boilerplate
+        "23": boilerplate
+        "31": boilerplate
+        "32": boilerplate
+        "101": boilerplate
+      default_class: prose
+      incorporated_by_reference:
+        - referring_section: form_items
+          referring_heading: "(?i)^item\\s+7\\.(?!\\s*a\\b)"
+          patterns:
+            - "(?i)\\bincorporated\\b[^.]{0,200}?\\bby reference\\b[^.]{0,200}?\\bexhibit\\s+(?P<label>\\d{1,3})\\b"
+            - "(?i)\\bexhibit\\s+(?P<label>\\d{1,3})(?:\\.\\d{1,3})?\\b[^.]{0,200}?\\bincorporated\\b[^.]{0,60}?\\bby reference\\b"
+        - referring_section: financial_statements
+          patterns:
+            - "(?i)\\bincorporated\\b[^.]{0,200}?\\bby reference\\b[^.]{0,200}?\\bexhibit\\s+(?P<label>\\d{1,3})\\b"
+            - "(?i)\\bexhibit\\s+(?P<label>\\d{1,3})(?:\\.\\d{1,3})?\\b[^.]{0,200}?\\bincorporated\\b[^.]{0,60}?\\bby reference\\b"
+
+  table_of_contents:
+    shape: heading_index
+    note: >-
+      Navigational structure whose surfaces are document furniture rather than
+      entities — the shape class exists precisely to say that.
+    # NO heading_patterns, measured: a "Table of Contents" line is a RUNNING PAGE
+    # HEADER on one filing (101 lines), and core closes a named region only at the next
+    # DECLARED pattern, so a pattern here opened a region that swallowed 3,257 of
+    # that filing's lines and 25,175 of another's (simulation of core's section_scoping over
+    # the five filings).
+
+  financial_statements:
+    shape: table
+    note: >-
+      Tabular rows, normalized by execution/table_to_sentences.py, which inserts
+      one synthetic sentence per row at the table's own document position.
+    # Form 10-K Item 8 (Financial Statements and Supplementary Data). Measured:
+    # 2 heading lines on four of the five filings; 1 on the fifth.
+    heading_patterns: ["(?i)^item\\s+8\\."]
+    heading_consumes_tokens: true
+    section_class: table
+
+  cover_page:
+    shape: key_value_block
+    note: >-
+      The filing's `Key: Value` header metadata (registrant name, CIK, state of
+      incorporation). Recognized by execution/metadata_kv_blocks.py, whose own
+      description is the reason this is its own section: entities here are never
+      co-located with a relationship anchor.
+
+  risk_factors:
+    shape: prose
+    note: >-
+      READING, not a citation: Item 1A is prose-shaped and structurally
+      indistinguishable from the rest of the running text. It is declared
+      separately because it is the section most likely to want its own toggles
+      (dense with company names in non-relational context), and a name cannot be
+      attached later to a region the genre never declared.
+    # Form 10-K Item 1A (Risk Factors). Measured: 2 heading lines on four of the
+    # five filings; 1 on the fifth.
+    heading_patterns: ["(?i)^item\\s+1a\\."]
+    heading_consumes_tokens: true
+    section_class: prose
+
+  form_items:
+    shape: prose
+    note: >-
+      NEW 2026-09-22. Every OTHER numbered Item of the form (Items 1,
+      1B, 1C, 2-7A, 9-14): the numbered item headings ARE the document form's
+      structure (Form 10-K, General Instructions; Regulation S-K), so this is a
+      citation, not a reading. Declared because core closes a named region only
+      at the next DECLARED heading pattern: without it, the Item 1A region ran
+      through Items 1B-7 (MD&A read as risk factors) and Item 8's through
+      Items 9-14. The pattern names no title — a numbered Item line, less the
+      three the sections above name — so it is structure, not vocabulary.
+      Measured: 40 / 40 / 20 / 37 / 37 heading lines on the five reference filings.
+    heading_patterns: ["(?i)^item\\s+(?!1a\\.|8\\.|15\\.)\\d{1,2}[a-c]?\\."]
+    heading_consumes_tokens: true
+    section_class: prose
+
+# ---------------------------------------------------------------------------
+# HOW EACH STRUCTURAL CLASS IS READ (6.3.3). A route names an ENGINE PATH, never a flow: the flows stay the domain's.
+# `cover_page` (key_value_block-shaped) and `table_of_contents` declare no class,
+# so they read as `prose` by `default`, which is today. Inert until core's
+# section-scoped dispatch reads it.
+# ---------------------------------------------------------------------------
+section_classes:
+  prose: {route: default}
+  table: {route: table}
+  boilerplate: {route: skip}
+  signature: {route: signature}

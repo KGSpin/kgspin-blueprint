@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kgspin-blueprint"
+version = "0.1.0"
+description = "The KGSpin bundle schema with its field documentation, the language packs, genres and pipelines a bundle reads, and the bundle compiler."
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Pireno, LLC", email = "info@kgspin.pro" }]
+readme = "README.md"
+# Neither KGSpin package is on a package index: both are direct references to their public repositories at a
+# release tag, so plain pip resolves them as uv does.
+dependencies = [
+    "kgspin-errors @ git+https://github.com/kgspin/kgspin-errors.git@v0.1.0",
+    # the engine: the compiler resolves a bundle's include lists with its list layer (schema 6.3.47 on)
+    "kgspin-core @ git+https://github.com/kgspin/kgspin-core.git@v0.3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/kgspin/kgspin-blueprint"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pyyaml>=6.0",
+    # tests/test_ea_sidecar_schema.py validates sidecar documents against references/schemas/ea-sidecar-v1.json.
+    "jsonschema>=4.0",
+    # The written-form pattern blocks are compiled with `regex` for its Unicode classes (\p{Lu}).
+    "regex==2026.4.4",
+    # tests/test_references_pipelines_parse.py parses references/pipelines/ with the interface's own loader.
+    "kgspin-interface @ git+https://github.com/kgspin/kgspin-interface.git@v0.59.0 ; python_version >= '3.11'",
+]
+
+# `uv run pytest -q`: uv installs dependency groups, not extras, so the same list is a group for uv.
+[dependency-groups]
+dev = [
+    "pytest>=7.0",
+    "pyyaml>=6.0",
+    "jsonschema>=4.0",
+    "regex==2026.4.4",
+    # tests/test_references_pipelines_parse.py parses references/pipelines/ with the interface's own loader.
+    "kgspin-interface @ git+https://github.com/kgspin/kgspin-interface.git@v0.59.0 ; python_version >= '3.11'",
+]
+
+[tool.uv]
+# kgspin-core's own pyproject points uv at sibling checkouts of these two (`../kgspin-interface`,
+# `../kgspin-errors`); a git install of core has none, so the same release tags are named here.
+override-dependencies = [
+    "kgspin-errors @ git+https://github.com/kgspin/kgspin-errors.git@v0.1.0",
+    "kgspin-interface @ git+https://github.com/kgspin/kgspin-interface.git@v0.59.0",
+]
+# Content plus build-time scripts, not an importable distribution: uv installs the dependencies and the dev group
+# into the environment without building the project itself.
+package = false
+
+[tool.setuptools]
+# Content and scripts in a flat layout, not an importable package: `pip install .` installs the dependencies only.
+packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

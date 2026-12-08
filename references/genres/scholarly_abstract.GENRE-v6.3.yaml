@@ -1,0 +1,27 @@
+# ============================================================================
+# SCHOLARLY ABSTRACT — GENRE INSTANCE (v6.3), SKELETON
+#
+#
+# WHY THIS GENRE EXISTS. Every bibliographic source searched without a full text (OpenAlex, CORE, Europe PMC search results, and arXiv when no full text is held) hands extraction the record's ABSTRACT. An abstract is a different document from the paper: one paragraph, no sections.
+# ============================================================================
+identity:
+  genre_schema_version: "6.3"
+  # First revision. The genre has never existed before this file.
+  version: "0.1"
+  name: scholarly_abstract
+  description: "The abstract of a scholarly work, taken from a bibliographic record: one paragraph, no sections, no body."
+  status: skeleton
+
+processed_by: []
+
+self_reference: null
+
+ingest:
+  normalizer: null
+  plugins: []
+  text_of_record: stored
+  note: >-
+    THE DECLARED EMPTY CHAIN, for a different reason from a form nobody pulls:
+    three landers each turn their record into an abstract their own way (an
+    inverted-index rebuild, an Atom field, a JSON field) and a genre has exactly
+    ONE normalizer. Which one is registered is the integrator's call.

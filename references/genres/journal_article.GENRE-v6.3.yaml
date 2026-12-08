@@ -1,0 +1,39 @@
+# ============================================================================
+# JOURNAL ARTICLE — GENRE INSTANCE (v6.3), SKELETON
+#
+# Every document form the engine may meet has a genre, if only as a skeleton.
+# A SKELETON
+# carries SEMANTICS ONLY: what the document form is, the declared ingest chain,
+# and whether a self-reference in it resolves to anyone. It declares NO structure
+# (no `layout_signals`, no `extraction_start_signal`, no `text_normalization`)
+# and NO tuned value, because nobody has read this corpus for its layout, and a
+# domain's `sections:` toggles would point at invented regions. It exists so a
+# corpus can be BOUND to its genre (in a registry) before anyone
+# designs the genre. `identity.status: skeleton` says exactly that.
+#
+# WHY THIS GENRE EXISTS. A Europe PMC lander pulls peer-reviewed full text as XML. Not merged into arxiv_paper: that genre's text of record comes from a PDF through a different normalizer, and the chain is a property of the form (genre schema, INGEST).
+# ============================================================================
+identity:
+  genre_schema_version: "6.3"
+  # First revision. The genre has never existed before this file.
+  version: "0.1"
+  name: journal_article
+  description: "Peer-reviewed articles delivered as structured full-text XML: front matter, abstract, sectioned body, references."
+  status: skeleton
+
+# EMPTY IS A GAP RECORDED, NOT A DEFAULT MANUFACTURED (the schema's words for
+# this slot). Which flow serves the form is a composition decision, not a
+# skeleton's.
+processed_by: []
+
+# Third-party authorship: "we" is the authors, never an entity the document is about.
+self_reference: null
+
+ingest:
+  normalizer: xml_to_text@UNREGISTERED
+  plugins: []
+  text_of_record: stored
+  note: >-
+    A markup strip over the article XML is the chain that runs today. The
+    registry name is this file's reading of that function; it is not minted.
+    Version held at UNREGISTERED.

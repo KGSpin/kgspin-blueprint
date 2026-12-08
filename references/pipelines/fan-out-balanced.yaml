@@ -1,0 +1,36 @@
+schema_version: 2
+extractor: fan_out_balanced
+name: fan-out-balanced
+version: v1
+description: >
+  Fan-out (balanced) — greedy-slug deterministic extraction, zero tokens.
+  spaCy NER plus harvester-injected slugs, with the relation model (relex by default; see relation_model) / NLI / pairwise
+  heads disabled by default. Highest-throughput discovery path for
+  documents where coverage matters more than precision. Promotes
+  mid-sentence and peer candidates aggressively, then gates them through
+  the precision pass before emission.
+
+# Preprocessor domain scope — see references/pipelines/README.md
+# "Preprocessor applicability" for the convention. The ixbrl / xbrl
+# entries apply to iXBRL-encoded HTML; they detect their input shape
+# and no-op for other HTML. Historical primary use case documented in
+# the README.
+preprocessors:
+  - name: ixbrl_strip
+    phase: pre
+    description: Strip inline XBRL metadata from iXBRL-encoded HTML; no-op for other inputs
+    file_types: [.html, .htm]
+  - name: xbrl_taxonomy_strip
+    phase: pre
+    description: Strip XBRL taxonomy blocks (xbrli, xbrldi) from iXBRL-encoded HTML; no-op for other inputs
+    file_types: [.html, .htm]
+  - name: html_entity_decode
+    phase: post
+    description: Decode HTML entities and strip residual formatting artifacts
+    file_types: [.html, .htm]
+
+linguistic_schema: v7.1
+
+
+diagnostics:
+  ux_label: Fan-out (balanced)

@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "references/schemas/ea-sidecar-v1.json",
+  "title": "EA-1 bundle-entry usage sidecar",
+  "description": "Per-bundle-version usage counters for bundle ENTRIES, written by the EA-1 aggregator. Lives OUTSIDE the bundle and outside the bundle hash.",
+  "x-generated": {
+    "generator": "scripts/schema/export_ea_sidecar.py",
+    "source": "schema-src/ea-sidecar.schema.json",
+    "source_sha256": "61a322dc489b1cc93078fdc0925a1a664ed44ad9005b70832c74eaaee81834c8",
+    "hand_edits": "None. This path is registered in .claude/generated-paths; change the source and re-run the generator. There is no timestamp here on purpose — a timestamp would make the export impossible to regenerate byte-for-byte, which is how a hand edit is detected."
+  },
+  "x-schema-version": 1,
+  "x-authority": [
+    "FLEET-ADR-094 §3 — per entry: fired / survived / distinct_documents / last_used.",
+    "FLEET-ADR-094 §3 — per bundle, BOTH denominators required: total_extracts and distinct_documents_seen.",
+    "FLEET-ADR-094 §4 — the counts live in a SIDECAR keyed by bundle version, NEVER in the bundle.",
+    "FLEET-ADR-094 §5 — a GOVERNANCE input only, read at tuning time; reading a count at extract time is FORBIDDEN.",
+    "FLEET-ADR-094 §9 — the mechanism is named Entry Attribution; this is its EA-1 tier.",
+    "DECOMP-entry-attribution-20260904 — Lane 3 (kgspin-blueprint) owns this schema; Lane 2 emits against it."
+  ],
+  "x-boundary": [
+    "This document gates NOTHING. No engine read site may exist for any field here.",
+    "It is not bundle content: it is never compiled, never hashed into `bv`, and its presence",
+    "or absence changes no extraction. A counter that reached the engine would make extraction",
+    "depend on history and would break the determinism claim (FLEET-ADR-094 §5, OPERATIONAL tier)."
+  ],
+  "x-keying": {
+    "key": [
+      "bundle.bid",
+      "bundle.bv"
+    ],
+    "storage_convention": "ea1-usage/<bid>/<bv>.json",
+    "rule": [
+      "The key is the PAIR (bid, bv), not `bv` alone. `bv` is not unique across bundles:",
+      "FLEET-ADR-093's VP-Eng verification MEASURED one `bv` value serving as the bundle version",
+      "of TWO distinct bundles across 9,433 runs — two bundles, one hash — because `bv` digests",
+      "only `bundle.json` + `type_registry.json` and skips the payload directories entirely.",
+      "This is a measured collision, not a hypothetical one. A sidecar keyed on `bv` alone would",
+      "pool two unrelated bundles' counters into one record and no reader could unpick them",
+      "afterwards.",
+      "Both key components are RECORDED IN THE DOCUMENT, not carried by the filename alone.",
+      "The same ADR-093 verification found 9,433 ledger files re-keyed BY RENAME, whose filenames",
+      "stated one `bv` while their bodies still stated another. A record that states its own key",
+      "can be caught contradicting its path; one that does not, cannot.",
+      "A reader MUST treat the body as authoritative and a path/body disagreement as corruption.",
+      "Accumulation across runs is keyed the same way: a run may only be folded into the sidecar",
+      "whose (bid, bv) both match the bundle that run loaded. Neither alone is sufficient.",
+      "The specific bundle ids and hash values behind this measurement live in FLEET-ADR-093 and",
+      "in this sprint's record. They are deliberately NOT reproduced here: this artifact describes",
+      "the sidecar for EVERY bundle, and a generic contract must carry no one instance's",
+      "identifiers. Cite the ADR for the evidence; do not paste the instances back in."
+    ],
+    "forward_note": [
+      "When FLEET-ADR-093's two-identity model lands, Level-1 `bundle_version = f(instance text,",
+      "compiled numbers)` becomes the key and supersedes this pair. That is a v2 change, made",
+      "deliberately when the field exists. v1 does NOT carry a placeholder for it: an always-null",
+      "identity field is a worse record than an absent one."
+    ]
+  },
+  "x-invariants": [
+    {
+      "id": "INV-1",
+      "statement": "entries[].survived <= entries[].fired",
+      "why": "A firing that reached an ADMITTED output is a subset of firings (ADR-094 §3)."
+    },
+    {
+      "id": "INV-2",
+      "statement": "entries[].distinct_documents <= bundle.distinct_documents_seen",
+      "why": "An entry cannot fire in more documents than the bundle was run over. This is the honest-denominator relation ADR-094 §3 exists to protect."
+    },
+    {
+      "id": "INV-3",
+      "statement": "entries[].last_used is null if and only if entries[].fired == 0",
+      "why": "A never-fired entry has no most-recent firing; a fired entry always has one. A zero-firing entry with a timestamp is a bug in the aggregator, not a quiet edge case."
+    },
+    {
+      "id": "INV-4",
+      "statement": "entries[].source_id is unique within entries[]",
+      "why": "Two rows for one entry are two partial counts; a reader summing them cannot tell that from one entry that fired twice as often."
+    },
+    {
+      "id": "INV-5",
+      "statement": "entries[].fired <= bundle.total_extracts is NOT asserted",
+      "why": "Stated so its absence is deliberate: an entry may fire many times within a single extract, so firings are not bounded by run count. Only the DOCUMENT counts are comparable (INV-2)."
+    }
+  ],
+  "x-invariants-note": [
+    "INV-1 through INV-4 are cross-field and cannot be expressed in JSON Schema. The exported",
+    "schema publishes them under `x-invariants` so a consumer can assert them, and the export",
+    "does NOT claim to enforce them. A schema that silently passed a document violating INV-1",
+    "while its documentation said otherwise would be a check wearing the costume of a pass."
+  ],
+  "x-open-questions": [
+    {
+      "id": "OQ-1",
+      "question": "Should the sidecar carry a CORPUS identity so counts from unlike corpora are not pooled?",
+      "status": "OPEN — FLEET-ADR-094 'Open for review', addressed to VP-DS. Unruled.",
+      "disposition": "Deliberately NOT modelled in v1. Guessing a corpus-identity shape before the ruling would put a field in the contract that the ruling then has to remove."
+    },
+    {
+      "id": "OQ-2",
+      "question": "Does `survived` need its own denominator?",
+      "status": "OPEN — FLEET-ADR-094 'Open for review', addressed to VP-DS. Unruled.",
+      "disposition": "Not modelled in v1. `survived` is currently read against `fired` (INV-1)."
+    }
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Sidecar schema version. Present so a consumer fails loudly on drift rather than mis-reading a later shape as this one."
+    },
+    "bundle": {
+      "$ref": "#/$defs/bundle",
+      "description": "The bundle these counters belong to, and the two denominators they are read against."
+    },
+    "entries": {
+      "type": "array",
+      "description": "One record per bundle ENTRY. MAY be empty: a bundle that has been run zero times, or whose entries all live in a family EA-1 does not yet aggregate, is a legitimate sidecar with no rows.",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "bundle",
+    "entries"
+  ],
+  "$defs": {
+    "bundle": {
+      "type": "object",
+      "description": "Bundle identity and the bundle-level denominators (FLEET-ADR-094 §3, §4).",
+      "additionalProperties": false,
+      "properties": {
+        "bid": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Bundle id (bundle+pipeline). Required because `bv` is NOT unique across bundles — see the keying rule. A sidecar with no `bid` cannot be told apart from another bundle's sidecar that happens to share a hash."
+        },
+        "bv": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Bundle version hash — the digest over `bundle.json` + `type_registry.json`. The version half of the key. Recorded here rather than left to the filename so a renamed file can be caught contradicting its own body."
+        },
+        "total_extracts": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Extraction runs folded into this sidecar. Not an honest denominator on its own: re-running one document dozens of times inflates it, which is why §3 requires the second denominator alongside it."
+        },
+        "distinct_documents_seen": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Distinct documents those runs covered. This is the denominator that keeps an entry's hit rate true, and the one that separates 'the lever does nothing' from 'its trigger never appeared in this corpus'."
+        }
+      },
+      "required": [
+        "bid",
+        "bv",
+        "total_extracts",
+        "distinct_documents_seen"
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "description": "Usage counters for one bundle entry — an anchor, keyword, stoplist term, self-reference form or example (FLEET-ADR-094 §3).",
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The entry these counters are about, in the ledger's own `source_id` form. Required because a counter with no subject is unreadable; taken from the ledger rather than minted here so the sidecar and the ledger name the same entry."
+        },
+        "fired": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Times the entry matched."
+        },
+        "survived": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Times a firing reached an ADMITTED output. Separate from `fired` on purpose: an entry that fires often and never survives is WORSE than a dead one — it costs time and pollutes the evidence pool."
+        },
+        "distinct_documents": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many different documents it fired in. Read against `bundle.distinct_documents_seen`, never against `total_extracts`."
+        },
+        "last_used": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "description": "RFC 3339 timestamp of the most recent firing, or null when `fired` is 0. Required-but-nullable rather than optional: an absent key and a never-fired entry are different facts, and an aggregator that omitted the field would make them indistinguishable."
+        }
+      },
+      "required": [
+        "source_id",
+        "fired",
+        "survived",
+        "distinct_documents",
+        "last_used"
+      ]
+    }
+  }
+}

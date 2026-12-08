@@ -1,0 +1,1064 @@
+include:
+- include: linguistic/en-defaults@1.1.0
+identity:
+  bundle_schema_version: 6.3.48
+  name: financial
+  domain: financial
+  domain_version: 6.3.48
+  description: 'Finance: companies, offerings, leadership, and their relations.'
+  analyst_persona: a financial analyst of companies, the people who lead them, the offerings they sell
+    and the transactions between them
+ontology:
+  ORG:
+    stoplist:
+    - tokens:
+        ref: linguistic/en@7.0.0#statute_terms
+      match: whole_surface
+    COMPANY:
+      definition: A named business entity, including publicly traded corporations, private companies,
+        and their significant operating subsidiaries or divisions.
+      anchors:
+      - tokens:
+          ref: linguistic/global@1.0.0#corporate_legal_forms
+        position: trailing
+        surface: strip
+      - tokens:
+          ref: linguistic/en@7.0.0#brand_symbols
+        position: leading
+        surface: strip
+      - subsidiary of
+      - subsidiaries of
+      - tokens:
+          ref: linguistic/en@7.0.0#company_cue_words
+        position: trailing
+        surface: keep
+      stoplist:
+      - tokens:
+        - company
+        - firm
+        - registrant
+        match: whole_surface
+      - tokens: company
+        match: compositional
+      - tokens: committee
+        match: compositional
+      - tokens: board
+        match: compositional
+      evidence_weights:
+        agentic:
+          value: 0.7
+          lineage: bootstrap
+        anchor:
+          value: 1.0
+          lineage: bootstrap
+        gliner:
+          value: 1.0
+          lineage: bootstrap
+        keyword:
+          value: 1.0
+          lineage: bootstrap
+        master_data:
+          value: 0.8
+          lineage: bootstrap
+        role:
+          value: 0.5
+          lineage: bootstrap
+        seat_prior:
+          value: 0.5
+          lineage: bootstrap
+        spacy:
+          value: 0.7
+          lineage: bootstrap
+          normalization: 0.5
+        type_signature:
+          value: 0.5
+          lineage: bootstrap
+        embedded_master:
+          value: 0.5
+          lineage: bootstrap
+      span_completion: enabled
+      confidence_floor: 0.5
+      positive_examples:
+      - Palo Alto Networks
+      - CyberArk
+      - Workday
+      - Hitachi, Ltd.
+      negative_examples:
+      - Lowrance
+      - Mastervolt
+      surface_policy: core
+      model_label: company
+      keywords:
+      - corporation
+      - corporations
+      - acquirer
+      - employer
+      - employers
+      - provider
+      - providers
+      - competitor
+      - competitors
+      - rival
+      - rivals
+  PERSON:
+    PERSON:
+      definition: A named individual appearing in the domain's texts, identified as a person without any
+        claim about an office they hold.
+      anchors:
+      - tokens:
+          ref: linguistic/global@1.0.0#honorifics.titles
+        position: leading
+        surface: strip
+      - tokens:
+          ref: linguistic/global@1.0.0#honorifics.suffixes
+        position: trailing
+        surface: strip
+      evidence_weights:
+        agentic:
+          value: 0.7
+          lineage: bootstrap
+        anchor:
+          value: 0.85
+          lineage: bootstrap
+        gliner:
+          value: 0.7
+          lineage: bootstrap
+        keyword:
+          value: 0.9
+          lineage: bootstrap
+        master_data:
+          value: 0.8
+          lineage: bootstrap
+        role:
+          value: 0.5
+          lineage: bootstrap
+        seat_prior:
+          value: 0.5
+          lineage: bootstrap
+        spacy:
+          value: 0.7
+          lineage: bootstrap
+          normalization: 0.5
+        type_signature:
+          value: 0.5
+          lineage: bootstrap
+        embedded_master:
+          value: 0.5
+          lineage: bootstrap
+      span_completion: enabled
+      confidence_floor: 0.5
+      surface_policy: core
+      model_label: person
+    CORPORATE_LEADER:
+      definition: An individual who holds or held an executive, officer, or board member position within
+        a company.
+      anchors:
+      - tokens:
+          ref: linguistic/en@7.0.0#office_titles
+        position: adjacent
+      stoplist:
+      - tokens: committee
+        match: compositional
+      - tokens: board
+        match: compositional
+      evidence_weights:
+        agentic:
+          value: 0.7
+          lineage: bootstrap
+        anchor:
+          value: 1.0
+          lineage: bootstrap
+        gliner:
+          value: 1.0
+          lineage: bootstrap
+        keyword:
+          value: 1.0
+          lineage: bootstrap
+        master_data:
+          value: 0.8
+          lineage: bootstrap
+        role:
+          value: 0.5
+          lineage: bootstrap
+        seat_prior:
+          value: 0.5
+          lineage: bootstrap
+        spacy:
+          value: 0.7
+          lineage: bootstrap
+          normalization: 0.5
+        type_signature:
+          value: 0.5
+          lineage: bootstrap
+        embedded_master:
+          value: 0.5
+          lineage: bootstrap
+      span_completion: enabled
+      confidence_floor: 0.5
+      positive_examples:
+      - Carl Eschenbach
+      - Michael Henderson, M.D.
+      - Toshiaki Tokunaga
+      negative_examples:
+      - Chief People Officer
+      - Chief Compliance Officer
+      surface_policy: core
+      model_label: executive
+      keywords:
+      - executives
+      - presidents
+  PRODUCT:
+    stoplist:
+    - tokens:
+        ref: linguistic/en@7.0.0#statute_terms
+      match: whole_surface
+    COMMERCIAL_OFFERING:
+      definition: A named product or service that a company offers or offered commercially, including
+        hardware, software applications, operating systems, drugs, medical devices, and financial services;
+        one in development or not yet released is included.
+      anchors:
+      - tokens:
+          ref: linguistic/en@7.0.0#brand_symbols
+        position: trailing
+        surface: strip
+        role: delimiter
+      evidence_weights:
+        agentic:
+          value: 0.7
+          lineage: bootstrap
+        anchor:
+          value: 1.0
+          lineage: bootstrap
+        gliner:
+          value: 1.0
+          lineage: bootstrap
+        keyword:
+          value: 1.0
+          lineage: bootstrap
+        master_data:
+          value: 0.8
+          lineage: bootstrap
+        role:
+          value: 0.5
+          lineage: bootstrap
+        seat_prior:
+          value: 0.7
+          lineage: bootstrap
+        spacy:
+          value: 0.7
+          lineage: bootstrap
+          normalization: 0.5
+        type_signature:
+          value: 0.5
+          lineage: bootstrap
+        embedded_master:
+          value: 0.5
+          lineage: bootstrap
+      span_completion: enabled
+      confidence_floor: 0.5
+      stoplist:
+      - tokens:
+        - acquisition
+        match: whole_surface
+      - tokens:
+        - agreement
+        match: whole_surface
+      - tokens:
+        - cost of sales
+        match: whole_surface
+      - tokens:
+        - definitive proxy statement
+        match: whole_surface
+      - tokens:
+        - eua
+        match: whole_surface
+      - tokens:
+        - graphics
+        match: whole_surface
+      - tokens:
+        - home lending
+        match: whole_surface
+      - tokens:
+        - ipo
+        match: whole_surface
+      - tokens:
+        - products
+        match: whole_surface
+      - tokens:
+        - revenue contracts
+        match: whole_surface
+      - tokens:
+        - revolving credit agreement
+        match: whole_surface
+      - tokens:
+        - selling
+        match: whole_surface
+      - tokens:
+        - trademarks
+        match: whole_surface
+      - tokens:
+        - commercial
+        match: whole_surface
+      - tokens:
+        - commercials
+        match: whole_surface
+      - tokens:
+        - includes
+        match: whole_surface
+      - tokens:
+        - trademarks of
+        match: whole_surface
+      - tokens:
+        - trademark of
+        match: whole_surface
+      - tokens:
+        - server products
+        match: whole_surface
+      - tokens:
+        - server product
+        match: whole_surface
+      - tokens:
+        - features
+        match: whole_surface
+      - tokens:
+        - feature
+        match: whole_surface
+      - tokens:
+        - types
+        match: whole_surface
+      - tokens:
+        - type
+        match: whole_surface
+      positive_examples:
+      - Draft One
+      - zumilokibart
+      - STREAMWAY System
+      - TEZSPIRE
+      negative_examples:
+      - CPU
+      - Class B common stock
+      surface_policy: maker_retaining
+      model_label: product
+      keywords:
+      - platform
+      - platforms
+  suppress:
+  - tokens:
+      ref: linguistic/en@7.0.0#office_titles
+    use: suppress
+relationships:
+  holds_position_at:
+    definition: 'When a named person holds or held a stated role at a Company: an executive, officer,
+      board or other named position, current or past, including an author''s affiliation line. A title
+      with no named person does not state this relation.'
+    subject_types:
+    - CORPORATE_LEADER
+    - PERSON
+    object_types:
+    - COMPANY
+    relation_kind: standard
+    protagonist_role: object
+    signal_strength: 0.3
+    anchors:
+    - tokens:
+      - serves as
+      - was appointed
+      - was named
+      - appointed as
+      - assumed the role of
+      - was elected
+    - tokens:
+        ref: linguistic/en@7.0.0#office_titles
+    - tokens:
+      - holds a position at
+    - tokens:
+      - entered into a trading plan as
+    - tokens:
+      - entered into a trading plan
+    - tokens:
+      - founding managing partner of
+      - founding managing partners of
+    - tokens:
+      - chief financial officers
+    - tokens:
+      - financial writer at
+      - financial writers at
+    negation:
+    - tokens:
+        ref: linguistic/en@7.0.0#negation_markers
+    - tokens:
+      - resigned
+      - stepped down
+    precision:
+      generic_endpoint_sieve:
+        enabled: enabled
+        generic_noun_lexicon:
+        - gpu
+        - llm
+        - latency
+        - task
+        - input
+        - workload
+        - memory
+        - model
+        - ai
+        - kernel
+        - inference
+      licensing_cue:
+        enabled: enabled
+        cue_window_tokens: 4
+        inversion_cues:
+        - rather than
+        - instead of
+        - is almost absent
+        - without
+      citation_shape_sieve:
+        enabled: enabled
+        reject_pattern:
+        - \bet\s+al\b\.?
+    confidence_floor:
+      anchor: 0.3
+      cue_claim: 0.3
+      model_proposal: 0.3
+    formation:
+      structural_token_endpoint: true
+      enumeration: enabled
+    positive_examples:
+    - subject: Carl Eschenbach
+      object: Workday
+      note: a past role counts
+    - subject: Michael Henderson, M.D.
+      object: Apogee Therapeutics
+      note: a named officer quoted with the title
+    - subject: Toshiaki Tokunaga
+      object: Hitachi, Ltd.
+      note: a named executive of the company
+    model_label: holds position at
+    direction: directed
+    seats:
+      object:
+        dominance_ratio: 1.25
+      subject:
+        dominance_ratio: 1.25
+    seat_choice:
+      anchor_attachment_seat: object
+      anchor_complement_seat: subject
+      anchor_possessor_seat: object
+      possessive_seat: none
+  is_subsidiary_of:
+    definition: 'When the text states that one legal entity is or was owned or controlled by another Company,
+      its parent, including ownership that is agreed and pending: whether the ownership is current, past
+      or pending is timing, not part of the relation; it is metadata on the evidence. Not a subsidiary
+      by this relation: a brand (a named brand in an owner''s list of brands is an offering of the owner,
+      not a subsidiary), a fund the company manages, a joint venture, or entities listed alongside each
+      other (siblings in a list are not subsidiaries of one another).'
+    subject_types:
+    - COMPANY
+    object_types:
+    - COMPANY
+    relation_kind: standard
+    protagonist_role: object
+    signal_strength: 0.3
+    anchors:
+    - tokens:
+      - is a subsidiary of
+      - is a wholly owned subsidiary of
+      - subsidiaries of
+      - is a division of
+      - is controlled by
+    - tokens:
+      - a subsidiary of
+    - tokens:
+      - wholly-owned subsidiary
+    - tokens:
+      - direct subsidiary of
+    - tokens:
+      - subsidiary
+    - tokens:
+      - principal bank subsidiary is
+    - tokens:
+      - wholly owned subsidiaries
+      - wholly-owned subsidiaries
+      - wholly owned subsidiary
+    - tokens:
+      - wholly owned by
+      - wholly-owned by
+    - tokens:
+      - subsidiaries
+    negation:
+    - tokens:
+        ref: linguistic/en@7.0.0#negation_markers
+    precision:
+      generic_endpoint_sieve:
+        enabled: enabled
+        generic_noun_lexicon:
+        - gpu
+        - llm
+        - latency
+        - task
+        - input
+        - workload
+        - memory
+        - model
+        - ai
+        - kernel
+        - inference
+      licensing_cue:
+        enabled: enabled
+        cue_window_tokens: 4
+        inversion_cues:
+        - rather than
+        - instead of
+        - is almost absent
+        - without
+      citation_shape_sieve:
+        enabled: enabled
+        reject_pattern:
+        - \bet\s+al\b\.?
+    confidence_floor:
+      anchor: 0.3
+      cue_claim: 0.3
+      model_proposal: 0.5
+    formation:
+      possessor_parent: true
+      structural_token_endpoint: true
+    positive_examples:
+    - subject: Ares Operating Group
+      object: Ares Management Corporation
+      note: an entity the parent owns or controls
+    - subject: Oxiquant, Inc.
+      object: Fennec
+      note: an entity the parent owns or controls
+    negative_examples:
+    - subject: Lowrance
+      object: Brunswick
+      note: a brand is not a subsidiary
+    - subject: Fennec Pharmaceuticals (EU) Limited
+      object: Oxiquant Inc
+      note: siblings in a subsidiaries list are not subsidiaries of one another
+    model_label: is a subsidiary of
+    direction: directed
+    hierarchy:
+      parent_seat: object
+    seats:
+      object:
+        dominance_ratio: 1.25
+      subject:
+        dominance_ratio: 1.25
+    seat_choice:
+      anchor_attachment_seat: object
+      anchor_complement_seat: subject
+      anchor_possessor_seat: object
+      possessive_seat: object
+  acquired:
+    definition: 'When a Company obtains ownership or control of another Company or business through a
+      purchase, merger or other transaction. The relation holds whether the transaction is announced,
+      agreed, pending or completed: its timing is not part of the relation; it is metadata on the evidence.
+      Polarity is part of the relation: an explicit negation, or a transaction stated as terminated, abandoned
+      or called off, is a negated event and does not state it. A name alias (a company described as formerly
+      known by another name) is not an acquisition, and a trademark notice is not one.'
+    subject_types:
+    - COMPANY
+    object_types:
+    - COMPANY
+    relation_kind: standard
+    protagonist_role: subject
+    excludes:
+    - divested
+    signal_strength: 0.3
+    anchors:
+    - tokens:
+      - acquired
+      - acquisition of
+      - completed the acquisition of
+      - merged with
+      - purchased
+    - tokens:
+      - acquisitions
+    negation:
+    - tokens:
+        ref: linguistic/en@7.0.0#negation_markers
+    precision:
+      generic_endpoint_sieve:
+        enabled: enabled
+        generic_noun_lexicon:
+        - gpu
+        - llm
+        - latency
+        - task
+        - input
+        - workload
+        - memory
+        - model
+        - ai
+        - kernel
+        - inference
+      licensing_cue:
+        enabled: enabled
+        cue_window_tokens: 4
+        inversion_cues:
+        - rather than
+        - instead of
+        - is almost absent
+        - without
+      citation_shape_sieve:
+        enabled: enabled
+        reject_pattern:
+        - \bet\s+al\b\.?
+    confidence_floor:
+      anchor: 0.3
+      cue_claim: 0.3
+      model_proposal: 0.4
+    formation:
+      acquirer_clause_licence: true
+      structural_token_endpoint: true
+      subject_clause_gap_tokens: 3
+      enumeration: enabled
+    positive_examples:
+    - subject: Palo Alto Networks
+      object: CyberArk
+      note: a completed purchase of another company
+    negative_examples:
+    - subject: Axon Enterprise, Inc.
+      object: Dedrone
+      note: a trademark notice is offers evidence, not an acquisition
+    model_label: acquired
+    direction: directed
+    seats:
+      object:
+        dominance_ratio: 1.25
+      subject:
+        dominance_ratio: 1.25
+    seat_choice:
+      anchor_attachment_seat: object
+      anchor_complement_seat: none
+      anchor_possessor_seat: subject
+      possessive_seat: none
+    contradictors:
+    - tokens:
+      - assets
+      - certain assets
+      - intellectual property
+  divested:
+    definition: 'When a Company sells, spins off or otherwise disposes of a Company, a business or a stake
+      it owns; a spin-off is a divestiture, and so is a sale of control. A stake sale is a divestiture
+      by the seller whatever the stake''s size: a buyer that acquires a stake in a company from a seller
+      states that the seller divested it. The relation holds whether the transaction is announced, agreed,
+      pending or completed: its timing is not part of the relation; it is metadata on the evidence. Polarity
+      is part of the relation: an explicit negation, or a transaction stated as terminated, abandoned
+      or called off, is a negated event and does not state it.'
+    subject_types:
+    - COMPANY
+    object_types:
+    - COMPANY
+    relation_kind: standard
+    protagonist_role: subject
+    excludes:
+    - acquired
+    signal_strength: 0.3
+    anchors:
+    - tokens:
+      - divested
+      - divestiture of
+      - completed the disposition of
+      - disposed of
+      - spun off
+      - sold its stake in
+    - tokens:
+      - spin-off
+      - spin off
+      - spinning off
+      - spins off
+    negation:
+    - tokens:
+        ref: linguistic/en@7.0.0#negation_markers
+    precision:
+      generic_endpoint_sieve:
+        enabled: enabled
+        generic_noun_lexicon:
+        - gpu
+        - llm
+        - latency
+        - task
+        - input
+        - workload
+        - memory
+        - model
+        - ai
+        - kernel
+        - inference
+      licensing_cue:
+        enabled: enabled
+        cue_window_tokens: 4
+        inversion_cues:
+        - rather than
+        - instead of
+        - is almost absent
+        - without
+      citation_shape_sieve:
+        enabled: enabled
+        reject_pattern:
+        - \bet\s+al\b\.?
+    confidence_floor:
+      anchor: 0.3
+      cue_claim: 0.3
+      model_proposal: 0.5
+    formation:
+      acquirer_clause_licence: true
+      structural_token_endpoint: true
+      subject_clause_gap_tokens: 3
+    positive_examples:
+    - subject: Intel Corporation
+      object: Altera
+      note: a sale of control is a divestiture
+    - subject: BorgWarner
+      object: PHINIA, Inc.
+      note: a spin-off is a divestiture
+    model_label: divested
+    direction: directed
+    seats:
+      object:
+        dominance_ratio: 1.25
+      subject:
+        dominance_ratio: 1.25
+    seat_choice:
+      anchor_attachment_seat: object
+      anchor_possessor_seat: subject
+      possessive_seat: none
+  offers:
+    definition: 'When a Company makes, sells, markets or develops a named product, service, brand, platform,
+      model or program, including one in development or not yet released, one it offered in the past,
+      and one it co-markets with another organisation. A trademark notice states that the owner of the
+      named mark offers it. Not an offering: a generic product category, the company''s own securities
+      or stock, a business segment, or a customer group.'
+    subject_types:
+    - COMPANY
+    object_types:
+    - COMMERCIAL_OFFERING
+    relation_kind: standard
+    protagonist_role: subject
+    signal_strength: 0.3
+    anchors: []
+    negation:
+    - tokens:
+        ref: linguistic/en@7.0.0#negation_markers
+    - tokens:
+      - discontinued
+    precision:
+      generic_endpoint_sieve:
+        enabled: enabled
+        generic_noun_lexicon:
+        - gpu
+        - llm
+        - latency
+        - task
+        - input
+        - workload
+        - memory
+        - model
+        - ai
+        - kernel
+        - inference
+      licensing_cue:
+        enabled: enabled
+        cue_window_tokens: 4
+        inversion_cues:
+        - rather than
+        - instead of
+        - is almost absent
+        - without
+      citation_shape_sieve:
+        enabled: enabled
+        reject_pattern:
+        - \bet\s+al\b\.?
+    formation:
+      possessive_is_rel_marker: true
+      object_seat: typed_offerings_in_span
+      type_signature: true
+      structural_token_endpoint: true
+    cues:
+      threshold: 0.9
+      tokens:
+      - token: product
+        stem: true
+        weight: 0.6
+      - token: include
+        stem: true
+        weight: 0.5
+      - token: brand
+        stem: true
+        weight: 0.6
+      - token: line
+        weight: 0.4
+      - token: offering
+        stem: true
+        weight: 0.6
+      - token: portfolio
+        weight: 0.4
+      - token: commercial
+        stem: true
+        weight: 0.5
+      - ref: linguistic/en@7.0.0#brand_symbols
+        weight: 1.0
+      - token: deliver
+        weight: 1.0
+      - token: offers
+        weight: 1.0
+      - token: trademarks of
+        weight: 1.0
+      - token: introduced
+        weight: 1.0
+      - token: launches
+        weight: 1.0
+      - token: commercialize
+        weight: 1.0
+    confidence_floor:
+      anchor: 0.3
+      cue_claim: 0.3
+      model_proposal: 0.35
+    seats:
+      object:
+        dominance_ratio: 1.0
+    positive_examples:
+    - subject: Axon Enterprise, Inc.
+      object: Draft One
+      note: a named product the company markets
+    - subject: Apogee Therapeutics
+      object: zumilokibart
+      note: a pipeline drug is an offering
+    - subject: Skyline Medical
+      object: STREAMWAY System
+      note: a past product is an offering
+    - subject: AstraZeneca
+      object: TEZSPIRE
+      note: a co-marketed product is an offering of each marketer
+    negative_examples:
+    - subject: Intel
+      object: CPU
+      note: a generic product category is not an offering
+    model_label: offers
+    direction: directed
+    hierarchy:
+      parent_seat: subject
+    seat_choice:
+      anchor_attachment_seat: subject
+      anchor_complement_seat: object
+      anchor_possessor_seat: subject
+      possessive_seat: none
+      weights:
+        co_member:
+          value: -0.5
+  competes_with:
+    definition: When the text states that two Companies are or were rivals or competitors, or compares
+      the Companies, or their offerings, as alternatives in the same market. A list of named competitors,
+      or a comparison of several Companies or their offerings as alternatives in one market, states that
+      every member competes with every other member. Two Companies merely mentioned together, without
+      a stated rivalry or such a comparison, do not compete by this relation, and a partnership or collaboration
+      between them is not a rivalry.
+    subject_types:
+    - COMPANY
+    object_types:
+    - COMPANY
+    relation_kind: cross_hub
+    signal_strength: 0.3
+    anchors:
+    - tokens:
+      - competes with
+      - competes against
+      - is a competitor to
+      - competitors include
+      - rivals
+    - tokens:
+      - competitors such as
+      - competitor such as
+    - tokens:
+      - compete with
+      - competed with
+      - competing with
+    - tokens:
+      - face significant competition from
+      - faced significant competition from
+      - facing significant competition from
+      - faces significant competition from
+    - tokens:
+      - competitors are
+      - competitors was
+      - competitors were
+      - competitors am
+      - competitors is
+    - tokens:
+      - primary competitor
+      - primary competitors
+    negation:
+    - tokens:
+        ref: linguistic/en@7.0.0#negation_markers
+    precision:
+      generic_endpoint_sieve:
+        enabled: enabled
+        generic_noun_lexicon:
+        - gpu
+        - llm
+        - latency
+        - task
+        - input
+        - workload
+        - memory
+        - model
+        - ai
+        - kernel
+        - inference
+      licensing_cue:
+        enabled: enabled
+        cue_window_tokens: 4
+        inversion_cues:
+        - rather than
+        - instead of
+        - is almost absent
+        - without
+      citation_shape_sieve:
+        enabled: enabled
+        reject_pattern:
+        - \bet\s+al\b\.?
+    self_loop: refuse
+    confidence_floor:
+      anchor: 0.3
+      cue_claim: 0.3
+      model_proposal: 0.3
+    formation:
+      structural_token_endpoint: true
+      enumeration: enabled
+      co_member_pairs:
+        COMPANY: cross
+    positive_examples:
+    - subject: Apogee
+      object: Sanofi
+      note: a stated rivalry in a market
+    - subject: SAAB
+      object: Anduril
+      note: every member of a competitor list competes with every other
+    negative_examples:
+    - subject: Meta
+      object: Amazon
+      note: named together without a stated rivalry
+    model_label: competes with
+    direction: undirected
+    seats:
+      object:
+        dominance_ratio: 1.25
+      subject:
+        dominance_ratio: 1.25
+    seat_choice:
+      anchor_attachment_seat: either
+      anchor_complement_seat: either
+      anchor_possessor_seat: either
+      possessive_seat: none
+      weights:
+        co_member:
+          value: 0.5
+protagonist:
+  declaration_type: COMPANY
+  self_reference:
+  - tokens:
+    - company
+    - filer
+    - firm
+    - issuer
+    - our
+    - our business
+    - registrant
+    - we
+    use: resolve
+    referent: protagonist
+    match: whole_surface
+scenarios:
+  questions:
+  - text: Who are the executives, officers and board members of this company, and what roles do they hold?
+  - text: Which companies has this company acquired?
+  - text: Which businesses has this company divested or spun off?
+  - text: Which companies does this company name as its competitors?
+  - text: What products, services and pipeline programs does this company offer?
+  - text: Which subsidiaries does this company own or control?
+  - text: Which offerings came to this company through the companies it acquired?
+    multi_hop: true
+  - text: Which people hold positions both at this company and at one of its competitors?
+    multi_hop: true
+compound_formation:
+  predicate: offers
+  from: lead
+  to: remainder
+  enabled: false
+gliner_label_mode: plain_set
+ner_models:
+  merge: vote
+  models:
+  - name: en_core_web_sm
+    version: 3.8.0
+    artifact_sha256: 1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85
+    language: en
+    roles:
+    - syntax
+    - ner
+    load_overrides: {}
+    overrides_sha256: 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+    label_map:
+      CARDINAL: drop
+      DATE: drop
+      EVENT: drop
+      FAC: drop
+      GPE: drop
+      LANGUAGE: drop
+      LAW: drop
+      LOC: drop
+      MONEY: drop
+      NORP: drop
+      ORDINAL: drop
+      ORG: ORG
+      PERCENT: drop
+      PERSON: PERSON
+      PRODUCT: PRODUCT
+      QUANTITY: drop
+      TIME: drop
+      WORK_OF_ART: drop
+relationship_defaults:
+  seat_choice:
+    list_member_seat: object
+    lone_candidate_keeps_type: true
+    weights:
+      anchor_attachment:
+        value: 0.5
+      anchor_complement:
+        value: 0.5
+      anchor_possessor:
+        value: 0.5
+      aside:
+        value: 0.0
+      attributive:
+        value: 0.5
+      birth_anchor:
+        value: 0.5
+      clause_licence:
+        value: 1.0
+      contradictor:
+        value: 0.5
+      coordination:
+        value: 0.5
+      cue:
+        value: 0.5
+      filer_unwritten:
+        value: 0.0
+      list_member:
+        value: 0.5
+      master_data:
+        value: 0.3
+      position:
+        value: 0.3
+      possessive:
+        value: 1.0
+      possessive_clitic:
+        value: 0.5
+      role:
+        value: 1.0
+      type:
+        value: 0.4
+      type_signature:
+        value: 0.5

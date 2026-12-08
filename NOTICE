@@ -1,0 +1,100 @@
+kgspin-blueprint
+Copyright 2026 Pireno, LLC
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes values derived from the third-party material listed
+below. Each item keeps its own licence; that licence, not the Apache License,
+governs the values derived from it.
+
+
+1. Where the third-party values are
+===================================
+
+references/common/linguistic/*.yaml (the language packs)
+  Their legal-form lists derive from the GLEIF list (2.1), and leave out the
+  entries a WordNet 3.0 lemma test disabled (2.3); their title and suffix
+  lists derive from Faker (2.2).
+
+examples/*.compiled.json (the compiled example bundles)
+  A compiled bundle carries the lists of the packs it includes, so these
+  files carry the same derived values.
+
+references/ner_models.yaml
+  A registry of named-entity models. It carries, verbatim, the licence
+  notices of the two models it names (spaCy en_core_web_sm, MIT; scispaCy
+  en_ner_bc5cdr_md, CC-BY-SA-3.0). The models themselves are not included
+  in this repository and are not downloaded by it.
+
+
+2. The sources
+==============
+
+2.1 ISO 20275 Entity Legal Forms (ELF) code list, version 1.6 (2026-02-19)
+  Source:  Global Legal Entity Identifier Foundation (GLEIF),
+           https://www.gleif.org/lei-data/code-lists/iso-20275-entity-legal-forms-code-list/2026-02-19-elf-code-list-v1.6.csv
+  Licence: CC0-1.0 (GLEIF Open Data, https://www.gleif.org/en/about/open-data).
+           Copyright GLEIF 2026. No endorsement by GLEIF or ISO is claimed.
+
+2.2 Faker 40.36.0, person providers (titles and suffixes)
+  Source:  Faker, https://github.com/joke2k/faker (PyPI faker==40.36.0)
+  Licence: MIT. The licence text:
+
+    Copyright (c) 2012 Daniele Faraglia
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in
+    all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+    THE SOFTWARE.
+
+2.3 WordNet 3.0 (its lemmas decide which legal-form entries are disabled)
+  Source:  Princeton University, https://wordnet.princeton.edu/
+  Licence: the WordNet 3.0 License. The licence text:
+
+    WordNet Release 3.0
+
+    This software and database is being provided to you, the LICENSEE, by
+    Princeton University under the following license.  By obtaining, using
+    and/or copying this software and database, you agree that you have
+    read, understood, and will comply with these terms and conditions.:
+
+    Permission to use, copy, modify and distribute this software and
+    database and its documentation for any purpose and without fee or
+    royalty is hereby granted, provided that you agree to comply with
+    the following copyright notice and statements, including the disclaimer,
+    and that the same appear on ALL copies of the software, database and
+    documentation, including modifications that you make for internal
+    use or for distribution.
+
+    WordNet 3.0 Copyright 2006 by Princeton University.  All rights reserved.
+
+    THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND PRINCETON
+    UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
+    IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, PRINCETON
+    UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES OF MERCHANT-
+    ABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE
+    OF THE LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT
+    INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR
+    OTHER RIGHTS.
+
+    The name of Princeton University or Princeton may not be used in
+    advertising or publicity pertaining to distribution of the software
+    and/or database.  Title to copyright in this software, database and
+    any associated documentation shall at all times remain with
+    Princeton University and LICENSEE agrees to preserve same.
+
+
+No gold-standard evaluation data is included in this repository.

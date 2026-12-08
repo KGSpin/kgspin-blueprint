@@ -1,0 +1,42 @@
+# ============================================================================
+# CORPORATE BLOG — GENRE INSTANCE (v6.3), SKELETON
+#
+# Every document form the engine may meet has a genre, if only as a skeleton.
+# A SKELETON
+# carries SEMANTICS ONLY: what the document form is, the declared ingest chain,
+# and whether a self-reference in it resolves to anyone. It declares NO structure
+# (no `layout_signals`, no `extraction_start_signal`, no `text_normalization`)
+# and NO tuned value, because nobody has read this corpus for its layout, and a
+# domain's `sections:` toggles would point at invented regions. It exists so a
+# corpus can be BOUND to its genre (in a registry) before anyone
+# designs the genre. `identity.status: skeleton` says exactly that.
+#
+# WHY THIS GENRE EXISTS. It is one of the only two genres in which a self-reference is injected. No lander pulls it yet.
+# ============================================================================
+identity:
+  genre_schema_version: "6.3"
+  # First revision. The genre has never existed before this file.
+  version: "0.1"
+  name: corporate_blog
+  description: "Posts an organisation publishes about itself on its own blog: dated, bylined web pages written in the first person plural."
+  status: skeleton
+
+# EMPTY IS A GAP RECORDED, NOT A DEFAULT MANUFACTURED (the schema's words for
+# this slot). Which flow serves the form is a composition decision, not a
+# skeleton's.
+processed_by: []
+
+# The author IS the organisation the post talks about, so "we" resolves to it; the tokens are the domain's `protagonist.self_reference`.
+self_reference: document_author
+
+ingest:
+  normalizer: html_to_text@UNREGISTERED
+  plugins: []
+  text_of_record: stored
+  note: >-
+    A web page, so the HTML-to-text normalizer (the chain news_article
+    declares). NO
+    LANDER PULLS THIS FORM YET: the chain is what a web page runs, not one
+    observed on this corpus, and a blog's navigation and comment furniture has
+    never been measured against it. Version held at UNREGISTERED until
+    the component is registered.

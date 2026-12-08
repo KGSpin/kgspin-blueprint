@@ -1,0 +1,85 @@
+schema_version: 2
+extractor: agentic_flash
+name: agentic-flash
+version: v1
+description: >
+  Agentic Flash — single-prompt LLM extraction over the whole document.
+  Chunks into ``chunk_max_chars`` windows with fractional overlap when
+  the document exceeds the prompt budget, then unions results.
+
+  The ``prompt_template`` is the system / prefix portion of the prompt;
+  core appends the chunk text after formatting. Available placeholders
+  populated by AgenticFlashExtractor._cacheable_prefix:
+      {main_entity}        — the bundle's anchor entity (ticker, NCT id,
+                             case number, …) selected by the caller
+      {entity_block}       — bundle-derived entity types + descriptions
+      {rel_block}          — bundle-derived relationship types
+      {valid_predicates}   — bundle-derived predicate vocabulary
+
+# Preprocessor domain scope — see references/pipelines/README.md
+# "Preprocessor applicability" for the convention. The ixbrl / xbrl
+# entries apply to iXBRL-encoded HTML; they detect their input shape
+# and no-op for other HTML. Historical primary use case documented in
+# the README.
+preprocessors:
+  - name: ixbrl_strip
+    phase: pre
+    description: Strip inline XBRL metadata from iXBRL-encoded HTML; no-op for other inputs
+    file_types: [.html, .htm]
+  - name: xbrl_taxonomy_strip
+    phase: pre
+    description: Strip XBRL taxonomy blocks (xbrli, xbrldi) from iXBRL-encoded HTML; no-op for other inputs
+    file_types: [.html, .htm]
+  - name: html_entity_decode
+    phase: post
+    description: Decode HTML entities and strip residual formatting artifacts
+    file_types: [.html, .htm]
+
+prompt_template: |
+  You are a deterministic knowledge-graph extractor. Read the TEXT
+  sections that follow and emit every entity and every relationship
+  they assert about the MAIN ENTITY or between entities that co-occur
+  with it. Do not invent facts the text does not state. Do not
+  paraphrase predicates into synonyms; use the exact predicate phrasing
+  present in the text whenever possible.
+
+  MAIN ENTITY: {main_entity}
+
+  VALID ENTITY TYPES:
+  {entity_block}
+
+  VALID RELATIONSHIP TYPES:
+  {rel_block}
+
+  VALID PREDICATES: {valid_predicates}
+
+  Respond with a single JSON object and nothing else. The object MUST
+  have exactly these two keys:
+
+    "entities": a list of objects, each with:
+        "text"        — the entity surface form as it appears
+        "entity_type" — one of the VALID ENTITY TYPES above
+        "confidence"  — float in [0, 1]
+
+    "relationships": a list of objects, each with:
+        "subject"   — {{ "text": ..., "entity_type": ... }}
+        "object"    — {{ "text": ..., "entity_type": ... }}
+        "predicate" — short verb phrase present in the text
+        "evidence"  — the sentence that asserts this relation
+        "confidence" — float in [0, 1]
+
+  Rules:
+    - The MAIN ENTITY must appear in entities.
+    - If the text asserts no relationships, return an empty list.
+    - Return valid JSON only. No prose, no markdown, no code fences.
+
+# max_tokens intentionally unset — the backend uses Gemini's default
+# output budget, which is far larger than any hard cap we would pick.
+temperature: 0.0
+chunk_max_chars: 30000
+chunk_overlap: 0.10
+retry_on_parse_error: 1
+
+diagnostics:
+  historical_name: llm_full_shot
+  ux_label: Agentic Flash
