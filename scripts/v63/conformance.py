@@ -36,6 +36,7 @@ from . import model_labels as model_labels_mod
 from . import co_member as co_member_mod
 from . import seeding_floor as seeding_floor_mod
 from . import cue_fold as cue_fold_mod
+from . import cue_reach as cue_reach_mod
 from . import embedded_master as embedded_master_mod
 from . import list_vote as list_vote_mod
 from . import rel_mass as rel_mass_mod
@@ -800,6 +801,9 @@ class Conformance:
             out.append(Finding(ERROR, f"{name}:relationships", problem.message))
         for problem in cues_mod.ambiguous_type_signatures(data):
             out.append(Finding(ERROR, f"{name}:relationships", problem.message))
+        # A cue block on a relationship that arms no scoring seat: the engine refuses to load it.
+        for message in cue_reach_mod.messages(data):
+            out.append(Finding(ERROR, f"{name}:relationships", message))
         for problem in cues_mod.formation_warnings(data):
             out.append(Finding(WARN, f"{name}:relationships", problem.message))
         return out

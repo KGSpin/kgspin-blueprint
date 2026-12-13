@@ -104,6 +104,7 @@ from . import co_member as co_member_mod
 from . import seeding_floor as seeding_floor_mod
 from . import ner_models as ner_models_mod
 from . import cue_fold as cue_fold_mod
+from . import cue_reach as cue_reach_mod
 from . import embedded_master as embedded_master_mod
 from . import adornments as adornments_mod
 from . import list_vote as list_vote_mod
@@ -256,7 +257,7 @@ def _list_layer_compile(doc: dict) -> bool:
     return _version_tuple(_declared_version(doc)) >= LIST_LAYER_FROM
 
 
-#: `--require-engine <commit>`: compile only against kgspin-core checked out at that full commit (the strict path).
+#: `--require-engine <commit>`: compile only when the INSTALLED kgspin-core was installed from that full commit.
 REQUIRE_ENGINE: str | None = None
 #: the key of `compile_provenance` that records the installed engine on the default path
 ENGINE_KEY = "engine"
@@ -285,14 +286,42 @@ def _pinned_core_src() -> Path:
     return _checkout_src(pin["sha"])
 
 
+def _installed_commit() -> str | None:
+    """The commit the installed kgspin-core was installed from, as its `direct_url.json` records it (an install from a
+    git URL writes it), or None when the install recorded none or kgspin-core is not installed."""
+    from importlib import metadata
+    try:
+        raw = metadata.distribution("kgspin-core").read_text("direct_url.json")
+    except metadata.PackageNotFoundError:
+        return None
+    commit = (json.loads(raw or "{}").get("vcs_info") or {}).get("commit_id")
+    return str(commit) if commit else None
+
+
+def _require_installed(sha: str) -> None:
+    """`--require-engine <commit>`: refused unless the installed kgspin-core records exactly that full commit."""
+    want = str(sha).strip().lower()
+    have = _installed_commit()
+    if have is None:
+        raise CompileError(f"--require-engine {want[:12]}: the installed kgspin-core records no commit; install it "
+                           f"from its git repository at that commit (pip install "
+                           f"\"kgspin-core @ git+https://github.com/kgspin/kgspin-core.git@{want}\")")
+    if have.lower() != want:
+        raise CompileError(f"--require-engine {want[:12]}: the installed kgspin-core is at {have[:12]}, "
+                           f"not {want[:12]}")
+
+
 def _engine_src() -> Path | None:
     """Where core's list layer is imported from. The engine pin does not block a compile by default.
 
-    STRICT, unchanged, when an engine commit is required: `--require-engine <commit>`, or a `.claude/pins.yaml`
-    beside this repository (the pin file counts as that opt-in): that checkout, refused when it is absent.
+    A REQUIRED COMMIT, `--require-engine <commit>`: the INSTALLED kgspin-core, refused unless its install recorded
+    exactly that commit; it is then used and stamped as on the default path.
+    PINNED, unchanged: a `.claude/pins.yaml` beside this repository (the pin file counts as an opt-in): that checkout,
+    refused when it is absent.
     DEFAULT, with neither: None, the installed kgspin-core, recorded by `_engine_stamp` as provenance."""
     if REQUIRE_ENGINE is not None:
-        return _checkout_src(REQUIRE_ENGINE)
+        _require_installed(REQUIRE_ENGINE)
+        return None
     if PINS_FILE.is_file():
         return _pinned_core_src()
     return None
@@ -1474,6 +1503,10 @@ def _refuse_bad_cues(doc: dict) -> None:
             hits.append(("relationships", problem.message))
         for problem in cues_mod.ambiguous_type_signatures(doc):
             hits.append(("relationships", problem.message))
+    # From schema 6.3.27: a cue block on a relationship that arms no scoring seat, which the engine refuses to load
+    # (`cue_block_unread_by_any_flow`, `scripts/v63/cue_reach.py`).
+    for message in cue_reach_mod.messages(doc):
+        hits.append(("relationships", message))
     # The rule (schema v6.3.10) and its AMENDMENT 1 (schema v6.3.11). The check
     # follows the instance's OWN version: below 6.3.11 it is the v6.3.10 refusal
     # of `any_company` on an empty subject seat, unchanged; from 6.3.11 a value
@@ -3998,9 +4031,9 @@ def main(argv: list[str] | None = None) -> int:
                          "references/masterdata/ (a scratch tree carrying a promote-written CURRENT, or a fixture "
                          "root). Every CURRENT check applies unchanged (compile.master_data.current_*).")
     ap.add_argument("--require-engine", metavar="KGSPIN_CORE_COMMIT", default=None,
-                    help="compile only against kgspin-core checked out at this full commit (refused when absent); "
-                         "without it, and without a .claude/pins.yaml, the installed kgspin-core is used and "
-                         "recorded in compile_provenance.engine")
+                    help="compile only when the installed kgspin-core was installed from this full commit (refused "
+                         "otherwise); the installed kgspin-core is used and recorded in compile_provenance.engine. "
+                         "Without it, and without a .claude/pins.yaml, the installed kgspin-core is used as well")
     ap.add_argument("--against", type=Path, default=None,
                     help="schema v6.3.23+: the predecessor the tuning-mode cop diffs this emission "
                          "against — an OVERRIDE (default: the instance's own content at git HEAD, "

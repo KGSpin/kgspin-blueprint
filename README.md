@@ -127,7 +127,9 @@ python -m scripts.v63.compile_v63 --instance examples/twowiki.v6.3.48.yaml --out
 
 From schema 6.3.47 the compiler resolves a bundle's `include:` lists with kgspin-core's list layer. It uses
 the kgspin-core installed in your environment (see "Install and test") and records that engine's version, and
-its commit when the install recorded one, in the compiled bundle's `compile_provenance.engine`.
+its commit when the install recorded one, in the compiled bundle's `compile_provenance.engine`. With
+`--require-engine <commit>` the compile refuses unless that installed kgspin-core was installed from exactly that
+commit.
 
 ## Walkthrough: change one word and see what it does
 
@@ -144,8 +146,8 @@ README sets out. On the first run, add `--allow-model-download` to `extract`.
 
    Adding a `cues` block to a relationship is not enough on its own: the engine scores the block only on a
    relationship that also sets `formation.type_signature: true` or `formation.object_seat: typed_offerings_in_span`,
-   and it refuses to load a compiled bundle with a `cues` block it cannot score. The linter and the compiler accept
-   such a block today.
+   and it refuses to load a compiled bundle with a `cues` block it cannot score. The linter reports such a block as
+   an error and the compiler refuses it (`cue_block_unread_by_any_flow`).
 
 2. **Compile.**
 

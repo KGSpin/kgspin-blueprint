@@ -26,8 +26,8 @@ python -m scripts.v63.compile_v63 --instance <instance>.yaml --output <dir>/bund
 
 From schema 6.3.47 the compile resolves includes with kgspin-core's list layer. By default it imports the
 kgspin-core installed in the environment and records it in `compile_provenance.engine` (`package`, `version`, and
-`commit` when the install recorded one). `--require-engine <commit>` compiles only against kgspin-core checked out
-at that exact commit and refuses otherwise; nothing extra is recorded then.
+`commit` when the install recorded one). `--require-engine <commit>` compiles only when that installed kgspin-core
+was installed from that exact commit (an install from its git repository records it) and refuses otherwise.
 
 ## Using a compiled bundle
 
