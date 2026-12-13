@@ -59,10 +59,12 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parents[2]
-if str(REPO) not in sys.path:  # pragma: no cover - import-path bootstrap
-    sys.path.insert(0, str(REPO))
-
-from scripts.v63 import migration  # noqa: E402
+if __package__:  # imported as part of a package: `scripts.v63` in a checkout, `kgspin_blueprint.scripts.v63` installed
+    from . import migration
+else:  # pragma: no cover - run as a file: put the checkout root on the import path
+    if str(REPO) not in sys.path:
+        sys.path.insert(0, str(REPO))
+    from scripts.v63 import migration  # noqa: E402
 
 EMITTER = "python -m scripts.v63.rd_emit"
 #: An R&D domain version: the base's semver plus an `-rd` pre-release tag.

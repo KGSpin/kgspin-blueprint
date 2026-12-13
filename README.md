@@ -4,7 +4,40 @@ The declarations that the KGSpin engine ([kgspin-core](https://github.com/kgspin
 schema with its full field documentation, the language packs, genres and pipelines a bundle reads, the compiler that
 turns a bundle instance into the `bundle.json` the engine loads, and a worked example bundle.
 
-Apache-2.0. Copyright 2026 Pireno, LLC. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache-2.0. Copyright 2026 Pireno, LLC. See [LICENSE](https://github.com/kgspin/kgspin-blueprint/blob/main/LICENSE) and [NOTICE](https://github.com/kgspin/kgspin-blueprint/blob/main/NOTICE).
+
+## Install
+
+```bash
+pip install kgspin-blueprint               # the schemas, language packs, genres, flows, pipelines, examples, the linter
+pip install "kgspin-blueprint[compile]"    # and kgspin-core, which the compiler needs
+```
+
+Python 3.11 or later. The package carries this repository's data in the repository's own layout and finds it for you:
+
+```python
+import kgspin_blueprint as bp
+
+bp.example_bundle("finance-10k")   # .../kgspin_blueprint/examples/finance-10k.v6.3.48.compiled.json
+bp.genre_path("sec_filing")        # .../kgspin_blueprint/references/genres/sec_filing.GENRE-v6.3.yaml
+bp.flow_path("fan_out_deep")       # .../kgspin_blueprint/references/flows/fan_out_deep.FLOW-v6.3.yaml
+bp.schema_path("6.3.48")           # .../kgspin_blueprint/references/schemas/v6.3.48.yaml
+bp.genres(), bp.flows(), bp.examples()
+```
+
+Every path is a real file on disk. In a clone, the same functions return the clone's own files. The
+`kgspin-blueprint` command does the same from a shell:
+
+```bash
+kgspin-blueprint paths                       # where each kind of file is
+eval "$(kgspin-blueprint env)"               # the environment variables a KGSpin consumer reads, set to these paths
+kgspin-blueprint lint my-bundle.yaml         # lint a bundle against the schema version it declares
+kgspin-blueprint compile --instance my-bundle.yaml --output out/bundle.json
+```
+
+kgspin-core checks a bundle's schema version against the schema archive named by `KGSPIN_SCHEMA_ARCHIVE_DIR`;
+`kgspin-blueprint env` sets it to the installed archive. A tool that asks for a blueprint checkout directory can be
+given `kgspin-blueprint paths`' `root`: it holds `references/` and `examples/` as a clone does.
 
 ## What a bundle is
 
@@ -36,12 +69,13 @@ examples/
   finance-10k.v6.3.48.compiled.json    its compiled form
 schema-src/                            JSON Schemas for the sidecar and the entry grammar
 scripts/v63/, scripts/masterdata/      the compiler and the validators it runs
+src/kgspin_blueprint/                  the Python package: finds the data, and the kgspin-blueprint command
 docs/                                  the authoring and compilation guides, and the known gaps
 tests/                                 the tests that run on this tree
 ```
 
-Start with [docs/authoring-a-bundle.md](docs/authoring-a-bundle.md). The field reference is the schema itself,
-[references/schemas/v6.3.48.yaml](references/schemas/v6.3.48.yaml): every field carries its documentation there.
+Start with [docs/authoring-a-bundle.md](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/authoring-a-bundle.md). The field reference is the schema itself,
+[references/schemas/v6.3.48.yaml](https://github.com/kgspin/kgspin-blueprint/blob/main/references/schemas/v6.3.48.yaml): every field carries its documentation there.
 
 ## The example bundles
 
@@ -99,6 +133,8 @@ python -m scripts.v63.conformance examples/twowiki.v6.3.48.yaml
 python -m scripts.v63.conformance examples/finance-10k.v6.3.48.yaml
 ```
 
+Installed, the same linter is `kgspin-blueprint lint <bundle.yaml>`.
+
 The linter reads the schema version the bundle declares and reports every finding, one per line (`ERROR`, `LEGACY`,
 `WARN`, `DEFER`); it exits 1 when any is an error. It catches a key the schema does not declare (a misspelled field), a
 value of the wrong shape or outside its declared range, a retired key with what replaced it, and a header out of
@@ -112,9 +148,9 @@ still a starting value.
 
 **Known gaps, open for contributors:**
 
-- [BUG-1062](docs/known-gaps.md#bug-1062): a relationship that names an entity type the bundle does not declare is
+- [BUG-1062](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/known-gaps.md#bug-1062): a relationship that names an entity type the bundle does not declare is
   accepted by both the linter and the compiler's checks.
-- [BUG-1063](docs/known-gaps.md#bug-1063): a cue under a relationship it does not mean (for example `married` under
+- [BUG-1063](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/known-gaps.md#bug-1063): a cue under a relationship it does not mean (for example `married` under
   `directed_by`) is accepted; nothing compares a cue's words with its relationship.
 
 ## Compiling a bundle
@@ -125,8 +161,11 @@ The compiler is `scripts/v63/compile_v63.py`:
 python -m scripts.v63.compile_v63 --instance examples/twowiki.v6.3.48.yaml --output /tmp/twowiki/bundle.json
 ```
 
+Installed, the same compiler is `kgspin-blueprint compile --instance <bundle.yaml> --output <bundle.json>`, with the
+same options. A compile from the installed package and one from a clone give the same bytes.
+
 From schema 6.3.47 the compiler resolves a bundle's `include:` lists with kgspin-core's list layer. It uses
-the kgspin-core installed in your environment (see "Install and test") and records that engine's version, and
+the kgspin-core installed in your environment (the `compile` extra, or see "Develop and test") and records that engine's version, and
 its commit when the install recorded one, in the compiled bundle's `compile_provenance.engine`. With
 `--require-engine <commit>` the compile refuses unless that installed kgspin-core was installed from exactly that
 commit.
@@ -173,27 +212,27 @@ README sets out. On the first run, add `--allow-model-download` to `extract`.
    0.653 become 0.702 and 0.612. These are training passages: the numbers show how the change moves the graph, not a
    benchmark result.
 
-## Install and test
+## Develop and test
 
-Python 3.11 or later. The KGSpin packages this repository uses are not on a
-package index; install them from their repositories at a release tag:
+From a clone, with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-python -m pip install "pyyaml>=6.0" "pytest>=7.0" "jsonschema>=4.0" "regex==2026.4.4" \
-  "kgspin-errors @ git+https://github.com/kgspin/kgspin-errors.git@v0.1.0" \
-  "kgspin-interface @ git+https://github.com/kgspin/kgspin-interface.git@v0.59.0" \
-  "kgspin-core @ git+https://github.com/kgspin/kgspin-core.git@v0.3.0"
-python -m pytest -q tests
+uv sync
+uv run pytest -q
 ```
 
-With uv, `uv run pytest -q` installs the same set from `pyproject.toml`. With pip, `pip install ".[dev]"` from a
-clone does the same.
+uv takes kgspin-core and the packages it needs from their repositories at release tags (`[tool.uv]` in
+`pyproject.toml`). With pip, `python -m pip install -e ".[dev]"`, then `python -m pytest -q tests`.
+
+`tests/test_wheel_install.py` builds the sdist and wheel, installs the wheel with the engine in a new virtual
+environment, and checks that the installed compiler compiles the three example bundles to the same bytes as the
+clone. It is slow, so it runs only when asked: `KGSPIN_BLUEPRINT_WHEEL_TEST=1 uv run pytest -q tests/test_wheel_install.py`.
 
 ## Third-party data
 
 The language packs, and the compiled examples that carry their lists, hold values derived from the GLEIF Entity
 Legal Forms list (ISO 20275, CC0), filtered with WordNet 3.0 (the WordNet licence), and from Faker (MIT). The attributions and licence
-texts are in [NOTICE](NOTICE).
+texts are in [NOTICE](https://github.com/kgspin/kgspin-blueprint/blob/main/NOTICE).
 
 ## How this project is built
 
@@ -202,5 +241,5 @@ https://github.com/apireno/agent-workflow-template.
 
 ## Contact
 
-Security reports: security@kgspin.pro (see [SECURITY.md](SECURITY.md)). Everything else: info@kgspin.pro.
-Contributions: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Security reports: security@kgspin.pro (see [SECURITY.md](https://github.com/kgspin/kgspin-blueprint/blob/main/SECURITY.md)). Everything else: info@kgspin.pro.
+Contributions: see [CONTRIBUTING.md](https://github.com/kgspin/kgspin-blueprint/blob/main/CONTRIBUTING.md). Changes: [CHANGELOG.md](https://github.com/kgspin/kgspin-blueprint/blob/main/CHANGELOG.md).

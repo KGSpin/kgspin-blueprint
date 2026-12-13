@@ -82,12 +82,16 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parents[2]
-if str(REPO) not in sys.path:  # pragma: no cover - import-path bootstrap
-    sys.path.insert(0, str(REPO))
-
-from scripts.v63 import code_reads as code_reads_mod  # noqa: E402
-from scripts.v63 import model_labels as model_labels_mod  # noqa: E402
-from scripts.v63 import phenomena_tags as phenomena_tags_mod  # noqa: E402
+if __package__:  # imported as part of a package: `scripts.v63` in a checkout, `kgspin_blueprint.scripts.v63` installed
+    from . import code_reads as code_reads_mod
+    from . import model_labels as model_labels_mod
+    from . import phenomena_tags as phenomena_tags_mod
+else:  # pragma: no cover - run as a file: put the checkout root on the import path
+    if str(REPO) not in sys.path:
+        sys.path.insert(0, str(REPO))
+    from scripts.v63 import code_reads as code_reads_mod  # noqa: E402
+    from scripts.v63 import model_labels as model_labels_mod  # noqa: E402
+    from scripts.v63 import phenomena_tags as phenomena_tags_mod  # noqa: E402
 
 BEDS = REPO / "references/beds"
 SCHEMAS = REPO / "references/schemas"
@@ -162,7 +166,10 @@ def _resolver(pack: Path | str):
     def surfaces(tokens: object) -> list[str]:
         nonlocal index
         if isinstance(tokens, dict):
-            from scripts.v63 import refs, uri as uri_mod
+            if __package__:
+                from . import refs, uri as uri_mod
+            else:  # pragma: no cover - run as a file
+                from scripts.v63 import refs, uri as uri_mod
             if index is None:
                 index = refs.load_pack(pack)
             values, _problem = uri_mod.resolve(tokens.get("ref"), index)

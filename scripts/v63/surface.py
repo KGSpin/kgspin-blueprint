@@ -850,7 +850,13 @@ def _sensitivity_resolves(root: dictionary.Node) -> bool:
 
 def _unregistered_sensitivity(document: dict) -> str:
     """'' when the document's sensitivity stamp names a registered arm, else the defect that says it does not."""
-    from scripts.beds import sensitivity_arms
+    try:
+        from ..beds import sensitivity_arms  # the arm registry, beside v63/ where a tree carries one
+    except ImportError:
+        # This distribution carries no arm registry, so no stamp can be shown to name a registered arm: refused,
+        # never passed unchecked.
+        return (f"{SENSITIVITY_STAMP} cannot be resolved: the sensitivity-arm registry (`{SENSITIVITY_RECORD}`) is "
+                "not part of this distribution")
     stamp = ((document.get("identity") or {}).get("provenance") or {}).get("sensitivity") or {}
     if sensitivity_arms.resolve(stamp) is not None:
         return ""

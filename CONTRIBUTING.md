@@ -31,14 +31,15 @@ Pull requests with unsigned commits cannot be merged. To sign off commits you al
 
 ## Setting up
 
-The project installs from source (it is not on PyPI), and it is not a buildable Python package: it is data plus the
-scripts that read it, run from the repository root. From a clone, with [uv](https://docs.astral.sh/uv/):
+The project is a Python package, `kgspin_blueprint` (in `src/`), whose data is this repository's `references/` and
+`examples/` and whose compiler is `scripts/`: the wheel maps them into the package at build time, so each file exists
+once in the repository. From a clone, with [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync
 ```
 
-which installs the locked development dependencies into `.venv`.
+which installs the package (editable) and the development dependencies into `.venv`.
 
 ## Running the tests
 
@@ -48,6 +49,14 @@ uv run pytest tests
 
 All kept tests must pass before a pull request is merged. No test downloads a model or needs network access. If you
 change behaviour, add or update a test.
+
+A change to the packaging (`pyproject.toml`, `src/`, or what the wheel carries) also runs the wheel test, which builds
+the distributions and installs the wheel in a new virtual environment (it needs network access for the build backend
+and the engine):
+
+```bash
+KGSPIN_BLUEPRINT_WHEEL_TEST=1 uv run pytest -q tests/test_wheel_install.py
+```
 
 ## Pull requests
 

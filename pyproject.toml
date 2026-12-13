@@ -1,64 +1,118 @@
 [build-system]
-requires = ["setuptools>=61"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
 
 [project]
 name = "kgspin-blueprint"
-version = "0.1.0"
-description = "The KGSpin bundle schema with its field documentation, the language packs, genres and pipelines a bundle reads, and the bundle compiler."
-requires-python = ">=3.11"
-license = { text = "Apache-2.0" }
-authors = [{ name = "Pireno, LLC", email = "info@kgspin.pro" }]
+version = "0.2.0"
+description = "The KGSpin bundle schema with its field documentation, the language packs, genres, flows and pipelines a bundle reads, example bundles, and the bundle compiler."
 readme = "README.md"
-# Neither KGSpin package is on a package index: both are direct references to their public repositories at a
-# release tag, so plain pip resolves them as uv does.
-dependencies = [
-    "kgspin-errors @ git+https://github.com/kgspin/kgspin-errors.git@v0.1.0",
-    # the engine: the compiler resolves a bundle's include lists with its list layer (schema 6.3.47 on)
-    "kgspin-core @ git+https://github.com/kgspin/kgspin-core.git@v0.3.0",
+requires-python = ">=3.11"
+license = "Apache-2.0"
+# NOTICE carries the attributions and licence texts of the third-party values in the language packs and the compiled
+# examples (GLEIF ELF list, WordNet 3.0, Faker); it ships in every distribution beside LICENSE.
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Pireno, LLC", email = "info@kgspin.pro" }]
+keywords = ["knowledge graph", "information extraction", "kgspin", "bundle schema"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Text Processing :: Linguistic",
 ]
+# What locating the data and linting a bundle need. Compiling needs the engine too: the `compile` extra.
+dependencies = [
+    "pyyaml>=6.0",
+    # The written-form pattern blocks are compiled with `regex` for its Unicode classes (\p{Lu}).
+    "regex>=2026.4.4",
+    # master-data snapshots are validated against their JSON Schema
+    "jsonschema>=4.0",
+]
+
+[project.optional-dependencies]
+# From schema 6.3.47 the compiler resolves a bundle's include lists with kgspin-core's list layer, and it records
+# the installed engine in the compiled bundle. The engine is an extra, not a dependency, so the data installs without
+# it (and kgspin-core can read its schema archive from this package without a dependency cycle).
+compile = ["kgspin-core>=0.3.0,<0.4"]
+dev = [
+    "kgspin-blueprint[compile]",
+    "pytest>=7.0",
+    # tests/test_references_pipelines_parse.py parses references/pipelines/ with the interface's own loader.
+    "kgspin-interface>=0.59.0",
+]
+
+[project.scripts]
+kgspin-blueprint = "kgspin_blueprint.__main__:main"
 
 [project.urls]
 Homepage = "https://github.com/kgspin/kgspin-blueprint"
+Source = "https://github.com/kgspin/kgspin-blueprint"
+Issues = "https://github.com/kgspin/kgspin-blueprint/issues"
+Changelog = "https://github.com/kgspin/kgspin-blueprint/blob/main/CHANGELOG.md"
 
-[project.optional-dependencies]
-dev = [
-    "pytest>=7.0",
-    "pyyaml>=6.0",
-    # tests/test_ea_sidecar_schema.py validates sidecar documents against references/schemas/ea-sidecar-v1.json.
-    "jsonschema>=4.0",
-    # The written-form pattern blocks are compiled with `regex` for its Unicode classes (\p{Lu}).
-    "regex==2026.4.4",
-    # tests/test_references_pipelines_parse.py parses references/pipelines/ with the interface's own loader.
-    "kgspin-interface @ git+https://github.com/kgspin/kgspin-interface.git@v0.59.0 ; python_version >= '3.11'",
-]
-
-# `uv run pytest -q`: uv installs dependency groups, not extras, so the same list is a group for uv.
+# `uv run pytest -q` / `uv sync`: uv installs dependency groups, not extras, so the dev set is a group for uv too.
 [dependency-groups]
 dev = [
     "pytest>=7.0",
-    "pyyaml>=6.0",
-    "jsonschema>=4.0",
-    "regex==2026.4.4",
-    # tests/test_references_pipelines_parse.py parses references/pipelines/ with the interface's own loader.
-    "kgspin-interface @ git+https://github.com/kgspin/kgspin-interface.git@v0.59.0 ; python_version >= '3.11'",
+    "kgspin-core>=0.3.0,<0.4",
+    "kgspin-interface>=0.59.0",
 ]
 
 [tool.uv]
-# kgspin-core's own pyproject points uv at sibling checkouts of these two (`../kgspin-interface`,
-# `../kgspin-errors`); a git install of core has none, so the same release tags are named here.
+# Until the KGSpin packages are on a package index, uv takes each from its public repository at a release tag.
+# kgspin-core's own pyproject points uv at sibling checkouts of kgspin-interface and kgspin-errors; a git install of
+# core has none, so the same release tags are named here. Overrides apply to uv only, never to the published metadata.
 override-dependencies = [
+    "kgspin-core @ git+https://github.com/kgspin/kgspin-core.git@v0.3.0",
     "kgspin-errors @ git+https://github.com/kgspin/kgspin-errors.git@v0.1.0",
     "kgspin-interface @ git+https://github.com/kgspin/kgspin-interface.git@v0.59.0",
 ]
-# Content plus build-time scripts, not an importable distribution: uv installs the dependencies and the dev group
-# into the environment without building the project itself.
-package = false
 
-[tool.setuptools]
-# Content and scripts in a flat layout, not an importable package: `pip install .` installs the dependencies only.
-packages = []
+[tool.hatch.build.targets.wheel]
+packages = ["src/kgspin_blueprint"]
+
+[tool.hatch.build.targets.wheel.force-include]
+# The data and the compiler ship inside the package in the repository's own layout, so the compiler's paths
+# (`<root>/references/...`) hold unchanged in an installed wheel. Mapped at build time: nothing is duplicated in git.
+"references" = "kgspin_blueprint/references"
+"examples" = "kgspin_blueprint/examples"
+"scripts/v63" = "kgspin_blueprint/scripts/v63"
+"scripts/masterdata" = "kgspin_blueprint/scripts/masterdata"
+
+[tool.hatch.build.targets.sdist]
+# An allowlist, not "everything git does not ignore": files hidden only by a local exclude would otherwise ship in an
+# sdist built from a working copy.
+only-include = [
+    "src",
+    "references",
+    "examples",
+    "scripts",
+    "schema-src",
+    "tests",
+    "docs/authoring-a-bundle.md",
+    "docs/compilation.md",
+    "docs/known-gaps.md",
+    "pyproject.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "NOTICE",
+]
+exclude = ["__pycache__", "*.pyc"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+# `.` for the compiler as `scripts.v63`, `src` for the package in a checkout without an install
+pythonpath = [".", "src"]
+markers = [
+    "wheel: builds the distributions and installs the wheel with the engine in a new virtual environment (slow; runs only with KGSPIN_BLUEPRINT_WHEEL_TEST=1)",
+]
