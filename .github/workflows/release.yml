@@ -1,13 +1,12 @@
-# Release: a v* tag on main builds the distributions, uploads them to TestPyPI,
-# then waits for approval on the "pypi" environment before uploading to PyPI.
+# Release: a v* tag on main builds the distributions, then waits for approval on
+# the "pypi" environment before uploading them to PyPI.
 # Uploads use trusted publishing (OpenID Connect): no API token is stored.
 #
 # Repository settings this workflow relies on:
-#   - environment "testpypi": no protection rules needed;
 #   - environment "pypi": required reviewer set. The preflight job refuses to
 #     run the release if "pypi" is missing or has no required reviewer, so a
 #     tag can never reach PyPI without an approval.
-#   - a trusted publisher on test.pypi.org and on pypi.org for this repository,
+#   - a trusted publisher on pypi.org for this repository,
 #     workflow "release.yml" and the matching environment.
 #
 # kgspin-core is published first: the `compile` extra requires kgspin-core>=0.3.0,<0.4.
@@ -122,52 +121,9 @@ jobs:
           path: dist/
           if-no-files-found: error
 
-  publish-testpypi:
-    name: upload to TestPyPI
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: testpypi
-      url: https://test.pypi.org/p/kgspin-blueprint
-    permissions:
-      id-token: write
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: dist
-          path: dist/
-      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
-        with:
-          repository-url: https://test.pypi.org/legacy/
-
-  verify-testpypi:
-    name: install from TestPyPI
-    needs: publish-testpypi
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
-      - name: Install the uploaded version and locate its data
-        env:
-          TAG: ${{ github.ref_name }}
-        run: |
-          version="${TAG#v}"
-          python -m pip install "pyyaml>=6.0" "regex>=2026.4.4" "jsonschema>=4.0"
-          for i in 1 2 3 4 5 6 7 8 9 10; do
-            if python -m pip install --no-cache-dir --no-deps \
-                 --index-url https://test.pypi.org/simple/ "kgspin-blueprint==$version"; then
-              break
-            fi
-            [ "$i" = 10 ] && { echo "::error::kgspin-blueprint==$version not installable from TestPyPI"; exit 1; }
-            sleep 30
-          done
-          python -c "import kgspin_blueprint as b; assert b.__version__ == '$version', b.__version__; print('ok', b.__version__, b.root())"
-          kgspin-blueprint lint "$(python -c 'import kgspin_blueprint as b; print(b.example_bundle("finance-10k", compiled=False))')"
-
   publish-pypi:
     name: upload to PyPI (requires approval)
-    needs: verify-testpypi
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: pypi
