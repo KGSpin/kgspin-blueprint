@@ -22,7 +22,7 @@ pip install kgspin-blueprint               # the schemas, language packs, genres
 pip install "kgspin-blueprint[compile]"    # and kgspin-core, which the compiler needs
 ```
 
-Python 3.11 or later. Tested on macOS (Apple silicon); Linux and Windows should work but are not tested end to end.
+Python 3.11 or later. Tested on macOS (Apple silicon); Linux and Windows should work but are untested end to end.
 The package carries this repository's data in the repository's own layout and finds it for you:
 
 ```python
