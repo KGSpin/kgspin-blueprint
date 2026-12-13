@@ -6,8 +6,8 @@
 | `twowiki.v6.3.48.compiled.json` | The compiled bundle the engine loads (sha256 `773125b12488c315f47121498b212856537e58f15b47b2f4a235c174bafeac7f`). This is the bundle the 2WikiMultiHopQA benchmark ran. |
 | `twowiki-sr.v6.3.48.yaml` | The same bundle with twelve self-reference words (see below). |
 | `twowiki-sr.v6.3.48.compiled.json` | Its compiled bundle, compiled from the YAML beside it with kgspin-core 0.3.0. |
-| `finance-10k.v6.3.48.yaml` | The finance bundle instance, at schema 6.3.48 (see below). |
-| `finance-10k.v6.3.48.compiled.json` | Its compiled bundle, compiled from the YAML beside it with kgspin-core 0.3.0. |
+| `financial.v6.3.48.yaml` | The finance bundle instance, at schema 6.3.48 (see below). |
+| `financial.v6.3.48.compiled.json` | Its compiled bundle, compiled from the YAML beside it with kgspin-core 0.3.0. |
 
 The instance declares 9 entity types under the parent labels of its NER model and 26 relationships, each with a
 definition, its subject and object types and its direction. It declares no anchors, cues or master data, and its
@@ -50,9 +50,9 @@ this variant (sha256 `eec4d2becbb6837a97096ae062df1a12180dd68712884c76efcec028ab
 `compile_provenance` (`source_digest`, `engine`) and the compiled list records, as described above for the first
 example.
 
-## The finance example: `finance-10k`
+## The finance example: `financial`
 
-`finance-10k.v6.3.48.yaml` is the finance bundle, fitted on public SEC 10-K filings. It declares 4 entity types
+`financial.v6.3.48.yaml` is the finance bundle, fitted on public SEC 10-K filings. It declares 4 entity types
 (`COMPANY` under ORG, `PERSON` and `CORPORATE_LEADER` under PERSON, `COMMERCIAL_OFFERING` under PRODUCT) and 6
 relationships (`holds_position_at`, `is_subsidiary_of`, `acquired`, `divested`, `offers`, `competes_with`), each with
 its definition and its subject and object types, and carries the anchors, cues and seat-choice settings it was run
@@ -74,11 +74,11 @@ the shipped compiled bundle (sha256 `3b6cb52701442598546e254ab45f78438a156d808d2
 - `relationships.acquired.contradictors[0].source`, an internal note on where the contradictor tokens came from,
   removed from the instance with `identity.provenance`. The engine reads only a contradictor's `tokens`.
 
-No value the engine reads was changed. To use it, load `finance-10k.v6.3.48.compiled.json` with kgspin-core, or
+No value the engine reads was changed. To use it, load `financial.v6.3.48.compiled.json` with kgspin-core, or
 compile the instance:
 
 ```bash
-python -m scripts.v63.compile_v63 --instance examples/finance-10k.v6.3.48.yaml --output /tmp/finance-10k/bundle.json
+python -m scripts.v63.compile_v63 --instance examples/financial.v6.3.48.yaml --output /tmp/financial/bundle.json
 ```
 
 ## Third-party values in the compiled examples

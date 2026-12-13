@@ -28,7 +28,7 @@ The package carries this repository's data in the repository's own layout and fi
 ```python
 import kgspin_blueprint as bp
 
-bp.example_bundle("finance-10k")   # .../kgspin_blueprint/examples/finance-10k.v6.3.48.compiled.json
+bp.example_bundle("financial")   # .../kgspin_blueprint/examples/financial.v6.3.48.compiled.json
 bp.genre_path("sec_filing")        # .../kgspin_blueprint/references/genres/sec_filing.GENRE-v6.3.yaml
 bp.flow_path("fan_out_deep")       # .../kgspin_blueprint/references/flows/fan_out_deep.FLOW-v6.3.yaml
 bp.schema_path("6.3.48")           # .../kgspin_blueprint/references/schemas/v6.3.48.yaml
@@ -75,8 +75,8 @@ examples/
   twowiki.v6.3.48.compiled.json        its compiled form, as the engine loads it
   twowiki-sr.v6.3.48.yaml              the same bundle with twelve self-reference words
   twowiki-sr.v6.3.48.compiled.json     its compiled form
-  finance-10k.v6.3.48.yaml             an example bundle for US annual reports (SEC 10-K filings)
-  finance-10k.v6.3.48.compiled.json    its compiled form
+  financial.v6.3.48.yaml               an example bundle for US annual reports (SEC 10-K filings)
+  financial.v6.3.48.compiled.json      its compiled form
 schema-src/                            JSON Schemas for the sidecar and the entry grammar
 scripts/v63/, scripts/masterdata/      the compiler and the validators it runs
 src/kgspin_blueprint/                  the Python package: finds the data, and the kgspin-blueprint command
@@ -96,7 +96,7 @@ Three compiled examples ship in `examples/`, each beside the YAML it compiles fr
   master data, so its edges come from the relation model.
 - `twowiki-sr.v6.3.48` is the same bundle plus twelve self-reference words (`he`, `she`, `the film`, ...) that resolve
   to each passage's subject. They resolve only when the run is given each passage's title as its subject.
-- `finance-10k.v6.3.48` is a finance bundle fitted on public SEC 10-K filings, for documents of the `sec_filing` type;
+- `financial.v6.3.48` is a finance bundle fitted on public SEC 10-K filings, for documents of the `sec_filing` type;
   `examples/README.md` describes it, and the "Run it on a 10-K you download" section of the
   [demo](https://github.com/kgspin/kgspin-examples/tree/main/extract-demo) runs it on a filing.
 
@@ -140,7 +140,7 @@ bundle carries its numbers at their declared starting values (`lineage: bootstra
 
 ```bash
 python -m scripts.v63.conformance examples/twowiki.v6.3.48.yaml
-python -m scripts.v63.conformance examples/finance-10k.v6.3.48.yaml
+python -m scripts.v63.conformance examples/financial.v6.3.48.yaml
 ```
 
 Installed, the same linter is `kgspin-blueprint lint <bundle.yaml>`.

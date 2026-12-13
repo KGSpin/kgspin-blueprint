@@ -15,7 +15,7 @@ from scripts.v63 import uri  # noqa: E402
 from scripts.v63.conformance import ERROR, Conformance  # noqa: E402
 
 SCHEMA = ROOT / "references" / "schemas" / "v6.3.48.yaml"
-EXAMPLES = ("twowiki", "twowiki-sr", "finance-10k")
+EXAMPLES = ("twowiki", "twowiki-sr", "financial")
 
 
 def _errors(path: Path) -> list[str]:
@@ -41,7 +41,7 @@ def test_MUST_FAIL_a_reference_to_a_missing_list_or_file_is_an_error(tmp_path):
     assert seen and "has no list 'no_such_list'" in problem.reason
     seen, problem = uri.resolve_include_ref("linguistic/en@9.9.9#negation_markers")
     assert seen and "no included file linguistic/en@9.9.9" in problem.reason
-    text = (ROOT / "examples" / "finance-10k.v6.3.48.yaml").read_text(encoding="utf-8")
+    text = (ROOT / "examples" / "financial.v6.3.48.yaml").read_text(encoding="utf-8")
     assert "linguistic/en@7.0.0#negation_markers" in text
     bad = tmp_path / "bad.yaml"
     bad.write_text(text.replace("linguistic/en@7.0.0#negation_markers", "linguistic/en@7.0.0#no_such_list", 1),

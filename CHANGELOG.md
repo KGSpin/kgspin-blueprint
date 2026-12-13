@@ -18,13 +18,15 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
   (`KGSPIN_SCHEMA_ARCHIVE_DIR` for kgspin-core's schema-version gate, among others) set to the installed paths.
 - The `kgspin-blueprint` command (also `python -m kgspin_blueprint`): `paths`, `env`, `compile`, `lint`, `version`.
 - The `compile` extra installs the engine the compiler needs: `pip install "kgspin-blueprint[compile]"`.
-- A release workflow: a `v*` tag builds the sdist and wheel, checks them, uploads to TestPyPI and, after approval on
-  the `pypi` environment, to PyPI, with trusted publishing.
+- A release workflow: a `v*` tag builds the sdist and wheel, checks them and, after approval on
+  the `pypi` environment, uploads them to PyPI with trusted publishing.
 - A test that builds the distributions, installs the wheel in a new virtual environment and compiles the three
   example bundles byte-identically to a compile from the source checkout.
 
 ### Changed
 
+- The finance example bundle is now named `financial` (`examples/financial.v6.3.48.yaml` and its compiled form),
+  matching the bundle's own name; it was `finance-10k`. The bundle's content is unchanged.
 - The build backend is hatchling, and the published metadata names no direct URL or git reference (a package index
   refuses them). kgspin-core is a requirement of the `compile` extra (`kgspin-core>=0.3.0,<0.4`) instead of a direct
   git dependency; `uv sync` still takes the KGSpin packages from their repositories at release tags.

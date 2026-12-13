@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.v63 import compile_v63, conformance, cue_reach  # noqa: E402
 
 EXAMPLE = ROOT / "examples" / "twowiki-sr.v6.3.48.yaml"
-SHIPPED = ("twowiki.v6.3.48.yaml", "twowiki-sr.v6.3.48.yaml", "finance-10k.v6.3.48.yaml")
+SHIPPED = ("twowiki.v6.3.48.yaml", "twowiki-sr.v6.3.48.yaml", "financial.v6.3.48.yaml")
 
 #: The walkthrough edit, verbatim: one `married` cue, weight 1.0, threshold 1.0, under `relationships.spouse_of`.
 MARRIED = "\n  spouse_of:\n    cues:\n      threshold: 1.0\n      tokens:\n      - token: married\n        weight: 1.0\n"

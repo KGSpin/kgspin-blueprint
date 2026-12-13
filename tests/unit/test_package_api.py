@@ -42,7 +42,7 @@ def test_every_shipped_file_is_reachable_by_name() -> None:
     flows = sorted(p.name.removesuffix(".FLOW-v6.3.yaml") for p in (REPO / "references/flows").glob("*.FLOW-v6.3.yaml"))
     assert bp.genres() == genres and len(genres) == 10
     assert bp.flows() == flows and len(flows) == 8
-    assert bp.examples() == ["finance-10k", "twowiki", "twowiki-sr"]
+    assert bp.examples() == ["financial", "twowiki", "twowiki-sr"]
     assert len(bp.pipelines()) == 8
     for name in genres:
         assert bp.genre_path(name).is_file()

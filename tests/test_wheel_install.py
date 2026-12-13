@@ -29,7 +29,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-EXAMPLES = ("twowiki", "twowiki-sr", "finance-10k")
+EXAMPLES = ("twowiki", "twowiki-sr", "financial")
 #: where each repository directory sits in the wheel
 MAPPED = {"references": "kgspin_blueprint/references", "examples": "kgspin_blueprint/examples",
           "scripts/v63": "kgspin_blueprint/scripts/v63", "scripts/masterdata": "kgspin_blueprint/scripts/masterdata",
@@ -133,7 +133,7 @@ def test_the_installed_package_reads_site_packages_not_this_checkout(installed) 
     root = Path(got["root"])
     assert "site-packages" in root.parts and root.name == "kgspin_blueprint"
     assert REPO not in root.parents
-    assert got["examples"] == ["finance-10k", "twowiki", "twowiki-sr"] and got["genres"] == 10 and got["flows"] == 8
+    assert got["examples"] == ["financial", "twowiki", "twowiki-sr"] and got["genres"] == 10 and got["flows"] == 8
     assert all(Path(v).is_dir() and root in Path(v).parents or Path(v) == root for v in got["env"].values())
     import kgspin_blueprint
     assert got["version"] == kgspin_blueprint.__version__
@@ -163,7 +163,7 @@ def test_the_installed_compiler_matches_a_compile_from_this_checkout(installed, 
     assert from_wheel.read_bytes() == from_checkout.read_bytes(), f"{name}: installed compile differs from checkout"
 
 
-@pytest.mark.parametrize("name", ("twowiki-sr", "finance-10k"))
+@pytest.mark.parametrize("name", ("twowiki-sr", "financial"))
 def test_the_installed_compiler_reproduces_the_shipped_example_but_the_engine_record(installed, name) -> None:
     """The shipped compiled examples were compiled from the YAML beside them; a recompile differs only in the engine
     record (`compile_provenance.engine`: which kgspin-core compiled it). `twowiki` is not such a pair (its compiled

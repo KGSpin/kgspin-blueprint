@@ -12,7 +12,7 @@ The same functions answer in an installed package and in a source checkout:
     >>> bp.schema_path("6.3.48")            # the bundle schema of a version
     >>> bp.genre_path("sec_filing")         # references/genres/sec_filing.GENRE-v6.3.yaml
     >>> bp.flow_path("fan_out_deep")        # references/flows/fan_out_deep.FLOW-v6.3.yaml
-    >>> bp.example_bundle("finance-10k")    # examples/finance-10k.v6.3.48.compiled.json
+    >>> bp.example_bundle("financial")    # examples/financial.v6.3.48.compiled.json
     >>> bp.environment()                    # the environment variables a KGSpin consumer reads, set to these paths
 
 Every path returned is a real directory or file on disk (``pathlib.Path``), so it can be handed to the engine or put
@@ -186,7 +186,7 @@ def pipeline_path(name: str) -> Path:
 
 
 def examples() -> list[str]:
-    """The example bundle names, e.g. ``twowiki``, ``twowiki-sr``, ``finance-10k``."""
+    """The example bundle names, e.g. ``twowiki``, ``twowiki-sr``, ``financial``."""
     return _names(examples_dir(), f"{_EXAMPLE_SUFFIX}.yaml")
 
 
