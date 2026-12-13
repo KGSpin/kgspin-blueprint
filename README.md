@@ -8,6 +8,15 @@ Apache-2.0. Copyright 2026 Pireno, LLC. See [LICENSE](https://github.com/kgspin/
 
 ## Install
 
+Most users should install `kgspin`, which brings in kgspin-core and this package together:
+
+```bash
+pip install kgspin
+```
+
+Install kgspin-blueprint on its own only when you have a reason: you already run kgspin-core and want only the
+bundle data, schemas and linter, or you pin bundle versions separately from the engine.
+
 ```bash
 pip install kgspin-blueprint               # the schemas, language packs, genres, flows, pipelines, examples, the linter
 pip install "kgspin-blueprint[compile]"    # and kgspin-core, which the compiler needs
