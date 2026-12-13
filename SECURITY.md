@@ -21,8 +21,8 @@ Please give us a reasonable chance to fix the issue before you disclose it.
 
 ## Supported versions
 
-This project is distributed as source from git tags of the form `v<version>`. It is **not published on PyPI**.
-Security fixes are made on the latest tag only; older tags are not patched.
+Each release is built from a git tag of the form `v<version>` by the release workflow, which publishes it to PyPI
+as `kgspin-blueprint`. Security fixes are made in the latest release only; older releases are not patched.
 
 | version | supported |
 |---|---|
