@@ -1,11 +1,11 @@
 """Schema v6.3.33's null-hypothesis prior — the refusals both gates share, and the carry rule.
 
-sprint-adr108-phase2-20261102 (FLEET-ADR-108 phase 2, row A; CTO ruling RR-A1 2026-11-02: the key is
+Part of the master-data layer's second phase (2026-11-02). The key is
 `identity_resolution.null_prior`, beside the other identity-at-the-seat levers, not under the BOOTSTRAP_ONLY
-`identity` container).
+`identity` container.
 
   identity_resolution.null_prior            {arm, weight_source, weight}; ABSENT = off
-      arm             enum off | on                                  (BOOTSTRAP_ONLY: the CEO arms it)
+      arm             enum off | on                                  (BOOTSTRAP_ONLY: the bundle author arms it)
       weight_source   enum declared | lexicon_flag | edit_log_derived
       weight          {value: [0, 1], lineage: bootstrap | measured} (value TUNABLE, lineage BOOTSTRAP_ONLY)
   identity_resolution.null_prior_by_genre   map <GENRE_ID> -> the same record, keyed by genre ids of record
@@ -50,8 +50,8 @@ SOURCES = ("declared", "lexicon_flag", "edit_log_derived")
 DECLARED = "declared"
 LINEAGES = ("bootstrap", "measured")
 V6333 = (6, 3, 33)
-RULING = ("FLEET-ADR-108 phase 2 row A; CTO ruling RR-A1 (2026-11-02, key `identity_resolution.null_prior`); "
-          "sprint-adr108-phase2-20261102")
+RULING = ("the null-hypothesis prior at `identity_resolution.null_prior`: arm, weight source and a weight in "
+          "[0, 1]")
 
 WEIGHT_MISSING = "validator.null_prior.weight_missing"
 WEIGHT_UNEXPECTED = "validator.null_prior.weight_unexpected"

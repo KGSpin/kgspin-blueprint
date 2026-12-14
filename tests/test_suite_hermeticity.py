@@ -1,4 +1,4 @@
-"""The BUG-048 hermeticity guard in `tests/conftest.py` is proven able to FAIL.
+"""The hermeticity guard in `tests/conftest.py` is proven able to FAIL.
 
 A guard observed only passing proves nothing: `exit 0` is also what a guard that watches the wrong
 directory returns. So both halves are exercised. The digest detects a change, an added file and a

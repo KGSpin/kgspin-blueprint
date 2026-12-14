@@ -1,7 +1,7 @@
 """Schema v6.3.32's master reference BY SNAPSHOT HASH — the one reader both gates share, and the compile-time
 resolution of `@current` with its receipt.
 
-sprint-adr108-master-data-layer-s1-20261031 (FLEET-ADR-108 r6 sections 1.5, 3, 6.4; CTO R56, R59).
+Part of the master-data layer (2026-10-31).
 
     ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.master_data
         master/<domain>/<set>@sha256-<64 hex>     pinned to references/masterdata/<domain>/snapshots/<id>.manifest.json
@@ -13,7 +13,7 @@ REFUSED AT BOTH GATES (`problems`, read by `Conformance` and by `compile_v63`), 
   validator.master_data.version   the tag is neither `current` nor `sha256-<64 lowercase hex>` (`@v1` included)
   validator.master_data.domain    `<domain>` is not a directory under the content root
 
-RESOLVED AT COMPILE (`resolve`), the BUG-466 pattern (`receipt_provenance.py`) in three parts:
+RESOLVED AT COMPILE (`resolve`), the receipt-provenance pattern (`receipt_provenance.py`) in three parts:
 
   RECORD   every declared URI becomes one `compile_provenance.master_snapshots` entry
            {type, declared, resolved_sha256, resolution: pinned | current, pointer_sha256}, sorted by type;
@@ -33,8 +33,7 @@ RESOLVED AT COMPILE (`resolve`), the BUG-466 pattern (`receipt_provenance.py`) i
                                                    discovery_overlap, floor_unmet, approval_missing,
                                                    schema_retired, schema, dangling, domain — the same checks
                                                    and keys as `scripts/masterdata/validate.py`'s
-                                                   masterdata.current.<key> (scripts/masterdata/promotion.py;
-                                                   sprint-adr108-master-data-layer-s2-20261031 T5)
+                                                   masterdata.current.<key> (scripts/masterdata/promotion.py)
 
 Below 6.3.32 every function here is silent: no landed instance moves by one byte, and a 6.3.31 conformance
 bed's `master/<bed>/<type>@v1` tags stay legal at their own version.
@@ -66,7 +65,7 @@ SLOT = "master_data"
 PROVENANCE_KEY = "master_snapshots"
 V6332 = (6, 3, 32)
 CURRENT_TAG = "current"
-RULING = ("FLEET-ADR-108 r6 sections 3, 6.4; CTO R56, R59; sprint-adr108-master-data-layer-s1-20261031")
+RULING = ("a master reference is pinned by snapshot hash, or `@current` resolved at compile with its receipt")
 
 BAD_SHAPE = "validator.master_data.shape"
 BAD_VERSION = "validator.master_data.version"

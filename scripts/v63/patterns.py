@@ -1,4 +1,4 @@
-"""Blueprint's reader of a WRITTEN-FORM PATTERN block (pack schema 7.0; CEO ruling F1, CTO F5).
+"""Blueprint's reader of a WRITTEN-FORM PATTERN block (pack schema 7.0; F1, F5).
 
 A pattern block is named for what a match means (`proper_noun_patterns`: "a token that matches is written as a
 name"). Each entry is `{key, pattern, meaning, enabled}`; `pattern` is a regex in the `regex` module's syntax

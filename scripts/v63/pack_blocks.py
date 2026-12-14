@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """WHICH linguistic-pack blocks the compiled artifact must carry, and why.
 
-BUG-385, blueprint half. FLEET-ADR-095 made the artifact self-contained: the
-pack is an INCLUDE, not a pointer. What that ADR left hard-coded was the include
+The blueprint half of the silent-missing-block fix. An earlier change made the artifact self-contained: the
+pack is an INCLUDE, not a pointer. What that change left hard-coded was the include
 LIST — a two-name tuple derived from one read-site audit on 2026-09-05. It has
 been stale ever since core landed `clean_candidates` (SPEC F4): two of the five
 surface sieves compare a candidate against a LANGUAGE list, core is forbidden
-from carrying one, and the artifact carried neither. Every Phase-B ledger says
+from carrying one, and the artifact carried neither. Every run record of that period says
 so in as many words — `zero_determiner needs the linguistic pack's
 'determiners' block and the artifact carries none`.
 
@@ -19,7 +19,7 @@ DIRECT READERS (`DIRECT_READ_BLOCKS`)
     to read these from: they are properties in core's source, not entries in a
     contract, so they stay an audited constant here and
     `tests/test_declared_pack_blocks.py` re-runs the audit against the sibling
-    checkout. This is the FLEET-ADR-095 list, unchanged, now correctly named for
+    checkout. This is the self-contained-artifact list, unchanged, now correctly named for
     what it is rather than for the whole answer.
 
 DECLARED RULES (the receipt)
@@ -110,8 +110,8 @@ PACK_BLOCK_GAPS: tuple[PackBlockGap, ...] = (
             "`anaphora_tokens`. Pack content mutates through the governed "
             "proposal channel and nowhere else (`references/common/"
             "GOVERNANCE-LOG.md`: 'Packs mutate ONLY through the governed "
-            "proposal channel'), so the blueprint dev lane STAGES the proposal "
-            "and the CTO ratifies it. Until then the compile carries every "
+            "proposal channel'), so a contributor STAGES the proposal "
+            "and a maintainer ratifies it. Until then the compile carries every "
             "other required block rather than refusing outright, and "
             "`zero_determiner` reports `no_op` naming `determiners` on every "
             "document — which is core's own designed honest outcome, not a "
@@ -168,7 +168,7 @@ def _version(v: str) -> tuple[int, ...]:
 
 
 def gated_out(doc: dict, block: str, bundle_schema_version: str | None) -> bool:
-    """FLEET-ADR-110 decision 8: a received block with a `min_schema` is required only of a compile at or above it.
+    """A received block with a `min_schema` is required only of a compile at or above it.
     No version given (every caller below 6.3.44) means "below every minimum", so the gated block is never asked
     of an older compile."""
     ms = (doc.get("min_schema") or {}).get(block)
@@ -208,7 +208,7 @@ def declared_rule_blocks(receipt: dict | None = None,
 def contract_declared_blocks() -> dict[str, str]:
     """`{block: the contract that declares it}` — THE THIRD AUTHORITY.
 
-    NEW 2026-09-12, and it closes the BUG-385 defect one door over. The other two
+    NEW 2026-09-12, and it closes the silent-missing-block defect one door over. The other two
     authorities are both about kgspin-core: what core's accessors read, and what
     core's capabilities declare. But blueprint has a rule of its own that needs a
     block IN THE ARTIFACT — `references/contracts/self-reference-shape.yaml`
@@ -219,13 +219,13 @@ def contract_declared_blocks() -> dict[str, str]:
     Until 2026-09-12 that class was `function_words`, which a CORE rule
     (`sentence_initial_function_word`) also requires — so the block was in the
     bytes for a reason that had nothing to do with the contract that needed it.
-    The moment the CEO's ruling moved the residue class to
+    The moment a ruling moved the residue class to
     `definite_determiners`, nothing required it, the artifact would have carried
     no residue vocabulary at all, and core's matcher would have qualified NOTHING
     — silently, because an empty block and an absent block read the same to a
     matcher built from one.
 
-    That is exactly the failure FLEET-ADR-095 and BUG-385 are about ("a missing
+    That is exactly the silent-missing-block failure ("a missing
     block degrades silently to an engine running with no abbreviations"), so the
     fix is the same shape: DERIVE the requirement from the declaration rather
     than remember it. Nothing here names a block.
@@ -261,7 +261,7 @@ def required_blocks(receipt: dict | None = None,
     role's ®/™/℠ moves to — and core resolves that `ref` against the pack
     INLINED IN THE ARTIFACT. A cue pointing at a block the artifact does not
     carry resolves to nothing, scores nothing, and reads in the bundle exactly
-    like a cue that works: the BUG-385 defect arriving through the cue block.
+    like a cue that works: the silent-missing-block defect arriving through the cue block.
     The other three authorities are facts about core and about this repo's
     contracts and are the same for every instance; this one is a fact about the
     document being compiled, and a function that went looking for the document
@@ -371,7 +371,7 @@ def resolve(pack_doc: dict, receipt: dict | None = None,
         REPRODUCING HISTORY. A block ratified after that release did not exist
         when the artifact was made, and demanding it of a release that predates
         it is asking history to have known about a rule written later — which is
-        the defect BUG-316 named, pointed at a pack instead of a schema.
+        the retroactive-requirement defect, pointed at a pack instead of a schema.
 
     Measured on the day the archive landed (CTO ruling 2026-09-12): the
     self-reference contract's residue class became `definite_determiners`,
@@ -421,7 +421,7 @@ def resolve(pack_doc: dict, receipt: dict | None = None,
                 f"the linguistic pack carries no tokens for vocabulary block "
                 f"{name!r}, which {asker} reads at run time. A compiled "
                 "artifact that inlined an empty block would run pack-absent "
-                "and say nothing — the exact failure FLEET-ADR-095 ends. Fix "
+                "and say nothing — the exact failure this check refuses. Fix "
                 "the pack through the governed proposal channel, or register "
                 "an ATTRIBUTED gap in `scripts/v63/pack_blocks.PACK_BLOCK_GAPS` "
                 "with the filed bug and the staged proposal.")

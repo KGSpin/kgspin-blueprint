@@ -1,7 +1,6 @@
 """Schema v6.3.30 — `relationships.<REL>.cue_fold`, the per-predicate cue fold (surface v2).
 
-sprint-schema-6329-cue-fold-20261027 (CTO plan r2, EXECUTE; CEO 2026-10-27 16:30 "ok go with v2 and split the fold
-knob"). The plan names the version 6.3.29; the head schema was already v6.3.29 (declared NER models), so the field
+The plan named the version 6.3.29; the head schema was already v6.3.29 (declared NER models), so the field
 lands at 6.3.30.
 
   1. The dictionary: the slot is a MAPPING (kgspin-core's gate registers only mappings), TUNABLE, policy,

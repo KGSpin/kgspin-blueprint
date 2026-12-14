@@ -1,7 +1,6 @@
 """Schema v6.3.31's embedded-master claim — the refusals both gates share.
 
-sprint-prd139-embedded-master-claim-20261030 (PRD-139 r3; CEO 2026-10-30 "ok go for both"; CTO rulings R1-R17;
-kgspin-core ADR-106/107 amendment D14, feat/prd139-embedded-master @ 1bc360a9d, ACCEPTED).
+The claim is read by kgspin-core (feat/prd139-embedded-master @ 1bc360a9d).
 
   relationships.<REL_NAME>.embedded_master            enum subj | obj | off; absent = off
   relationships.<REL_NAME>.embedded_master_by_genre   map <GENRE_ID> -> enum subj | obj | off
@@ -50,8 +49,8 @@ VALUES = ("subj", "obj", "off")
 LINEAGES = ("bootstrap", "measured")
 MASTER_SLOT = "master_data"
 V6331 = (6, 3, 31)
-RULING = ("PRD-139 r3; ADR-106/107 amendment D14 (kgspin-core 1bc360a9d); CTO rulings R8b/R8c; "
-          "sprint-prd139-embedded-master-claim-20261030")
+RULING = ("embedded-master claim: subj | obj | off per predicate or genre; each factor a value in [0, 1] "
+          "with a lineage")
 
 BAD_VALUE = "validator.embedded_master.value"
 UNMASTERED_SEAT = "validator.embedded_master.unmastered_seat"

@@ -1,13 +1,13 @@
-"""A genre's ingest chain must name REGISTERED normalizers (DESIGN-20261005, lane N2).
+"""A genre's ingest chain must name REGISTERED normalizers.
 
     python -m scripts.v63.normalizer_registry check [GENRE.yaml ...]
     python -m scripts.v63.normalizer_registry occurrences
 
 WHY. Every genre names its raw->text chain, and until 2026-10-05 every name carried
-`@UNREGISTERED` because nothing resolved a name to code. The demo app (lane N1)
+`@UNREGISTERED` because nothing resolved a name to code. The demo app
 now builds the registry the names resolve against. This module is the blueprint
 half: a genre may only pin a `name@version` that registry mints, so changing the
-PDF engine is a genre version bump, never a silent swap (CEO 2026-10-05).
+PDF engine is a genre version bump, never a silent swap (2026-10-05).
 
 THE RULE, per component (`ingest.normalizer` and each `ingest.plugins[i]`):
 

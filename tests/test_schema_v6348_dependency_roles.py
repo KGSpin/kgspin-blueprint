@@ -1,5 +1,5 @@
 """Schema 6.3.48: the parser's dependency roles move under the model declaration, `ner_models.dependency_roles`
-(FLEET-ADR-114 CTO proposal 1; CTO I13; CTO-20261125-b24, sprint-bundle-includes-20261124 Phase 2, T1b)."""
+(part of the bundle-includes change)."""
 import copy
 import json
 import subprocess

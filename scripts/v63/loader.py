@@ -19,8 +19,8 @@ This module does two things and keeps them separate:
                     disk is never written; the repair is not a fix, it is a way of
                     seeing past the defect to the ones behind it.
 
-Repairing in memory rather than on disk is deliberate: schema files are the CTO's
-lane, and a gate that silently normalised its own input would be reporting on a
+Repairing in memory rather than on disk is deliberate: schema files are a separate
+step's, and a gate that silently normalised its own input would be reporting on a
 file that does not exist.
 """
 

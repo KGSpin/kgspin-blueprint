@@ -1,4 +1,4 @@
-"""The conformance gate at schema 6.3.48 (CTO-20261125-b49, the lorem v31 landing): ADR-114 typed list fields, and a
+"""The conformance gate at schema 6.3.48 (the lorem v31 landing): typed list fields, and a
 map-valued node that also declares named children (`ontology.<S>.<D>.evidence_weights` beside `model_label_drop`)."""
 import sys
 from pathlib import Path

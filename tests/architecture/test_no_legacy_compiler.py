@@ -1,16 +1,14 @@
 """No caller of the retired `kgspin compile` CLI remains in blueprint.
 
-sprint-legacy-compiler-retirement-20260908, scope item 4.
-
 kgspin-core deletes the `kgspin compile` CLI and `ExtractionBundle` in a
 parallel sprint. Blueprint's `scripts/compile_bundle.py` was the fleet's only
-production caller (CTO inventory 2026-09-08 00:25) and is now deleted, so
+production caller (inventory of 2026-09-08) and is now deleted, so
 `scripts/v63/compile_v63.py` is the one compiler.
 
 WHY A TEST AND NOT A COMMIT MESSAGE. A retirement that is only recorded in prose
 is re-introduced by the next person who needs a bundle compiled and finds the
-old invocation in a sprint doc. Once core lands its half, a re-introduced call
-fails at RUNTIME, in whatever lane happens to run it, with an error about a
+old invocation in an old document. Once core lands its half, a re-introduced call
+fails at RUNTIME, in whatever job happens to run it, with an error about a
 missing subcommand — a long way from the decision it violates. This fails at
 collection time, here, naming the rule.
 

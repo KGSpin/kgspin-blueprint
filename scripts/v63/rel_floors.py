@@ -1,6 +1,6 @@
 """PER-SOURCE RELATIONSHIP FLOORS: the one reader of `relationship_floor_defaults:`.
 
-Schema v6.3.9, sprint-agreement-quorum-20260912. `relationships.<p>.confidence_floor`
+Schema v6.3.9. `relationships.<p>.confidence_floor`
 becomes EITHER a scalar (legal, applies to every source) OR a MAP keyed by the
 rel-evidence SOURCE that formed the edge. This module holds the two halves of
 that nobody else should hold a second opinion about:

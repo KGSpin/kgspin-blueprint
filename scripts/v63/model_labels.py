@@ -1,8 +1,5 @@
 """Schema v6.3.25's model labels — the refusals both gates share.
 
-sprint-schema-v6325-model-labels-lorem-20261003 (CTO plan, EXECUTE; contract
-the CTO home's docs/roadmap/CONTRACT-20261003-feature-wireup-fields.md section 1).
-
   ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.model_label   the ONE label GLiNER is asked for the type
   gliner_label_mode                                 legacy_union (absent) | plain_set
   relationships.<REL_NAME>.model_label              the label GLiREL is asked for the predicate

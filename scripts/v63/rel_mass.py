@@ -1,12 +1,12 @@
 """Schema v6.3.35's relationship collapse - the refusals both gates share.
 
-sprint-relationship-evidence-collapse-20261105 (CEO ruling relationship-evidence-collapse-20261105, BUG-849 option 3,
-"ok option 3 then"; CTO-20261105-lc-b35 (1), lc-b54).
+Relationships follow the entity collapse model (2026-11-05): per-producer weights times confidence, summed
+against one floor.
 
   relationships.<REL_NAME>.evidence_weights      map producer -> {value: [0, 1], lineage: bootstrap | measured},
                                                  over exactly PRODUCERS
   relationships.<REL_NAME>.confidence_floor      the collapse shape `{mass: x}`, x finite and >= 0 in evidence units
-                                                 (no upper bound; CTO-20261129-b190, BUG-1014) - the ONE floor the summed
+                                                 (no upper bound) - the ONE floor the summed
                                                  mass (weight x confidence, every producer that formed the edge)
                                                  is admitted against, at or above
 
@@ -19,13 +19,13 @@ ask this module, so an author is told one thing wherever they ask. Refused from 
                   lineage is outside `bootstrap | measured`;
   * `together`    weights without the `{mass}` floor, or the `{mass}` floor without weights;
   * `mass`        the `{mass}` floor carries any other cell (a per-source cell beside `mass` is two admission rules
-                  for one edge), or its value is a bool, non-finite or below 0. From CTO-20261129-b190 (CEO: floors
-                  in evidence units, BUG-1014) a value above 1 is legal: it demands more than one fully confident
+                  for one edge), or its value is a bool, non-finite or below 0. From 2026-11-29 (floors
+                  in evidence units) a value above 1 is legal: it demands more than one fully confident
                   producer at weight 1, and one above the sum of the declared weights never passes.
 
 `superseded` returns the compile WARNINGS (not refusals): from 6.3.35 a per-source floor map is legal and SUPERSEDED.
 
-THE PRODUCERS ARE THE CEO RULING'S, named here once. They are not yet core's `relationship_sources` export (anchor,
+THE PRODUCERS ARE THE DESIGN'S, named here once. They are not yet core's `relationship_sources` export (anchor,
 cue_claim, model_proposal): core stamps a bind edge `anchor` and an embedded-master edge on the cue-claim seam today,
 and splits them out when it reads the collapse. When core's export carries all five, this list should be read from it.
 
@@ -44,8 +44,8 @@ MASS = "mass"
 PRODUCERS = ("anchor", "cue_claim", "model_proposal", "bind", "embedded_master")
 LINEAGES = ("bootstrap", "measured")
 V6335 = (6, 3, 35)
-RULING = ("CEO ruling relationship-evidence-collapse-20261105 (BUG-849 option 3); CTO-20261105-lc-b35; "
-          "sprint-relationship-evidence-collapse-20261105")
+RULING = ("relationship collapse: per-producer weights times confidence, summed against one floor, as "
+          "entities collapse")
 
 BAD_WEIGHTS = "validator.rel_mass.weights"
 BAD_CELL = "validator.rel_mass.cell"

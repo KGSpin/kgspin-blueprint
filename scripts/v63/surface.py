@@ -65,7 +65,7 @@ WHAT THE GATE ACTUALLY CHECKS, and what it deliberately does not:
   authorisation. (First landings are unaffected — there is no predecessor and
   nothing to diff.)
 
-THE TUNING MODE (schema v6.3.23, sprint-schema-tuning-mode-20261002). `surface:` says WHO
+THE TUNING MODE (schema v6.3.23). `surface:` says WHO
 may move a slot; from 6.3.23 every TUNABLE slot also says BY WHICH MECHANISM, in
 `tuning_mode:` — and this module enforces it on the same diff, with the same spent-stamp
 rule and the same refusal shape:
@@ -73,10 +73,10 @@ rule and the same refusal shape:
   calibrated  set by the CALIBRATION STEP from the full decision matrix. A moved leaf needs
               a fresh, well-formed `identity.provenance.calibration` (matrix_sha256, n,
               split_id, lineage: measured) or a fresh `bootstrap_edit`.
-  policy      swept by the SENSITIVITY BED, or measured by a CTO-ruled probe. A moved leaf needs a
+  policy      swept by the SENSITIVITY BED, or measured by an approved probe. A moved leaf needs a
               fresh, well-formed `identity.provenance.sensitivity` (bed_id, arm_id) or a fresh
               `bootstrap_edit`. From schema 6.3.48 the stamp must also RESOLVE: it names an arm
-              registered in `references/beds/sensitivity-arms.yaml` (CTO-20261201-b238 (1)).
+              registered in `references/beds/sensitivity-arms.yaml`.
   local       the EDITOR's lists. A moved leaf needs nothing — and an emission that moves one
               while presenting a fresh calibration or sensitivity stamp is REFUSED: the
               calibration step and the bed do not edit lists, and an editor emission that
@@ -84,14 +84,14 @@ rule and the same refusal shape:
               which is the exact error the mode exists to stop.
 
 Active only on a dictionary that declares `tuning_mode_contract:`, so every earlier
-version's verdict is byte-for-byte what it was (the regression baseline the CTO asked for
+version's verdict is byte-for-byte what it was (the regression baseline
 is a test over the bundles of record). A mode is resolved with LIST INDICES TRANSPARENT
 (`anchors.2.trigger.weight` is the calibrated `trigger/weight`, not the local `anchors`
 list) — unlike `resolve()`, whose surface answer stops at the first index and is left
 exactly as it was, because nothing under a list has a different surface but one thing
 under a list has a different mode.
 
-THE CTO'S CLOSE RULINGS (2026-10-02, sprint-schema-tuning-mode-20261002; ADR-015), each
+THE CLOSE RULINGS (2026-10-02), each
 active only where the dictionary declares `tuning_mode_contract:`:
 
   1. NO VACUOUS "FIRST LANDING". A new version of an existing domain line is judged against
@@ -105,7 +105,7 @@ active only where the dictionary declares `tuning_mode_contract:`:
      `bootstrap_edit`, which keeps covering non-TUNABLE slots (definitions, identity) and
      local lists. The one exception is a new domain's v0 — it has no predecessor, so there
      is no diff, and every value is the bootstrap default.
-  NARROWED (CTO ruling on ADR-015's open question, 2026-10-02). Only a leaf that MOVES to
+  NARROWED (2026-10-02). Only a leaf that MOVES to
   a NON-DEFAULT value on a calibrated or policy slot needs its mechanism stamp:
     (i)  a leaf that APPEARS at its declared bootstrap default, or returns TO it (a reset),
          is a bootstrap act — `bootstrap_edit` covers it. A leaf on a slot that declares NO
@@ -900,7 +900,7 @@ def bootstrap_default(leaf: str, slot: Slot, root: dictionary.Node, *,
     `scripts/v63/rel_floors.py` — and, given the `document` the leaf lives in, the
     `bound_unreachable` rule's `required_cell` on a predicate that rule reaches (v6.3.15:
     the ONLY legal value there, so the only value a generator writes; found when lorem
-    hopped 6.3.14 -> 6.3.25, sprint-schema-v6325-model-labels-lorem-20261003). Anything
+    hopped 6.3.14 -> 6.3.25). Anything
     else has no declared default.
     """
     base = slot.path.split("[", 1)[0]
@@ -1097,8 +1097,8 @@ def _leaf_value(document: object, dotted: str) -> object:
 def landed_predecessor(path: str | Path) -> tuple[dict | None, str]:
     """The committed content of `path`, and how it was obtained.
 
-    "Landed" means committed: the tuning lane's generator is the AUTHOR and the
-    copy under version control is the RECORD (CTO 2026-08-31). A file git does not
+    "Landed" means committed: the tuning generator is the AUTHOR and the
+    copy under version control is the RECORD (2026-08-31). A file git does not
     know about has no predecessor and the caller is TOLD which of the two it got.
     """
     path = Path(path).resolve()

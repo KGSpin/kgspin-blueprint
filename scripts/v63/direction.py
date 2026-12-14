@@ -1,7 +1,7 @@
 """Schema v6.3.27's predicate direction — the refusals both gates share, and the `symmetric` alias.
 
-sprint-schema-v6327-direction-subtype-prior-declared-name-20261009 (CTO plan, EXECUTE; CEO 2026-10-09
-06:50 "approved"; the CTO home's FLEET-ADR-099 r2, relation direction by definition).
+Relation direction is decided by the predicate's definition, and compile refuses a predicate that leaves it
+unsaid.
 
   relationships.<REL_NAME>.direction   enum directed | undirected, BOOTSTRAP_ONLY, REQUIRED on every
                                        predicate from 6.3.27
@@ -14,10 +14,10 @@ ONE READER FOR BOTH GATES, in the form `co_member` set: `Conformance` (validate)
 
   * a `direction` outside `directed | undirected` (exact words: an undirected predicate is written
     once in canonical order by core, so a coerced value would change which edges exist);
-  * a predicate with NEITHER `direction` nor `symmetric` (ADR-099 §1: "compile-time refusal when
+  * a predicate with NEITHER `direction` nor `symmetric` (the direction design: "compile-time refusal when
     absent, as for families");
   * `symmetric` that is not a boolean, or one that DISAGREES with a `direction` beside it;
-  * `protagonist_role` on an undirected predicate (ADR-099 §8, the BUG-529 family: a lever that
+  * `protagonist_role` on an undirected predicate (an inert lever: a lever that
     moves nothing — an undirected edge has no side for the protagonist to take);
   * `symmetric` at or after the version `legacy_key_index.deprecation_scheduled` names (6.3.28).
 
@@ -43,7 +43,7 @@ VALUES = ("directed", "undirected")
 UNDIRECTED = "undirected"
 ROLE = "protagonist_role"
 V6327 = (6, 3, 27)
-ADR = "FLEET-ADR-099 r2 (relation direction by definition)"
+ADR = "relation direction is declared by definition"
 SECTION = "deprecation_scheduled"
 
 BAD_VALUE = "validator.direction.value"
@@ -169,7 +169,7 @@ def alias_notes(doc: dict, *, archive_dir: Path | str = deprecations.ARCHIVE) ->
     if not derived:
         return []
     listed = ", ".join(f"{rel} -> {d}" for rel, d in derived)
-    return [f"{ALIAS_NOTE} `{ALIAS}` is DEPRECATED ({ADR} §1): {len(derived)} predicate(s) carry no "
+    return [f"{ALIAS_NOTE} `{ALIAS}` is DEPRECATED ({ADR}): {len(derived)} predicate(s) carry no "
             f"`{SLOT}`, so it was DERIVED from `{ALIAS}` ({listed}). The alias is refused from "
             f"{'.'.join(map(str, refused_from))}; the bootstrap writes `{SLOT}` instead"]
 
@@ -180,7 +180,7 @@ def compiled(doc: dict, spec: dict, *, archive_dir: Path | str = deprecations.AR
 
     Below 6.3.27: `(None, spec.get("symmetric"))` — no `direction` key, the alias carried exactly as
     before. From 6.3.27: the effective direction, and `symmetric` KEPT beside it (core e78e5002f
-    reads `symmetric` into the anchor-scan view and the agentic prompt until its ADR-099 lane reads
+    reads `symmetric` into the anchor-scan view and the agentic prompt until its direction work reads
     `direction`). An instance that writes the alias keeps its own value (byte-identity); one that
     writes only `direction` gets the alias derived from it, so a current core reading the old key
     sees the same predicate.

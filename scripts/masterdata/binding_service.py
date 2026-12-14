@@ -4,7 +4,7 @@
 
 The declaration (contract: references/contracts/masterdata-binding-service.schema.json) is the DATA the binding
 service binds under: coverage per entity type, the key-shape table, the name-alias guards and the suffix policy.
-It was migrated verbatim from the demo-app sibling (CTO-20261103-p2-c21: domain content lives in blueprint). The
+It was migrated verbatim from the demo application (domain content lives in blueprint). The
 rules below are the refusals the demo's loader (`masterdata/coverage.py` `load_coverage`, `binding_service.py`
 `_load_policy`) applies, so a declaration this checker passes is one that loader accepts, plus two cross-checks
 on the suffix policy the policy file itself declares.

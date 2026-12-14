@@ -1,7 +1,7 @@
 """`protagonist.self_reference[].case` at schema 6.3.48 and later: `positional` is not legal (one reader, both gates).
 
-kgspin-core main 7bad1ff7 (BUG-979) honours `case: sensitive` on a self-reference entry and refuses `positional` at load:
-no caller of the running-text matcher can supply a position (CTO ruling omgc112). CTO-20261127-b116 and b123 rule 6.3.48
+kgspin-core main 7bad1ff7 honours `case: sensitive` on a self-reference entry and refuses `positional` at load:
+no caller of the running-text matcher can supply a position, so schema 6.3.48 was
 amended IN PLACE to match: from 6.3.48 the field's legal values are `sensitive | insensitive` (default `insensitive`,
 today's behaviour).
 
@@ -18,8 +18,8 @@ V6348 = (6, 3, 48)
 KEY = "case"
 SUGAR = "self_reference"
 LEGAL = ("sensitive", "insensitive")
-RULING = ("CTO-20261127-b116, b123 (6.3.48 amended in place); kgspin-core main 7bad1ff7 BUG-979 refuses "
-          "`positional` at load (CTO omgc112)")
+RULING = ("from schema 6.3.48 a self-reference `case` is sensitive or insensitive; core refuses "
+          "`positional` at load")
 BAD_VALUE = "validator.self_reference.case"
 
 

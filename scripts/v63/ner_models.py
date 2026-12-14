@@ -1,7 +1,5 @@
 """Declared, pinned NER models (schema v6.3.29) — the one reader both gates share.
 
-sprint-declared-ner-models-20261021 (CEO 2026-10-21; CTO-approved plan, blueprint lane T2/T3/T4).
-
     python -m scripts.v63.ner_models check-registry
     python -m scripts.v63.ner_models check INSTANCE.yaml [...]
 
@@ -26,7 +24,7 @@ are told one thing wherever an author asks (the `seeding_floor` / `co_member` fo
        ner_models.overrides_sha256      missing, or not the registry entry's
        ner_models.registry_entry        the pinned registry entry is itself defective (no licence ...)
        ner_models.label_map             incomplete; an unknown model label; a target outside the parent
-                                        vocabulary that the model does not register (BUG-775); a
+                                        vocabulary that the model does not register; a
                                         target `OTHER`; a map on an entry with no `ner` role
        ner_models.dangling_parent       a target that is not a parent of the domain's ontology
        ner_models.syntax                zero, or two or more, `syntax` models for one language
@@ -53,7 +51,7 @@ THE PARENT VOCABULARY IS VERSION-GATED and READ FROM THE REGISTRY: the 18 en_cor
 every version, the reserved `OTHER` (and any `ruled` row; none today) from 6.3.29. This module names no
 parent and no model: which exist is registry content.
 
-MODEL PARENTS ARE DERIVED, NEVER WRITTEN (BUG-775, CTO-20261029-c42): a parent beyond that static set is
+MODEL PARENTS ARE DERIVED, NEVER WRITTEN: a parent beyond that static set is
 legal only when a declared `ner` model REGISTERS the label (its registry `labels`) and the declaration's
 `label_map` targets it — `model_parents`, over the domain set and every eligible genre override. `OTHER`
 and `drop` are never derived. A bundle that declares no such model admits no such parent.
@@ -87,7 +85,7 @@ MERGES = ("vote", "priority")
 AGENTIC_ONLY = "agentic_only"
 STRUCTURED_FIELDS = "structured_fields"
 V6329 = (6, 3, 29)
-RULING = "CEO 2026-10-21; CTO-approved plan sprint-declared-ner-models-20261021"
+RULING = "NER models are declared and pinned in references/ner_models.yaml"
 
 #: A PINNED version: exactly MAJOR.MINOR.PATCH (the normalizer registry's rule).
 PINNED = re.compile(r"^\d+\.\d+\.\d+$")
@@ -170,7 +168,7 @@ def reserved_parents(path: Path | str = REGISTRY) -> frozenset[str]:
 
 
 def _model_parents(labels: object, label_map: object) -> set[str]:
-    """BUG-775: the parents ONE `ner` entry derives — the targets of its `label_map` that are labels the
+    """The parents ONE `ner` entry derives — the targets of its `label_map` that are labels the
     model itself registers. `drop` and `OTHER` (the reserved parent) are never derived."""
     own = {str(x) for x in labels or []} if isinstance(labels, list) else set()
     if not isinstance(label_map, dict):
@@ -379,8 +377,7 @@ def declaration_problems(block: object, *, where: str, at: tuple[int, ...] | Non
         unknown = sorted(str(x) for x in label_map if x not in labels)
         if absent:
             out.append(f"ner_models.label_map {who}: incomplete — {absent} not mapped. Every label of "
-                       "the model appears; dropping one is explicit (`drop`), never a silent default "
-                       "(FLEET-ADR-069)")
+                       "the model appears; dropping one is explicit (`drop`), never a silent default")
         if unknown:
             out.append(f"ner_models.label_map {who}: {unknown} are not labels of {name}@{ver} "
                        f"(registered labels {labels})")

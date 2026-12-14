@@ -1,7 +1,6 @@
 """Schema v6.3.36's zero-determiner sieve - the refusals both gates share.
 
-sprint-lorem-bug371-levers-20261106 (CEO ruling 2026-11-06 restoring kgspin-core BUG-371's levers; CTO-20261106-lc-b119,
-core's c73 keys).
+Restores a kgspin-core sieve lever (2026-11-06; core's c73 keys).
 
   ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.stoplist[*].zero_determiner    true | false, default false
 
@@ -26,8 +25,8 @@ from __future__ import annotations
 
 KEY = "zero_determiner"
 V6336 = (6, 3, 36)
-RULING = ("CEO ruling 2026-11-06 (kgspin-core BUG-371 levers restored); CTO-20261106-lc-b119; "
-          "sprint-lorem-bug371-levers-20261106")
+RULING = ("zero-determiner sieve: an occurrence escapes the stoplist entry only when no determiner precedes it; "
+          "schema 6.3.36, `positional` case")
 
 BAD_VERSION = "validator.zero_determiner.version"
 BAD_CASE = "validator.zero_determiner.case"

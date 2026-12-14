@@ -28,8 +28,8 @@ and value ranges core's reader enforces (`flow/_rd_overlay.py` on the branch), a
 The emitter checks the fields against the spec's own allow-list and ranges, so a transcription
 error is a refusal here rather than a `MalformedArtifact` in core at load.
 
-PACK-ONLY R&D (sprint-rdf-companion-genre-footer-glyph-copulas-candidates-20260924). core removed its
-`rd_overlay` reader with the ADR-100 landing, and its formation R&D branch reads a pack block the way main
+PACK-ONLY R&D. core removed its
+`rd_overlay` reader with the subtype-prior landing, and its formation R&D branch reads a pack block the way main
 reads every block: from `linguistic_pack.vocabulary`. So a spec may instead (or as well) declare
   * `pack_blocks:` — blocks the compiled artifact carries BY NAME although no core rule declares them yet
     (`compile_v63 --rd-pack-block`, which refuses any non-R&D domain_version and stamps

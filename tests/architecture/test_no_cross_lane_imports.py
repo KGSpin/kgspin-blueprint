@@ -1,7 +1,5 @@
 """Blueprint production code imports no OTHER LANE's package.
 
-sprint-schema-v632-feature-parity-20260907, item 7 (vp-eng M3, SHOULD).
-
 WHAT THE RULE IS FOR. Three lanes run in parallel on one spec: one lane emits the
 domain instance, blueprint LANDS and compiles it, kgspin-core READS the compiled
 artifact. That split only buys anything if the lanes are coupled by ARTIFACTS — a
@@ -51,8 +49,7 @@ def _is_other_lane(module: str) -> bool:
 
 #: Production trees. `tests/` is deliberately NOT here: a test may import core to
 #: check a contract against the real thing, and forbidding that would push the
-#: check into prose. `scripts/agentic/` is template-owned mechanism, not project
-#: code, and is not this repo's to police.
+#: check into prose.
 
 #: file -> why it may import a forbidden root. THE RATCHET.
 DECLARED_EXCEPTIONS: dict[str, str] = {}

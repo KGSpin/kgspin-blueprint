@@ -25,7 +25,7 @@ WHICH DICTIONARY. `for_version()` reads the ARCHIVE — `references/schemas/v<ve
 .yaml` — because that is what the instance's own `bundle_schema_version` field
 NAMES ("names the archived schema this file conforms to"). The archive is
 byte-identical to the authored design file, asserted by the drift test in
-tests/test_schema_v634_deprecations.py and by the ADR-002 gate that regenerates
+tests/test_schema_v634_deprecations.py and by the derived-artifact gate that regenerates
 it, so this is not a second opinion about the same version — it is the recorded
 one. `from_index()` takes an already-loaded index instead, which is how
 `Conformance` uses it: that gate was pointed at a specific dictionary by its

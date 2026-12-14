@@ -20,7 +20,7 @@ offering something (the RELATIONSHIP claim, which the fan-out flows read). Until
 declaring the token twice — and the day somebody edits one copy the two claims
 silently disagree about which surfaces carry the mark.
 
-    CEO 2026-09-11: "for fan out the span is identified as offers via any mark in
+    2026-09-11: "for fan out the span is identified as offers via any mark in
     the span then the ents are discovered as proper nouns with typing which may
     or may not need the mark."
 
@@ -48,7 +48,7 @@ THREE REFUSALS THAT DEPEND ON WHERE THE ENTRY SITS, and they are the reason
   type, so it has no `assert` role for a `trigger` to pair with, and a predicate
   anchor that "triggers" a predicate is a tautology.
 
-  an instance BELOW v6.3.7 may not carry it anywhere — the BUG-333 rule applied
+  an instance BELOW v6.3.7 may not carry it anywhere — the version-floor rule applied
   forwards, exactly as `bind.check_entry_at` applies it: an undeclared key must
   not travel into a compiled artifact whose version cannot explain it.
 
@@ -71,8 +71,8 @@ from . import deprecations, dictionary
 #: is an undeclared shape travelling in an artifact whose version does not define
 #: it. Stated once; nothing else in this module compares versions.
 SINCE = "6.3.7"
-#: The CODE of a retracted-role refusal, as the entry-grammar export cites it (sprint-tuner-loop-fidelity-20261111;
-#: the refusal's message is each retraction's `loud_failure`, unchanged).
+#: The CODE of a retracted-role refusal, as the entry-grammar export cites it
+#: (the refusal's message is each retraction's `loud_failure`, unchanged).
 RETRACTED_CODE = "validator.role.retracted"
 
 #: The role whose sub-block names a PREDICATE, and its two field names. These are

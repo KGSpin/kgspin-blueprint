@@ -1,8 +1,8 @@
 """Schema v6.3.27's spaCy subtype priors — the refusals both gates share, the bootstrap rows, and
 the receipt check.
 
-sprint-schema-v6327-direction-subtype-prior-declared-name-20261009 (CTO plan, EXECUTE; CEO 2026-10-09
-06:50 "approved"; the CTO home's FLEET-ADR-100 r2, spaCy subtype priors).
+A spaCy hit's mass is split among the children of its parent type by declared priors; compile refuses a
+malformed prior.
 
   ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.evidence_weights.<FAMILY>.subtype_prior
       {value: float 0-1, lineage: bootstrap | measured} — P(DOMAIN_TYPE | the parent's label),
@@ -20,11 +20,11 @@ REFUSED at validate and compile, from 6.3.27:
   * a `value` that is not a finite number in [0, 1] (a boolean is not a number);
   * a `lineage` outside the declared vocabulary;
   * a prior in a family whose row declares none;
-  * a ROW — the children of one parent — whose priors sum above 1 (ADR-100 r2 §1: a spaCy hit
+  * a ROW — the children of one parent — whose priors sum above 1 (a spaCy hit
     never asserts more mass than today's one vote), with tolerance 1e-9 for float summation.
 
 ABSENCE IS NOT REFUSED. A child with no prior receives no spaCy share, and a parent row with no prior
-at all is read by core as the legacy projection (ADR-100 r2 §1-§2) — `partial_rows` reports the
+at all is read by core as the legacy projection — `partial_rows` reports the
 first case as a warning, because it is legal and is also exactly what a dropped cell looks like.
 
 THE BOOTSTRAP is the legacy projection written as priors (`bootstrap_rows`): per parent, 1.0 for the
@@ -44,7 +44,7 @@ from . import model_labels as model_labels_mod
 
 MEMBER = "subtype_prior"
 TOLERANCE = 1e-9
-ADR = "FLEET-ADR-100 r2 (spaCy subtype priors)"
+ADR = "the spaCy subtype-prior rule"
 BOOTSTRAP_LINEAGE = "bootstrap"
 
 UNDECLARED = "validator.evidence_weights.subtype_prior.undeclared"
@@ -119,7 +119,7 @@ def problems(doc: dict, *, archive_dir: Path | str = deprecations.ARCHIVE) -> li
         if fam != family:
             out.append(f"{WRONG_FAMILY} {where}: only the `{family}` cell carries `{MEMBER}` (its "
                        f"`evidence_family_defaults:` row declares it); a `{fam}` label is not a parent "
-                       f"whose children a prior could split ({ADR} §1)")
+                       f"whose children a prior could split ({ADR})")
             continue
         if not isinstance(prior, dict) or set(prior) != {"value", "lineage"}:
             out.append(f"{NOT_A_PRIOR} {where} is {prior!r}; the schema declares "
@@ -130,7 +130,7 @@ def problems(doc: dict, *, archive_dir: Path | str = deprecations.ARCHIVE) -> li
         value = _value(prior)
         if value is None or not 0.0 <= value <= 1.0:
             out.append(f"{BAD_VALUE} {where}.value is {prior.get('value')!r}; a prior is a probability "
-                       f"in [0, 1] ({ADR} §1)")
+                       f"in [0, 1] ({ADR})")
         if str(prior.get("lineage")) not in lineages:
             out.append(f"{BAD_LINEAGE} {where}.lineage is {prior.get('lineage')!r}; the schema declares "
                        f"{list(lineages)} (a measured prior lands only through a measured promotion "
@@ -142,7 +142,7 @@ def problems(doc: dict, *, archive_dir: Path | str = deprecations.ARCHIVE) -> li
         if total > 1.0 + TOLERANCE:
             listed = ", ".join(f"{n}={v:g}" for n, v in cells)
             out.append(f"{ROW_SUM} ontology.{parent}: the `{MEMBER}` priors of its children sum to "
-                       f"{total:.6g} > 1 ({listed}). Children of one parent sum to <= 1 ({ADR} §1): "
+                       f"{total:.6g} > 1 ({listed}). Children of one parent sum to <= 1 ({ADR}): "
                        "one spaCy hit never casts more mass than today's single vote (§3). The "
                        "receipt for this row needs re-measuring, not rescaling")
     return out
@@ -181,7 +181,7 @@ def partial_rows(doc: dict) -> list[str]:
             out.append(f"{PARTIAL_ROW} ontology.{parent}: {', '.join(missing)} carr"
                        f"{'ies' if len(missing) == 1 else 'y'} no `{MEMBER}` while {', '.join(have)} "
                        f"do{'es' if len(have) == 1 else ''}; a child with no prior receives NO spaCy "
-                       f"share ({ADR} §1)")
+                       f"share ({ADR})")
     return out
 
 

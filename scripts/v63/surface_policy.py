@@ -1,7 +1,5 @@
 """Schema v6.3.24's two compound-mention slots — the refusals both gates share.
 
-sprint-surface-policy-20261003 (CTO plan, EXECUTE; CEO 2026-10-03, rulings A, A2, B, C).
-
   ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.surface_policy   maker_retaining | core | whole
   compound_formation   {predicate, from: lead, to: remainder, enabled}
 

@@ -158,9 +158,9 @@ still a starting value.
 
 **Known gaps, open for contributors:**
 
-- [BUG-1062](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/known-gaps.md#bug-1062): a relationship that names an entity type the bundle does not declare is
+- [Undeclared relationship type](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/known-gaps.md#undeclared-relationship-type): a relationship that names an entity type the bundle does not declare is
   accepted by both the linter and the compiler's checks.
-- [BUG-1063](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/known-gaps.md#bug-1063): a cue under a relationship it does not mean (for example `married` under
+- [Borrowed cue](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/known-gaps.md#borrowed-cue): a cue under a relationship it does not mean (for example `married` under
   `directed_by`) is accepted; nothing compares a cue's words with its relationship.
 
 ## Compiling a bundle

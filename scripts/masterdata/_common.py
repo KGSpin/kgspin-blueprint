@@ -1,4 +1,4 @@
-"""Shared readers for the master-data content home, `references/masterdata/<domain>/` (FLEET-ADR-108 section 2).
+"""Shared readers for the master-data content home, `references/masterdata/<domain>/`.
 
 DOMAIN-GENERIC (CTO R57). Nothing here names a domain, a source program or a seat type: a domain is a
 directory under the content root, and everything else is read from the files in it. The same code runs on

@@ -1,7 +1,7 @@
-"""PER-TYPE MAPS ON A RELATION — keyed only by the relation's declared seat types (BUG-529, BUG-530).
+"""PER-TYPE MAPS ON A RELATION — keyed only by the relation's declared seat types.
 
-sprint-lorem-v22-prune-reauthor-20261008, plan item 1. CEO 2026-10-08 ~06:40: "to set floors for types you must
-declare them; throwing at compile time and at extract is reasonable." Widened 08:40 (CTO addendum,
+Decided 2026-10-08: "to set floors for types you must
+declare them; throwing at compile time and at extract is reasonable." Widened the same day (
 `v21-comember-offering-not-legal`): the invariant covers EVERY per-type map on a relation, and the compiler refuses
 any compiled variant — a base instance or an `--arm-of` arm — that breaks it.
 
@@ -10,12 +10,12 @@ THE MAPS, AND THE SEAT SET EACH IS KEYED BY (core 5bdf58d30 is the reference):
   relationships.<R>.seats.<role>.confidence_floor   <role>_types
         core `flow/native_bundle.py::RelationshipView.seats` refuses it AT LOAD, lazily, on the first read of the
         seat ("A floor keyed by a type the seat cannot hold never applies …"). A run that never reads the seat
-        exits 0, so an arm could compile, land and run green while being unloadable — the 24 BUG-529 arms.
+        exits 0, so an arm could compile, land and run green while being unloadable — 24 such arms were found.
   relationships.<R>.formation.co_member_pairs       subject_types ∩ object_types
         core reads the cell for the pair's SETTLED type, and only a type BOTH seats hold can be a same-type pair
         (`flow/spine_bindings.py`, the collapse: `seat_types = subject_types & object_types`;
         `execution/_co_member.py::decide` retracts it `outside_seat_types`). Core does not refuse the key at load —
-        the cell is inert — so nothing but this check stops a lever that moves nothing (BUG-530: lorem v21's
+        the cell is inert — so nothing but this check stops a lever that moves nothing (for example lorem v21's
         `competes_with.formation.co_member_pairs.COMMERCIAL_OFFERING`, seats [COMPANY]).
 
 `PER_TYPE_MAPS` is the registry. A LATER schema that adds a `map DOMAIN_TYPE -> …` slot under `relationships`

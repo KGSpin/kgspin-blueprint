@@ -1,4 +1,4 @@
-"""The master-data edit log: append-only, hash-chained master DML (FLEET-ADR-108 section 3.1; CTO R97).
+"""The master-data edit log: append-only, hash-chained master DML.
 
     python3 -m scripts.masterdata.edit_log check  <domain dir> [--masterset <f>]... [--drafts <drafts.jsonl>]
     python3 -m scripts.masterdata.edit_log append <domain dir> <entry.json|-> [--masterset <f>]...
@@ -22,13 +22,13 @@ REFUSED by `check`, each with its own key:
   masterdata.edit.prefix_rewritten   a snapshot pointer under snapshots/ names (edit_log_position p, edit_log_head
                                      h) and the log's head at p is not h, or the log is shorter than p: the prefix a
                                      snapshot was sealed over has been edited or truncated
-  masterdata.edit.person_refused     an entry carries seat_type PERSON (CEO 2026-10-22: no person masters)
+  masterdata.edit.person_refused     an entry carries seat_type PERSON (no person master data)
   masterdata.edit.actual_name        a stoplist.add whose surface is the master's actual name, not a sole-basis
                                      alias (ADR section 4.3)
   masterdata.edit.domain             an entry's scope names another domain than its directory
   masterdata.edit.bad_reference      a withdraw names a position that is not an earlier, still-standing add
 
-ENTRY FORMAT 2 (sprint-adr108-phase2-20261102; CTO RR-B1). A line carrying `derivation` or `review` is format 2;
+ENTRY FORMAT 2. A line carrying `derivation` or `review` is format 2;
 every other line is format 1 and keeps its bytes. The append tool picks the format. Refused, each by its own key:
 
   masterdata.edit.derivation_basis   basis generic_token without a derivation, a derivation on another basis, a
@@ -47,7 +47,7 @@ every other line is format 1 and keeps its bytes. The append tool picks the form
   masterdata.edit.review_arith       audit.correct > audit.audited, or ci95_wilson is not the Wilson 95% interval of
                                      correct/audited at three decimals
   masterdata.edit.review_pending     reviewer or reviewed_on is null: a DRAFT, appendable only once the human review
-                                     is recorded (the drafting lane never fills these)
+                                     is recorded (the drafting step never fills these)
   masterdata.edit.alias_collision    an alias.add whose surface this or an earlier entry's review lists as a
                                      counter-example, or (with --masterset) a surface that is already an alias of
                                      ANOTHER master in the supplied master set(s)
@@ -268,7 +268,7 @@ def _derivation_problems(e: dict, at: str, snaps: set[str] | None) -> list[str]:
     fam, sel, top = d.get("family_size"), d.get("selection_method"), d.get("top_k")
     if not isinstance(fam, int) or isinstance(fam, bool):
         out.append(f"masterdata.edit.derivation_family {at}: family_size is missing (the number of candidate tokens "
-                   "the derivation scored; the measuring lane rebuilds the multiple-testing family from it)")
+                   "the derivation scored; a later measurement rebuilds the multiple-testing family from it)")
     elif fam < 1:
         out.append(f"masterdata.edit.derivation_family {at}: family_size {fam} < 1")
     if sel not in SELECTION_METHODS:

@@ -1,6 +1,6 @@
-"""BUG-340 — the declarations this repo has made ahead of core, in one place.
+"""The declarations this repo has made ahead of core, in one place.
 
-sprint-schema-v632-feature-parity-20260907 adds SPEC F4's `clean_candidates`
+Schema v6.3.2's feature parity adds SPEC F4's `clean_candidates`
 step and SPEC F8's fan-out `policy:` blocks to the six flows of record and,
 by the cell contract ("a cell IS its parent plus its named levers"), to every
 experimental cell that descends from them. Core's companion sprint registers
@@ -9,7 +9,7 @@ EXPORT does not carry them.
 
 WHY THIS IS ALLOWED AT ALL. The flow files are the declaration and the engine
 aligns to them — "Target-first: code aligns to this", in every flow's own
-header — and the three lanes were split by CTO decision precisely so blueprint
+header — and the three repositories were split precisely so blueprint
 would not wait. For the length of the window the declaration legitimately leads.
 
 WHY IT IS ONE MODULE. Two test files need the same allowance, and two copies of
@@ -18,7 +18,7 @@ excusing a finding nobody is looking at any more. One authority, and every
 consumer ratchets against it.
 
 THIS IS NOT A SUPPRESSION:
-  * every pair below is owned by BUG-340, which carries the exit criterion;
+  * every pair below is owned by one tracked item, which carries the exit criterion;
   * the flow-AST MATRIX still reports each of them as a failure, because they
     are failures — `docs/architecture/flowast/MATRIX.md`;
   * `scripts/flowast/gate.sh` carries the one that reaches it as a named
@@ -31,7 +31,7 @@ THIS IS NOT A SUPPRESSION:
 
 from __future__ import annotations
 
-BUG = "BUG-340"
+BUG = "The pending-core allowance"
 
 #: Steps the flows declare that the COMPARATOR'S CODE-GRAPH FIXTURE does not
 #: implement.
@@ -62,7 +62,7 @@ PENDING_KNOB = "policy"
 
 
 def is_pending(kind: str, step: str, detail: str = "") -> bool:
-    """Is this finding one BUG-340 owns?
+    """Is this finding one of the pending pairs?
 
     `detail` is checked when it is available: an UNDECLARED_KNOB finding names
     the knob, and only `policy` is pending. Callers that have no detail to hand
@@ -85,5 +85,5 @@ def assert_still_needed(seen: set[tuple[str, str]]) -> None:
         "(delete these entries here AND the baseline entry in "
         "scripts/flowast/baselines/declared-vs-code.json — the ratchet shrinks), or a "
         "ruling WITHDREW the declaration from the flows (delete the entry and say so, "
-        "because nothing was wired). Say which in the sprint's dev-report."
+        "because nothing was wired). Say which in the change description."
     )

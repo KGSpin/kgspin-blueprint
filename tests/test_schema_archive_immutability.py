@@ -1,12 +1,10 @@
 """The archive is immutable and additive — pinned, not merely asserted.
 
-CEO ruling, program amendment r6: "every schema version lives permanently in
+The archive rule: "every schema version lives permanently in
 the directory; new versions ADD files, never replace." A rule stated only in
 prose is a rule that gets broken by someone in a hurry, so the frozen
 reconstruction is pinned by content hash and the archive's shape is checked
 structurally.
-
-sprint-ws-d-schema-resurrection-20260825, program plan D2.
 """
 
 from __future__ import annotations
@@ -324,7 +322,7 @@ AS_OF_FIELDS: dict[str, str] = {
     "relationship_to_current.fields_added_since_3_1": (
         "computed against the CURRENT kgspin-interface Bundle, so it grows with "
         "every field the interface adds. `cross_hub_linking_prompt` appearing "
-        "here is the 0.19.0 -> 0.41.0 bump (BUG-316-A), not a change to 3.1."
+        "here is the 0.19.0 -> 0.41.0 interface bump, not a change to 3.1."
     ),
 }
 

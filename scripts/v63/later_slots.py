@@ -1,9 +1,9 @@
 """Slots a LATER schema version declares — the structured refusal below that version.
 
-sprint-schema-v6313-gliner-aliases-and-sibling-20260917 (CTO-approved plan, items 1-3).
+Added with schema v6.3.13.
 
 THE PROBLEM. An instance declaring `bundle_schema_version: 6.3.12` that writes a slot
-first declared in 6.3.13 is making a claim its own version cannot explain (BUG-333,
+first declared in 6.3.13 is making a claim its own version cannot explain (the version-floor rule,
 forwards). Before this module the two gates disagreed about it, and neither said why:
 
   * `gliner_label_aliases` (top level) — conformance reported "unknown key", and the

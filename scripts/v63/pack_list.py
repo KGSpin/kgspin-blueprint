@@ -1,4 +1,4 @@
-"""The pack LIST of a domain bundle at schema >= 6.3.44 (FLEET-ADR-110): resolve, refuse, inline.
+"""The pack LIST of a domain bundle at schema >= 6.3.44: resolve, refuse, inline.
 
 `identity.linguistic_packs: [linguistic/global@1.0.0, linguistic/en@7.0.0]` replaces the single
 `identity.linguistic_pack` pin at bundle schema 6.3.44. This module is the whole of that path. `compile_v63` enters it
@@ -11,7 +11,7 @@ RESOLUTION RULE (VP Eng M2). A pin at >= 6.3.44 resolves only under `references/
 latest pointer exists on this line. An unratified CANDIDATE (`linguistic/candidates/`) resolves only when the caller
 says so (an arm or R&D compile), exactly as `pack_release.rd_candidate` does today.
 
-REFUSALS, each naming the block or pin (ADR-110 decision 2 + this sprint):
+REFUSALS, each naming the block or pin:
   1  a block name appears in two packs of one bundle's list
   2  a bundle's include set names a block marked `consolidated_by` directly (a ref, a cue ref or a requirement)
   3  a global `imports` entry names a block its language pack does not mark `consolidated_by: global`
@@ -21,9 +21,9 @@ REFUSALS, each naming the block or pin (ADR-110 decision 2 + this sprint):
   7  an anchor sourced from `company_cue_words` declares `surface: strip` or `replace` (typing only: `keep`)
   9  a word is ENABLED in both `corporate_legal_forms` (a form or alias) and `company_cue_words`, compared by
      normalised key (v2 rule 2: a word is in one block only). Refusal 8 (alias amendment 1) is withdrawn with the
-     per-entry `case`; the key ignores case and punctuation (CEO ruling E1), so no `case` remains.
+     per-entry `case`; the key ignores case and punctuation (E1), so no `case` remains.
 
-HONORIFICS (CEO F11; CTO F11a, b120). Language packs carry `honorifics` marked `consolidated_by: global`, and global
+HONORIFICS (F11). Language packs carry `honorifics` marked `consolidated_by: global`, and global
 materialises a block of the SAME name. A consolidated block of a language pack is therefore not counted by refusal 1
 and not inlined (the consolidating block is the one read), and a name a listed pack carries unconsolidated is not a
 direct read for refusal 2. Global's records are checked against the union recomputed from the pinned imports
@@ -34,7 +34,7 @@ or `.../honorifics/suffixes`.
 THE COMPILED BLOCK (the core contract, section 3): `linguistic_packs` with `pinned`, `packs`, `included`, a flat
 `vocabulary`, `vocabulary_digest` (today's formula over the flat map, minted after inclusion), `attributes`,
 `refs_resolved`, `literals`; plus `pack_digests` for `compile_provenance`. `corporate_legal_forms` is projected to
-ENABLED entries only. No run-time file read: everything is inlined (ADR-095).
+ENABLED entries only. No run-time file read: everything is inlined.
 """
 from __future__ import annotations
 
@@ -193,7 +193,7 @@ def _consolidated(p: "Pack", name: str) -> bool:
 
 
 def _check_global_honorifics(g: "Pack", imported: list) -> None:
-    """Refusals 5 and 6 for global's `honorifics` (CEO F11): the records equal the union recomputed from the pinned
+    """Refusals 5 and 6 for global's `honorifics` (F11): the records equal the union recomputed from the pinned
     imports, and no (key, kind) or alias collides within a kind."""
     blk = g.blocks.get(HONORIFICS)
     imps = [i for i in g.doc.get("imports") or [] if i["block"] == HONORIFICS]
@@ -305,7 +305,7 @@ def refuse_consolidated_includes(include: set[str], declared: list[Pack], refs: 
 
 
 def refuse_language_pack_only(doc: dict, declared: list[Pack]) -> None:
-    """A block a listed pack marks `scope: language_pack_only` (the written-form pattern blocks, CEO ruling F1) is
+    """A block a listed pack marks `scope: language_pack_only` (the written-form pattern blocks, F1) is
     neither declared nor overridden by a domain bundle: a key of that name anywhere in the instance, or a `ref`
     naming it, is refused."""
     only = {str(n) for p in declared for s in SECTIONS for n, b in (p.doc.get(s) or {}).items()
@@ -397,7 +397,7 @@ def _pack_file(path: Path) -> str:
 
 
 def block_sources(packs: list[Pack], names) -> dict:
-    """CEO F8: per block, where it comes from — `{pack, file, pack_sha256, pinned_lists}`; `pinned_lists` are the
+    """F8: per block, where it comes from — `{pack, file, pack_sha256, pinned_lists}`; `pinned_lists` are the
     third-party lists the pack records for the block (`pinned_sources`), each with name, version and sha256."""
     out = {}
     for name in sorted(names):
@@ -415,7 +415,7 @@ def block_sources(packs: list[Pack], names) -> dict:
 
 def project_honorifics(block: dict) -> list[str]:
     """The compiled `honorifics`: the enabled forms and aliases of both kinds, one flat sorted list of strings (core
-    reads the block as strings in five places; CEO F11 keeps that shape)."""
+    reads the block as strings in five places; F11 keeps that shape)."""
     return sorted({s for e in block.get("entries") or [] if e.get("enabled") is True
                    for s in (e["form"], *e.get("aliases", []))})
 

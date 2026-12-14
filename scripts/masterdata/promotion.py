@@ -1,4 +1,4 @@
-"""Promotion receipts and the CURRENT pointer, format 2 (FLEET-ADR-108 sections 5, 7; CTO R56, R83, R95 D8, R97).
+"""Promotion receipts and the CURRENT pointer, format 2.
 
     python3 -m scripts.masterdata.promotion bound <k> <n> <m> [--alpha 0.05]   the exact one-sided upper bound
     python3 -m scripts.masterdata.promotion min-n <m> [--alpha 0.05] [--threshold 0.10]
@@ -356,7 +356,7 @@ def current_problems(domain_dir: Path, blocked=None) -> list[tuple[str, str]]:
         ap = receipt.get("approval") or {}
         if not str(ap.get("words") or "").strip() or not str(ap.get("session_id") or "").strip():
             out.append(("approval_missing", "the promoted receipt carries no approver words and session id "
-                                            "(ADR section 7: the CEO's recorded word)"))
+                                            "(a promotion is approved only with the approver's recorded words)"))
     if blocked is not None:
         reason = blocked(domain_dir, manifest.get("stoplist_hash"))
         if reason:

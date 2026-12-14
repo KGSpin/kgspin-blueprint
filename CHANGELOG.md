@@ -3,6 +3,14 @@
 All notable changes to kgspin-blueprint are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [semantic versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-14
+
+### Changed
+
+- Removed internal references from comments, documentation, compiler and linter messages, and the descriptive text
+  of `references/normalizers.yaml`. Messages now state the rule they enforce. No compiled bundle, schema or language
+  pack changes.
+
 ## [0.2.0] - 2026-12-12
 
 ### Added
@@ -46,5 +54,6 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 First public release: the bundle schema 6.3.48 with its field documentation, the language packs, genres, flows and
 pipelines, the compiler and linter, and three example bundles.
 
+[0.2.1]: https://github.com/kgspin/kgspin-blueprint/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/kgspin/kgspin-blueprint/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/kgspin/kgspin-blueprint/releases/tag/v0.1.0

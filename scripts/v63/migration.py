@@ -1,8 +1,8 @@
 """The v6.3 migration map — the single resolution authority for legacy keys.
 
-APPLIED 2026-08-29, on CTO instruction, against the RATIFIED v6.3 set. Ruling
+APPLIED 2026-08-29 against the RATIFIED v6.3 set. Ruling
 A16 held the map back until a schema ratified ("the map follows a ratified
-schema rather than leading it"); the package ratified 2026-08-29 (CEO), so the
+schema rather than leading it"); the package ratified 2026-08-29, so the
 queue is applied here.
 
 WHAT A MAP ENTRY IS FOR. Someone opens a bundle written against an older schema,

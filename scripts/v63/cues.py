@@ -7,7 +7,7 @@ are colon lists whose lead-in is simply not the phrase `products include`, and
 the same `include` entry that catches the rest also seats geography as a product
 in accounting prose. So 6.3.7 declares a second question —
 
-    CEO 2026-09-11: "weight multiple anchors as a means not exact phrase so
+    2026-09-11: "weight multiple anchors as a means not exact phrase so
     product and include are 2 anchors that together regardless of order in the
     same sentence seem like high confidence of offers as the rel."
 
@@ -88,11 +88,11 @@ RECORD_REQUIRED = ("weight",)
 
 #: The two spellings of the cue itself. Exactly one per record.
 CUE_SPELLINGS = ("token", "ref")
-#: The CODES of the record refusals, as the entry-grammar export cites them (sprint-tuner-loop-fidelity-20261111; the
+#: The CODES of the record refusals, as the entry-grammar export cites them (the
 #: messages are unchanged): exactly one of CUE_SPELLINGS, and every RECORD_REQUIRED key.
 SPELLING_CODE = "validator.cues.spelling"
 REQUIRED_CODE = "validator.cues.required"
-#: The record keys a reader DEFAULTS when absent, and the reader's cite (CTO-20261111-r7: defaults belong to the grammar
+#: The record keys a reader DEFAULTS when absent, and the reader's cite (defaults belong to the grammar
 #: and are exported). `weight` has NO default: both readers refuse a record without one (RECORD_REQUIRED here; core
 #: execution/_cue_claim.py:320, `_number`).
 RECORD_DEFAULTS = {"stem": False}
@@ -115,7 +115,7 @@ REF_SLOT = ("relationships", "<REL_NAME>", "cues", "tokens", "ref")
 TYPE_SIGNATURE = "type_signature"
 POSSESSIVE = "possessive_is_rel_marker"
 SUBJECT_COREFERENCE = "subject_coreference"
-#: PRD-121 (schema v6.3.10): the word that also arms the THIRD-PARTY possessive
+#: Schema v6.3.10: the word that also arms the THIRD-PARTY possessive
 #: fixed point. "Company" is the predicate's own `subject_types`, never a type
 #: name, which is why a predicate with none cannot carry it.
 ANY_COMPANY = "any_company"
@@ -123,7 +123,7 @@ ANY_COMPANY = "any_company"
 #: something to mark. `any_company` is a superset of `protagonist` in core.
 RESOLVING_REFERENTS = ("protagonist", ANY_COMPANY)
 
-#: PRD-121 AMENDMENT 1 (schema v6.3.11, CEO 2026-09-15 15:05): the slot names TYPES.
+#: Schema v6.3.11: the slot names TYPES.
 #: From this version `subject_coreference` is one of two WORDS, or a type name, or a
 #: list of type names from either ontology tier; `any_company` is removed.
 V6311 = (6, 3, 11)
@@ -184,7 +184,7 @@ def ref_blocks(doc: dict) -> tuple[str, ...]:
     Schema v6.3.8. The block has to be INLINED in the compiled artifact or core
     resolves the ref against a pack that does not carry it — a cue that matches
     nothing, scores nothing, and reads in the bundle exactly like a cue that
-    works. That is BUG-385's defect arriving through the cue block, so the
+    works. That is the silent-missing-block defect arriving through the cue block, so the
     include set is DERIVED from the declaration rather than remembered, exactly
     as `pack_blocks.contract_declared_blocks` derives the self-reference
     contract's residue class.
@@ -231,7 +231,7 @@ def check_block(block: object, *, declared: bool = True,
     """Every problem with ONE `cues:` block, in the order an author reads them.
 
     `declared=False` means the instance's own schema version does not define the
-    slot — the BUG-333 rule applied forwards, exactly as `bind.check_entry_at`
+    slot — the version-floor rule applied forwards, exactly as `bind.check_entry_at`
     applies it. Reported first and alone: an undeclared key's contents are not
     the author's problem yet.
     """
@@ -325,7 +325,7 @@ def _record(record: object, i: int, ref_declared_: bool = True) -> list[Problem]
                                f"({{{', '.join(RECORD_KEYS)}}})")]
     out: list[Problem] = []
     if "ref" in record and not ref_declared_:
-        # THE BUG-333 RULE APPLIED FORWARDS, once more and for the same reason
+        # THE VERSION-FLOOR RULE APPLIED FORWARDS, once more and for the same reason
         # `check_block`'s own `declared` applies it: an undeclared shape must not
         # travel into a compiled artifact whose version cannot explain it. Kept
         # per RECORD rather than per block because the block itself is legal from
@@ -530,7 +530,7 @@ def ambiguous_type_signatures(doc: dict) -> list[Problem]:
 def doubly_declared_marks(doc: dict, resolve_tokens) -> list[Problem]:
     """A cue token that is ALSO a token of a trigger-use anchor for that rel.
 
-    CTO RULING 2026-09-12, on the finding this lane raised: THE MARK IS DECLARED
+    DECIDED 2026-09-12, on a review finding: THE MARK IS DECLARED
     ONCE. The design of record declared it twice — `trigger: {predicate: offers,
     weight: 1.0}` on the ®/™/℠ anchor entry (§2.1) AND `{token: "®|™", weight:
     1.0}` in the cue vector (§2.2, "the mark, as a cue (same entry as 2.1 via
@@ -637,7 +637,7 @@ def formation_warnings(doc: dict) -> list[Problem]:
 def any_company_without_subject_types(doc: dict) -> list[Problem]:
     """`subject_coreference: any_company` on a predicate with no subject type.
 
-    PRD-121 sect. 3: "the value must name a type in `subject_types`". `any_company`
+    The slot's rule: "the value must name a type in `subject_types`". `any_company`
     admits any possessor typed in the predicate's OWN subject seat; with that seat
     empty it would admit every candidate standing before a possessive. kgspin-core
     refuses the same artifact at load (`NativeBundle.relationship_formation`,
@@ -660,8 +660,8 @@ def any_company_without_subject_types(doc: dict) -> list[Problem]:
             f"relationships.{rel}.formation.{SUBJECT_COREFERENCE} is "
             f"{ANY_COMPANY!r} and relationships.{rel}.subject_types is empty. "
             f"{ANY_COMPANY!r} ranges over the predicate's own subject types; with "
-            "none declared it would seat every candidate before a possessive "
-            "(PRD-121). Declare the subject types, or use 'protagonist'."))
+            "none declared it would seat every candidate before a possessive. "
+            "Declare the subject types, or use 'protagonist'."))
     return out
 
 
@@ -713,10 +713,10 @@ def resolve_coreference_types(value: object, doc: dict) -> tuple[list[str], list
     A spaCy PARENT is expanded to ALL of its children through
     `ontology.children_by_parent`; a DOMAIN TYPE is used as written; a list may mix
     the two. A name that is both a parent and one of that parent's own children
-    resolves as the PARENT: the CEO's proof case ("advises ... subject_coreference:
+    resolves as the PARENT: the proof case ("advises ... subject_coreference:
     PERSON where PERSON has two children") reads the name that way. The result is a
     SET — never special-cased to one type, because one parent can have several
-    children (CEO) — emitted sorted so the artifact's bytes do not depend on how the
+    children — emitted sorted so the artifact's bytes do not depend on how the
     author ordered the list.
     """
     names = [value] if isinstance(value, str) else value
@@ -750,9 +750,9 @@ def subject_coreference_problems(doc: dict) -> list[Problem]:
     """Every unusable `formation.subject_coreference`, by the instance's OWN version.
 
     BELOW 6.3.11 this is exactly `any_company_without_subject_types`: the frozen
-    versions keep the rule they were landed under (BUG-316).
+    versions keep the rule they were landed under.
 
-    FROM 6.3.11 (PRD-121 Amendment 1) a value naming types must RESOLVE, and the
+    FROM 6.3.11 a value naming types must RESOLVE, and the
     resolved set must be a SUBSET of the predicate's `subject_types` — else REFUSED,
     the same shape as the refusal on an empty `subject_types` it replaces. The
     removed `any_company` is refused by name. kgspin-core refuses the same artifact
@@ -775,7 +775,7 @@ def subject_coreference_problems(doc: dict) -> list[Problem]:
             out.append(Problem(
                 ERROR,
                 f"{where} is {ANY_COMPANY!r}, which schema 6.3.11 REMOVED "
-                "(legacy_key_index.removed_values; PRD-121 Amendment 1). Write the type(s) "
+                "(legacy_key_index.removed_values). Write the type(s) "
                 f"it meant: this predicate's subject_types are {subject_types}."))
             continue
         if not names_types(value):
@@ -789,7 +789,7 @@ def subject_coreference_problems(doc: dict) -> list[Problem]:
                 ERROR,
                 f"{where} names types ({resolved}) and relationships.{rel}.subject_types "
                 "is empty. The resolved set must be a subset of the predicate's subject "
-                "types (PRD-121 Amendment 1); with none declared it would seat every "
+                "types; with none declared it would seat every "
                 "candidate before a possessive. Declare the subject types, or use "
                 "'protagonist'."))
             continue
@@ -801,7 +801,7 @@ def subject_coreference_problems(doc: dict) -> list[Problem]:
                 f"ontology.children_by_parent to {resolved}; {outside} "
                 f"{'is' if len(outside) == 1 else 'are'} not in "
                 f"relationships.{rel}.subject_types {subject_types}. The resolved set "
-                "must be a subset of the predicate's subject types (PRD-121 Amendment 1). "
+                "must be a subset of the predicate's subject types. "
                 "Name only types this predicate seats, or declare them as subject types."))
     return out
 

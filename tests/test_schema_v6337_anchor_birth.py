@@ -1,5 +1,4 @@
-"""Schema v6.3.37's anchor birth (sprint-lorem-marker-birth-20261106; kgspin-core BUG-871 widened, key approved at
-CTO-20261106-lc-b134).
+"""Schema v6.3.37's anchor birth.
 
   1. the dictionary declares both adornments on `anchors`;
   2. `scripts/v63/anchor_birth.py` refuses each defect: `birth` with `position: adjacent`; `birth_max_tokens` without

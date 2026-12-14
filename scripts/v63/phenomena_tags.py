@@ -1,4 +1,4 @@
-"""Linguistic-phenomena tags of the lorem bed's passages (FLEET-ADR-109 decision 4; CTO-20261109-lc-b150 (3)).
+"""Linguistic-phenomena tags of the lorem bed's passages.
 
     python3 -m scripts.v63.phenomena_tags build      # writes references/beds/lorem/phenomena-tags.json
     python3 -m scripts.v63.phenomena_tags check      # reproduces it (non-zero on a difference)
@@ -12,7 +12,7 @@ harness reads).
 INPUTS (both committed; the output is GENERATED from them and nothing else):
   * `references/beds/lorem/receipts/phenomena-draft-v1.json`   the DRAFT: one detector per phenomenon over each
     passage's text (spaCy en_core_web_sm + the pack's generic lists + WordNet lemmas), frozen as a receipt with its
-    versions; written by docs/sprints/sprint-lorem-phenomena-20261109/artifacts/draft_phenomena.py;
+    versions; written by a drafting script that is not part of this repository;
   * `references/beds/lorem/phenomena-review.yaml`              the hand REVIEW: per phenomenon what the sample review
     found, and per passage `add` / `remove` overrides, each with its reason.
 A phenomenon id the dictionary does not declare, an override on a passage the draft does not hold, or a removal of a tag

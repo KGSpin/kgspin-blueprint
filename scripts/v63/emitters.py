@@ -1,11 +1,11 @@
 """THE REGISTERED EMITTERS OF LANDED BUNDLE ARTIFACTS — which generator made which path, and
 where the receipt it wrote lives.
 
-`.claude/generated-paths` says, in prose, that `references/bundles/**` changes only through its
+A prose manifest of generated paths says that `references/bundles/**` changes only through its
 generator and names the emitters. This is the same declaration in a form a test can read, for
 the two emitters whose outputs are NOT seeds of record and therefore must say, inside the
-artifact, who made them (CTO condition C1, sprint-rd-companion-…-20260924, accept note; the
-rule is Eng B1 "every artifact through a named generator with a receipt"):
+artifact, who made them (the
+rule is "every artifact through a named generator with a receipt"):
 
   * `scripts/v63/rd_emit.py`   — the R&D emitter: `compiled/*-rd*` (and `compiled/candidates/*-rd*`,
     where a parked R&D artifact lands — three emitters claim that path, and the artifact's own
@@ -33,7 +33,7 @@ then holds it to that emitter's receipts. An unstamped candidate resolves to not
 A landed artifact matching a registered glob MUST name its emitter and a receipt whose sha256
 equals a file on disk matching the emitter's receipt glob (`tests/test_emitter_registration.py`).
 The seeds of record (`financial-v6.3.x`, `tech-*`, `lorem-*`) are emitted by `bootstrap_edit`,
-`migration` and `reissue` as documented in `.claude/generated-paths` and are pinned by their own
+`migration` and `reissue` as documented in that manifest and are pinned by their own
 reproducibility tests; they are not stamped, and this registry does not claim them.
 """
 from __future__ import annotations

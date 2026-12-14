@@ -1,4 +1,4 @@
-"""Read the person titles and suffixes of the vendored Faker 40.36.0 locale files (CEO F11; CTO F11a, b120).
+"""Read the person titles and suffixes of the vendored Faker 40.36.0 locale files.
 
 The vendored files (references/common/linguistic/sources/faker-40.36.0/, each pinned by sha256 in its manifest, the
 manifest pinned here) are Python source. They are NEVER imported or run. Each file is parsed with `ast` and the

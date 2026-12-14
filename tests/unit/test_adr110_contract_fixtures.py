@@ -1,6 +1,6 @@
-"""ADR-110 Task 0: the contract fixtures conform to contract-core-tuner.md.
+"""The language-pack contract fixtures conform to the contract note's field list.
 
-Until the Task 5 compile lands, these tests check the fixtures against the contract note's own field list. Once Task 5
+Until the pack-list compile lands, these tests check the fixtures against the contract note's own field list. Once it
 lands, a further test compares the sample with a real 6.3.44 compile (a dated contract amendment records any change).
 """
 import hashlib
@@ -18,7 +18,7 @@ NEGATIVE = FIX / "compiled-linguistic-packs-negative.json"
 #: Contract amendment A6 (v2 round): no per-entry `case`, no `override`; one `case` in the block's attributes.
 ENTRY_KEYS = {"form", "enabled", "elf_codes", "languages", "jurisdictions", "source", "source_kind", "aliases"}
 LP_KEYS = {"pinned", "packs", "included", "vocabulary", "vocabulary_digest", "refs_resolved", "literals", "attributes",
-           "sources"}  # A9: `sources` (CEO F8)
+           "sources"}  # `sources`: one source per inlined block
 RETIRED = {"corporate_suffixes", "corporate_legal_suffixes"}
 
 
@@ -32,7 +32,7 @@ def _digest(vocab):
 
 
 def _key(form):
-    """Contract A7 (CEO E1): NFC, casefold, letters and digits only."""
+    """Contract A7 (E1): NFC, casefold, letters and digits only."""
     return "".join(c for c in unicodedata.normalize("NFC", form).casefold() if c.isalnum())
 
 

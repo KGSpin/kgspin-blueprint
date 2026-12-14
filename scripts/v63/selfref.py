@@ -1,16 +1,16 @@
 """The SELF-REFERENCE SHAPE RULE: what a `protagonist.self_reference` token may be.
 
-RULING: CEO 2026-09-11, amending 2026-09-10. A `self_reference` token is an
+DECIDED 2026-09-11, amending 2026-09-10. A `self_reference` token is an
 ANCHOR HEAD NOUN — lowercase, closed-class — optionally preceded by function
 words or a possessive, or a bare pronoun or possessive. The determiner clause the
 first rule carried is WITHDRAWN: `the company` is now refused as REDUNDANT with
 `company`, because the qualifier at match time already admits the determiner
-forms. What survives is the CEO's actual concern, which the determiner clause was
+forms. What survives is the actual concern, which the determiner clause was
 only ever a proxy for: no proper noun, roster name, officer name or registrant
 name ever enters this list.
 
 WHAT THE PROXY COST, and why the amendment is a bug fix rather than a preference.
-kgspin-core's four-row AAPL table (BUG-395) measures financial-v6.3.6 — which
+kgspin-core's four-row AAPL table measures financial-v6.3.6 — which
 carried the bare `company` — at 6 officer seats and 10/35 gold, and
 financial-v6.3.7, with the bare tokens dropped to satisfy the determiner clause,
 at ZERO officers and 6/35. The detectors bear the bare surface `Company` (436
@@ -118,7 +118,7 @@ from . import adornments, uri as uri_mod
 
 REPO = Path(__file__).resolve().parents[2]
 
-#: The hand-authored contract. Outside `.claude/generated-paths` deliberately —
+#: The hand-authored contract. Outside the generated-paths manifest deliberately —
 #: the same arrangement `schema-src/bundle-schema-manifest.yaml` has, and for the
 #: same reason: a no-hand-edits rule with nowhere to write is a rule people route
 #: around.
@@ -252,7 +252,7 @@ class Contract:
         `makes_redundant: false`. That subtraction was not needed until
         2026-09-12 and is load-bearing from that day: the residue class became
         `definite_determiners`, which CONTAINS the seven possessive determiners,
-        and the union alone then refused the CEO's own `our business` as
+        and the union alone then refused the reviewer's own `our business` as
         redundant with a bare `business` — advising an author to declare
         `business`, which the contract says in as many words would "resolve every
         mention of anybody's business to the filer".
@@ -686,11 +686,11 @@ def _merged_pack_doc(packs) -> dict:
 
 def resolve_against_pack_list(contract_: Contract, pins: list[str], bundle_schema_version: str, *,
                               allow_candidates: bool = False, root=None) -> Contract:
-    """`resolve_classes` for a bundle at schema >= 6.3.44, which pins a pack LIST (FLEET-ADR-110).
+    """`resolve_classes` for a bundle at schema >= 6.3.44, which pins a pack LIST.
 
     The vocabularies resolve against every block of the declared packs (as `resolve_against_pack` resolves against
     the whole pack file). A refusal reads its `pack_list_path` when it declares one. STRICTER than the single-pack
-    path, by ruling (CTO-20261113-b4): on this line a refusal vocabulary or the match-time residue that does not
+    path, by decision: on this line a refusal vocabulary or the match-time residue that does not
     resolve, or that still names a retired block, is a REFUSAL (`SelfRefDefect`), never a WARN with the class NOT
     CHECKED. Closed classes whose block is still pending ratification (`determiners`, `anaphora_tokens`) keep the
     contract's own values, as on the single-pack path: a pending block is not a renamed one.
@@ -1086,6 +1086,6 @@ def _anchor_collisions(doc: dict, tokens: list[str],
         "refused: the anchor list that carries them is the pack's legal-suffix "
         "block, which holds the head noun this rule exists to admit alongside "
         "the markers it exists to refuse, so a refusal keyed on it would refuse "
-        "the CEO's own token. Reported so the residual class is visible rather "
+        "the domain author's own token. Reported so the residual class is visible rather "
         "than assumed clean.",
         klass="type_form_marker")]

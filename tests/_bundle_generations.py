@@ -12,7 +12,7 @@ they report nine failures that all say the same thing: this artifact is not a v5
 bundle. That is true and is not a defect.
 
 THE RULE. A test that asserts the v5 loader contract runs over V5-ERA BUNDLES.
-The CEO froze legacy as a baseline; applying a frozen baseline's contract to a
+Legacy is frozen as a baseline; applying a frozen baseline's contract to a
 next-generation artifact tests nothing about either.
 
 NARROW BY CONSTRUCTION. The split is read from the artifact's own declared

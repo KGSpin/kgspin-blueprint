@@ -1,9 +1,6 @@
 """Schema v6.3.26 — `formation.co_member_pairs` (TUNABLE, per entity type) replaces RR-4's invariant; lorem v20;
 flow-AST re-pinned to kgspin-core 43dc7208c.
 
-sprint-schema-v6326-co-member-pairs-flowast-repin-20261007 (CTO plan, EXECUTE; design of record
-the CTO home's docs/roadmap/DESIGN-20261006-co-member-pairs-mention-list-id.md; kgspin-core ADR-113).
-
   1. The dictionary: `co_member_pairs` TUNABLE `policy`, declared from 6.3.26, no `bootstrap:`;
      `co_member_invariant` gone from the body and DEPRECATED in `legacy_key_index`; the authored file reproduces
      from its script; the archive is its bytes; the surface export swaps exactly that one slot.

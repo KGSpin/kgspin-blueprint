@@ -1,6 +1,6 @@
 """Bed completeness, CODE half: every read kgspin-core declares, routed to a bed slot.
 
-sprint-schema-v6314-declare-the-unserved-and-land-financial-v6314-20260918, item 3. The
+The
 schema half (`bed_manifest.slot_coverage`) asks whether the bed instantiates every
 engine-read SCHEMA slot. That question has a blind spot the unserved-keys work exposed:
 a read core makes of a key NO schema declares is not a slot, so the schema half cannot

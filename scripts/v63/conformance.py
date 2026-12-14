@@ -213,7 +213,7 @@ def _bed_directory(data: dict) -> bool:
 
 
 def is_conformance_bed(data: dict) -> bool:
-    """True when the instance is a CONFORMANCE BED (PRD-120).
+    """True when the instance is a CONFORMANCE BED (a lorem-ipsum test bed).
 
     Keyed on the declaration `identity.kind: conformance_bed`. Until the schema slot
     lands, the v4 directory detection also answers (`BED_DIRECTORY_FALLBACK`).
@@ -466,7 +466,7 @@ class Conformance:
 
     @staticmethod
     def _v7_strings_only(data, name: str) -> list[Finding]:
-        """Pack schema 7.0's rule: a word block holds strings only (CTO ruling L5; BUG-923). A bare `no` loads as
+        """Pack schema 7.0's rule: a word block holds strings only (YAML booleans). A bare `no` loads as
         a boolean and every reader then drops or mis-spells it, so the gate refuses any non-string element of a
         block's `values` (or of a class list of a classed block)."""
         out = []
@@ -486,7 +486,7 @@ class Conformance:
 
     @staticmethod
     def _v7_pattern_blocks(data, name: str) -> list[Finding]:
-        """Pack schema 7.0's written-form pattern blocks (CEO ruling F1; CTO F5): every entry is exactly
+        """Pack schema 7.0's written-form pattern blocks: every entry is exactly
         {key, pattern, meaning, enabled}, keys are unique, and every pattern COMPILES with the `regex` module, the
         one kgspin-core declares (scripts/v63/patterns.py states the rule once)."""
         from . import patterns as patterns_mod
@@ -507,7 +507,7 @@ class Conformance:
 
     # -- checks ------------------------------------------------------------
     def _head_field(self, data: dict, name: str) -> list[Finding]:
-        """The schema-version field must be the head of the file (CEO ruling)."""
+        """The schema-version field must be the head of the file."""
         head_fields = {"bundle_schema_version", "pack_schema_version",
                        "pipeline_schema_version", "genre_schema_version"}
         keys = list(data)
@@ -963,7 +963,7 @@ class Conformance:
                 for problem in null_prior_mod.problems(data)]
 
     def _per_type_maps(self, data: dict, name: str) -> list[Finding]:
-        """Every per-type map on a relation keyed only by the relation's declared seat types (BUG-529/530).
+        """Every per-type map on a relation keyed only by the relation's declared seat types.
 
         DOCUMENT-LEVEL because a cell's KEY is checked against the SAME predicate's `subject_types` /
         `object_types`, which `_walk` (one block at a time) cannot see; `scripts/v63/per_type_maps.py` states the
@@ -1024,7 +1024,7 @@ class Conformance:
                 for problem in cues_mod.subject_coreference_problems(data)]
 
     def _ingest_chain(self, data: dict, name: str) -> list[Finding]:
-        """The declared ingest chain on a GENRE (CEO ruling 2026-09-11).
+        """The declared ingest chain on a GENRE (2026-09-11).
 
         WARN and never ERROR, by the ruling: every genre in the fleet predates
         the slot, so refusing would take the fleet down to land a declaration.
@@ -1075,7 +1075,7 @@ class Conformance:
                 for p in ner_models_mod.bundle_problems(doc)]
 
     def _section_classes(self, data: dict, name: str) -> list[Finding]:
-        """A GENRE's structural classes and routes (sprint-adr108-phase2-20261102 row A0), through the one
+        """A GENRE's structural classes and routes, through the one
         reader (`scripts/v63/section_classes.py`), each refusal by its key. Genres only, and only when the
         dictionary this gate was handed declares the slot: a domain bundle has no section classes."""
         if not isinstance(data, dict):
@@ -1089,7 +1089,7 @@ class Conformance:
                 for where, _key, message in section_classes_mod.problems(data, schema_path=self.dict_path)]
 
     def _declared_provenance_stamps(self, data: dict, name: str) -> list[Finding]:
-        """The ADR-015 Amendment 2 stamps, where the DICTIONARY declares them (schema v6.3.29
+        """The session provenance stamps of the tuning-mode design, where the DICTIONARY declares them (schema v6.3.29
         on). The walk shape-checks the declared slot only as a map/list, so the stamp's own
         shape check runs here — the same check `_walk`'s code exemption runs for 6.3.25-6.3.28,
         which do not declare the slot (backlog TD-adr015-am2-session-stamp-dictionary-declaration)."""
@@ -1117,7 +1117,7 @@ class Conformance:
     def _skeleton(self, data: dict, name: str) -> list[Finding]:
         """A genre that says `identity.status: skeleton` carries semantics only.
 
-        ADDED 2026-09-28 (sprint-genre-skeletons-all-corpora-20260928; CEO "if not
+        ADDED 2026-09-28 ("if not
         as just skeletons"). A skeleton exists so a corpus can be BOUND to a genre
         before anyone has read that corpus for its layout. Structure in it would be
         a region nobody measured, and a domain's `sections:` toggles would point at
@@ -1154,7 +1154,7 @@ class Conformance:
                 if self.bind_contract.declares()]
 
     def _self_reference_shape(self, data: dict, name: str) -> list[Finding]:
-        """The CEO's 2026-09-10 shape rule on `protagonist.self_reference`.
+        """The 2026-09-10 shape rule on `protagonist.self_reference`.
 
         A DOCUMENT-LEVEL check and not an entry-level one, and the reason is the
         contract's ratchet: what a token is allowed to be depends on WHICH RECORD

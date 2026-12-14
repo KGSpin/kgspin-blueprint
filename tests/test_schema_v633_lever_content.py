@@ -1,6 +1,6 @@
 """Schema v6.3.3: the F1 lever CONTENT gets a domain home, and one field is renamed.
 
-sprint-schema-v633-lever-content-20260907, item 1. Four claims, kept apart
+Four claims, kept apart
 because they fail for different reasons:
 
   1. ADDITIVITY, WITH ONE DECLARED EXCEPTION. Every path v6.3.2 declares survives

@@ -52,19 +52,19 @@ class Sugar:
 _MATCH = ("word_boundary", "exact", "compositional", "whole_surface")
 #: The `match` modes an ANCHOR (`use: assert`) or a KEYWORD (`use: capture`) entry may declare — kgspin-core's
 #: `_ANCHOR_MATCH` (capabilities/adornments.py:140 @ d097a0193), which refuses `whole_surface` on both at load. Until
-#: sprint-tuner-loop-fidelity-20261111 this table admitted `whole_surface` there too, so an entry passed blueprint's
-#: gates and was refused by the reader (CTO bp-Q5: core is the reader; filed FIXED). `whole_surface` stays legal on
+#: the reader-alignment fix this table admitted `whole_surface` there too, so an entry passed blueprint's
+#: gates and was refused by the reader (core is the reader, so blueprint follows it). `whole_surface` stays legal on
 #: `stoplist` / `suppress` (use: suppress) and `self_reference`.
 _ANCHOR_MATCH = ("word_boundary", "exact", "compositional")
 #: The `match` modes a SUPPRESS entry (`stoplist`, `ontology.suppress`) may declare — kgspin-core's `_SUPPRESS_MATCH`
-#: (capabilities/adornments.py:141 @ d097a0193), which refuses `word_boundary` there at load. BUG-901, fixed in
-#: sprint-tuner-loop-fidelity-20261111 (CTO-20261111-r2 Q1: align to core, the reader). `self_reference` (use:
+#: (capabilities/adornments.py:141 @ d097a0193), which refuses `word_boundary` there at load. Fixed in
+#: the reader-alignment fix (align to core, the reader). `self_reference` (use:
 #: resolve) keeps all four, as core's `resolve` does.
 _SUPPRESS_MATCH = ("whole_surface", "compositional", "exact")
 _CASE = ("sensitive", "insensitive", "positional")
 
 #: What an ABSENT adornment means where the absence is not one of the legal values (the entry-grammar export's
-#: `meaning_when_absent`; CTO tuner ruling 2026-11-11, from core).
+#: `meaning_when_absent`, from core).
 ABSENT_MEANS: dict[tuple[str, str], str] = {
     ("anchors", "position"): (
         "the token is matched inside the mention's own surface at a word boundary, wherever it stands (core "
@@ -81,7 +81,7 @@ SUGARS: dict[str, Sugar] = {
         legal={
             "position": ("leading", "trailing", "adjacent"),
             # `replace` is RESERVED in core and refused at load (capabilities/adornments.py:81-86, :356-361 @
-            # d097a0193: "NOT DRAFTED. No behaviour exists to bind"); BUG-901, CTO-20261111-r2 Q1.
+            # d097a0193: "NOT DRAFTED. No behaviour exists to bind").
             "surface": ("keep", "strip"),
             "role": ("delimiter",),
             "match": _ANCHOR_MATCH,
@@ -125,7 +125,7 @@ SUGARS: dict[str, Sugar] = {
             # admit — which is what the table is for, and the wrong answer here.
             "assert": None,
             "trigger": None,
-            # SCHEMA v6.3.37 - ANCHOR BIRTH (kgspin-core BUG-871 widened, CTO-20261106-lc-b134). ADMITTED here, as
+            # SCHEMA v6.3.37 - ANCHOR BIRTH. ADMITTED here, as
             # this table is version-free; the version floor, `adjacent` and the `birth_max_tokens` rules are
             # `scripts/v63/anchor_birth.py`'s, which both gates call. No default rendered (absent = false / 4 in core).
             "birth": (True, False),
@@ -149,7 +149,7 @@ SUGARS: dict[str, Sugar] = {
         use="suppress",
         defaults={"match": "whole_surface", "case": "insensitive"},   # R4 + F7
         undeclared=(),
-        # SCHEMA v6.3.36 - `zero_determiner` (the zero-determiner sieve, kgspin-core BUG-371 (2)). ADMITTED here, as
+        # SCHEMA v6.3.36 - `zero_determiner` (the zero-determiner sieve). ADMITTED here, as
         # this table is version-free; its version floor, its `case: positional` requirement and its tier (a domain
         # type's stoplist only) are `scripts/v63/zero_determiner.py`'s, which both gates call. NO DEFAULT is
         # rendered: absent reads as false in core, and a rendered `false` on every stoplist entry of every older
@@ -340,7 +340,7 @@ def a17_violations(entries: list, sugar_name: str) -> list[str]:
     return out
 
 
-# -- the compile-side refusal of reader-refused values (sprint-tuner-loop-fidelity-20261111; BUG-899, BUG-901) ---------
+# -- the compile-side refusal of reader-refused values -----------------------------------------------------------
 
 #: the adornments whose LEGAL VALUES the compile enforces from this table, because kgspin-core refuses an illegal one at
 #: load (capabilities/adornments.py `_ANCHOR_MATCH` / `_SUPPRESS_MATCH` / RESERVED_SURFACES @ d097a0193). Conformance

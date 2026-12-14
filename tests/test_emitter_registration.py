@@ -1,13 +1,12 @@
-"""The registered emitters of non-seed landed artifacts (CTO condition C1, sprint-rd-companion-…-20260924
-accept; executed by sprint-followons-lorem-v13-reading-bugflow01-bedrun-generator-registration-20260924).
+"""The registered emitters of non-seed landed artifacts.
 
 `scripts/v63/rd_emit.py` is the sanctioned emitter of `compiled/*-rd*` + `domains/*/*-rd*`, and
 `scripts/v63/migration.py` of migration outputs incl. `compiled/candidates/*`. Since
-sprint-landing-companion-v6320-…-20260924 (CTO step-1 ruling Q2 (b)) `scripts/v63/bootstrap_edit.py`
-also claims `compiled/candidates/*` — a content edit the CTO parks rather than promotes — and the
+2026-09-24 `scripts/v63/bootstrap_edit.py`
+also claims `compiled/candidates/*` — a content edit that is parked rather than promoted — and the
 artifact's own `compile_provenance.emitter` decides which claimant it answers to. Every such landed artifact
 names its emitter and the sha256 of a receipt that is on disk, in `compile_provenance`; the registry
-(`scripts/v63/emitters.py`) and the prose manifest (`.claude/generated-paths`) name the same emitters.
+(`scripts/v63/emitters.py`) and the prose manifest of generated paths name the same emitters.
 """
 from __future__ import annotations
 

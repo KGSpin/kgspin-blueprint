@@ -1,4 +1,4 @@
-"""Generate the ADR-110 linguistic packs: per-language legal-form packs, en 7.0.0 and global 1.0.0 (candidates).
+"""Generate the linguistic packs: per-language legal-form packs, en 7.0.0 and global 1.0.0 (candidates).
 
     python3 -I -m scripts.v63.legal_form_packs [--out DIR] [--log PATH] [--check]
 
@@ -6,7 +6,7 @@ Inputs (all tracked, all read-only):
   * references/common/linguistic/sources/elf-code-list-v1.6.csv      GLEIF ELF code list v1.6 (sha256 pinned)
   * references/common/linguistic/sources/company-cue-words.yaml      the company cue words (content; rule 3)
   * docs/sprints/sprint-adr110-legal-forms-20261113/curation/supplement-sources.yaml and
-    curation/lists/supplement-candidates.tsv                        the tagged supplement (kept whole; CTO L4)
+    curation/lists/supplement-candidates.tsv                        the tagged supplement (kept whole)
   * references/common/en-linguistic-v6.6.1.yaml                       the en base (blocks carried byte-for-byte,
     except the named edits in `en_pack`)
 
@@ -16,22 +16,22 @@ Outputs (deterministic: the same inputs give the same bytes):
   * the build log (default docs/sprints/sprint-adr110-legal-forms-20261113/artifacts/pack-build-log.md): every
     file's sha256, and every disabled entry with its reason.
 
-THE LIST DECIDES (v2 rule 2; CTO ruling L4, 2026-11-13). Every ELF form and every supplement spelling is an
+THE LIST DECIDES (2026-11-13). Every ELF form and every supplement spelling is an
 ENABLED entry, with exception rules fixed in advance: an entry whose key equals a company cue word is disabled
 (R5: a word is in one block only), an entry whose key is empty is disabled ("empty key"), and an entry whose key is
-one character is disabled ("single-character key"; CTO-20261113-b56, core's load refusal d). No evidence count,
+one character is disabled ("single-character key"; core's load refusal d). No evidence count,
 audit, class list, override or held row decides an entry.
 
-SPELLED-OUT NAMES (CTO-20261113-b29, the CEO's E1). Every active ELF row's local legal-form name is a form of that
+SPELLED-OUT NAMES. Every active ELF row's local legal-form name is a form of that
 row (`kind: name`), so `Limited Liability Company` and `LLC` reach the matcher alike, under the same rules, plus one
-(CEO F7; CTO-20261113-b32): an entry made only of names whose spelling is an English WordNet 3.0 lemma is disabled,
+(F7): an entry made only of names whose spelling is an English WordNet 3.0 lemma is disabled,
 "ordinary word: ambiguous in running text".
 
-ONE KEY, IGNORING CASE AND PUNCTUATION (CEO ruling E1, ledger legal-forms-fold-case-and-punctuation-20261113; F2,
+ONE KEY, IGNORING CASE AND PUNCTUATION (E1, F2,
 F5.6). The key is core's `surface.legal_forms.form_key`: NFC, casefolded, letters and digits only. `L.L.C.` = `LLC` =
 `llc`; `Co., Ltd.` = `Co Ltd`. Spellings equal under the key are one entry; there is no `case` to choose.
 
-HONORIFICS GET THE LEGAL-FORM TREATMENT (CEO F11, ledger honorifics-like-legal-forms-now-20261113; CTO F11a, b120).
+HONORIFICS GET THE LEGAL-FORM TREATMENT (F11).
 Each language pack's `vocabulary.honorifics` (marked `consolidated_by: global`) holds that language's titles and
 suffixes as records `{form, kind: title | suffix, source}`: English as today (the 50 values of en 6.6.1, a value is a
 `suffix` when its key is the key of a Faker `en` `suffixes*` value), every other language from the pinned Faker
@@ -216,7 +216,7 @@ class PackError(Exception):
 
 
 def read_ceo_disables() -> dict[str, dict]:
-    """The recorded CEO disables, by key (core's form_key). Each entry names its block (corporate_legal_forms only),
+    """The recorded disables, by key (core's form_key). Each entry names its block (corporate_legal_forms only),
     a non-empty reason and ledger id; a key may appear once."""
     doc = yaml.safe_load(CEO_DISABLES_SOURCE.read_text(encoding="utf-8")) or {}
     out = {}
@@ -310,7 +310,7 @@ def read_name_particles() -> list[str]:
 
 
 def honorific_entries() -> dict[str, list[dict]]:
-    """lang -> honorific records {form, kind, source} (CEO F11; CTO F11a). en: today's 50 values, in order, each a
+    """lang -> honorific records {form, kind, source} (F11). en: today's 50 values, in order, each a
     `suffix` when its key is the key of a Faker `en` suffixes* value, else a `title`; other languages: Faker."""
     from . import faker_titles
     try:
@@ -694,7 +694,7 @@ def global_pack(lang_entries: dict, lang_versions: dict, cue_words: list[str],
                 function_words: list[str] = (), lang_hon: dict | None = None,
                 particles: list[str] = (), ceo_disables: dict | None = None) -> tuple[str, list[dict]]:
     """The consolidated list. Every key is enabled except R5 (its key is a company cue word or, F7a.6, an en function
-    word), an empty key, a single-character key, F7 and a recorded CEO disable (`ceo-disables.yaml`). Returns the pack text and the disabled entries (for the build
+    word), an empty key, a single-character key, F7 and a recorded disable (`ceo-disables.yaml`). Returns the pack text and the disabled entries (for the build
     log)."""
     cons = consolidate(lang_entries)
     cue = {norm_key(w) for w in cue_words}

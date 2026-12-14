@@ -1,6 +1,6 @@
 """The DECLARED INGEST CHAIN on a genre: read it, and say which of three states it is in.
 
-RULING: CEO 2026-09-11, binding — "document normalization is a DECLARED genre
+DECIDED 2026-09-11 — "document normalization is a DECLARED genre
 feature". The genre schema gains `ingest:` (`normalizer`, `plugins`,
 `text_of_record`), core's preprocess resolves the declared chain through the
 engine registry, and a runner handed text with no chain provenance refuses.
@@ -16,8 +16,8 @@ particular string. A string with no provenance makes all of them unattributable.
 THREE STATES, AND KEEPING THEM APART IS THE WHOLE JOB:
 
   UNDECLARED    the genre carries no `ingest:` at all. Nobody has said what
-                happens to these documents. WARNS — and does not refuse, by the
-                CEO's ruling, because every genre in the fleet predates the slot
+                happens to these documents. WARNS — and does not refuse, by
+                decision, because every genre in the fleet predates the slot
                 and refusing would take the fleet down to land a declaration.
   UNRESOLVABLE  the chain is declared and at least one entry is `@UNREGISTERED`:
                 the names are known and the registry entries are not minted yet.
@@ -27,7 +27,7 @@ THREE STATES, AND KEEPING THEM APART IS THE WHOLE JOB:
                 a file that reads as pinned and resolves to nothing.
   PINNED        every entry is `<name>@<version>` against a real version. Clean.
 
-A FOURTH STATE, ADDED 2026-09-28 (sprint-genre-skeletons-all-corpora-20260928):
+A FOURTH STATE, ADDED 2026-09-28:
 
   EMPTY         `normalizer: null` with `plugins: []` — the DECLARED EMPTY CHAIN.
                 The genre exists (a skeleton, so a corpus can be bound to it) and
@@ -64,7 +64,7 @@ UNREGISTERED = "UNREGISTERED"
 
 #: `<name>@<version>`. The name is a registry key (lower_snake, optionally dotted
 #: into a family and an engine, `family.engine` — the shape the demo app's
-#: normalizer registry mints, DESIGN-20261005); the version is whatever the
+#: normalizer registry mints); the version is whatever the
 #: registry mints, so it is deliberately loose here — whether it is PINNED and
 #: REGISTERED is `normalizer_registry.py`'s refusal, not this reader's state.
 ENTRY = re.compile(r"^(?P<name>[a-z0-9_]+(?:\.[a-z0-9_]+)*)@(?P<version>\S+)$")
@@ -219,7 +219,7 @@ def notices(document: object, *, where: str = "genre") -> list[str]:
             f"{len(chain.unregistered)} component(s) carry `@{UNREGISTERED}`: "
             f"{', '.join(chain.unregistered)}. Core's preprocess resolves the "
             "chain through the engine registry and will not find these. The names "
-            "are the declaration; the versions arrive when the owning lane "
+            "are the declaration; the versions arrive when the owning engine "
             "registers them."
             + (f" Note: {chain.note}" if chain.note else ""))
     return out

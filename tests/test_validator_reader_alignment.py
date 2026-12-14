@@ -1,12 +1,12 @@
-"""Blueprint's adornment validators agree with kgspin-core, the reader (sprint-tuner-loop-fidelity-20261111 T2.4; CTO bp-Q5).
+"""Blueprint's adornment validators agree with kgspin-core, the reader.
 
-  BUG-899  `match: whole_surface` is refused on `anchors` and `keywords` (core `_ANCHOR_MATCH`,
-           capabilities/adornments.py:140 @ d097a0193); it stays legal on `stoplist`, `suppress`, `self_reference`.
-  BUG-900  `birth: true` with no `position: leading | trailing` is refused (`validator.anchor_birth.position`; core
-           capabilities/adornments.py:380 @ d097a0193); `birth: false` without a side is accepted, as core does
-           (CTO-20261111-r2 Q2); the `adjacent` refusal stays.
-  BUG-901  `match: word_boundary` is refused on `stoplist` / `suppress` (core `_SUPPRESS_MATCH`, :141) and `surface:
-           replace` on `anchors` (core RESERVED_SURFACES, :81-86, refused :356-361) (CTO-20261111-r2 Q1).
+  1.  `match: whole_surface` is refused on `anchors` and `keywords` (core `_ANCHOR_MATCH`,
+      capabilities/adornments.py:140 @ d097a0193); it stays legal on `stoplist`, `suppress`, `self_reference`.
+  2.  `birth: true` with no `position: leading | trailing` is refused (`validator.anchor_birth.position`; core
+      capabilities/adornments.py:380 @ d097a0193); `birth: false` without a side is accepted, as core does;
+      the `adjacent` refusal stays.
+  3.  `match: word_boundary` is refused on `stoplist` / `suppress` (core `_SUPPRESS_MATCH`, :141) and `surface:
+      replace` on `anchors` (core RESERVED_SURFACES, :81-86, refused :356-361).
 
 Each refusal is shown through both gates (validate and compile) on a 6.3.42 probe instance, with an ACCEPTED control.
 """

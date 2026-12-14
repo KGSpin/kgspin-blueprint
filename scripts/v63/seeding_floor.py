@@ -1,15 +1,12 @@
 """Schema v6.3.28's three relationship levers — the refusals both gates share.
 
-sprint-schema-6328-seeding-floor-and-subject-typing-by-role-20261013 (CTO plan r2 + r3, EXECUTE;
-CEO 2026-10-13).
-
   relationships.<REL_NAME>.seat_prior_seeding_floor.{subject,object}   float >= 0 per seat, no upper
         bound, each optional; compared against SUMMED AGREEING mass (each family's strongest vote,
-        mass-only excluded, summed over agreeing families — it can exceed 1; CTO 2026-10-13);
+        mass-only excluded, summed over agreeing families — it can exceed 1);
         absent = today's guard (any positive mass), 0.0 = cast onto every candidate in scope, cast
         when `mass >= floor`
   relationships.<REL_NAME>.formation.subject_typing_by_role            enum enabled | disabled;
-        absent = the BUG-489 subject arm does not run
+        absent = the subject-typing-by-role arm does not run
   relationships.<REL_NAME>.reading_order_first_seat                    enum subject | object;
         absent = subject (today's reading-order fallback); IGNORED on an undirected predicate and
         inert where the seat types differ
@@ -17,8 +14,8 @@ CEO 2026-10-13).
 ONE READER FOR BOTH GATES, in the form `co_member` set: `Conformance` (validate) and `compile_v63`
 (compile) ask this module, so an author is told one thing wherever they ask. Refused from 6.3.28:
 
-  * a floor that is not a mapping, or an EMPTY one (a lever that moves nothing — the BUG-529
-    family), or one keyed by anything but `subject` / `object`;
+  * a floor that is not a mapping, or an EMPTY one (a lever that moves nothing — an inert
+    lever), or one keyed by anything but `subject` / `object`;
   * a floor value that is not a finite number >= 0 — a boolean is not a number (`True >= 0.5` would
     read as a floor of 1.0), NaN is not a number in any interval, and an infinite floor is refused
     because the compiled bundle is JSON, which has no infinity (it would also move nothing a
@@ -49,7 +46,7 @@ ARM_VALUES = ("enabled", "disabled")
 FIRST_SEAT = "reading_order_first_seat"
 FIRST_SEAT_VALUES = ("subject", "object")
 V6328 = (6, 3, 28)
-RULING = "CEO 2026-10-13; CTO plan r2/r3 sprint-schema-6328-seeding-floor-and-subject-typing-by-role-20261013"
+RULING = "relationship levers: seat-prior seeding floor, subject typing by role, first seat in reading order"
 
 NOT_A_MAP = "validator.seat_prior_seeding_floor.not_a_map"
 EMPTY = "validator.seat_prior_seeding_floor.empty"

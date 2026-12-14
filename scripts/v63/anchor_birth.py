@@ -1,13 +1,12 @@
 """Schema v6.3.37's anchor birth - the refusals both gates share.
 
-sprint-lorem-marker-birth-20261106 (CEO ruling 2026-11-06 11:27 / 11:45 EST; kgspin-core BUG-871 widened, its key approved
-at CTO-20261106-lc-b134).
+Anchor birth widens core's anchor entries so that an anchor can propose the capitalised run beside it.
 
   ontology[.<SPACY_TYPE>[.<DOMAIN_TYPE>]].anchors[*].birth             true | false, default false
   ontology[.<SPACY_TYPE>[.<DOMAIN_TYPE>]].anchors[*].birth_max_tokens  integer 1..6, default 4
 
-With `birth: true` the entry proposes the adjacent capitalised run as a candidate, as a detector does (from 6.3.42, CEO
-anchor-is-a-detection-stage-producer-20261111; until then: the run no detector proposes), typed by the anchor's class; the
+With `birth: true` the entry proposes the adjacent capitalised run as a candidate, as a detector does (from 6.3.42, an
+anchor is a detection-stage producer; until then: the run no detector proposes), typed by the anchor's class; the
 side is the entry's `position` (trailing: the run before the anchor; leading: the run after). Core holds no mark or
 suffix literals: the bundle's anchor entries are the whole vocabulary. ONE READER FOR BOTH GATES (`Conformance` and
 `compile_v63`). Refused:
@@ -17,8 +16,8 @@ suffix literals: the bundle's anchor entries are the whole vocabulary. ONE READE
   * `value`    `birth` not a boolean; `birth_max_tokens` not an integer in 1..6 (a bool is not an integer here);
   * `adjacent` `birth` (true or false) beside `position: adjacent`, which names no side;
   * `position` `birth: true` with NO `position: leading | trailing` — kgspin-core's rule exactly, refused at load
-               (capabilities/adornments.py:380 @ d097a0193, BUG-871). Added in sprint-tuner-loop-fidelity-20261111
-               (CTO bp-Q5, BUG-900); narrowed to a truthy `birth` by CTO-20261111-r2 Q2 (stricter than the reader is a
+               (capabilities/adornments.py:380 @ d097a0193). Added in the reader-alignment fix
+               to match the reader; narrowed to a truthy `birth` (stricter than the reader is a
                mismatch in the other direction);
   * `orphan`   `birth_max_tokens` on an entry that does not declare `birth: true`.
 """
@@ -28,8 +27,8 @@ from __future__ import annotations
 KEY = "birth"
 MAX_KEY = "birth_max_tokens"
 V6337 = (6, 3, 37)
-RULING = ("CEO ruling 2026-11-06 11:27 / 11:45 EST (anchor birth, kgspin-core BUG-871 widened); CTO-20261106-lc-b134; "
-          "sprint-lorem-marker-birth-20261106")
+RULING = ("anchor birth: an anchor entry may propose the capitalised run beside it, typed by the anchor's "
+          "class")
 
 BAD_VERSION = "validator.anchor_birth.version"
 BAD_WHERE = "validator.anchor_birth.where"

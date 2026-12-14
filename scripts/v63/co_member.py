@@ -1,8 +1,5 @@
 """Schema v6.3.26's co-member cells — the refusals both gates share, and the retired invariant.
 
-sprint-schema-v6326-co-member-pairs-flowast-repin-20261007 (CTO plan, EXECUTE; design of record
-the CTO home's docs/roadmap/DESIGN-20261006-co-member-pairs-mention-list-id.md; kgspin-core ADR-113).
-
   relationships.<REL_NAME>.formation.co_member_pairs   a map DOMAIN_TYPE -> cross | refuse
                                                        (absent map / unlisted type = refuse)
   relationships.<REL_NAME>.formation.co_member_invariant   RR-4's STRUCTURAL `refuse`,
@@ -28,7 +25,7 @@ slot no instance could write (the conformance gate's error). The COMPILER never 
 an instance that wrote it compiled with the key carried verbatim — and core's closed formation
 vocabulary refuses it at load from 43dc7208c. For an instance BELOW 6.3.26 the compile therefore
 maps `refuse` to no key at all (`strip_invariant`: refuse is exactly what an absent
-`co_member_pairs` means) and refuses any other value naming ADR-113 (`invariant_problems`). From
+`co_member_pairs` means) and refuses any other value, citing core's co-member decision (`invariant_problems`). From
 6.3.26 the key is DEPRECATED, and `scripts/v63/deprecations.py` refuses it at both gates like
 every other retired key.
 """
@@ -43,8 +40,8 @@ VALUES = ("cross", "refuse")
 #: The one value the retired invariant ever declared, and the behaviour an absent map has.
 INVARIANT_VALUE = "refuse"
 V6326 = (6, 3, 26)
-ADR = ("kgspin-core ADR-113 (co-member pairs decided at the re_observe collapse; supersedes RR-4; "
-       "CEO design DESIGN-20261006-co-member-pairs-mention-list-id)")
+ADR = ("core's co-member rule (co-member pairs are decided at the re_observe collapse, per relationship "
+       "and entity type)")
 
 NOT_A_MAP = "validator.co_member_pairs.not_a_map"
 UNDECLARED_TYPE = "validator.co_member_pairs.undeclared_type"
@@ -95,7 +92,7 @@ def problems(doc: dict) -> list[str]:
 
 def invariant_problems(doc: dict) -> list[str]:
     """A `co_member_invariant` other than `refuse` on an instance BELOW 6.3.26 — refused at compile
-    naming ADR-113. (From 6.3.26 the key is DEPRECATED and `deprecations` refuses any value.)"""
+    citing core's co-member decision. (From 6.3.26 the key is DEPRECATED and `deprecations` refuses any value.)"""
     version = _version(doc)
     if not version or version >= V6326:
         return []
@@ -104,7 +101,7 @@ def invariant_problems(doc: dict) -> list[str]:
         if INVARIANT in formation and formation[INVARIANT] != INVARIANT_VALUE:
             out.append(
                 f"{BAD_INVARIANT} relationships.{rel}.formation.{INVARIANT} is "
-                f"{formation[INVARIANT]!r}. RR-4's invariant only ever meant `{INVARIANT_VALUE}`, and it is "
+                f"{formation[INVARIANT]!r}. The retired invariant only ever meant `{INVARIANT_VALUE}`, and it is "
                 f"superseded by {ADR}: a co-member pair is now decided per (relationship, entity type) by "
                 f"`relationships.<REL>.formation.{SLOT}` (schema 6.3.26). Move the instance to 6.3.26 and "
                 f"declare the cell there, measured; `{INVARIANT_VALUE}` is what an absent map already means")

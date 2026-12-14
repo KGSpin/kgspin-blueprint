@@ -1,10 +1,10 @@
-"""Genre SECTION CLASSES, SUB-REGIONS and ROUTES (sprint-adr108-phase2-20261102 row A0; PRD-129 structural lane).
+"""Genre SECTION CLASSES, SUB-REGIONS and ROUTES.
 
     python -m scripts.v63.section_classes GENRE.yaml [...]
 
 The genre declares the FORM of each section (`layout_signals.<SECTION>.section_class`, a closed engine
 enum), optionally SUB-REGIONS of a section that take their own class (`layout_signals.<SECTION>.sub_regions`,
-CTO ruling CTO-20261103-p2-b1: a section is not always one class), and how the engine reads each form
+because a section is not always one class), and how the engine reads each form
 (`section_classes: {<class>: {route: <engine path>}}`). This module is the ONE reader of all three: the genre
 conformance gate (`Conformance._section_classes`, which `run_gates` and `genre_candidate` both run) refuses
 through it, so every reader refuses with one text. `classify_lines` is the REFERENCE RESOLUTION core D0
@@ -39,7 +39,7 @@ THE REFUSALS, each by key:
                                                 catastrophic backtracking); a bounded outer quantifier (`{3}`) is legal
   genre.sub_regions.pattern_backreference       any sub_regions pattern with a backreference or a group conditional
 
-INDEX-SCOPED LABEL FORMS (CTO-20261103-p2-b8). `index_heading_pattern` / `index_inline_heading_pattern` are ALTERNATE
+INDEX-SCOPED LABEL FORMS. `index_heading_pattern` / `index_inline_heading_pattern` are ALTERNATE
 label forms accepted ONLY inside an INDEX BLOCK: it opens at a line of the section's region that an
 `index_open_patterns` entry matches, and it closes at (1) the end of the section's region, or (2) the first
 sub-region opening (any form) whose label, read as a number, is LOWER than the previous opening's in the block:
@@ -50,7 +50,7 @@ an index lists its entries in ascending order, so a descent means the list has e
   genre.sub_regions.index_scope_incomplete       an index label form without `index_open_patterns`, or
                                                  `index_open_patterns` with no index label form
 
-REGEX SAFETY (CTO-20261103-p2-b5, VP Eng MAJOR-1). Every sub_regions pattern is checked at LOAD, from its parse tree
+REGEX SAFETY. Every sub_regions pattern is checked at LOAD, from its parse tree
 and never by running it: the two refusals above. At MATCH time each pattern sees at most MAX_LINE_CHARS characters
 of a line. `classify_lines` and `incorporated_labels` refuse (ValueError) a genre whose patterns the gate refuses,
 before compiling any of them.
@@ -58,11 +58,11 @@ before compiling any of them.
 ABSENT = PROSE. A section with no `section_class` is `prose`, `prose` with no `section_classes` entry reads by
 `default`, and a section with no `sub_regions` is one region: today's behaviour.
 
-SUB-REGION HEADINGS (CTO-20261103-p2-b2). A line opens a sub-region when `heading_pattern` matches it AND, if
+SUB-REGION HEADINGS. A line opens a sub-region when `heading_pattern` matches it AND, if
 `next_line_pattern` is declared, the next non-empty line matches `next_line_pattern` (a bare label never opens one);
 or when `inline_heading_pattern` matches it (the label and its description on one line).
 
-SUB-REGION PRECEDENCE (CTO-20261103-p2-b1): a label a referring section incorporates takes that section's class;
+SUB-REGION PRECEDENCE: a label a referring section incorporates takes that section's class;
 else `class_by_label[label]`; else `default_class`. Text before the first sub-region heading keeps the section's
 own class. Incorporation is resolved over the WHOLE document before any line is classed; when two incorporation
 records capture one label, the first record in list order wins.
@@ -447,7 +447,7 @@ def _section_patterns(document: dict) -> dict[str, list[re.Pattern]]:
 
 
 def _sections(lines: list[str], pats: dict) -> list[tuple[str, bool]]:
-    """Per line: (open section, is a heading line) — core section_scoping @ c3e4ddac, transcribed (ADR-013)."""
+    """Per line: (open section, is a heading line) — core section_scoping @ c3e4ddac, transcribed."""
     open_, out = "", []
     for raw in lines:
         line = _strip(raw)

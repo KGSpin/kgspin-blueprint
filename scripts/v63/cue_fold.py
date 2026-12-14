@@ -1,7 +1,6 @@
 """Schema v6.3.30's per-predicate cue fold — the refusals both gates share.
 
-sprint-schema-6329-cue-fold-20261027 (CTO plan r2; CEO 2026-10-27 16:30 "ok go with v2 and split the
-fold knob"; kgspin-core lane-b/fold-split-design-note.md §2b, §8).
+The fold is split per predicate (kgspin-core's fold-split design note, §2b and §8).
 
   relationships.<REL_NAME>.cue_fold   list from enum lower | norm | lemma; absent or [] = exact only
         (exact is always matched first and is implied); scope = the predicate's `anchors` entries and
@@ -32,7 +31,7 @@ SLOT = "cue_fold"
 FOLDS = ("lower", "norm", "lemma")
 IMPLIED = "exact"
 V6330 = (6, 3, 30)
-RULING = "CEO 2026-10-27 16:30; CTO plan r2 sprint-schema-6329-cue-fold-20261027"
+RULING = "per-predicate cue fold: a list drawn from lower | norm | lemma; exact is always matched first"
 
 NOT_A_LIST = "validator.cue_fold.not_a_list"
 BAD_FOLD = "validator.cue_fold.value"

@@ -1,6 +1,6 @@
 """The observation-aggregation variants, and the one guard that refuses.
 
-Schema amendment, 2026-09-01 (CEO): how an observation combines a candidate's
+Schema amendment, 2026-09-01: how an observation combines a candidate's
 marker array is a PIPELINE decision, and the variants settle by RUNNING -- the
 way the original flow set did. Three are declared:
 

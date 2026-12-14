@@ -3,7 +3,7 @@
     python3 -m scripts.masterdata.validate [<content root>]          (default: references/masterdata)
     python3 -m scripts.masterdata.validate --rule-version <domain dir>
 
-FLEET-ADR-108 sections 2-4; sprint-adr108-master-data-layer-s1-20261031 T4. Read-only and light (no
+Read-only and light (no
 records are read: the content home carries none). A content root holds one directory per DOMAIN; each
 domain directory may hold:
 
@@ -247,7 +247,7 @@ def problems(root: Path | str = _common.CONTENT_ROOT) -> list[str]:
     out: list[str] = []
     for entry in sorted(root.iterdir()):
         if entry.is_file() and entry.name in ("README.md", ".stamp"):
-            continue  # .stamp: the derived-artifact gate's stamp for the materialized stoplists (ADR-002)
+            continue  # .stamp: the derived-artifact gate's stamp for the materialized stoplists
         if entry not in _common.domains(root):
             out.append(f"masterdata.layout {_common.rel(entry, root)}: the content root holds README.md and one "
                        "lower_snake directory per domain")

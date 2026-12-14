@@ -1,7 +1,7 @@
 """The EA-1 usage-sidecar schema is a rendering of its source, and it says only
 what it can actually check.
 
-Lane 3 of DECOMP-entry-attribution-20260904. Three things are under test here
+Three things are under test here
 and they are deliberately separate:
 
 1. **The export is a render, not a snapshot.** A "GENERATED" header is a claim.
@@ -9,8 +9,8 @@ and they are deliberately separate:
    generator behind it, and the fix was to land the generator and hold the file
    to it. Same shape here: re-render, compare bytes.
 
-2. **The field set is FLEET-ADR-094 §3-§4 and nothing else.** The counter names
-   are pinned literally against the ADR, and the three fields that are NOT
+2. **The field set is the sidecar design's (§3-§4) and nothing else.** The counter names
+   are pinned literally against the design, and the three fields that are NOT
    counters (`schema_version`, `bundle.bid`, `entries[].source_id`) are
    enumerated as a closed set, so a fourth cannot arrive unremarked.
 
@@ -204,9 +204,9 @@ def test_a_missing_bundle_field_is_rejected(field: str) -> None:
 
 
 def test_an_unknown_field_is_rejected_at_every_level() -> None:
-    """`additionalProperties: false` everywhere. An emitting lane that invents a
+    """`additionalProperties: false` everywhere. An emitter that invents a
     field must come here and declare it, which is the whole point of a
-    cross-lane contract."""
+    cross-repository contract."""
     for mutate in (
         lambda d: d.__setitem__("corpus_id", "finance-2026q3"),
         lambda d: d["bundle"].__setitem__("bundle_version", "abc"),
@@ -296,7 +296,7 @@ def test_the_invariants_are_published_for_a_consumer_to_assert() -> None:
 
 
 def test_the_open_ds_questions_are_carried_not_guessed() -> None:
-    """ADR-094 leaves corpus identity and a `survived` denominator open to VP-DS.
+    """The design leaves corpus identity and a `survived` denominator open.
     v1 must not invent either; it must say that it did not."""
     questions = _schema()["x-open-questions"]
     text = json.dumps(questions).lower()
@@ -323,9 +323,9 @@ def test_the_key_is_the_pair_not_bv_alone() -> None:
 
 
 def test_the_export_names_no_instance_identifiers() -> None:
-    """VP-Eng MIN-1: this artifact describes the sidecar for every bundle, so it may
+    """This artifact describes the sidecar for every bundle, so it may
     not name one consumer's bundle instances or their hashes. The evidence for the
-    keying rule is CITED (FLEET-ADR-093) rather than pasted in.
+    keying rule is CITED rather than pasted in.
 
     The pattern is proven able to fire on a known-bad sample first, so a green result
     means "no instance identifiers", never "the regex quietly matched nothing".

@@ -5,11 +5,9 @@ corpus from `offers` triggers ("products include:") BOUND by dependency patterns
 carried as bundle content in v0.2.5. The v6.3 line killed the slot that held the
 constraint — `subject_patterns` / `object_patterns` — on the v6.2 -> v6.3
 migration, and retired `enumeration_fan_out` "pending demonstrated need". The
-tuner then rediscovered the trigger word by search (round 1 iter8, `includes`,
+tuning then rediscovered the trigger word by search (`includes`,
 76% spray) and had nowhere to put the constraint, so the word was unusable.
 Schema v6.3.6 restores the slot as `relationships.<REL_NAME>.anchors[].bind`.
-
-Authority: the CTO home's docs/roadmap/RCA-20260910-product-offers-port-gap.md.
 
 WHY THE CONSTRAINT COMES BACK IN A CLOSED FORM. The old slot took RAW DEPENDENCY
 PATTERNS, and that is why it was killed: a bundle carrying arbitrary dep-walk
@@ -23,7 +21,7 @@ moved into the code and the dictionary has become documentation — the same rul
 `scripts/v63/surface.py` states for slots and `scripts/v63/deprecations.py`
 states for retired keys, and it is here for the same reason those two are: three
 consumers owe an author the same answer about the same kind (the validator at
-land, the compiler at compile, the tuner when it proposes a binding), and a
+land, the compiler at compile, a tuning tool when it proposes a binding), and a
 vocabulary one honours and another does not makes "is this a legal kind" depend
 on which command you happened to run.
 
@@ -57,10 +55,10 @@ from . import deprecations, dictionary
 
 #: The version at which `bind` becomes legal. Below it, a `bind` on an anchor is
 #: an undeclared key travelling in an artifact whose version does not define it —
-#: the BUG-333 rule, applied forwards exactly as `compile_v63.declares_v632` does.
+#: the version-floor rule, applied forwards exactly as `compile_v63.declares_v632` does.
 SINCE = "6.3.6"
 #: The entry key this module governs, and the CODE of its where-refusal (a `bind` on a type anchor), as the
-#: entry-grammar export cites them (sprint-tuner-loop-fidelity-20261111; the refusal's message is unchanged).
+#: entry-grammar export cites them (the refusal's message is unchanged).
 KEY = "bind"
 WHERE_CODE = "validator.bind.where"
 
@@ -89,7 +87,7 @@ class Kind:
 
 #: The STRUCTURED KEY a refusal carries when the kind is not in this version's
 #: vocabulary but a LATER archived version declares it on the same seat (schema
-#: v6.3.12, sprint-bind-contract-c5-and-lorem-passages-20260917, VP Eng MAJOR-3).
+#: v6.3.12).
 #: The line reads `validator.bind.kind.undeclared kind=<kind> declared_since=<v>`,
 #: so a log reader, a demo capture and a test all grep ONE string instead of
 #: parsing prose — and the fix it points at is a version bump, not a spelling.
@@ -127,7 +125,7 @@ class Contract:
         The shape is fixed and is asserted by test: `bind.<seat> kind '<what they
         wrote>' is not one of [<the legal set, in declared order>]`. It names the
         seat because the two vocabularies are different — `nsubj` is an OBJECT
-        kind and not a subject kind (BUG-386, the object-first case) — and an
+        kind and not a subject kind (the object-first case) — and an
         author told only "not a legal kind" would reasonably move it to the other
         seat.
         """
@@ -236,7 +234,7 @@ def with_later_kinds(contract_: Contract, version: str,
 
     Only kinds whose first declaring version is strictly after `version` are
     recorded. A kind declared on the OTHER seat is not recorded for this seat —
-    `nsubj` on the subject seat is a wrong seat, not a missing version (BUG-386).
+    `nsubj` on the subject seat is a wrong seat, not a missing version.
     """
     here = _version_key(version)
     if here is None:
@@ -280,7 +278,7 @@ def defaults(root: dictionary.Node) -> dict:
     raw = root.evidence_family_defaults or {}
     out: dict[str, dict] = {}
     for name, record in (raw or {}).items():
-        # HEADER METADATA, not a family. `ruling:` joined in v6.3.8 (the CEO
+        # HEADER METADATA, not a family. `ruling:` joined in v6.3.8 (the
         # ruling that made the table the roster's weights rather than one
         # family's default), and a `_`-prefixed key is prose about the header —
         # the same convention `dictionary.load` applies to a `_`-prefixed
@@ -417,7 +415,7 @@ def check_entry_at(where: str, entry: object, contract_: Contract,
     with nothing to constrain is the silent-no-op failure this slot exists to end.
 
     `declared=False` means the instance's own schema version does not admit
-    `bind` at all — the BUG-333 rule applied forwards, exactly as
+    `bind` at all — the version-floor rule applied forwards, exactly as
     `compile_v63.declares_v632` applies it: an undeclared key must not travel.
     """
     if not isinstance(entry, dict) or "bind" not in entry:

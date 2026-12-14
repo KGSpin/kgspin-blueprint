@@ -1,8 +1,8 @@
-"""CTO-20261118-b1 (CEO "A"): four en 7.0.0 blocks hold the parser and language facts kgspin-core's seat code
+"""Four en 7.0.0 blocks hold the parser and language facts kgspin-core's seat code
 hard-codes - semantics.dependency_roles, semantics.clause_punctuation, semantics.word_order and
-word_classes.possessive_clitics. Values EQUAL core's literals at the seat lane's head (99ba3e4f7), transcribed, not
+word_classes.possessive_clitics. Values EQUAL core's literals at core 99ba3e4f7, transcribed, not
 reconciled; data only; carried into the compiled bundle as written; the pack is the clitics' source of record.
-CTO-20261118-b3 adds the groups core's seat readers read and morphology.past_participle; b5 morphology.relative_pronoun."""
+Later changes add the groups core's seat readers read, morphology.past_participle and morphology.relative_pronoun."""
 import ast
 import sys
 from pathlib import Path

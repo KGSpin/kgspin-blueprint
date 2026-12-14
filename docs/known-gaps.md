@@ -2,7 +2,7 @@
 
 Checks the linter and the compiler do not make yet. Each is open for contributors.
 
-## BUG-1062
+## Undeclared relationship type
 
 **A relationship that names an entity type the bundle does not declare is accepted.**
 
@@ -14,7 +14,7 @@ What a fix looks like: the linter compares each relationship's `subject_types` a
 declared under `ontology`, and reports an undeclared one with the relationship, the seat and the type. This is a
 cross-reference inside one bundle, not a shape check.
 
-## BUG-1063
+## Borrowed cue
 
 **A cue under a relationship it does not mean is accepted.**
 

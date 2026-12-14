@@ -1,6 +1,6 @@
 """`relationships.<REL>.hierarchy` (schema v6.3.44; v2 round rule 7): the predicate states that one seat is the parent.
 
-CEO 2026-10-20: "a hierarchy needs to be an explicit expression of a specific rel that is flagged as being a
+Decided 2026-10-20: "a hierarchy needs to be an explicit expression of a specific rel that is flagged as being a
 hierarchy". The flag lives on the predicate in the domain bundle and is carried verbatim into the compiled artifact,
 so code reads the declaration and never a type or predicate name (rule 7).
 

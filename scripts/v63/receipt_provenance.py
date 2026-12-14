@@ -1,4 +1,4 @@
-"""BUG-466 — the pack-block receipt an artifact was compiled under, RECORDED and SELECTED.
+"""The pack-block receipt an artifact was compiled under, RECORDED and SELECTED.
 
 THE DEFECT. `references/contracts/core-sieve-pack-blocks.json` (core's rule -> pack-block receipt)
 is a compile input, and until this module `compile_provenance` did not name it. Re-taking it at core

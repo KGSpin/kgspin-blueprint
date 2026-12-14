@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """RECEIVE core's EVIDENCE-FAMILY roster into a frozen receipt.
 
-sprint-offers-rca-round-20260912 §2. kgspin-core produces evidence under a set of
+kgspin-core produces evidence under a set of
 named FAMILIES, and `ontology.<parent>.<T>.evidence_weights.<family>` is the only
 place a weight for one can live — core holds no number of its own. Until this
 sprint the two sides agreed about that set by habit: an artifact that omitted a
@@ -18,7 +18,7 @@ WHY A RECEIPT AND NOT A LIVE READ. The compile must be HERMETIC. If
 `compile_v63` reached into the sibling `kgspin-core` checkout for this list, a
 neighbour's uncommitted edit would change what this repo compiles and blueprint
 would go red — or, worse, green — on bytes nobody in this repo measured. That is
-BUG-048 exactly, and the standing ruling on it is "attribute, never regenerate to
+the sibling-checkout leak exactly, and the standing rule on it is "attribute, never regenerate to
 green". So the sibling is read HERE, by a generator a human runs, and what the
 compile reads is the checked-in JSON this writes. Same split as
 `references/contracts/core-sieve-pack-blocks.json` and
@@ -186,11 +186,11 @@ def families_from_export(doc: dict) -> list[dict]:
 def bootstrap_families_from_export(doc: dict, families: list[dict]) -> list[str] | None:
     """Core's BOOTSTRAP set: the families a bootstrap emits and a compile requires.
 
-    sprint-lorem-v7-validator-bootstrap-families-20260915. Until core 48cf21c the
+    Until core 48cf21c the
     two sets were one — every family in the roster was required on every type —
     and `agentic` was carried as a cell nothing tunes. Core now marks it
-    `surface: AGENTIC` and publishes `bootstrap_families` WITHOUT it (CEO
-    2026-09-14 18:45).
+    `surface: AGENTIC` and publishes `bootstrap_families` WITHOUT it
+    (2026-09-14).
 
     `None` WHEN ABSENT, and the reader (`bootstrap_family_names`) takes absence
     as the pre-surface contract, under which the bootstrap set WAS the roster.
@@ -241,8 +241,8 @@ def relationship_sources_from_export(doc: dict) -> list[dict] | None:
     """Core's REL-EVIDENCE SOURCE roster, normalised, or `None` when absent.
 
     `None` AND NOT `[]`, and the distinction is the whole contract. An absent
-    key means core has not exported the roster yet (T0 of
-    sprint-agreement-quorum-20260912): this repo then cannot check a floor MAP
+    key means core has not exported the roster yet (as it had not
+    before 2026-09-12): this repo then cannot check a floor MAP
     against anything, so `compile_v63` refuses one and names the command that
     takes the receipt. An EMPTY LIST would be a roster core published saying
     "there are no sources", which is not a thing that can be true of an engine

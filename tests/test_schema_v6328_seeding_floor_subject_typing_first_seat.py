@@ -1,8 +1,6 @@
 """Schema v6.3.28 — `relationships.<REL>.seat_prior_seeding_floor.{subject,object}`, `…formation.subject_typing_by_role`,
 `…reading_order_first_seat` (plan r3), and the enforced deprecation of `…symmetric`.
 
-sprint-schema-6328-seeding-floor-and-subject-typing-by-role-20261013 (CTO plan r2 + r3, EXECUTE; CEO 2026-10-13).
-
   1. The dictionary: each new slot's surface, mode, declared_since, NO default; `symmetric` gone from the body and in
      `deprecated:`; the authored file reproduces from its script; the archive is its bytes; the census moves by exactly
      the declared slots.

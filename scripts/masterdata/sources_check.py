@@ -2,7 +2,7 @@
 
     python3 -m scripts.masterdata.sources_check <sources yaml>
 
-FLEET-ADR-108 section 2; CTO R52, R58, R62, R75, R81. Read-only. The contract
+Read-only. The contract
 (`references/contracts/masterdata-sources.schema.json`) checks each field's shape; this module checks
 what a schema cannot: that the parts of the declaration name each other.
 

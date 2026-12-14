@@ -1,12 +1,12 @@
 """Every landed artifact's `artifact_format`, judged against the format IT pins.
 
-CTO AMENDMENT-5 to sprint-agreement-quorum-20260912 (2026-09-12), item 4:
+Decided 2026-09-12:
 
     `ARTIFACT_FORMAT` 2 -> 3. The rule's letter says KEYS; its reason is consumer
     breakage, and a value that changes shape from number to map breaks a numeric
     consumer. Apply the reason: increment, and amend the rule's text to "keys, or
     the shape of a value". Frozen artifacts keep their pinned format; the gate
-    judges each against the format it pins (the BUG-316 shape you already applied
+    judges each against the format it pins (the retroactive-requirement rule already applied
     for pack releases).
 
 WHY THIS FILE EXISTS RATHER THAN ONE MORE `== 2` IN SOME SUITE. Eight assertions
@@ -21,8 +21,8 @@ they split into two populations that look identical in a diff:
 
 Two of the eight were the second kind (`test_offers_two_modes.py`,
 `test_v636_bind_slot.py`, both chaining `artifact["artifact_format"] ==
-compile_v63.ARTIFACT_FORMAT == 2`). That is the BUG-316 shape this repo has now
-paid for three times in one sprint: a pin on a live value standing in for a claim
+compile_v63.ARTIFACT_FORMAT == 2`). That is the retroactive-requirement shape this repo has now
+paid for three times in one week: a pin on a live value standing in for a claim
 about frozen history. The fix there was to decouple; the fix HERE is to make the
 whole population checkable in one place, from one declaration, so the next
 increment is one edit instead of a hunt.

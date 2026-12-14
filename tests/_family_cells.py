@@ -1,4 +1,4 @@
-"""Floored evidence-family cells for in-test probes (CTO-20261119-b18).
+"""Floored evidence-family cells for in-test probes.
 
 Schema 6.3.31 floors the `embedded_master` family at `required_since: 6.3.31`. Since the receipt was retaken at core
 e4d343d5, core lists that family in `bootstrap_families`, so the compile requires its cell of every instance at

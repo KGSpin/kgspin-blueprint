@@ -2,7 +2,7 @@
 
 WHAT PROBLEM THIS SOLVES, measured. The pack was ONE MUTABLE FILE with ONE
 version. Every landed instance pins an EXACT release (`linguistic/en@6.1.0`), and
-since FLEET-ADR-095 every compiled artifact EMBEDS the pack's tokens and digests
+since the self-contained-artifact change every compiled artifact EMBEDS the pack's tokens and digests
 them. So the first governed pack landing that moved the version — the two
 determiner blocks of 2026-09-12, `6.1.0 -> 6.2.0` — broke **sixty** compiles at
 once with
@@ -94,7 +94,7 @@ def release_path(pack_path: Path | str, version: str) -> Path:
 def rd_candidate(pack_path: Path | str, pin: str, domain_version: str) -> Path | None:
     """The UNRATIFIED pack candidate an R&D instance pins, or None.
 
-    ADDED 2026-09-24 (sprint-rdf-companion-genre-footer-glyph-copulas-candidates-20260924). An R&D
+    ADDED 2026-09-24. An R&D
     instance (`<semver>-rd…`, `scripts/v63/rd_emit.py`) may pin a pack version that exists only as a
     candidate under `candidates/` beside the archive (`scripts/v63/pack_candidate.py`). This names
     that file so the guards that demand "every pin resolves to an archived release" can exempt

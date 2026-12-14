@@ -6,7 +6,7 @@ passage(s) that trigger it.
                                               [--coverage <markdown out>]
     python3 -m scripts.v63.bed_manifest check --instance <landed instance yaml>
 
-WHAT A BED IS. A conformance bed (PRD-120, "lorem ipsum") is a synthetic domain in
+WHAT A BED IS. A conformance bed (a "lorem ipsum" bed) is a synthetic domain in
 which every engine-read field has a trigger BY CONSTRUCTION: one passage per
 scenario, engineered so one mechanism must fire. A real document does not
 guarantee that a field's mechanism is present, so a flat read on real text cannot
@@ -54,7 +54,7 @@ THE TWO INPUTS OF A BUILD, and neither is typed into this file:
 A tag naming a field the bundle does not have, or a passage the roster does not
 have, is a REFUSAL — a tag grading nothing reads exactly like a tag that works.
 
-ONE MORE THING THE BED OWNS (sprint-lorem-v3-material-20260914), derived from the bed
+ONE MORE THING THE BED OWNS, derived from the bed
 tags and recorded in the manifest with a digest:
   the MASTER-DATA FILE  `references/beds/<bed>/master-data.json`, GENERATED from the
                         tags' `master_data_records`. kgspin-core reads master data
@@ -218,7 +218,7 @@ def cue_anchor_collisions(doc: dict, pack: Path | str = PACK) -> list[str]:
 
 
 class RetiredRefs:
-    """A bed tag that names a passage an ADOPTION retired is HISTORY, not a refusal (CTO-20261125 decision 2 on the lorem
+    """A bed tag that names a passage an ADOPTION retired is HISTORY, not a refusal (the lorem
     v32 pruning step (a); the `deleted_fields:` / `passages_at_deletion` precedent): the reference is skipped and recorded
     under the manifest's `retired_tag_refs` (emitted only when non-empty, so a manifest with no such reference keeps its
     bytes). A record keeps its LIVE passages; one left with none is recorded as emptied, unless a live passage still
@@ -393,7 +393,7 @@ def master_data_document(records: list[dict], *, bundle_name: str,
                          calibrated: set[str], version: str | None = None) -> dict:
     """The `--master-data` file for one bed, in the shape core's runner accepts.
 
-    FROM SCHEMA 6.3.31 (an instance at 6.3.31 or above) the record shape is R6's, read by core's PRD-139 span
+    FROM SCHEMA 6.3.31 (an instance at 6.3.31 or above) the record shape is R6's, read by core's embedded-master span
     stage: `_alias_document` below. Below it, the shape this docstring describes, unchanged, so every earlier
     bed's file rebuilds to its own bytes.
 
@@ -402,8 +402,8 @@ def master_data_document(records: list[dict], *, bundle_name: str,
     `source` names the marker (`master_data:<source>`); the rest is provenance the
     runner ignores. Refused: a duplicate key (two surfaces normalizing to one
     identity would silently keep the last), and a record whose type the bundle
-    does not calibrate — core's runner DROPS such a record before the run
-    (BUG-380), and in a bed a dropped record is a passage that can never fire.
+    does not calibrate — core's runner DROPS such a record before the run,
+    and in a bed a dropped record is a passage that can never fire.
     """
     if _version_key(version) >= ALIAS_RECORD_V:
         return _alias_document(records, bundle_name=bundle_name, calibrated=calibrated,
@@ -438,14 +438,14 @@ def master_data_document(records: list[dict], *, bundle_name: str,
 
 def _alias_document(records: list[dict], *, bundle_name: str, calibrated: set[str],
                     null_prior_weight: bool = False) -> dict:
-    """Schema 6.3.31+ (PRD-139 R6; ADR-106/107 amendment D14(f)): one record per ALIAS, keyed by core's
+    """Schema 6.3.31+ (the embedded-master claim): one record per ALIAS, keyed by core's
     `_normalize(surface)`, each EXACTLY `{id, type, source, confidence, surface, common}`. Aliases of one master
     share its `id`. Input: a `master_data_aliases` entry `{type, entry, passage, aliases: [{surface, common,
     common_reason?}]}` — `entry` names the master, and `common` is REQUIRED and boolean on every alias (core reads
     `alias.common` and never derives it; an absent one would be ledgered `alias_common_unreported`).
     `common_reason` and `passage` pass through in `provenance`, keyed like `records`, which core never reads.
     Refused: a missing `aliases` list, an alias without a boolean `common`, two aliases normalizing to one key,
-    and a type the bundle does not calibrate (BUG-380). With `null_prior_weight` (a 6.3.33+ build) an alias's optional
+    and a type the bundle does not calibrate (dropped by core). With `null_prior_weight` (a 6.3.33+ build) an alias's optional
     `null_prior_weight` (a number in [0, 1], never a boolean) is written into its record after `common`; outside [0, 1]
     or not a number is refused. Below 6.3.33 the key is ignored and the record keeps its exact six keys."""
     out: dict[str, dict] = {}
@@ -1075,8 +1075,8 @@ _LATER_SLOT = "a slot only a later schema declares"
 
 
 def _absent_scalar_slot(parts: list[str], version: str) -> tuple[str | None, str | None] | None:
-    """sprint-lorem-coverage-wave2-20261104 (CTO-20261104-lc-b6: an arm-created leaf is measured as an arm, never
-    written into the base instance): a predicate-scoped SCALAR slot (`relationships.<rel>.<slot path>`, e.g.
+    """An arm-created leaf is measured as an arm, never
+    written into the base instance. A predicate-scoped SCALAR slot (`relationships.<rel>.<slot path>`, e.g.
     `self_loop`, `reading_order_first_seat`, `formation.subject_typing_by_role`) declared absent. Accepted only
     when the instance's own schema declares the slot TUNABLE, its value is an enum or an integer, and it declares NO
     `bootstrap:` / `schema_default:` (absence is core's own reading, not a number the instance failed to write).
@@ -1106,7 +1106,7 @@ def _absent_scalar_slot(parts: list[str], version: str) -> tuple[str | None, str
 
 
 def _absent_family_weight(doc: dict, parts: list[str], version: str) -> tuple[str | None, str | None]:
-    """sprint-lorem-coverage-wave2-20261104 (CTO-20261104-lc-b9 (2)): `evidence_weights.<TYPE>.<family>.value` where
+    """`evidence_weights.<TYPE>.<family>.value` where
     the instance's TYPE writes no entry for a family the schema's `evidence_family_defaults` declares with `scope:
     every_type` and a `value`. Core reads the absent entry as that family default, so the bed declares the field absent
     (reading as the default) rather than writing a new instance version (an arm's created leaf is never written into
@@ -1309,7 +1309,7 @@ def route_flows(declared: dict | None, passage_doc: dict,
     Refused, each by name: a flow with no file (a route to nothing reads like a route
     that works), a route that claims no passage, a passage two routes claim.
 
-    WHY THE BED OWNS THIS (sprint-lorem-v4-cue-flow-20260914): a passage's exclusion
+    WHY THE BED OWNS THIS: a passage's exclusion
     can be unsatisfiable on one flow — P22-P27's "no H-module proposal" on lorem_deep —
     and the runner must be told which flow the grade is read under. Flow choice changes
     on the bed's cadence, not the bundle's, which is why it is not bundle content.
@@ -1376,7 +1376,7 @@ INFERENTIAL_MIN = 3
 
 
 def fn_class_coverage(rows: list[dict], problems: list[str]) -> dict | None:
-    """The FN-CLASS dimension of the bed (sprint-lorem-four-classes-and-fn-backlog-20261006).
+    """The FN-CLASS dimension of the bed.
 
     A passage carries `fn_class` (the false-negative class it reproduces) and `found_by` (the bug,
     ADR or sprint that found it) TOGETHER or not at all. Refused, by name: `fn_class` without
@@ -1490,7 +1490,7 @@ def genre_block(tag_doc: dict, roster: set[str], problems: list[str],
 
 
 def edge_case_passages(adopted: list[dict], problems: list[str]) -> dict[str, dict]:
-    """CTO-20261129-b182 (CEO ruling coverage-credits-measured-response-mismatches-become-rca-findings): every adopted
+    """Coverage credits the measured response, and a mismatch becomes a finding: every adopted
     gold that carries a top-level `edge_case: {finding, rca}` is an EDGE-CASE passage, kept to show where tuning needs a
     different resolution. pid -> {finding, rca}, so the gate and the rubric read it. A label without both keys as
     non-empty text is refused; an unlabelled gold adds nothing (every earlier manifest keeps its bytes)."""
@@ -1559,7 +1559,7 @@ def expected_delta_digests(tag_doc: dict, entries: dict, adopted: list[dict], pr
 def union_adopted(receipt_doc: dict, declared: object) -> tuple[dict, list[dict]]:
     """The receipt's passage document, widened by the tags' `adopted_passages:`.
 
-    WHY A SECOND ROSTER (sprint-bind-contract-c5-and-lorem-passages-20260917). The
+    WHY A SECOND ROSTER. The
     receipt is a frozen copy of the generator's output; proposals from other
     lanes that a sprint plan ADOPTS land through `scripts/v63/adopt_passages.py`,
     which copies them verbatim from a commit and writes a roster of its own. The
@@ -1607,7 +1607,7 @@ def union_adopted(receipt_doc: dict, declared: object) -> tuple[dict, list[dict]
 
 
 class _UniqueKeyLoader(yaml.SafeLoader):
-    """A SafeLoader that refuses a mapping with a repeated key (sprint-lorem-comprehensive-20261007): YAML keeps the
+    """A SafeLoader that refuses a mapping with a repeated key: YAML keeps the
     LAST of two equal keys, so a second `tags:` entry for a field silently dropped the first one's passages."""
 
 
@@ -1677,13 +1677,12 @@ def _adopted_text(adopted: list[dict], pid: str) -> str | None:
 
 def bed_arms_block(doc: dict, tag_doc: dict, entries: dict, passage_doc: dict, adopted: list[dict],
                    problems: list[str], rr: "RetiredRefs | None" = None) -> dict:
-    """`bed_arms:` — a per-field arm the BED declares, where the sweep's generic arms cannot reach the passage
-    (sprint-lorem-v22-prune-reauthor-20261008, plan item 5).
+    """`bed_arms:` — a per-field arm the BED declares, where the sweep's generic arms cannot reach the passage.
 
       TYPE-ADD   on a `subject_types` / `object_types` field: `value` is the instance's list PLUS the type(s) the
                  field's passages need (PERSON / COMMERCIAL_OFFERING / CORPORATE_LEADER). The generic PLUS-ONE adds
                  the first declared key (ALPHA), which no passage of these fields can seat; ABSENT is NOT LEGAL on a
-                 seat with a typed floor (BUG-529).
+                 seat with a typed floor (an inert per-type cell).
       TOKEN-ADD  on an `anchors` / `cues.tokens` field: `add` is one REAL surface that is not yet a token of the
                  list and that at least one ADOPTED passage tagged to the field carries in its text. It replaces the
                  generic PLUS-ONE, which added the passage's gold-triple label (`competes_with(Brassvane, Corvane)`)
