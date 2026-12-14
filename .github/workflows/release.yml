@@ -25,11 +25,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # The engine the tests compile with, from its repository at a release tag (one requirement per line).
+  # The engine the tests compile with, from PyPI (one requirement per line).
   KGSPIN_BLUEPRINT_ENGINE: |
-    kgspin-core @ git+https://github.com/kgspin/kgspin-core.git@v0.3.0
-    kgspin-errors @ git+https://github.com/kgspin/kgspin-errors.git@v0.1.0
-    kgspin-interface @ git+https://github.com/kgspin/kgspin-interface.git@v0.59.0
+    kgspin-core==0.3.1
   # CPU-only torch for the engine: the tests run no model.
   PIP_EXTRA_INDEX_URL: https://download.pytorch.org/whl/cpu
 

@@ -34,11 +34,7 @@ EXAMPLES = ("twowiki", "twowiki-sr", "financial")
 MAPPED = {"references": "kgspin_blueprint/references", "examples": "kgspin_blueprint/examples",
           "scripts/v63": "kgspin_blueprint/scripts/v63", "scripts/masterdata": "kgspin_blueprint/scripts/masterdata",
           "src/kgspin_blueprint": "kgspin_blueprint"}
-DEFAULT_ENGINE = (
-    "kgspin-core @ git+https://github.com/kgspin/kgspin-core.git@v0.3.0",
-    "kgspin-errors @ git+https://github.com/kgspin/kgspin-errors.git@v0.1.0",
-    "kgspin-interface @ git+https://github.com/kgspin/kgspin-interface.git@v0.59.0",
-)
+DEFAULT_ENGINE = ("kgspin-core==0.3.1",)
 
 pytestmark = [
     pytest.mark.wheel,
@@ -89,7 +85,7 @@ def _build_wheel(work: Path) -> Path:
 @pytest.fixture(scope="module")
 def installed(tmp_path_factory) -> dict:
     work = tmp_path_factory.mktemp("wheel")
-    wheel = Path(os.environ["KGSPIN_BLUEPRINT_WHEEL"]) if os.environ.get("KGSPIN_BLUEPRINT_WHEEL") else _build_wheel(work)
+    wheel = Path(os.environ["KGSPIN_BLUEPRINT_WHEEL"]).resolve() if os.environ.get("KGSPIN_BLUEPRINT_WHEEL") else _build_wheel(work)
     venv = work / "venv"
     extra = shlex.split(os.environ.get("KGSPIN_BLUEPRINT_PIP_ARGS", ""))
     if shutil.which("uv"):
