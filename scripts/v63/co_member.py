@@ -2,7 +2,7 @@
 
   relationships.<REL_NAME>.formation.co_member_pairs   a map DOMAIN_TYPE -> cross | refuse
                                                        (absent map / unlisted type = refuse)
-  relationships.<REL_NAME>.formation.co_member_invariant   RR-4's STRUCTURAL `refuse`,
+  relationships.<REL_NAME>.formation.co_member_invariant   the retired STRUCTURAL `refuse`,
                                                        DEPRECATED in 6.3.26
 
 ONE READER FOR BOTH GATES, in the form `model_labels` set: `Conformance` (validate) and

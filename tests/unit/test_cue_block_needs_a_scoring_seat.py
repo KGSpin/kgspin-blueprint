@@ -67,7 +67,8 @@ def test_MUST_FAIL_a_switch_that_arms_no_scoring_seat_does_not_count(tmp_path, f
 
 
 def test_below_6_3_27_the_check_says_nothing(tmp_path):
-    """Archived instances at 6.3.26 and earlier carry such blocks and must still compile to their recorded bytes."""
+    """The check applies from 6.3.27; on an older document it reports nothing. The compiler and the linter refuse a
+    document below 6.3.48 before this check runs; the version branch stays for other callers of `cue_reach`."""
     doc = yaml.safe_load(_married(tmp_path).read_text(encoding="utf-8"))
     doc["identity"]["bundle_schema_version"] = "6.3.26"
     assert cue_reach.unscored_cue_blocks(doc) == [("spouse_of", ["married"])]

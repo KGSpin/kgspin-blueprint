@@ -175,7 +175,7 @@
           "aliases": [
             "COMPANY"
           ],
-          "disabled_reason": "company word, not a legal form; carried in company_cue_words (ADR-110 decision 5)"
+          "disabled_reason": "company word, not a legal form; carried in company_cue_words (a word is in one block only)"
         },
         {
           "form": "Inc.",
@@ -277,7 +277,7 @@
         "the"
       ]
     },
-    "vocabulary_digest": "451f2ae5141eb7792bd7da09c573119809956bfd123026b5da5b998bcaee9ec4",
+    "vocabulary_digest": "01f0460f59a017228f0afc304a50c3641b989cac6b787c18fd662359f760568e",
     "refs_resolved": 2,
     "literals": 0,
     "attributes": {

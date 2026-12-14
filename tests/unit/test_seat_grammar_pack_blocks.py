@@ -3,7 +3,6 @@ hard-codes - semantics.dependency_roles, semantics.clause_punctuation, semantics
 word_classes.possessive_clitics. Values EQUAL core's literals at core 99ba3e4f7, transcribed, not
 reconciled; data only; carried into the compiled bundle as written; the pack is the clitics' source of record.
 Later changes add the groups core's seat readers read, morphology.past_participle and morphology.relative_pronoun."""
-import ast
 import sys
 from pathlib import Path
 
@@ -13,7 +12,6 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from scripts.v63 import legal_form_packs as LFP  # noqa: E402
-from scripts.v63 import pack_list  # noqa: E402
 
 
 ROLES = {

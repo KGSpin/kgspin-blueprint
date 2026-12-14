@@ -13,7 +13,7 @@ guarantee that a field's mechanism is present, so a flat read on real text canno
 be told from a field that was never exercised. The bed is how the two are told
 apart, and this manifest is the bed's completeness receipt.
 
-WHY A MANIFEST AND NOT A BLOCK IN THE BUNDLE (CTO condition, 2026-09-14). The
+WHY A MANIFEST AND NOT A BLOCK IN THE BUNDLE. The
 bundle CONSUMES the manifest; it does not carry it. Schema v6.3.9 has no slot for
 scenario tags, and a new top-level key would be a schema version. More to the
 point, the passages belong to the bed and change on the bed's cadence — a catalogue
@@ -86,12 +86,14 @@ if __package__:  # imported as part of a package: `scripts.v63` in a checkout, `
     from . import code_reads as code_reads_mod
     from . import model_labels as model_labels_mod
     from . import phenomena_tags as phenomena_tags_mod
+    from . import schema_floor
 else:  # pragma: no cover - run as a file: put the checkout root on the import path
     if str(REPO) not in sys.path:
         sys.path.insert(0, str(REPO))
     from scripts.v63 import code_reads as code_reads_mod  # noqa: E402
     from scripts.v63 import model_labels as model_labels_mod  # noqa: E402
     from scripts.v63 import phenomena_tags as phenomena_tags_mod  # noqa: E402
+    from scripts.v63 import schema_floor  # noqa: E402
 
 BEDS = REPO / "references/beds"
 SCHEMAS = REPO / "references/schemas"
@@ -150,7 +152,8 @@ class ManifestError(ValueError):
 # -- cue tokens against anchor tokens ------
 
 _TOKEN_STRIP_CHARS = ".,;:!?\"'()[]"
-PACK = REPO / "references/common/en-linguistic-v6.yaml"
+#: no default pack: the package ships no single-file language pack, so a `{ref:}` token is refused by name
+PACK: Path | None = None
 
 
 def token_key(surface: str) -> str:
@@ -158,7 +161,7 @@ def token_key(surface: str) -> str:
     return " ".join(t.strip(_TOKEN_STRIP_CHARS) for t in str(surface).lower().split())
 
 
-def _resolver(pack: Path | str):
+def _resolver(pack: Path | str | None):
     """Token surfaces of a literal, a literal list or a `{ref:}` map (pack loaded once,
     on the first ref). Reads an instance and a compiled artifact alike."""
     index = None
@@ -171,6 +174,9 @@ def _resolver(pack: Path | str):
             else:  # pragma: no cover - run as a file
                 from scripts.v63 import refs, uri as uri_mod
             if index is None:
+                if pack is None:
+                    raise ManifestError(f"token {tokens!r} is a `{{ref:}}`, and no pack file was given to resolve it "
+                                        "(the package ships no default one)")
                 index = refs.load_pack(pack)
             values, _problem = uri_mod.resolve(tokens.get("ref"), index)
             return [str(v) for v in values or ()]
@@ -180,7 +186,7 @@ def _resolver(pack: Path | str):
     return surfaces
 
 
-def anchor_index(doc: dict, pack: Path | str = PACK) -> dict[str, list[str]]:
+def anchor_index(doc: dict, pack: Path | str | None = PACK) -> dict[str, list[str]]:
     """Every token of EVERY predicate's anchor list, keyed as core compares it, to the
     lists that carry it."""
     surfaces = _resolver(pack)
@@ -193,10 +199,10 @@ def anchor_index(doc: dict, pack: Path | str = PACK) -> dict[str, list[str]]:
     return out
 
 
-def cue_anchor_collisions(doc: dict, pack: Path | str = PACK) -> list[str]:
+def cue_anchor_collisions(doc: dict, pack: Path | str | None = PACK) -> list[str]:
     """Every cue token equal to a token of ANY predicate's anchor list.
 
-    WHY ANY AND NOT ITS OWN (CTO ruling 2026-09-14): a passage written to carry a cue
+    WHY ANY AND NOT ITS OWN: a passage written to carry a cue
     and exclude every anchor cannot do it when the cue string fires some predicate's
     anchor. It is ruled out for the whole bundle, so a later edit cannot reintroduce
     the defect v5 removes through a neighbour.
@@ -356,8 +362,8 @@ def normalize_surface(surface: str) -> str:
     punctuation dropped except the dots of a dotted abbreviation, whitespace
     collapsed, lower-cased. The runner WARNS on a record key that is not its own
     normalization and that key then never matches anything, so the build writes
-    the key the step will compute rather than the surface as authored. The sprint's
-    core-check script asks core's own function for the same keys.
+    the key the step will compute rather than the surface as authored. A core check
+    asks core's own function for the same keys.
     """
     kept = _DOTTED_ABBR.sub(lambda m: m.group(0).rstrip(".").replace(".", "\x00"), surface)
     return (re.sub(r"\s+", " ", re.sub(r"[^\w\s\x00]", "", kept))
@@ -393,7 +399,7 @@ def master_data_document(records: list[dict], *, bundle_name: str,
                          calibrated: set[str], version: str | None = None) -> dict:
     """The `--master-data` file for one bed, in the shape core's runner accepts.
 
-    FROM SCHEMA 6.3.31 (an instance at 6.3.31 or above) the record shape is R6's, read by core's embedded-master span
+    FROM SCHEMA 6.3.31 (an instance at 6.3.31 or above) the record shape is the master-record shape, read by core's embedded-master span
     stage: `_alias_document` below. Below it, the shape this docstring describes, unchanged, so every earlier
     bed's file rebuilds to its own bytes.
 
@@ -459,7 +465,7 @@ def _alias_document(records: list[dict], *, bundle_name: str, calibrated: set[st
             continue
         if not isinstance(aliases, list) or not aliases:
             problems.append(f"{ALIAS_RECORDS_KEY}: {entry!r} declares no `aliases` list; from schema 6.3.31 "
-                            "every master lists its aliases, each with a boolean `common` (R6)")
+                            "every master lists its aliases, each with a boolean `common`")
             continue
         if type_name not in calibrated:
             problems.append(f"{ALIAS_RECORDS_KEY}: {entry!r} names type {type_name!r}, "
@@ -518,7 +524,7 @@ SIEVE_LEAVES = ("precision/citation_shape_sieve", "precision/generic_endpoint_si
 SIEVE_LEAVES_FROM = 31
 
 ENTRY_LEAVES = {"anchors": ("case", "birth", "birth_max_tokens", "match"), "keywords": ("case",),
-                "stoplist": ("case", "zero_determiner")}  # anchors' birth / birth_max_tokens: 6.3.37 (lc-b134)
+                "stoplist": ("case", "zero_determiner")}  # anchors' birth / birth_max_tokens: 6.3.37
 ENTRY_LEAVES_FROM = (6, 3, 36)
 GRAMMAR_LEAVES_FROM = (6, 3, 46)
 SCHEMA_ARCHIVE = REPO / "references" / "schemas"
@@ -1110,7 +1116,7 @@ def _absent_family_weight(doc: dict, parts: list[str], version: str) -> tuple[st
     the instance's TYPE writes no entry for a family the schema's `evidence_family_defaults` declares with `scope:
     every_type` and a `value`. Core reads the absent entry as that family default, so the bed declares the field absent
     (reading as the default) rather than writing a new instance version (an arm's created leaf is never written into
-    the base, lc-b6). Refused: an undeclared type, a family the schema does not default for every type."""
+    the base). Refused: an undeclared type, a family the schema does not default for every type."""
     type_id, family = parts[1], parts[2]
     declared = {name for _, name, _ in model_labels_mod.types(doc)}
     if type_id not in declared:
@@ -1310,7 +1316,7 @@ def route_flows(declared: dict | None, passage_doc: dict,
     that works), a route that claims no passage, a passage two routes claim.
 
     WHY THE BED OWNS THIS: a passage's exclusion
-    can be unsatisfiable on one flow — P22-P27's "no H-module proposal" on lorem_deep —
+    can be unsatisfiable on one flow — the passages' "no H-module proposal" on lorem_deep —
     and the runner must be told which flow the grade is read under. Flow choice changes
     on the bed's cadence, not the bundle's, which is why it is not bundle content.
     """
@@ -1378,14 +1384,14 @@ INFERENTIAL_MIN = 3
 def fn_class_coverage(rows: list[dict], problems: list[str]) -> dict | None:
     """The FN-CLASS dimension of the bed.
 
-    A passage carries `fn_class` (the false-negative class it reproduces) and `found_by` (the bug,
-    ADR or sprint that found it) TOGETHER or not at all. Refused, by name: `fn_class` without
+    A passage carries `fn_class` (the false-negative class it reproduces) and `found_by` (the report,
+    decision or change that found it) TOGETHER or not at all. Refused, by name: `fn_class` without
     `found_by`, `found_by` without `fn_class` — an untagged class is a row nobody can trace, and a
     provenance with no class grades nothing. Also refused: an `expected_classes` entry that is not a
     pipeline reachability class (D, DH, F, FG) and an `expected` that is not edge / no_edge.
 
     The coverage table is class x passages x expected pipeline classes x `power_status`:
-    `inferential` when the class has >= 3 passages, else `exploratory` (VP DS: no inferential claim
+    `inferential` when the class has >= 3 passages, else `exploratory` (no inferential claim
     is ever drawn from a class with fewer than three). Emitted only when a row carries `fn_class`,
     so every manifest built before FN classes existed keeps its bytes.
     """
@@ -1561,7 +1567,7 @@ def union_adopted(receipt_doc: dict, declared: object) -> tuple[dict, list[dict]
 
     WHY A SECOND ROSTER. The
     receipt is a frozen copy of the generator's output; proposals from other
-    lanes that a sprint plan ADOPTS land through `scripts/v63/adopt_passages.py`,
+    work that a plan ADOPTS land through `scripts/v63/adopt_passages.py`,
     which copies them verbatim from a commit and writes a roster of its own. The
     receipt is not rewritten to carry them — it stays byte-equal to what the generator
     emitted — so the manifest reads both and records each adopted roster by path
@@ -1650,7 +1656,7 @@ def _later_landed(identity: dict) -> list[dict]:
 
 
 def carried_passage_ids(passage_doc: dict) -> set[str]:
-    """The roster rows stamped `carried` (CTO I59): re-adopted onto a re-based arm, not measured on this base."""
+    """The roster rows stamped `carried`: re-adopted onto a re-based arm, not measured on this base."""
     return {str(p["passage"]) for p in passage_doc.get("passages") or () if p.get("carried")}
 
 
@@ -2103,8 +2109,8 @@ def build(instance: Path | str, *, tags: Path | str | None = None) -> dict:
         if container not in entries:
             entries[container] = {"slot": None, "surface": None, "status": DELETED_FIELD, "passages": [],
                                   "tagged_by": [], "expected_delta_digest": DIGEST_PLACEHOLDER, "notes": [],
-                                  "deleted_reason": ("Split into its typed leaves from lorem v29 (sprint-lorem-findings-"
-                                                     "20261106, CTO-20261106-lc-b100 (A), the tuner's `leaf_of`): "
+                                  "deleted_reason": ("Split into its typed leaves from lorem v29 (each container "
+                                                     "maps to its typed leaves, `leaf_of`): "
                                                      + ", ".join(leaves) + ". Earlier landed instances carry the "
                                                      "container; its passages grade each leaf."),
                                   "split_into": leaves}
@@ -2305,21 +2311,11 @@ def build(instance: Path | str, *, tags: Path | str | None = None) -> dict:
 def _arm_view(path: str):
     """(instance doc, compiled bundle sha256, its arm_of) of an arm directory, or the refusal clause.
 
-    Two forms: the landed form, ONE instance yaml + its compiled `bundle.json`; and the EDIT-SPEC form (CTO S15),
-    `edit.yaml` (no bundle.json in git): the instance generated from the spec by scripts/v63/arm_spec.py (refused on a
-    sha256 mismatch) and the compiled bundle's digests as the spec records them."""
-    from . import arm_spec
+    An arm directory holds ONE instance yaml + its compiled `bundle.json`."""
     arm_dir = REPO / path
     if not arm_dir.is_dir():
         return "holds no single instance yaml + bundle.json"
     bundle = arm_dir / "bundle.json"
-    if (arm_dir / arm_spec.SPEC_NAME).is_file() and not bundle.is_file():
-        try:
-            rec = arm_spec.bundle_record(arm_dir, repo=REPO)
-            doc = yaml.safe_load(arm_spec.instance(arm_dir, repo=REPO)) or {}
-        except arm_spec.ArmSpecError as exc:
-            return f"is an edit-spec arm that does not generate: {exc}"
-        return doc, rec["bundle_sha256"], rec["arm_of_bundle_sha256"]
     yamls = sorted(arm_dir.glob("*.yaml"))
     if len(yamls) != 1 or not bundle.is_file():
         return "holds no single instance yaml + bundle.json"
@@ -2576,12 +2572,20 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--coverage", type=Path, help="also render the coverage table here")
     c = sub.add_parser("check")
     c.add_argument("--instance", required=True, type=Path)
-    c.add_argument("--manifest", type=Path)
+    c.add_argument("--manifest", type=Path, help="the manifest to check (required: the package ships no beds)")
     c.add_argument("--arm-of", metavar="BASE_BUNDLE_SHA256", default=None,
                    help="judge an ARM: only the landed base's fields need an entry")
     args = ap.parse_args(argv)
 
     doc = yaml.safe_load(args.instance.read_text(encoding="utf-8")) or {}
+    older = schema_floor.refusal("bed_manifest", doc)
+    if older:
+        print(f"REFUSING: {older}", file=sys.stderr)
+        return 2
+    if args.command == "check" and args.manifest is None:
+        print("REFUSING to check: name the manifest with --manifest (the package ships no "
+              "references/beds/, so there is no default)", file=sys.stderr)
+        return 2
     target = args.manifest or manifest_path(doc)
     if args.command == "check":
         manifest = load(target)

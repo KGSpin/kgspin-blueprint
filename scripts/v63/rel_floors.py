@@ -8,8 +8,8 @@ that nobody else should hold a second opinion about:
   THE BOOTSTRAP   what a generator WRITES into the slot, read from the schema's
                   `relationship_floor_defaults:` header — per source, with the
                   per-PREDICATE exceptions. A number that lives in a generator
-                  is a calibration claim no bundle can be read against
-                  (RCA 2026-08-10), and this line has already paid for that
+                  is a calibration claim no bundle can be read against,
+                  and this line has already paid for that
                   once: the rel floor moved 0.5 -> 0.3 within three hours of
                   first being written down.
 
@@ -26,7 +26,7 @@ that nobody else should hold a second opinion about:
 WHY THE FLOOR IS KEYED AT ALL, in one line, because the whole design rests on
 it: a GLiREL probability and a cue-sum ratio are not the same quantity and are
 not on the same scale, so one floor over both is a floor that means two things.
-The CTO's finance read of 2026-09-12 measured the cost — the H-module's real
+A finance read of 2026-09-12 measured the cost — the H-module's real
 officer edges (0.30-0.35) and its junk (0.32-0.45) overlap, while a cue-claim
 edge carries 1.0, so no single number can admit the first and refuse the second.
 
@@ -362,7 +362,7 @@ def check_floor(value: object, sources: tuple[str, ...] | list[str]) -> list[Pro
             "`confidence_floor` is a MAP by rel-evidence source, and this repo "
             "holds no receipt of core's source roster — so there is nothing to "
             "check the cell names against. Take it: `python3 -m "
-            "scripts.v63.receive_evidence_families` (core's T0 exports "
+            "scripts.v63.receive_evidence_families` (core exports "
             "`relationship_sources` into docs/contracts/core-evidence-families.json). "
             "A map admitted against an empty roster is a set of numbers nobody "
             "has checked anything reads.")]

@@ -63,7 +63,7 @@ GENRES = REPO / "references" / "genres"
 UNREGISTERED = "UNREGISTERED"
 
 #: `name@version`. A registry name is lower_snake, optionally dotted into a family
-#: and an engine (`family.engine`) — the shape N1's registry mints.
+#: and an engine (`family.engine`) — the shape the normalizer registry mints.
 ENTRY = re.compile(r"^(?P<name>[a-z0-9_]+(?:\.[a-z0-9_]+)*)@(?P<version>\S+)$")
 #: A PINNED version: exactly MAJOR.MINOR.PATCH, optionally a pre-release/build tag.
 PINNED = re.compile(r"^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")

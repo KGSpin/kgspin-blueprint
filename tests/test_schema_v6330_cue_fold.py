@@ -50,8 +50,10 @@ def _load(path: Path) -> dict:
 
 # -- 5. the migration step -------------------------------------------------------------------------------------------
 
-def test_the_6329_to_6330_step_is_registered():
-    assert any(s.frm == "6.3.29" and s.to == "6.3.30" for s in migration.VERSION_STEPS)
+def test_no_step_lands_on_6330_an_older_bundle_is_rebuilt():
+    assert not any(s.frm == "6.3.29" for s in migration.VERSION_STEPS)
+    with pytest.raises(migration.MigrationError, match="rebuilt on the current schema"):
+        migration.step_to("6.3.30")
 
 
 # -- 6. the mutation control -----------------------------------------------------------------------------------------

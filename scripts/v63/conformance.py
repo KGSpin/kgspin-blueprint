@@ -7,9 +7,9 @@ skeleton of a valid file" (MODEL.md sect. 2).
 
 WHAT IT REFUSES TO DO. It never guesses. A key it does not recognise is looked up
 in the migration map first, so an author who writes a v6.2-era key is told where
-that key WENT (gate G-E) instead of being told it is unknown. A reference it
+that key WENT instead of being told it is unknown. A reference it
 cannot resolve because the artifact is not in hand (master/, calib/) is DEFERRED
-to compile, where the compiler holds the full set (A13) — not passed, not failed.
+to compile, where the compiler holds the full set — not passed, not failed.
 
 FINDING LEVELS
   error    the instance is not conformant.
@@ -17,7 +17,7 @@ FINDING LEVELS
            Also an error — but a different message, because the author needs the
            destination, or (for a deprecation, which has none) the ruling that
            removed the field and the evidence behind it.
-  warn     conformant, and something a reviewer should see (an A17 entry relying
+  warn     conformant, and something a reviewer should see (a migrated entry relying
            on a default; a literal duplicating a pack token).
   defer    checkable, but not by this gate alone. Named, never silent.
 """
@@ -31,7 +31,8 @@ from pathlib import Path
 from . import adornments, bind as bind_mod, deprecations, dictionary, loader, migration
 from . import cues as cues_mod, ingest as ingest_mod, roles as roles_mod
 from . import later_slots as later_slots_mod
-from . import selfref as selfref_mod, shapes
+from . import schema_floor
+from . import shapes
 from . import model_labels as model_labels_mod
 from . import co_member as co_member_mod
 from . import seeding_floor as seeding_floor_mod
@@ -137,7 +138,7 @@ def cue_vector_digest(doc: dict, rel: str) -> str:
 # The spaCy label vocabulary is CLOSED and is the parent tier's key domain, but
 # the ratified set enumerates it only as "(PERSON, ORG, PRODUCT, GPE, ...)".
 #
-# SCHEMA v6.3.29 (F11 amended): the parent
+# SCHEMA v6.3.29: the parent
 # tier is the fleet-owned vocabulary in references/ner_models.yaml, READ PER
 # VERSION by `ner_models.parent_vocabulary` — these 18 at every version, plus
 # the reserved OTHER from 6.3.29; from 6.3.29 a parent a declared NER model
@@ -150,7 +151,7 @@ SPACY_LABELS = frozenset({
     "QUANTITY", "ORDINAL", "CARDINAL",
 })
 
-# `suppress` joined in schema v6.3.2 (SPEC F2): `ontology.suppress`, the
+# `suppress` joined in schema v6.3.2: `ontology.suppress`, the
 # type-less veto list. It is a sugar like the rest — entries are anchor
 # objects — so it must be walked by `_entries`, or its refs and adornments
 # would be checked by the scalar shape rule and every entry would pass.
@@ -343,12 +344,6 @@ class Conformance:
         # inheriting a later version's shape. `roles.contract` REFUSES a
         # malformed header rather than returning an empty one.
         self.role_contract = roles_mod.contract(self.root)
-        # determiners` is ratified the pack is what judges a token and this
-        # repo's copy stops being consulted. `selfref.contract` REFUSES a
-        # malformed contract rather than returning an empty one: an empty
-        # contract is a rule nobody enforces and it presents as a clean run.
-        self.selfref_contract = selfref_mod.resolve_classes(
-            selfref_mod.contract(), self.pack_index)
         self.vocabularies = registry_vocabularies or {}
         # The parent tier's key domain AT THIS DICTIONARY'S VERSION (schema v6.3.29: the
         # registry's ruled and reserved parents join; every earlier version keeps the 18).
@@ -412,6 +407,11 @@ class Conformance:
             out.extend(self._v7_pattern_blocks(result.data, name))
             self.findings.extend(out)
             return out
+        refused = schema_floor.problem(result.data)
+        if refused:
+            out.append(Finding(ERROR, name, f"lint.{refused[0]}: {refused[1]}"))
+            self.findings.extend(out)
+            return out
         later = later_slots_mod.undeclared(result.data, version=self.root.schema_version) \
             if isinstance(result.data, dict) else []
         self._later_slots = {where: message for where, message in later if "." not in where}
@@ -430,12 +430,12 @@ class Conformance:
         self._doc_parent_vocabulary = self.parent_vocabulary | derived
         out.extend(self._head_field(result.data, name))
         out.extend(self._walk(result.data, self.root, (name,)))
+        out.extend(self._retired_declared_slots(result.data, name, out))
         out.extend(Finding(ERROR, path, message)
                    for path, message in self._later_paths.items()
                    if path not in self._later_reported)
         out.extend(self._aliases(result.data, name))
         out.extend(self._two_tier(result.data, name))
-        out.extend(self._self_reference_shape(result.data, name))
         out.extend(self._bind_token_conflicts(result.data, name))
         out.extend(self._cues(result.data, name))
         out.extend(self._subject_coreference(result.data, name))
@@ -590,7 +590,7 @@ class Conformance:
                     ERROR, where,
                     f"schema-default: the schema fixes this behaviour for every predicate "
                     f"(`{child.schema_default}`); there is no per-bundle switch, so an "
-                    "instance may not write it (schema v6.3.15, CTO RR-4 / RR-5).",
+                    "instance may not write it (schema v6.3.15).",
                 ))
                 continue
             if key in SUGAR_FIELDS and isinstance(value, list):
@@ -619,7 +619,7 @@ class Conformance:
     def explain(self, key: str, where: str = "<key>") -> Finding:
         """What this gate says about one key it does not recognise.
 
-        Public because it is the G-E contract: the loud-failure tests assert on
+        Public because it is the loud-failure contract: the loud-failure tests assert on
         exactly this, for every entry in the migration map.
         """
         return self._unknown(key, where)
@@ -647,6 +647,27 @@ class Conformance:
             if key == entry.key and entry.applies_at(where):
                 return Finding(LEGACY, where, entry.loud_failure)
         return None
+
+    def _retired_declared_slots(self, data: object, name: str, found: list[Finding]) -> list[Finding]:
+        """A retired key the schema still declares as a slot (`identity.linguistic_packs`): the walk takes it for a
+        live slot, so it is refused here, with the message the compiler refuses it with."""
+        reported = {f.where for f in found}
+        out: list[Finding] = []
+
+        def walk(node: object, path: tuple[str, ...]) -> None:
+            if not isinstance(node, dict):
+                return
+            for key, value in node.items():
+                where = "/".join(path + (str(key),))
+                gone = self._deprecated(str(key), where)
+                if gone is not None:
+                    if where not in reported:
+                        out.append(Finding(ERROR, where, gone.message))
+                    continue
+                walk(value, path + (str(key),))
+
+        walk(data, (name,))
+        return out
 
     def _deprecated(self, key: str, where: str) -> Finding | None:
         """This version's own deprecation, if the key is one.
@@ -923,7 +944,7 @@ class Conformance:
 
     def _self_reference_case(self, data: dict, name: str) -> list[Finding]:
         """`protagonist.self_reference[].case` from 6.3.48: `positional` is not legal (`scripts/v63/self_reference_case.py`,
-        the one reader both gates call; CTO b116, b123)."""
+        the one reader both gates call)."""
         if not isinstance(data, dict):
             return []
         return [Finding(ERROR, f"{name}/protagonist/self_reference", problem)
@@ -1092,7 +1113,7 @@ class Conformance:
         """The session provenance stamps of the tuning-mode design, where the DICTIONARY declares them (schema v6.3.29
         on). The walk shape-checks the declared slot only as a map/list, so the stamp's own
         shape check runs here — the same check `_walk`'s code exemption runs for 6.3.25-6.3.28,
-        which do not declare the slot (backlog TD-adr015-am2-session-stamp-dictionary-declaration)."""
+        which do not declare the slot."""
         if not isinstance(data, dict):
             return []
         identity_spec = self.root.children.get("identity")
@@ -1152,30 +1173,6 @@ class Conformance:
         return [Finding(ERROR, f"{name}:relationships", p.message)
                 for p in bind_mod.duplicate_token_conflicts(data)
                 if self.bind_contract.declares()]
-
-    def _self_reference_shape(self, data: dict, name: str) -> list[Finding]:
-        """The 2026-09-10 shape rule on `protagonist.self_reference`.
-
-        A DOCUMENT-LEVEL check and not an entry-level one, and the reason is the
-        contract's ratchet: what a token is allowed to be depends on WHICH RECORD
-        it sits in (`identity.name` + `identity.domain_version`), and `_entries`
-        is handed an entry and a path with the identity nowhere in sight.
-
-        The roster class, when no roster is declared, arrives here as a WARN so
-        that a reader is told the class went unchecked rather than shown a clean
-        gate. `land_instance.py` refuses on ANY finding including warnings, which
-        would make that notice a refusal — so it is dropped on the way out and
-        surfaced by the COMPILER instead, where a warning is a warning. Recorded
-        rather than quietly filtered: the notice is real and it has one home.
-        """
-        # From schema 6.3.47 the compiler leaves this check to core's list layer (`compile_v63`, `if not _lists`),
-        # and this repo's word lists are included files, not the pack it binds the contract to; the checker follows.
-        version = str(((data or {}).get("identity") or {}).get("bundle_schema_version") or "")
-        if migration._version_tuple(version) >= migration.INCLUDE_VERSION:
-            return []
-        problems = selfref_mod.check_document(data, self.selfref_contract)
-        return [Finding(ERROR, f"{name}:protagonist/{selfref_mod.SUGAR}", p.message)
-                for p in problems if p.level == selfref_mod.ERROR]
 
     #: The sugars the SINGLE-AUTHORITY LINT does not apply to, and the reason it
     #: cannot: its advice is "reference the list instead", and for these sugars
@@ -1248,7 +1245,7 @@ class Conformance:
                 out.append(Finding(
                     DEFER, where,
                     f"{ref} addresses another artifact; cross-artifact key validation "
-                    "happens at compile, where the compiler holds the full set (A13)",
+                    "happens at compile, where the compiler holds the full set",
                 ))
             return out
         literals = [tokens] if isinstance(tokens, str) else (
@@ -1342,10 +1339,14 @@ def main(argv: list[str] | None = None) -> int:
     schema = a.schema
     if schema is None:
         doc = _yaml.safe_load(a.instance.read_text(encoding="utf-8")) or {}
-        version = ((doc.get("identity") or {}).get("bundle_schema_version") if isinstance(doc, dict) else None)
-        if not version:
-            print(f"{a.instance}: no identity.bundle_schema_version; pass --schema")
-            return 2
+        # The version is checked before the schema file is looked up, so an older or malformed version gets the
+        # plain refusal rather than a missing-file message.
+        refused = schema_floor.problem(doc)
+        if refused:
+            print(f"{Finding(ERROR, a.instance.name, f'lint.{refused[0]}: {refused[1]}')}")
+            print(f"{a.instance}: 1 error(s), 1 finding(s)")
+            return 1
+        version = ".".join(map(str, schema_floor.version_tuple(schema_floor.declared_version(doc))))
         schema = Path(__file__).resolve().parents[2] / "references" / "schemas" / f"v{version}.yaml"
     if not schema.is_file():
         print(f"no schema at {schema}")

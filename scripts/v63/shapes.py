@@ -25,7 +25,7 @@ Three verdicts, kept apart:
     MISMATCH   the example contradicts the declared type. A gate error.
     DEFERRED   the type points at an authority this gate does not hold (the
                engine capability registry, master data). Checkable at compile,
-               where the compiler holds the full set (A13) — not here, and not
+               where the compiler holds the full set — not here, and not
                silently passed either.
 """
 
@@ -64,7 +64,7 @@ _FLOAT_MIN = re.compile(r"^float\s*>=\s*(?P<min>\d+(?:\.\d+)?)", re.I)
 # Prose that names a list of opaque names: "list of strings", "list of
 # DOMAIN_TYPE keys", "list of pipeline names", "ordered chain of threshold
 # names". All of them are list-of-str at the primitive level; what the names
-# must REFER to is a cross-artifact question (A13), not a shape question.
+# must REFER to is a cross-artifact question, not a shape question.
 _STRING_LIST = re.compile(
     r"^(?:ordered\s+)?(?:list|chain)\s+(?:of|from)\s+.+$", re.I
 )
@@ -152,7 +152,7 @@ def check(declared: str, value: object) -> Verdict:
     lowered = prose.lower()
 
     if "engine-registry" in lowered or "engine registry" in lowered:
-        return Verdict(DEFERRED, "values come from the engine capability registry (R6)")
+        return Verdict(DEFERRED, "values come from the engine capability registry")
     if "provisional authority" in lowered and "registry" in lowered:
         legal = _enum_values(lowered.split("values:", 1)[1]) if "values:" in lowered else set()
         if legal and isinstance(value, dict):
@@ -163,9 +163,9 @@ def check(declared: str, value: object) -> Verdict:
                 )
         return Verdict(
             DEFERRED,
-            "declared PROVISIONAL until the capability registry lands (A5); the "
+            "declared PROVISIONAL until the capability registry lands; the "
             "example matches the provisional enum" if legal else
-            "declared PROVISIONAL until the capability registry lands (A5)",
+            "declared PROVISIONAL until the capability registry lands",
         )
 
     # --- primitives -------------------------------------------------------
@@ -209,7 +209,7 @@ def check(declared: str, value: object) -> Verdict:
             return Verdict(MISMATCH, f"declared {lowered}, example is {_kind(value)}")
         parsed, problem = uri_mod.parse(value)
         if problem:
-            return Verdict(MISMATCH, f"not a URI under the A3 grammar — {problem.reason}")
+            return Verdict(MISMATCH, f"not a URI under the ref grammar — {problem.reason}")
         if lowered.endswith("@version") and not parsed.version:
             return Verdict(MISMATCH, "declared uri@version, example carries no @version tail")
         return OK
@@ -222,7 +222,7 @@ def check(declared: str, value: object) -> Verdict:
             return Verdict(MISMATCH, f"declared a list from an enum, example is {_kind(value)}")
         # A NON-STRING MEMBER IS A MISMATCH, NOT A CRASH: an enum's members are words, and `v not in legal`
         # raises `TypeError: unhashable type` on a list or map member, taking the whole gate down (the
-        # map branch below has the same guard; found in review, Eng F1).
+        # map branch below has the same guard; found in review).
         bad = [v for v in value if not isinstance(v, str) or v not in legal]
         return OK if not bad else Verdict(
             MISMATCH, f"{bad} not in enum ({', '.join(sorted(legal))})"
@@ -234,10 +234,10 @@ def check(declared: str, value: object) -> Verdict:
             return Verdict(
                 DEFERRED,
                 "enum admits a structured alternative; legal shapes are the "
-                "registry's to declare (R2/R6)",
+                "registry's to declare",
             )
         if "from-engine-registry" in body or "engine-registry" in lowered:
-            return Verdict(DEFERRED, "values come from the engine capability registry (R6)")
+            return Verdict(DEFERRED, "values come from the engine capability registry")
         legal = _enum_values(body)
         if not isinstance(value, str):
             return Verdict(MISMATCH, f"declared an enum, example is {_kind(value)}")
@@ -309,7 +309,7 @@ def check(declared: str, value: object) -> Verdict:
 
     # --- delegated --------------------------------------------------------
     if lowered in {"target", "spec"} or lowered.endswith("spec"):
-        return Verdict(DEFERRED, "the shape is the engine registry's to declare (R1/R5)")
+        return Verdict(DEFERRED, "the shape is the engine registry's to declare")
     if "domain_type key" in lowered or lowered.endswith("key"):
         return _expect(value, str, "a key name")
 
@@ -330,10 +330,10 @@ def check_node(node) -> Verdict:
         if node.children:
             return Verdict("ok", "container: the example lives in the children")
         if not node.value and "registry" in node.description.lower():
-            return Verdict(DEFERRED, "shape and values are the capability registry's (R2)")
+            return Verdict(DEFERRED, "shape and values are the capability registry's")
         return Verdict(MISMATCH, "leaf declares no example (completeness bar: example per field)")
     if not node.value and "registry" in node.description.lower():
-        return Verdict(DEFERRED, "shape and values are the capability registry's (R2)")
+        return Verdict(DEFERRED, "shape and values are the capability registry's")
     return check(node.value, node.example)
 
 

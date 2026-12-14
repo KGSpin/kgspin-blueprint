@@ -11,8 +11,8 @@ guessed at:
                                     is DERIVED there, so this compile must not
                                     author it — one authority.
 
-Everything else in the compiled artifact serves steps that are not bound yet
-(K-7), and is emitted anyway: a compile that only produced what today's two
+Everything else in the compiled artifact serves steps that are not bound yet,
+and is emitted anyway: a compile that only produced what today's two
 handlers read would have to be rewritten the morning a third lands.
 
 DETERMINISM. No timestamps, no clock. The provenance stamp is a DIGEST of the
@@ -20,7 +20,7 @@ inputs, so the same instance and pack always compile to the same bytes and two
 artifacts can be diffed. A `compiled_at` is accepted as a parameter for the
 issued artifact, and is absent unless supplied.
 
-REFS ARE RESOLVED HERE (A13) and the authored yaml keeps its refs. The authored
+REFS ARE RESOLVED HERE and the authored yaml keeps its refs. The authored
 form is logic; the compiled form is convenience — a compiled artifact that had
 been written back over the source would have destroyed the one authority the ref
 exists to create.
@@ -62,26 +62,12 @@ rename half is floored at v6.3.5 rather than applied to the whole line on
 purpose: `window_tokens` has been illegal since v6.3.3 and this compiler has
 never said so, and closing that retroactively would change what an ARCHIVED
 version does to instances already landed against it. The residual hole is real
-and is recorded in the sprint's dev-report — a v6.3.3/v6.3.4 instance carrying
+and is recorded — a v6.3.3/v6.3.4 instance carrying
 `window_tokens` still compiles, and validate is what catches it.
 
-THE PACK IS AN INCLUDE, NOT A POINTER (2026-09-05).
-"Like an old-school include file: the tokens are inserted inline into the bundle,
-then the compiler does its work and mints the hash and final version after."
-
-Until this change the artifact named its pack by FILENAME (`resolved_from`) and
-core resolved it at LOAD by walking the artifact file's parent directories for
-`references/common/<name>` — so the same bytes at a different path produced a
-different graph, with no event to grep for. Every sweep arm ran with zero
-abbreviations while its own artifact said `pin_check: ... compatible`.
-
-So: every pack block the engine reads at run time is materialised INTO the
-artifact (`INCLUDED_VOCABULARY_BLOCKS`), the artifact declares
-`artifact_format: 2`, and `vocabulary_digest` is minted OVER THE INCLUDED TOKENS
-after inclusion. `pin_check` (frozen prose nothing evaluated) and `resolved_from`
-(a filename) are gone: no field in the artifact names a filesystem path. The pin
-compatibility check stays here, at compile, and a mismatch is a `CompileError`
-rather than a sentence in the output.
+NO PACK IS INCLUDED. From schema 6.3.47 kgspin-core's list layer resolves the lists a bundle includes, and this
+compiler refuses a bundle below 6.3.48, so it reads no language pack and the compiled bundle carries none. No field
+in the artifact names a filesystem path.
 """
 
 from __future__ import annotations
@@ -89,6 +75,7 @@ from __future__ import annotations
 import dataclasses
 import hashlib
 import json
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -98,7 +85,7 @@ import yaml
 from . import aggregation as aggregation_mod
 from . import bed_manifest as bed_manifest_mod
 from . import deprecations
-from . import pack_blocks
+from . import schema_floor
 from . import bind as bind_mod
 from . import co_member as co_member_mod
 from . import seeding_floor as seeding_floor_mod
@@ -124,11 +111,8 @@ from . import receive_evidence_families as evidence_families
 from . import rel_floors as rel_floors_mod
 from . import pack_list as pack_list_mod
 from . import hierarchy as hierarchy_mod
-from . import pack_release
-from . import receipt_provenance
 from . import refs
 from . import roles as roles_mod
-from . import selfref as selfref_mod
 from . import model_labels as model_labels_mod
 from . import surface_policy as surface_policy_mod
 from . import uri as uri_mod
@@ -136,7 +120,7 @@ from . import uri as uri_mod
 #: Imported, never re-declared. See refs.ONTOLOGY_SUGARS for why.
 SUGAR_FIELDS = refs.ONTOLOGY_SUGARS
 
-#: The v6.3.2 SCALAR levers on a domain type (SPEC F1 entity side, F3).
+#: The v6.3.2 SCALAR levers on a domain type (the entity-side levers).
 #: Carried into `ontology.effective_lists[<TYPE>]`, which is the block core's
 #: `NativeBundle._type_block` reads.
 TYPE_LEVERS = ("span_completion", "confidence_floor")
@@ -154,8 +138,7 @@ TYPE_LEVERS = ("span_completion", "confidence_floor")
 #: of two, and every reader of the compiler would then have to already know
 #: which of the four keys was which.
 #:
-#: THE DEFECT THIS CLOSES is core's finding F5
-#: (in kgspin-core):
+#: THE DEFECT THIS CLOSES, found in kgspin-core:
 #: every instance has declared `ontology.<T>.definition` for several schema hops
 #: and the compiler emitted it ONLY for relationships, so no compiled artifact
 #: in the archive carried a type definition and no read site in kgspin-core
@@ -177,7 +160,7 @@ TYPE_LEVERS = ("span_completion", "confidence_floor")
 #: reads it through `.get("definition")`), and not a new shape.
 TYPE_PROSE = ("definition",)
 
-#: The v6.3.2 BLOCKS on a relationship (SPEC F1 edge side, F6, F7). Carried
+#: The v6.3.2 BLOCKS on a relationship (the edge-side levers). Carried
 #: verbatim into `relationships[<REL>]`.
 REL_V632_BLOCKS = ("precision", "self_loop", "formation")
 
@@ -238,52 +221,63 @@ PRECISION_CONTENT_LISTS = (
 #: The schema version at which the three lists above become legal.
 V633 = (6, 3, 3)
 
-#: The schema version at which the two placeholder slots under
-#: `ontology.<SPACY_TYPE>.<DOMAIN_TYPE>` become ILLEGAL: `hub_eligible` and
-#: `fingerprint_disposition` (2026-09-09). Nothing here names them — see
-#: `_refuse_deprecated_keys` for why the list is read from the schema.
-V634 = (6, 3, 4)
-
-#: The schema version at which a key in `legacy_key_index.renamed_from:` becomes
-#: a COMPILE error as well as a validate error, and at which every slot declares
-#: a `surface:`. Nothing here names a key or a slot — see `_refuse_legacy_keys`
-#: and `scripts/v63/surface.py`.
-V635 = (6, 3, 5)
-LIST_LAYER_FROM = (6, 3, 47)
 LIST_ROOT = Path(__file__).resolve().parents[2] / "references" / "common"
-
-
-def _list_layer_compile(doc: dict) -> bool:
-    return _version_tuple(_declared_version(doc)) >= LIST_LAYER_FROM
 
 
 #: `--require-engine <commit>`: compile only when the INSTALLED kgspin-core was installed from that full commit.
 REQUIRE_ENGINE: str | None = None
 #: the key of `compile_provenance` that records the installed engine on the default path
 ENGINE_KEY = "engine"
-#: the pin file whose presence opts this repository's compiles into the strict path
-PINS_FILE = Path(__file__).resolve().parents[2] / ".claude" / "pins.yaml"
+#: the environment variable naming a core pin file; set, it opts this repository's compiles into the pinned path
+CORE_PINS_ENV = "KGSPIN_BLUEPRINT_CORE_PINS"
+#: an explicit pin file (tests set it); None reads `CORE_PINS_ENV`
+PINS_FILE: Path | None = None
 
 
-def _checkout_src(sha: str) -> Path:
-    """The `src` of kgspin-core checked out at `sha` (`scripts/agentic/pinned-worktree.sh`'s path convention),
-    refused unless that checkout is at `sha`."""
+def _pins_file() -> Path | None:
+    """The core pin file this compile reads: `PINS_FILE` when set, else the path in `CORE_PINS_ENV`, else None."""
+    if PINS_FILE is not None:
+        return PINS_FILE
+    raw = os.environ.get(CORE_PINS_ENV, "").strip()
+    return Path(raw).expanduser() if raw else None
+
+
+def _repository_root() -> Path | None:
+    """This repository's root when the compiler runs from a checkout of it; None in an installed package."""
+    root = Path(__file__).resolve().parents[2]
+    return root if (root / "pyproject.toml").is_file() and (root / "src" / "kgspin_blueprint").is_dir() else None
+
+
+def _checkout_src(sha: str, checkout: str | None = None) -> Path:
+    """The `src` of kgspin-core checked out at `sha`: the pin's `checkout` directory when it names one, else (in a
+    repository checkout only) `kgspin-core-wt-<first 7 hex of sha>` beside this repository; refused unless that
+    checkout is at `sha`. An installed package has no repository beside it, so there the pin must name `checkout`."""
     import subprocess
-    wt = Path.home() / "repos" / f"kgspin-core-wt-{str(sha)[:7]}"
+    if checkout:
+        wt = Path(checkout).expanduser()
+    else:
+        repo = _repository_root()
+        if repo is None:
+            raise CompileError(f"the pin for kgspin-core {str(sha)[:12]} names no `checkout`, and an installed "
+                               "kgspin-blueprint has no repository to look beside: name the checkout in the pin")
+        wt = repo.parent / f"kgspin-core-wt-{str(sha)[:7]}"
     head = subprocess.run(["git", "-C", str(wt), "rev-parse", "HEAD"], capture_output=True, text=True)
     if head.returncode or head.stdout.strip() != sha:
         raise CompileError(f"the pinned core {str(sha)[:12]} is not checked out at {wt} "
-                           f"(scripts/agentic/pinned-worktree.sh --from-pins)")
+                           f"(check out kgspin-core at that commit there, or name the checkout in the pin)")
     return wt / "src"
 
 
-def _pinned_core_src() -> Path:
-    """The pinned core's `src` (`.claude/pins.yaml`), refused unless that checkout is at the pin."""
-    pins = yaml.safe_load(PINS_FILE.read_text(encoding="utf-8")) or []
-    pin = next((x for x in pins if x.get("repo") == "kgspin-core" and "for" not in x), None)   # the build pin, not a test's (BUG-973)
+def _pinned_core_src(pins_file: Path) -> Path:
+    """The pinned core's `src` (the pin file `pins_file`), refused unless that checkout is at the pin."""
+    if not pins_file.is_file():
+        raise CompileError(f"{CORE_PINS_ENV} names {pins_file}, which is not a file")
+    pins = yaml.safe_load(pins_file.read_text(encoding="utf-8")) or []
+    # the build pin: an entry marked `for` pins kgspin-core for something else (a test), not for this compile
+    pin = next((x for x in pins if x.get("repo") == "kgspin-core" and "for" not in x), None)
     if pin is None:
-        raise CompileError("schema >= 6.3.47 needs core's list layer: no kgspin-core pin in .claude/pins.yaml")
-    return _checkout_src(pin["sha"])
+        raise CompileError(f"schema >= 6.3.47 needs core's list layer: no kgspin-core pin in {pins_file}")
+    return _checkout_src(pin["sha"], pin.get("checkout"))
 
 
 def _installed_commit() -> str | None:
@@ -316,14 +310,16 @@ def _engine_src() -> Path | None:
 
     A REQUIRED COMMIT, `--require-engine <commit>`: the INSTALLED kgspin-core, refused unless its install recorded
     exactly that commit; it is then used and stamped as on the default path.
-    PINNED, unchanged: a `.claude/pins.yaml` beside this repository (the pin file counts as an opt-in): that checkout,
-    refused when it is absent.
+    PINNED: a pin file named by the environment variable `KGSPIN_BLUEPRINT_CORE_PINS` (setting it is the opt-in): a
+    YAML list whose kgspin-core entry without a `for` key gives `sha` and, optionally, `checkout`; that checkout's
+    `src`, refused when the file, the entry or the checkout at that commit is absent.
     DEFAULT, with neither: None, the installed kgspin-core, recorded by `_engine_stamp` as provenance."""
     if REQUIRE_ENGINE is not None:
         _require_installed(REQUIRE_ENGINE)
         return None
-    if PINS_FILE.is_file():
-        return _pinned_core_src()
+    pins_file = _pins_file()
+    if pins_file is not None:
+        return _pinned_core_src(pins_file)
     return None
 
 
@@ -356,7 +352,7 @@ def _import_engine() -> Path | None:
 def _list_field_types(version: str, inc):
     """The schema's field table for core's resolver, read from the ARCHIVED dictionary the instance declares: every
     `vocabulary.<field>` and `ner_models.dependency_roles`, each with its `entry_type`, `map_keys`, `map_entry_type`
-    (CTO I21) and `provenance_keys`. Schema data, not compile logic."""
+    and `provenance_keys`. Schema data, not compile logic."""
     d = yaml.safe_load((Path(__file__).resolve().parents[2] / "references" / "schemas" / f"v{version}.yaml")
                        .read_text(encoding="utf-8"))
     nodes = {f"vocabulary.{k}": n for k, n in (d.get("vocabulary") or {}).items()
@@ -380,8 +376,6 @@ def _cue_refs_as_compiled(node, source: dict):
     """At schema >= 6.3.47 a cue entry's `{ref: <file>@<X.Y.Z>#<list>}` is written by core's list layer as the
     compiled reference (`kgspin_core.compile.list_layer.compiled_ref`); the carry check compares that form. Below
     6.3.47, the node unchanged."""
-    if not _list_layer_compile(source):
-        return node
     _import_engine()
     from kgspin_core.compile.list_layer import compiled_ref
 
@@ -397,11 +391,9 @@ def _cue_refs_as_compiled(node, source: dict):
 
 def _without_list_carriers(node, source: dict):
     """At schema >= 6.3.47 core's list layer writes `<list>__origins` / `<list>__removed` beside every list it builds
-    (CTO I52, I57; kgspin-core 125785c5): they are the list layer's record, not a declared block's content, so the carry
+    (kgspin-core 125785c5): they are the list layer's record, not a declared block's content, so the carry
     check sets them aside on the ARTIFACT side (a carrier key whose own `<list>` key is a list beside it). Below 6.3.47,
     the node unchanged."""
-    if not _list_layer_compile(source):
-        return node
 
     def walk(n):
         if isinstance(n, dict):
@@ -415,7 +407,7 @@ def _without_list_carriers(node, source: dict):
 
 
 def _core_list_layer(doc: dict, artifact: dict) -> dict:
-    """THE ONE CALL (CTO I1, I36): core adds the list layer to the non-list artifact and returns the compiled bundle.
+    """THE ONE CALL: core adds the list layer to the non-list artifact and returns the compiled bundle.
     On the default path (no engine required) the installed engine is stamped into `compile_provenance.engine`; the
     strict path writes nothing new, so a pinned compile is byte for byte what it was."""
     src = _import_engine()
@@ -431,13 +423,6 @@ def _core_list_layer(doc: dict, artifact: dict) -> dict:
         compiled["compile_provenance"][ENGINE_KEY] = _engine_stamp()
     return compiled
 
-#: The schema version at which `relationships.<REL>.anchors[].bind` becomes legal
-#: and the `role` evidence family joins the vocabulary. The same forwards
-#: rule as `declares_v632`: below this floor a `bind` is an undeclared key, and an
-#: undeclared key must not travel into an artifact whose version cannot explain
-#: it. Nothing here names a KIND — see `scripts/v63/bind.py` and the dictionary's
-#: own `bind_contract:` header.
-V636 = (6, 3, 6)
 
 #: The schema version at which `relationships.<REL>.cues`, the multi-role
 #: `anchors[].use` LIST and the three STRUCTURAL `formation` flags become legal.
@@ -473,7 +458,6 @@ V639 = (6, 3, 9)
 #: no artifact compiled from an instance below 6.3.18 moves by a byte. A new MEMBER of the
 #: existing `linguistic_pack` map, gated by `bundle_schema_version`, so `ARTIFACT_FORMAT` does
 #: not move — the v6.3.2 reasoning below, applied again.
-V6318 = (6, 3, 18)
 V6319 = (6, 3, 19)
 #: The v6.3.19 predicate block, carried verbatim when declared (see `V6319`).
 REL_V6319_BLOCKS = ("seats",)
@@ -489,7 +473,6 @@ REL_V6319_BLOCKS = ("seats",)
 #: top-level `scenarios` block. kgspin-core reads none of them and its loader ignores what it does
 #: not read, so this is not a `compiled_shape` row; new members of existing maps and an optional
 #: top-level key (the `gliner_label_aliases` precedent): `ARTIFACT_FORMAT` does not move.
-V6322 = (6, 3, 22)
 TYPE_V6322_EXAMPLES = ("positive_examples", "negative_examples")
 REL_V6322_EXAMPLES = ("positive_examples", "negative_examples")
 SCENARIOS_SLOT = "scenarios"
@@ -500,16 +483,14 @@ SCENARIOS_SLOT = "scenarios"
 #: key), so every landed instance compiles to the bytes it compiled to before. A new member of an
 #: existing map and an optional top-level key (the `gliner_label_aliases` precedent):
 #: `ARTIFACT_FORMAT` does not move.
-V6324 = (6, 3, 24)
 TYPE_V6324_POLICY = (surface_policy_mod.SLOT,)
 COMPOUND_FORMATION_SLOT = surface_policy_mod.FORMATION_SLOT
-#: SCHEMA v6.3.25 — the model labels (contract CONTRACT-20261003-feature-wireup-fields section 1).
+#: SCHEMA v6.3.25 — the model labels (the fields core's feature wire-up reads).
 #: The type's `model_label` rides in
 #: `ontology.effective_lists.<TYPE>` beside `definition`; the predicate's in `relationships.<REL>`
 #: beside its definition; `gliner_label_mode` is a top-level scalar. All three only when declared
 #: and only at >= 6.3.25 (below it `_refuse_later_slots` has already refused the key), so every
 #: landed instance compiles to the bytes it compiled to before. `ARTIFACT_FORMAT` does not move.
-V6325 = (6, 3, 25)
 TYPE_V6325_LABEL = (model_labels_mod.SLOT,)
 REL_V6325_LABEL = (model_labels_mod.SLOT,)
 GLINER_LABEL_MODE_SLOT = model_labels_mod.MODE_SLOT
@@ -519,7 +500,6 @@ GLINER_LABEL_MODE_SLOT = model_labels_mod.MODE_SLOT
 #: `_refuse_later_slots` has already refused the key). `formation.subject_typing_by_role` needs no entry:
 #: it rides inside `formation`, already carried verbatim and compared whole by `_assert_carried`.
 #: `ARTIFACT_FORMAT` does not move.
-V6328 = (6, 3, 28)
 REL_V6328_BLOCKS = (seeding_floor_mod.FLOOR, seeding_floor_mod.FIRST_SEAT)
 #: SCHEMA v6.3.29 — declared, pinned NER models (2026-10-21).
 #: `ner_models` is REQUIRED at >= 6.3.29 and carried RESOLVED as a top-level key (compiled_shape v6 row,
@@ -528,16 +508,13 @@ REL_V6328_BLOCKS = (seeding_floor_mod.FLOOR, seeding_floor_mod.FIRST_SEAT)
 #: `ontology.effective_lists.<TYPE>` beside `definition`. Below 6.3.29 `_refuse_later_slots` has already
 #: refused the key, so every landed instance compiles to the bytes it compiled to before. A new top-level key,
 #: version-gated (the `gliner_label_mode` precedent): `ARTIFACT_FORMAT` does not move.
-V6329 = ner_models_mod.V6329
 NER_MODELS_SLOT = ner_models_mod.SLOT
 TYPE_V6329_TYPING = (ner_models_mod.AGENTIC_ONLY, ner_models_mod.STRUCTURED_FIELDS)
 #: SCHEMA v6.3.30 — the per-predicate cue fold (2026-10-27).
 #: Rides in `relationships.<REL>`, verbatim, only when declared and only at >= 6.3.30 (below it
 #: `_refuse_later_slots` has already refused the key). Absent means exact only, so nothing is written for
 #: a predicate that declares none. `ARTIFACT_FORMAT` does not move.
-V6330 = cue_fold_mod.V6330
 REL_V6330_BLOCKS = (cue_fold_mod.SLOT,)
-V6331 = embedded_master_mod.V6331
 REL_V6331_BLOCKS = (embedded_master_mod.SLOT, embedded_master_mod.GENRE_SLOT)
 TYPE_V6331_MASTER = (embedded_master_mod.MASTER_SLOT,)
 EMBEDDED_MASTER_FACTORS_SLOT = embedded_master_mod.FACTORS_SLOT
@@ -550,15 +527,11 @@ LIST_VOTE_SLOT = list_vote_mod.SLOT
 #: `compile_provenance.master_snapshots`, one entry per declaring type, written only at >= 6.3.32 and only
 #: when a type declares master data, so every landed artifact keeps its bytes. `@current` is resolved here,
 #: and a landed artifact reproduces under the hash it recorded (`scripts/v63/master_ref.py`).
-V6332 = master_ref_mod.V6332
-#: RR-A1: `identity_resolution.null_prior` and `.null_prior_by_genre`). Both ride inside the verbatim
+#: `identity_resolution.null_prior` and `.null_prior_by_genre`). Both ride inside the verbatim
 #: `identity_resolution` carry (6.3.19), ONLY at >= 6.3.33 (below it `_refuse_later_slots` refuses them by name)
 #: and ONLY WHEN SOMETHING IS ARMED: absent and `arm: off` are one state and compile to one set of bytes
 #: (`scripts/v63/null_prior.py::carried`). compiled_shape v8 row `identity_resolution.null_prior`, pending.
-V6333 = null_prior_mod.V6333
-V6335 = rel_mass_mod.V6335
 REL_V6335_BLOCKS = (rel_mass_mod.SLOT,)
-V6345 = (6, 3, 45)
 REL_V6345_BLOCKS = ("seat_choice", "contradictors")
 RELATIONSHIP_DEFAULTS_SLOT = "relationship_defaults"
 #: SCHEMA v6.3.48 (amended in place, additive and optional) — the relation model's declaration (backend, model,
@@ -566,7 +539,6 @@ RELATIONSHIP_DEFAULTS_SLOT = "relationship_defaults"
 #: written (a plain value or a `{value, lineage}` cell), only when declared and only at >= 6.3.48: every landed bundle
 #: keeps its bytes. kgspin-core's NativeBundle reads it from the compiled bundle when present.
 RELATION_MODEL_SLOT = "relation_model"
-V6348 = (6, 3, 48)
 #: THE TOP-LEVEL SECTIONS A 6.3.48+ INSTANCE MAY DECLARE THAT DO NOT REACH THE BUNDLE, each with its reason (the
 #: fixed-key-list lesson: a block the emit list does not name is dropped silently, so every section either reaches the
 #: artifact or is named here; `_section_carry_problems` refuses anything else at compile).
@@ -578,7 +550,7 @@ NOT_CARRIED_SECTIONS: dict[str, str] = {
     "agentic": "not carried, a known gap (recorded in the dictionary's `agentic` node): core's fallback applies",
 }
 
-#: The v6.3.2 TYPE-LESS veto list (SPEC F2), at `ontology.suppress` in the
+#: The v6.3.2 TYPE-LESS veto list, at `ontology.suppress` in the
 #: instance and at `ontology.suppress` in the artifact. It is a sugar, so its
 #: refs are resolved here like every other entry list — a suppress entry that
 #: reached the engine as an unexpanded `{ref: ...}` would suppress nothing and
@@ -589,7 +561,7 @@ ONTOLOGY_LEVEL_SUGARS = refs.ONTOLOGY_LEVEL_SUGARS
 #: THE RULE: any future change to the artifact's KEYS, OR THE SHAPE OF A VALUE,
 #: increments this.
 #:
-#: THE RULE'S TEXT WAS AMENDED 2026-09-12 (AMENDMENT-5).
+#: THE RULE'S TEXT WAS AMENDED 2026-09-12.
 #: It read "any future change to the artifact's
 #: KEYS increments this", and that letter had been applied twice before —
 #: correctly, for members added to an existing map (pack block, v6.3.8's
@@ -620,7 +592,7 @@ def artifact_format_for(doc: dict) -> int:
 
     THE CONSTANT IS NOT STAMPED UNCONDITIONALLY, and the reason is a hazard the
     gate caught rather than one anybody predicted. `ARTIFACT_FORMAT` moved 2 -> 3
-    for schema v6.3.9's map-valued `confidence_floor` (CTO AMENDMENT-5); a
+    for schema v6.3.9's map-valued `confidence_floor`; a
     compiler that stamped the constant on everything would then re-format all
     SIXTEEN frozen artifacts the next time anybody recompiled one — telling a
     consumer that a v6.3.1 artifact's floor might be a map when v6.3.1 could not
@@ -629,8 +601,7 @@ def artifact_format_for(doc: dict) -> int:
 
     This is the retroactive-requirement rule in its usual direction: a requirement written later
     must not be applied to a record that could not have known about it. The same
-    rule already governs pack releases (`pack_release.resolve` honours the pin
-    rather than the latest pointer) and the frozen schema archives.
+    rule governs the frozen schema archives.
 
     `tests/test_artifact_format_per_pin.py` holds both arms — that a v6.3.9
     instance compiles to 3, and that a pre-v6.3.9 one still compiles to 2.
@@ -641,19 +612,6 @@ def artifact_format_for(doc: dict) -> int:
             if _version_tuple(_declared_version(doc)) >= V639
             else ARTIFACT_FORMAT_FROZEN)
 
-#:
-#: NO LONGER A CONSTANT. It was one, and being one is what broke it:
-#: a two-name tuple derived from one read-site audit on 2026-09-05, which went
-#: stale the moment core landed `clean_candidates` (SPEC F4) and started
-#: DECLARING that two of its five surface sieves need a pack block each. The
-#: audit was correct about the accessors it enumerated and silent about the
-#: declarations, so the artifact carried neither `determiners` nor
-#: `function_words` and both rules ran `no_op` on every document.
-#:
-#: The set is now DERIVED — see `scripts/v63/pack_blocks.py` for the two
-#: authorities (audited direct readers, plus core's own rule -> block
-#: declarations received into `references/contracts/core-sieve-pack-blocks.json`).
-INCLUDED_VOCABULARY_BLOCKS = pack_blocks.DIRECT_READ_BLOCKS
 
 #: WHY ADDING A BLOCK DID NOT INCREMENT `ARTIFACT_FORMAT`, recorded
 #: because the note this replaces said in as many words that it would: "adding a
@@ -684,11 +642,6 @@ INCLUDED_VOCABULARY_BLOCKS = pack_blocks.DIRECT_READ_BLOCKS
 #: an increment here would have told every consumer the envelope changed when it
 #: had not, and `MIN_ARTIFACT_FORMAT` would have accepted it anyway.
 
-VOCABULARY_DIGEST_FORMULA = (
-    "vocabulary_digest = sha256(json.dumps(linguistic_pack.vocabulary, "
-    "sort_keys=True, separators=(',',':'), ensure_ascii=False)"
-    ".encode('utf-8')).hexdigest()"
-)
 
 
 #: The schema version at which the v6.3.2 blocks become legal in an instance and
@@ -697,13 +650,7 @@ V632 = (6, 3, 2)
 
 
 def _version_tuple(raw: object) -> tuple[int, ...]:
-    parts = []
-    for piece in str(raw or "").split("."):
-        try:
-            parts.append(int(piece))
-        except ValueError:
-            return ()
-    return tuple(parts)
+    return schema_floor.version_tuple(raw)
 
 
 def declares_v632(doc: dict) -> bool:
@@ -737,19 +684,6 @@ def declares_v633(doc: dict) -> bool:
     identity = doc.get("identity") or {}
     declared = identity.get("bundle_schema_version") or doc.get("bundle_schema_version")
     return _version_tuple(declared) >= V633
-
-
-def declares_v636(doc: dict) -> bool:
-    """Does this instance declare schema v6.3.6 or later?
-
-    The same forwards version-floor rule as `declares_v632` and `declares_v633`, one
-    version on: `bind` is legal from 6.3.6, so a 6.3.5 instance that carries one
-    is refused rather than compiled into an artifact whose declared version does
-    not define the key.
-    """
-    identity = doc.get("identity") or {}
-    declared = identity.get("bundle_schema_version") or doc.get("bundle_schema_version")
-    return _version_tuple(declared) >= V636
 
 
 class CompileError(ValueError):
@@ -851,10 +785,15 @@ def _scratch_arm_findings(verdict, before: dict, after: dict) -> dict:
     return findings
 
 
+def _refuse_older_schema(doc: dict) -> None:
+    """compile.schema_version.older / .invalid: a bundle below 6.3.48, or with no valid version, is refused first."""
+    refused = schema_floor.problem(doc)
+    if refused:
+        raise CompileError(f"compile.{refused[0]}: {refused[1]}")
+
+
 def _declared_version(doc: dict) -> str:
-    identity = doc.get("identity") or {}
-    return str(identity.get("bundle_schema_version")
-               or doc.get("bundle_schema_version") or "")
+    return schema_floor.declared_version(doc)
 
 
 def _deprecated_sites(doc: dict, entries: list) -> list[tuple[str, object]]:
@@ -902,18 +841,9 @@ def _refuse_deprecated_keys(doc: dict, *, archive_dir=None) -> None:
     artifact would be the one that won.
     """
     version = _declared_version(doc)
-    declared = _version_tuple(version)
-    if declared < V634:
-        # Nothing to check, and this is the substance of "an archived version does
-        # not change what it meant": `hub_eligible` was legal in v6.3.3, so a
-        # v6.3.3 instance still compiles, unchanged, after this rule lands.
-        return
     kwargs = {} if archive_dir is None else {"archive_dir": archive_dir}
     entries = list(deprecations.for_version(version, **kwargs))
-    if declared >= V635:
-        # The RENAME half, floored at the version that declares it — see the
-        # module docstring for why this is not applied to the whole line.
-        entries += deprecations.renames_for_version(version, **kwargs)
+    entries += deprecations.renames_for_version(version, **kwargs)
     if not entries:
         return
     hits = _deprecated_sites(doc, entries)
@@ -1071,7 +1001,7 @@ def _refuse_bad_model_labels(doc: dict) -> None:
 
 
 def _refuse_bad_co_member(doc: dict) -> None:
-    """Schema v6.3.26's `co_member_pairs` cells, and RR-4's retired invariant, that compile refuses.
+    """Schema v6.3.26's `co_member_pairs` cells, and the retired co-member invariant, that compile refuses.
 
     A cell map that is not a map, keyed by a name that is not a declared domain type, or valued
     outside `cross | refuse` — each refused by kgspin-core at load. Below 6.3.26, a
@@ -1120,7 +1050,7 @@ def _refuse_bad_embedded_master(doc: dict) -> None:
     """Schema v6.3.31's embedded-master claim that compile refuses.
 
     A flag or genre override outside `subj | obj | off`; a flag on a seat that does not resolve to exactly one
-    mastered type (R8b); a flag on an undirected predicate; a bad, out-of-range or missing factor (R8c); a genre
+    mastered type; a flag on an undirected predicate; a bad, out-of-range or missing factor; a genre
     key that is not of record. The rules are `scripts/v63/embedded_master.py`, which `Conformance` also reads,
     so both gates refuse with one text.
     """
@@ -1244,8 +1174,8 @@ def _refuse_bad_subtype_priors(doc: dict) -> None:
             "`evidence_weights.<FAMILY>.subtype_prior`; children of one parent share at most 1):\n  " + "\n  ".join(problems))
 
 
-#: SCHEMA v6.3.27 — the declared-name floor core's protagonist resolver reads (core schema candidate
-#: SCHEMA-CANDIDATE-20261008-protagonist-declared-name-min-chars). Carried inside `protagonist` when
+#: SCHEMA v6.3.27 — the declared-name floor core's protagonist resolver reads (a field core asked the schema
+#: for). Carried inside `protagonist` when
 #: written; refused below 6.3.27 by `later_slots`.
 DECLARED_NAME_FLOOR = "declared_name_min_chars"
 
@@ -1315,86 +1245,6 @@ def _bind_warnings(doc: dict, *, archive_dir=None) -> list[str]:
     return out
 
 
-def _self_reference_contract(pack_path=None, contract_path=None, pack_list=None):
-    """The shape contract, BOUND TO THE PACK the compile is running against.
-
-    Bound rather than raw, and it is not a detail: three of the rule's
-    vocabularies (`office_titles`, `corporate_suffixes`, `function_words`) live
-    ONLY in the pack, and an unbound contract answers "not checked" for all three
-    — which the module then reports honestly, as three warnings on every
-    artifact, while the refusals they name go dark. The gate at `land_instance`
-    already binds the same way (`conformance.Conformance.__init__`), and a rule
-    that is stronger at one of its two gates is the defect this rule's own
-    docstring is written against.
-    """
-    raw = selfref_mod.contract(contract_path or selfref_mod.CONTRACT)
-    if pack_list is not None:
-        try:
-            return selfref_mod.resolve_against_pack_list(raw, pack_list["pins"], pack_list["version"],
-                                                         **pack_list["kw"])
-        except selfref_mod.SelfRefDefect as exc:
-            raise CompileError(str(exc)) from exc
-    return selfref_mod.resolve_against_pack(raw, pack_path)
-
-
-def _refuse_bad_self_reference(doc: dict, *, pack_path=None,
-                               contract_path=None, pack_list=None) -> None:
-    """A `protagonist.self_reference` token the shape rule refuses (2026-09-10).
-
-    WHY AT COMPILE AND NOT ONLY AT THE GATE — the argument `_refuse_deprecated_keys`
-    and `_refuse_bad_bind` both record, and it is not boilerplate here:
-    `compile_instance` is reachable without going through `land_instance.py`, and
-    a refusal only one of the two paths makes is a refusal that depends on which
-    command somebody ran. A workflow compiles; it does not land.
-
-    BEFORE ANY BYTES EXIST, for the same reason the other two fire there: a token
-    that resolves every matching mention to the filer must not reach the point
-    where the compile has produced an artifact somebody could land.
-
-    THE VOCABULARY IS NOT HERE. `scripts/v63/selfref.py` reads it from
-    `references/contracts/self-reference-shape.yaml` and, once the pack carries
-    the blocks, from the pack — the same source `Conformance` answers from. A
-    copy in this module would be a second opinion about which words are
-    determiners, and the first time the two disagreed the artifact would be the
-    one that won.
-
-    The `master_roster` NOT-CHECKED notice is a WARNING and is therefore not
-    refused here; it is surfaced by the caller onto `CompileResult.warnings`.
-    """
-    contract = _self_reference_contract(pack_path, contract_path, pack_list)
-    if not contract.declares():
-        return
-    hits = [p.message for p in selfref_mod.check_document(doc, contract)
-            if p.level == selfref_mod.ERROR]
-    if not hits:
-        return
-    name, version = selfref_mod._identity(doc)
-    detail = "\n  ".join(hits)
-    raise CompileError(
-        f"{name or 'this instance'} {version or ''} carries {len(hits)} "
-        f"`protagonist.self_reference` token(s) the shape rule refuses. "
-        f"`use: resolve` outranks suppress, so each of these resolves EVERY "
-        f"matching mention in every document to the filer:\n  {detail}")
-
-
-def _self_reference_warnings(doc: dict, *, pack_path=None,
-                             contract_path=None, pack_list=None) -> list[str]:
-    """The shape-rule findings that are notices rather than refusals.
-
-    Today that is exactly one: the master-roster class went unchecked because no
-    roster is declared. It is NOT silent — a refusal class reported as clean when
-    nobody could check it is the failure the contract's own header is written
-    against — and it is not a refusal either, because this repo holds no issuer
-    roster and refusing every compile over its absence would be a gate somebody
-    turns off.
-    """
-    contract = _self_reference_contract(pack_path, contract_path, pack_list)
-    if not contract.declares():
-        return []
-    return [p.message for p in selfref_mod.check_document(doc, contract)
-            if p.level == selfref_mod.WARN]
-
-
 def _refuse_bad_roles(doc: dict, *, archive_dir=None) -> None:
     """A multi-role `use:` the instance's own schema version cannot honour.
 
@@ -1443,7 +1293,7 @@ def _compiled_formation(doc: dict, rel: str) -> dict | None:
 
     None when the block is carried verbatim. Otherwise a COPY of the instance's
     block, key order kept, with `subject_coreference` resolved to its domain types
-    (`cues.compiled_subject_coreference`) and, below schema 6.3.26, RR-4's
+    (`cues.compiled_subject_coreference`) and, below schema 6.3.26, the
     `co_member_invariant: refuse` removed (`co_member.strip_invariant`: kgspin-core
     refuses the key at load from 43dc7208c, and `refuse` is what an absent
     `co_member_pairs` means). Shared by the emission and by
@@ -1468,7 +1318,7 @@ def _compiled_formation(doc: dict, rel: str) -> dict | None:
 def _refuse_bad_cues(doc: dict) -> None:
     """A `cues:` block, or a type-signature flag, that cannot do what it says.
 
-    FOUR REFUSALS, and the last one is the sprint's named demo signal:
+    FOUR REFUSALS, and the last one is the one a reader sees most:
 
       * a `cues` block on an instance BELOW v6.3.7 — the version-floor rule forwards again;
       * a malformed block: no threshold, a threshold that is not a number, a
@@ -1490,7 +1340,7 @@ def _refuse_bad_cues(doc: dict) -> None:
     stopping an ordering of edits nobody has ruled against.
     """
     version = _declared_version(doc)
-    declared = _version_tuple(version) >= V637
+    declared = True   # cues are declared from 6.3.7, and every compiled bundle is at 6.3.48 or newer
     ref_declared = cues_mod.ref_declared_for(version)
     hits: list[tuple[str, str]] = []
     for rel, block in cues_mod.blocks(doc):
@@ -1507,7 +1357,7 @@ def _refuse_bad_cues(doc: dict) -> None:
     # (`cue_block_unread_by_any_flow`, `scripts/v63/cue_reach.py`).
     for message in cue_reach_mod.messages(doc):
         hits.append(("relationships", message))
-    # The rule (schema v6.3.10) and its AMENDMENT 1 (schema v6.3.11). The check
+    # The rule (schema v6.3.10) and its amendment (schema v6.3.11). The check
     # follows the instance's OWN version: below 6.3.11 it is the v6.3.10 refusal
     # of `any_company` on an empty subject seat, unchanged; from 6.3.11 a value
     # naming types must resolve, the resolved set must be a subset of the
@@ -1566,8 +1416,6 @@ def _refuse_missing_families(doc: dict, *, receipt: dict | None = None) -> None:
     v6.3.8+ instance does — and its cell is still checked for `normalization`,
     because a declared cell is read by the engine whether or not it is required.
     """
-    if _version_tuple(_declared_version(doc)) < V638:
-        return
     frozen = receipt if receipt is not None else evidence_families.load()
     required = tuple(f for f in evidence_families.bootstrap_family_names(frozen)
                      if _version_tuple(_declared_version(doc))
@@ -1649,7 +1497,7 @@ def _refuse_missing_families(doc: dict, *, receipt: dict | None = None) -> None:
 def _family_required_since(receipt: dict, family: str) -> str | None:
     """The version from which `family` is REQUIRED: core's receipt's `required_since` when the receipt carries
     one, else the newest archived schema's `evidence_family_defaults.<family>.required_since` (the schema states
-    the floor before core's receipt is retaken, dependency X1). None = no floor (the v6.3.8 rule)."""
+    the floor before core's receipt is retaken). None = no floor (the v6.3.8 rule)."""
     for record in receipt.get("families") or ():
         if isinstance(record, dict) and record.get("name") == family and record.get("required_since"):
             return str(record["required_since"])
@@ -1665,8 +1513,8 @@ def _family_required_since(receipt: dict, family: str) -> str | None:
 def _refuse_bad_relationship_floors(doc: dict, *, receipt: dict | None = None) -> None:
     """A `confidence_floor` this version cannot explain, or a map core cannot read.
 
-    THE DEFECT THE KEY IS A REMEDY FOR, measured on the artifact of record (CTO
-    finance read 2026-09-12, AAPL + JPM): a GLiREL probability and a cue-sum
+    THE DEFECT THE KEY IS A REMEDY FOR, measured on the artifact of record (a
+    finance read of 2026-09-12, AAPL + JPM): a GLiREL probability and a cue-sum
     ratio shared one floor. The H-module's real officer edges land at 0.30-0.35
     and its junk at 0.32-0.45 — overlapping populations — while a cue-claim edge
     carries 1.0. No single number admits the first and refuses the second, so
@@ -1680,14 +1528,7 @@ def _refuse_bad_relationship_floors(doc: dict, *, receipt: dict | None = None) -
     and the decision behind that one generalises without change: a contract
     violation the engine could catch is a compile error, not a runtime refusal.
 
-    A VERSION FLOOR, in BOTH directions:
-
-      BELOW v6.3.9   a map is an UNDECLARED SHAPE. Refused, because an undeclared
-                     shape must not travel into an artifact whose version cannot
-                     explain it (the version-floor rule), and a v6.3.8 reader handed a map would
-                     compare a float to a dict.
-      AT OR ABOVE    the scalar stays legal and is checked for range; a map is
-                     checked against core's roster, in both directions.
+    The scalar is legal and is checked for range; a map is checked against core's roster, in both directions.
 
     NOTHING HERE NAMES A SOURCE. The roster is the receipt's and the shape rule
     is `rel_floors.check_floor`; a name in this function would mean the roster had
@@ -1695,7 +1536,6 @@ def _refuse_bad_relationship_floors(doc: dict, *, receipt: dict | None = None) -
     would win and nobody could tell. That is the `_refuse_missing_families`
     argument verbatim, because it is the same argument.
     """
-    declared = _version_tuple(_declared_version(doc))
     frozen = receipt if receipt is not None else evidence_families.load()
     sources = evidence_families.relationship_source_names(frozen)
     bound_rules = rel_floors_mod.defaults_for(_declared_version(doc))
@@ -1705,23 +1545,9 @@ def _refuse_bad_relationship_floors(doc: dict, *, receipt: dict | None = None) -
         if not isinstance(spec, dict) or "confidence_floor" not in spec:
             continue
         value = spec["confidence_floor"]
-        if declared >= V6335 and rel_mass_mod.is_mass_floor(value):
+        if rel_mass_mod.is_mass_floor(value):
             # SCHEMA v6.3.35: the collapse floor `{mass}` is not keyed by source, so core's source roster
             # does not apply to it; `rel_mass` refuses its shape (`_refuse_bad_rel_mass`).
-            continue
-        if declared < V639:
-            # THE SHAPE, not the names. Below the floor there is nothing to check
-            # the names against and no point looking: the shape itself is what
-            # this version cannot explain.
-            if isinstance(value, dict):
-                hits.append(
-                    f"relationships.{name}.confidence_floor is a MAP, and this "
-                    f"instance declares bundle_schema_version "
-                    f"{_declared_version(doc)!r} — the per-SOURCE map is NEW IN "
-                    f"6.3.9. Below that version the slot is a scalar applying to "
-                    f"every source, and a reader of this artifact would compare "
-                    f"an edge confidence to a map. Move the instance's "
-                    f"`identity.bundle_schema_version` or declare a scalar.")
             continue
         for problem in rel_floors_mod.check_floor(value, sources):
             # `name: message` and not `name.message`. The problem's own text opens
@@ -1766,9 +1592,8 @@ def _refuse_fields_without_bed_manifest_entry(
     exercise — the exact "flat or never triggered?" ambiguity the bed exists to end.
 
     WHICH BUNDLES, by the instance's OWN schema version — the same rule and the same
-    constant as the landing gate (`conformance.KIND_SLOT_SINCE`, VP-Eng MAJOR on the
-    identity.kind proposal, CTO 2026-09-15: "unify compile_v63's bed-manifest
-    refusal on identity.kind"):
+    constant as the landing gate (`conformance.KIND_SLOT_SINCE`: compile_v63's bed-manifest
+    refusal is unified on identity.kind):
       FROM 6.3.11  a bed is an instance declaring `identity.kind: conformance_bed`,
                    and nothing else is. A declared bed with no manifest is refused.
                    A `references/beds/<name>/` directory decides nothing; an
@@ -1839,38 +1664,6 @@ def _refuse_fields_without_bed_manifest_entry(
                if withdrawn else []))
 
 
-def _refuse_doubly_declared_marks(doc: dict, pack_index) -> None:
-    """A cue token that is also a trigger-use anchor token. CTO ruling 2026-09-12.
-
-    The resolution closure is handed to `cues.doubly_declared_marks` rather than
-    the pack itself: that module holds the rule and this one holds the pack, which
-    is the division every reader in this package already follows.
-    """
-    if _version_tuple(_declared_version(doc)) < V637:
-        return
-
-    def resolve(entry):
-        if not isinstance(entry, dict):
-            return []
-        raw = entry.get("tokens")
-        if isinstance(raw, str):
-            return [raw]
-        if isinstance(raw, list):
-            return [x for x in raw if isinstance(x, str)]
-        if isinstance(raw, dict) and raw.get("ref"):
-            values, problem = uri_mod.resolve(raw["ref"], pack_index)
-            return list(values or ()) if problem is None else []
-        return []
-
-    hits = cues_mod.doubly_declared_marks(doc, resolve)
-    if not hits:
-        return
-    detail = "\n  ".join(p.message for p in hits)
-    raise CompileError(
-        f"this instance declares a cue TWICE ({len(hits)} collision(s)):\n  "
-        f"{detail}")
-
-
 def _cue_warnings(doc: dict) -> list[str]:
     """The v6.3.7 findings that are warnings rather than refusals.
 
@@ -1881,8 +1674,6 @@ def _cue_warnings(doc: dict) -> list[str]:
     self-reference to mark). None of the three is a no-op nobody can see, which
     is the only bar a warning has to clear here.
     """
-    if _version_tuple(_declared_version(doc)) < V637:
-        return []
     out = [p.message for _, block in cues_mod.blocks(doc)
            for p in cues_mod.check_block(block)
            if p.level == cues_mod.WARN]
@@ -1929,8 +1720,6 @@ class CompileResult:
     #: resolved a release other than the path it was handed must say so — the
     #: alternative is a reader checking a digest against the wrong file.
     pack_resolution: str = ""
-    #: The rule -> pack-block receipt this compile used, for the CLI's carry assertions.
-    pack_receipt: dict | None = None
 
     def to_json(self) -> str:
         return json.dumps(self.artifact, indent=2, sort_keys=False) + "\n"
@@ -1959,119 +1748,6 @@ def vocabulary_digest(vocabulary: dict[str, list[str]]) -> str:
     return hashlib.sha256(canonical_vocabulary_bytes(vocabulary)).hexdigest()
 
 
-def include_pack_vocabulary(
-    pack_doc: dict, *, receipt: dict | None = None, archived_release: str = "",
-    instance_blocks: tuple[str, ...] = ()
-) -> tuple[dict[str, list[str]], tuple[pack_blocks.PackBlockGap, ...], tuple[str, ...]]:
-    """Materialise the runtime-read pack blocks INTO the artifact.
-
-    WHICH blocks is `pack_blocks.required_blocks()` — the audited direct readers
-    plus every block a core rule DECLARES it needs, the latter read from the
-    frozen receipt rather than restated here. Each block is read the
-    way core reads it, from whichever pack section holds it: a block may be
-    `{values: [...]}` or a bare list, and a blank entry is not a token — so what
-    is inlined is exactly what the walk used to hand the engine, and nothing
-    else. Beyond that there is NO normalisation: `"Ph.D"` stays `"Ph.D"`, and
-    the dots and case core strips for its own frozensets are stripped by core.
-
-    REFUSES rather than inlining an empty block. A pack that omits a block the
-    engine reads is the partially-resolved-pack case — a
-    partially-resolved pack is malformed, and the silent empty set is precisely
-    the failure this whole change exists to end. Emitting `[]` here would move
-    the pack-absent run from load time to compile time and call it a success.
-
-    The one exception is an ATTRIBUTED gap (`pack_blocks.PACK_BLOCK_GAPS`): a
-    required block with a filed bug and a staged pack proposal. Those come back
-    as the second element so the caller can put them somewhere a reader will
-    find them, rather than being swallowed here.
-    """
-    try:
-        return pack_blocks.resolve(pack_doc, receipt,
-                                   archived_release=archived_release,
-                                   instance_blocks=instance_blocks)
-    except pack_blocks.PackBlockError as exc:
-        raise CompileError(str(exc)) from exc
-
-
-def _single_pack_include(doc, pin, pack_path, pack_text, _pinned_latest, pack_receipt, rd_pack_blocks, result):
-    """The single-pack include of every schema below 6.3.44, moved here verbatim from `compile_instance` (the pack design
-    adds the pack-list branch beside it; nothing in this body changed)."""
-    pack_doc = yaml.safe_load(pack_text) or {}
-    _pinned = pin
-    pack_identity = pack_doc.get("identity") or {}
-    pack_version = str(pack_identity.get("version") or "")
-    _check_pin(pin, pack_version, result)
-    # SCHEMA v6.3.18: the pinned release's block ATTRIBUTES, carried. Empty (and then not
-    # emitted) for every release before 6.3.2 and for every instance below 6.3.18.
-    try:
-        pack_attributes = (pack_blocks.pack_block_attributes(pack_doc)
-                           if _version_tuple(_declared_version(doc)) >= V6318 else {})
-    except pack_blocks.PackBlockError as exc:
-        raise CompileError(str(exc)) from exc
-
-    # THE ARCHIVED-RELEASE ARM. Empty unless the pin resolved to an EARLIER
-    # release than the latest pointer — see `pack_release` and `pack_blocks.resolve`.
-    _archived = "" if Path(pack_path).name == Path(_pinned_latest).name else \
-        pack_release.pinned_version(_pinned)
-    included_vocabulary, pack_gaps, pack_notices = include_pack_vocabulary(
-        pack_doc, receipt=pack_receipt, archived_release=_archived,
-        # SCHEMA v6.3.8 — a `cues.tokens[].ref` names a pack block that core
-        # resolves against the pack INLINED IN THE ARTIFACT. A cue pointing at a
-        # block the artifact does not carry resolves to nothing, scores nothing,
-        # and reads in the bundle exactly like a cue that works: a defect
-        # arriving through the cue block. DERIVED from the declaration rather
-        # than remembered.
-        instance_blocks=(cues_mod.ref_blocks(doc)
-                         if _version_tuple(_declared_version(doc)) >= V638 else ())
-        # SCHEMA v6.3.14 — the instance's OWN version may require pack blocks of its
-        # own (`required_pack_blocks:` header; `corporate_suffixes`, 2026-09-18).
-        # Read from the dictionary at that version, so nothing below it moves.
-        + later_slots_mod.required_pack_blocks(_declared_version(doc))
-        + _rd_pack_blocks_for(doc, rd_pack_blocks))
-    return included_vocabulary, pack_gaps, pack_notices, pack_doc, pack_attributes
-
-
-def _pack_list_gaps(doc, packs, pack_receipt, rd_pack_blocks):
-    """SCHEMA v6.3.44: every required block (core's receipt gated at this version, the blueprint contracts, the
-    instance's cue refs, the version's `required_pack_blocks`, R&D requests) is carried, because the artifact carries
-    every block of the listed packs. One missing is a REFUSAL unless it is an attributed gap (a known-gap entry)."""
-    version = _declared_version(doc)
-    instance_blocks = (tuple(cues_mod.ref_blocks(doc)) + tuple(later_slots_mod.required_pack_blocks(version))
-                       + tuple(_rd_pack_blocks_for(doc, rd_pack_blocks)))
-    try:
-        required = pack_blocks.required_blocks(pack_receipt, instance_blocks, bundle_schema_version=version)
-    except pack_blocks.PackBlockError as exc:
-        raise CompileError(str(exc)) from exc
-    present = pack_list_mod.inline_block_names(packs)
-    gaps, missing = [], []
-    for name in required:
-        if name in present:
-            continue
-        gap = pack_blocks.gap_for(name)
-        (gaps if gap is not None else missing).append(gap or name)
-    if missing:
-        raise CompileError(f"the pack list {[p.pin for p in packs]} carries no block {missing}, which this "
-                           "artifact must carry (core's receipt, a blueprint contract, the instance or "
-                           "`required_pack_blocks`); a missing block is a refusal, never a silent empty list")
-    return tuple(gaps)
-
-
-def _ref_uris(doc) -> set[str]:
-    out: set[str] = set()
-
-    def walk(x):
-        if isinstance(x, dict):
-            if isinstance(x.get("ref"), str):
-                out.add(x["ref"])
-            for v in x.values():
-                walk(v)
-        elif isinstance(x, list):
-            for v in x:
-                walk(v)
-    walk(doc)
-    return out
-
-
 def _entry_effects(version: str) -> dict:
     """The `entry_effects:` header of the instance's own schema version (archived dictionary), carried verbatim."""
     path = Path(__file__).resolve().parents[2] / "references" / "schemas" / f"v{version}.yaml"
@@ -2091,31 +1767,22 @@ def _refuse_bad_hierarchy(doc: dict) -> None:
 
 def compile_instance(
     instance_path: str | Path,
-    pack_path: str | Path,
     *,
     compiled_at: str | None = None,
     flow_doc: dict | None = None,
-    pack_receipt: dict | None = None,
     family_receipt: dict | None = None,
     bed_manifest: dict | None = None,
     arm_of: str | None = None,
     arm_base: dict | None = None,
     emitter: dict | None = None,
     rd_pack_blocks: tuple[str, ...] = (),
-    pack_receipt_path: str | Path | None = None,
     amendment_predecessor: object = LANDED_PREDECESSOR,
     master_snapshot: dict[str, str] | None = None,
     masterdata_root: str | Path | None = None,
     master_compiled_root: str | Path | None = None,
-    allow_candidate_packs: bool = False,
-    pack_list_root: str | Path | None = None,
 ) -> CompileResult:
-    """Compile one instance. `pack_receipt` overrides the checked-in rule ->
-    block receipt, and exists so a test can PLANT a roster instead of having to
-    edit the file every consumer reads. `family_receipt` does the same
-    for the v6.3.8 EVIDENCE-FAMILY roster, for the same reason and with the same
-    rule: production callers pass nothing and get
-    `references/contracts/core-sieve-pack-blocks.json` and
+    """Compile one instance. `family_receipt` overrides the checked-in EVIDENCE-FAMILY roster, so a test can PLANT a
+    roster instead of editing the file every consumer reads; production callers pass nothing and get
     `references/contracts/core-evidence-families.json`.
 
     `arm_of` compiles an ARM of the landed
@@ -2127,25 +1794,10 @@ def compile_instance(
     (`emitter`, `emitter_receipt`, `emitter_receipt_sha256`) — see `scripts/v63/emitters.py`.
     Emitted only when passed, so every artifact compiled without it keeps its bytes.
 
-    `rd_pack_blocks` names pack
-    blocks an R&D ARTIFACT carries although no core rule, blueprint contract or instance `ref` asks
-    for them — the block a core R&D branch reads before main declares `requires_pack_block:` (the
-    FIFTH authority, and the only one that is not derived: it is named by the R&D emitter's spec).
-    REFUSED unless the instance's `identity.domain_version` is an R&D version (`rd_emit.RD_VERSION`),
-    so no seed of record can carry a block by request. Each block is resolved exactly as the other
-    four authorities' are (a pack without it refuses) and the names are stamped into
-    `compile_provenance.rd_pack_blocks`, so the artifact says why it carries a block nothing declares.
-    Emitted only when passed: every artifact compiled without it keeps its bytes.
-
-    THE PACK-BLOCK RECEIPT IS RECORDED AND SELECTED (`scripts/v63/receipt_provenance.py`).
-    Unless a test PLANTS a receipt dict (`pack_receipt=`), the receipt is chosen by
-    `receipt_provenance.select`: an instance whose landed artifact records a receipt compiles under
-    THAT receipt (resolved by digest, the live file or a frozen `superseded/` copy) and a
-    `pack_receipt_path` naming a different one is REFUSED; an instance whose landed artifact is
-    unstamped (every landing before this fix) compiles exactly as before, unstamped, and so does any
-    instance compiled with an explicit `pack_receipt_path` and no stamped landing (history); a NEW
-    instance is stamped `compile_provenance.pack_receipt` + `pack_receipt_sha256` with the receipt it
-    used.
+    `rd_pack_blocks` (`--rd-pack-block`) names pack blocks an R&D emission asked for. The names are recorded,
+    sorted, in `compile_provenance.rd_pack_blocks` and nothing else happens: a bundle at 6.3.48 or newer includes
+    no pack, so no block is inlined or looked up, and the domain_version is not checked. Emitted only when passed:
+    every artifact compiled without it keeps its bytes.
 
     `amendment_predecessor` (schema v6.3.23) is `(document | None, label)` — the record this
     emission replaces, for the tuning-mode cop (`_refuse_wrong_mechanism`). Default: the
@@ -2158,70 +1810,15 @@ def compile_instance(
     ASSERTION, never an override: it must equal what `@current` resolves to, or the compile is refused.
     `masterdata_root` / `master_compiled_root` let a test plant a fixture content home and compiled tree.
 
-    THE PACK LIST (schema v6.3.44). An instance at 6.3.44 or above pins
-    `identity.linguistic_packs` and `pack_path` is not read: the packs resolve through `scripts/v63/pack_list.py`
-    (under references/common/linguistic/; an unratified candidate only with `allow_candidate_packs`, which an
-    `--arm-of` compile implies; `pack_list_root` points a scratch arm at its own pack directory). The artifact
-    carries `linguistic_packs` (every block of every listed pack, a consolidated block only through the global
-    pack), `compile_provenance.pack_digests` and `artifact_format` 4. Below 6.3.44 nothing here moves a byte."""
+    NO PACK. Every bundle this package compiles is at schema 6.3.48 or newer, where core's list layer resolves the
+    lists a bundle includes, so the compile reads no language pack and the compiled bundle carries none."""
     instance_text = Path(instance_path).read_text(encoding="utf-8")
     doc = yaml.safe_load(instance_text) or {}
+    _refuse_older_schema(doc if isinstance(doc, dict) else {})
 
-    receipt_stamp: dict | None = None
-    _lists = _list_layer_compile(doc)
-    if _lists:
-        pass   # schema >= 6.3.47: no pack-block receipt (CTO I36: every pack step skipped)
-    elif pack_receipt is None:
-        try:
-            _selection = receipt_provenance.select(
-                _digest(instance_text),
-                Path(pack_receipt_path) if pack_receipt_path is not None else None)
-            pack_receipt = pack_blocks.load_receipt(_selection.path)
-        except (receipt_provenance.ReceiptSelectionError, pack_blocks.PackBlockError) as exc:
-            raise CompileError(str(exc)) from exc
-        receipt_stamp = _selection.stamp
-    elif pack_receipt_path is not None:
-        raise CompileError("pass a receipt as `pack_receipt` (a planted dict) OR as "
-                           "`pack_receipt_path`, not both")
-
-    #
-    # RESOLUTION NEVER SOFTENS THE PIN. `pack_release.resolve` returns the
-    # caller's own path for a pin it cannot satisfy, and `_check_pin` below then
-    # refuses exactly as it always did. See `scripts/v63/pack_release.py`.
-    _use_pack_list = pack_list_mod.uses_pack_list(_declared_version(doc)) and not _lists
-    _pl_ctx = None
-    _pl_packs: list = []
-    if _lists:
-        _pinned, _pinned_latest, pack_path, pack_text = "", None, None, ""
-        _release_why = "no pack: core's list layer (schema >= 6.3.47)"
-    elif _use_pack_list:
-        _pins = (doc.get("identity") or {}).get("linguistic_packs")
-        if not isinstance(_pins, list) or not _pins or not all(isinstance(x, str) for x in _pins):
-            raise CompileError(f"bundle_schema_version {_declared_version(doc)} pins a pack LIST: "
-                               "`identity.linguistic_packs` must be a non-empty list of `linguistic/<stem>@X.Y.Z` "
-                               f"pins, not {_pins!r}")
-        _pl_kw: dict = {"allow_candidates": bool(allow_candidate_packs or arm_of is not None)}
-        if pack_list_root is not None:
-            _pl_kw["root"] = Path(pack_list_root)
-        try:
-            _pl_packs = [pack_list_mod.load_pack(pin, **_pl_kw) for pin in _pins]
-        except pack_list_mod.PackListError as exc:
-            raise CompileError(str(exc)) from exc
-        _pl_ctx = {"pins": list(_pins), "version": _declared_version(doc), "kw": _pl_kw}
-        try:
-            pack_list_mod.refuse_language_pack_only(doc, _pl_packs)
-        except pack_list_mod.PackListError as exc:
-            raise CompileError(str(exc)) from exc
-        _pinned = ""
-        _pinned_latest = None
-        _release_why = "the pack list (schema >= 6.3.44)"
-        pack_path = None
-        pack_text = ""
-    else:
-        _pinned = (doc.get("identity") or {}).get("linguistic_pack") or ""
-        _pinned_latest = Path(pack_path)
-        pack_path, _release_why = pack_release.resolve(pack_path, _pinned)
-        pack_text = Path(pack_path).read_text(encoding="utf-8")
+    # Every bundle this package compiles is at schema >= 6.3.47 (the floor above refuses anything older), so the
+    # compile reads no linguistic pack and no pack-block receipt: core's list layer resolves the lists
+    # (`_core_list_layer` below).
     # BEFORE anything is resolved or digested. A deprecated key must not reach the
     # point where the compile has produced bytes somebody could land.
     _refuse_deprecated_keys(doc)
@@ -2276,11 +1873,6 @@ def compile_instance(
                                                    scratch_arm=arm_of is not None)
     _refuse_bad_aliases(doc)
     _refuse_bad_kv_templates(doc)
-    # Same position, same argument again, for the self-reference shape rule
-    # (2026-09-10): a token that resolves every matching mention to the filer
-    # must not reach the point where the compile has produced bytes.
-    if not _lists:   # bound to the pack; at >= 6.3.47 the list checks are core's (CTO I6, I36)
-        _refuse_bad_self_reference(doc, pack_path=pack_path, pack_list=_pl_ctx)
     # Same position, same argument, for the two v6.3.7 slots: a role that claims
     # nothing and a cue set that can never fire must not reach the point where
     # the compile has produced bytes somebody could land.
@@ -2326,19 +1918,11 @@ def compile_instance(
         arm_added = bed_manifest_mod.arm_added_fields(doc, arm_base)
     bed_warnings = _refuse_fields_without_bed_manifest_entry(
         doc, manifest=bed_manifest, base_doc=arm_base if arm_of is not None else None)
-    pack_index = (None if _lists else
-                  uri_mod.index_pack(pack_list_mod.merged_pack_doc(_pl_packs)) if _use_pack_list
-                  else refs.load_pack(pack_path))
-    # THE MARK IS DECLARED ONCE (2026-09-12). Needs the pack, because the
-    # trigger anchor's tokens are a `{ref: ...}` — so it runs here, one line
-    # after the index exists and still before any bytes do.
-    if not _lists:
-        _refuse_doubly_declared_marks(doc, pack_index)
-
-    resolution = refs.Resolution() if _lists else refs.resolve_document(doc, pack_index)
+    pack_index = None   # no pack: `{ref}` entries pass through for core's list layer to resolve
+    resolution = refs.Resolution()
     if not resolution.ok:
         raise CompileError(
-            "refs did not resolve; A13 puts resolution at compile precisely so "
+            "refs did not resolve; resolution happens at compile precisely so "
             "this fails here rather than at runtime:\n  "
             + "\n  ".join(resolution.errors)
         )
@@ -2346,49 +1930,11 @@ def compile_instance(
     result = CompileResult(artifact={})
     result.warnings.extend(bed_warnings)
 
-    # PIN COMPATIBILITY. The instance declares which pack version its refs
-    # resolve against ("a pack release never silently moves a compiled bundle").
-    # Nothing checked it: this compile would happily resolve against a pack the
-    # instance never pinned, which is the whole failure the pin exists to stop.
-    pin = _pinned
-    result.pack_resolution = (_release_why if _lists else
-                              f"{', '.join(_pl_ctx['pins'])} — {_release_why}" if _use_pack_list
-                              else f"{Path(pack_path).name} — {_release_why}")
-    if _lists:
-        included_vocabulary, pack_gaps, pack_notices, pack_doc, pack_attributes = {}, (), (), {}, {}
-    elif _use_pack_list:
-        included_vocabulary, pack_gaps, pack_notices = {}, _pack_list_gaps(doc, _pl_packs, pack_receipt,
-                                                                           rd_pack_blocks), ()
-        pack_doc, pack_attributes = {}, {}
-    else:
-        included_vocabulary, pack_gaps, pack_notices, pack_doc, pack_attributes = _single_pack_include(
-            doc, pin, pack_path, pack_text, _pinned_latest, pack_receipt, rd_pack_blocks, result)
-    pack_identity = pack_doc.get("identity") or {}
-    for notice in pack_notices:
-        result.warnings.append(notice)
-    # A registered gap is a WARNING on every compile, not a note in a file
-    # somebody has to go and find. It names the rule that goes dark, because
-    # "`determiners` is absent" costs the reader a lookup and "`zero_determiner`
-    # cannot run" does not.
-    _rule_for = dict(pack_blocks.contract_declared_blocks())
-    if not _lists:
-        _rule_for.update(pack_blocks.declared_rule_blocks(pack_receipt))
-    for gap in pack_gaps:
-        result.warnings.append(
-            f"pack block {gap.block!r} is NOT inlined — the landed pack does "
-            f"not carry it ({gap.bug}). Core's "
-            f"{_rule_for.get(gap.block, 'reader')} reports `no_op` naming the "
-            f"block on every document until the proposal at {gap.proposal} is "
-            "ratified and the pack lands it."
-        )
+    result.pack_resolution = "no pack: core's list layer (schema >= 6.3.47)"
 
     # The `bind` findings that are warnings rather than refusals (v6.3.6). The
     # refusals already fired above, before any bytes existed.
     for message in _bind_warnings(doc):
-        result.warnings.append(message)
-
-    # The shape-rule notice that is not a refusal (the unchecked roster class).
-    for message in (() if _lists else _self_reference_warnings(doc, pack_path=pack_path, pack_list=_pl_ctx)):
         result.warnings.append(message)
 
     # The v6.3.7 findings that are warnings rather than refusals.
@@ -2443,36 +1989,31 @@ def compile_instance(
                 if lever in spec:
                     effective_lists[name][lever] = spec[lever]
             # The DOMAIN PROSE, into the same block and under the same
-            # absent-stays-absent rule. See `TYPE_PROSE` for the defect (core
-            # F5) and for why it is not folded into the tuple above.
+            # absent-stays-absent rule. See `TYPE_PROSE` for the defect and
+            # for why it is not folded into the tuple above.
             for prose in TYPE_PROSE:
                 if prose in spec:
                     effective_lists[name][prose] = spec[prose]
             # SCHEMA v6.3.22 — the type's prompt-content examples, beside its definition.
-            if _version_tuple(_declared_version(doc)) >= V6322:
-                for slot in TYPE_V6322_EXAMPLES:
-                    if slot in spec:
-                        effective_lists[name][slot] = list(spec[slot])
+            for slot in TYPE_V6322_EXAMPLES:
+                if slot in spec:
+                    effective_lists[name][slot] = list(spec[slot])
             # SCHEMA v6.3.24 — the type's compound-mention policy, beside span_completion.
-            if _version_tuple(_declared_version(doc)) >= V6324:
-                for slot in TYPE_V6324_POLICY:
-                    if slot in spec:
-                        effective_lists[name][slot] = spec[slot]
+            for slot in TYPE_V6324_POLICY:
+                if slot in spec:
+                    effective_lists[name][slot] = spec[slot]
             # SCHEMA v6.3.25 — the type's GLiNER label, beside its definition.
-            if _version_tuple(_declared_version(doc)) >= V6325:
-                for slot in TYPE_V6325_LABEL:
-                    if slot in spec:
-                        effective_lists[name][slot] = spec[slot]
+            for slot in TYPE_V6325_LABEL:
+                if slot in spec:
+                    effective_lists[name][slot] = spec[slot]
             # SCHEMA v6.3.29 — an OTHER sub-type's non-NER typing mechanisms, beside its definition.
-            if _version_tuple(_declared_version(doc)) >= V6329:
-                for slot in TYPE_V6329_TYPING:
-                    if slot in spec:
-                        effective_lists[name][slot] = spec[slot]
-            # SCHEMA v6.3.31 — the type's master declaration (R8a), so core can check a flagged seat at load.
-            if _version_tuple(_declared_version(doc)) >= V6331:
-                for slot in TYPE_V6331_MASTER:
-                    if slot in spec:
-                        effective_lists[name][slot] = spec[slot]
+            for slot in TYPE_V6329_TYPING:
+                if slot in spec:
+                    effective_lists[name][slot] = spec[slot]
+            # SCHEMA v6.3.31 — the type's master declaration, so core can check a flagged seat at load.
+            for slot in TYPE_V6331_MASTER:
+                if slot in spec:
+                    effective_lists[name][slot] = spec[slot]
         children_by_parent[parent] = children
 
     # ---- the `role` evidence family (schema v6.3.6) ------------------------
@@ -2502,46 +2043,45 @@ def compile_instance(
     # object the loaded instance holds, and mutating it would edit the source
     # document under the digest that is taken over the source's own bytes.
     role_filled: dict[str, dict] = {}
-    if declares_v636(doc):
-        family_defaults = bind_mod.defaults_for(_declared_version(doc))
-        # SCHEMA v6.3.8 — `scope:`. A family declared `every_type` is the
-        # BOOTSTRAP GENERATOR'S to emit and this compile fills NONE of it: an
-        # instance that omits it is refused by `_refuse_missing_families` below,
-        # by name, rather than quietly acquiring a cell no author wrote. A cell
-        # the author can see beats a cell the compiler supplied — the whole
-        # reason `lineage:` exists is that a reader must be able to tell a number
-        # somebody chose from a number a tool filled in.
-        #
-        # AN ABSENT `scope:` MEANS `role_typed`, which is what v6.3.6 and v6.3.7
-        # mean: those dictionaries declare no scope and their one family is the
-        # role-typed one. That default is what keeps financial-v6.3.10's artifact
-        # reproducible from its own version after this change.
-        family_defaults = {
-            family: default for family, default in family_defaults.items()
-            if str(default.get("scope") or "role_typed") == "role_typed"
-        }
-        role_typed = bind_mod.role_typed_predicates(doc)
-        wants_role = {t for types in role_typed.values() for t in types}
-        for family, default in sorted(family_defaults.items()):
-            cell = {k: v for k, v in default.items()
-                    if k in ("value", "lineage")}
-            for type_name in sorted(wants_role):
-                row = evidence_weights.get(type_name)
-                if row is None or family in row:
-                    continue
-                row = dict(row)
-                row[family] = dict(cell)
-                evidence_weights[type_name] = row
-                role_filled.setdefault(family, {})[type_name] = dict(cell)
-        for family, filled in sorted(role_filled.items()):
-            result.warnings.append(
-                f"evidence family {family!r} was FILLED from the schema default "
-                f"{family_defaults[family].get('value')!r} (lineage "
-                f"{family_defaults[family].get('lineage')!r}) for "
-                f"{len(filled)} type(s): {', '.join(sorted(filled))}. The "
-                f"instance calibrates none of them, so a result depending on "
-                f"these cells is measuring the bootstrap."
-            )
+    family_defaults = bind_mod.defaults_for(_declared_version(doc))
+    # SCHEMA v6.3.8 — `scope:`. A family declared `every_type` is the
+    # BOOTSTRAP GENERATOR'S to emit and this compile fills NONE of it: an
+    # instance that omits it is refused by `_refuse_missing_families` below,
+    # by name, rather than quietly acquiring a cell no author wrote. A cell
+    # the author can see beats a cell the compiler supplied — the whole
+    # reason `lineage:` exists is that a reader must be able to tell a number
+    # somebody chose from a number a tool filled in.
+    #
+    # AN ABSENT `scope:` MEANS `role_typed`, which is what v6.3.6 and v6.3.7
+    # mean: those dictionaries declare no scope and their one family is the
+    # role-typed one. That default is what keeps financial-v6.3.10's artifact
+    # reproducible from its own version after this change.
+    family_defaults = {
+        family: default for family, default in family_defaults.items()
+        if str(default.get("scope") or "role_typed") == "role_typed"
+    }
+    role_typed = bind_mod.role_typed_predicates(doc)
+    wants_role = {t for types in role_typed.values() for t in types}
+    for family, default in sorted(family_defaults.items()):
+        cell = {k: v for k, v in default.items()
+                if k in ("value", "lineage")}
+        for type_name in sorted(wants_role):
+            row = evidence_weights.get(type_name)
+            if row is None or family in row:
+                continue
+            row = dict(row)
+            row[family] = dict(cell)
+            evidence_weights[type_name] = row
+            role_filled.setdefault(family, {})[type_name] = dict(cell)
+    for family, filled in sorted(role_filled.items()):
+        result.warnings.append(
+            f"evidence family {family!r} was FILLED from the schema default "
+            f"{family_defaults[family].get('value')!r} (lineage "
+            f"{family_defaults[family].get('lineage')!r}) for "
+            f"{len(filled)} type(s): {', '.join(sorted(filled))}. The "
+            f"instance calibrates none of them, so a result depending on "
+            f"these cells is measuring the bootstrap."
+        )
 
     # SCHEMA v6.3.27 — the two notices that are not refusals: a predicate whose `direction` was
     # DERIVED from the deprecated `symmetric` alias, and a spaCy prior row that some children carry
@@ -2581,7 +2121,7 @@ def compile_instance(
         compiled_hierarchy = hierarchy_mod.compiled(doc, spec)
         if compiled_hierarchy is not None:
             relationships[name]["hierarchy"] = compiled_hierarchy
-        # SCHEMA v6.3.2 — F1 (edge side), F6, F7. Present only when declared,
+        # SCHEMA v6.3.2 — the edge-side levers. Present only when declared,
         # for the reason above. THE FIXED KEY LIST IS THE HAZARD HERE: this dict
         # literal has silently dropped a declared block before (`sections`,
         # `protagonist.self_reference`), and the drop looked exactly like a key
@@ -2607,53 +2147,43 @@ def compile_instance(
         # claims no span, and the extraction would miss exactly the edges the
         # block exists to catch — the symptom the slot was added to end,
         # reappearing with the slot in place.
-        if _version_tuple(_declared_version(doc)) >= V637:
-            for block in REL_V637_BLOCKS:
-                if block in spec:
-                    relationships[name][block] = spec[block]
-        if _version_tuple(_declared_version(doc)) >= V638:
-            for block in REL_V638_BLOCKS:
-                if block in spec:
-                    relationships[name][block] = spec[block]
-        if _version_tuple(_declared_version(doc)) >= V6319:
-            for block in REL_V6319_BLOCKS:
-                if block in spec:
-                    relationships[name][block] = spec[block]
+        for block in REL_V637_BLOCKS:
+            if block in spec:
+                relationships[name][block] = spec[block]
+        for block in REL_V638_BLOCKS:
+            if block in spec:
+                relationships[name][block] = spec[block]
+        for block in REL_V6319_BLOCKS:
+            if block in spec:
+                relationships[name][block] = spec[block]
         # SCHEMA v6.3.22 — the predicate's prompt-content examples, beside its definition.
-        if _version_tuple(_declared_version(doc)) >= V6322:
-            for slot in REL_V6322_EXAMPLES:
-                if slot in spec:
-                    relationships[name][slot] = [dict(e) for e in spec[slot]]
+        for slot in REL_V6322_EXAMPLES:
+            if slot in spec:
+                relationships[name][slot] = [dict(e) for e in spec[slot]]
         # SCHEMA v6.3.25 — the predicate's GLiREL label, beside its definition.
-        if _version_tuple(_declared_version(doc)) >= V6325:
-            for slot in REL_V6325_LABEL:
-                if slot in spec:
-                    relationships[name][slot] = spec[slot]
+        for slot in REL_V6325_LABEL:
+            if slot in spec:
+                relationships[name][slot] = spec[slot]
         # SCHEMA v6.3.28 — the seeding floor and the reading-order first seat, verbatim.
-        if _version_tuple(_declared_version(doc)) >= V6328:
-            for slot in REL_V6328_BLOCKS:
-                if slot in spec:
-                    relationships[name][slot] = spec[slot]
+        for slot in REL_V6328_BLOCKS:
+            if slot in spec:
+                relationships[name][slot] = spec[slot]
         # SCHEMA v6.3.30 — the per-predicate cue fold, verbatim.
-        if _version_tuple(_declared_version(doc)) >= V6330:
-            for slot in REL_V6330_BLOCKS:
-                if slot in spec:
-                    relationships[name][slot] = spec[slot]
+        for slot in REL_V6330_BLOCKS:
+            if slot in spec:
+                relationships[name][slot] = spec[slot]
         # SCHEMA v6.3.31 — the embedded-master flag and its per-genre override, verbatim.
-        if _version_tuple(_declared_version(doc)) >= V6331:
-            for slot in REL_V6331_BLOCKS:
-                if slot in spec:
-                    relationships[name][slot] = spec[slot]
+        for slot in REL_V6331_BLOCKS:
+            if slot in spec:
+                relationships[name][slot] = spec[slot]
         # SCHEMA v6.3.35 — the relationship collapse's per-producer weights, verbatim.
-        if _version_tuple(_declared_version(doc)) >= V6335:
-            for slot in REL_V6335_BLOCKS:
-                if slot in spec:
-                    relationships[name][slot] = spec[slot]
+        for slot in REL_V6335_BLOCKS:
+            if slot in spec:
+                relationships[name][slot] = spec[slot]
         # SCHEMA v6.3.45 — the predicate's seat-choice override and contradictors, verbatim (see `V6345`).
-        if _version_tuple(_declared_version(doc)) >= V6345:
-            for slot in REL_V6345_BLOCKS:
-                if slot in spec:
-                    relationships[name][slot] = spec[slot]
+        for slot in REL_V6345_BLOCKS:
+            if slot in spec:
+                relationships[name][slot] = spec[slot]
 
     # ---- EMPTY CONTENT (the v0 case) --------------------------------------
     #
@@ -2705,7 +2235,7 @@ def compile_instance(
             "bundle; a loss anywhere else."
         )
 
-    # D6's graded bootstrap: "never-calibrated families start as one universal
+    # The graded bootstrap: "never-calibrated families start as one universal
     # row copied across types". When every type carries the SAME row that is
     # what this is, and the compiled artifact says so — otherwise a reader sees
     # six decimals per type and reasonably concludes somebody measured them.
@@ -2737,7 +2267,7 @@ def compile_instance(
         result.warnings.append(
             "evidence_weights are IDENTICAL across all "
             f"{len(evidence_weights)} types and carry no declared lineage — a "
-            "graded bootstrap (D6) by inference, not per-type calibration."
+            "graded bootstrap by inference, not per-type calibration."
         )
     else:
         weights_basis = "per_type"
@@ -2786,31 +2316,21 @@ def compile_instance(
     # The ontology-LEVEL sugars (v6.3.2 `suppress`). Emitted whenever the schema
     # declares them, so the key's presence tracks the artifact FORMAT and its
     # contents track the instance.
-    ontology_level = {
+    ontology_level = ({
         sugar: _resolve_list(ontology.get(sugar), pack_index)
         for sugar in ONTOLOGY_LEVEL_SUGARS
-    } if declares_v632(doc) else {}
+    })
 
     identity = {k: v for k, v in (doc.get("identity") or {}).items()
                 if k not in ("provenance", "kind")}
     # SCHEMA v6.3.19 — carried verbatim, only when declared and only at >= 6.3.19 (below it
     # `_refuse_later_slots` has already refused the key). See `V6319`.
     identity_resolution = (dict(doc["identity_resolution"])
-                           if _version_tuple(_declared_version(doc)) >= V6319
-                           and isinstance(doc.get("identity_resolution"), dict) else {})
+                           if isinstance(doc.get("identity_resolution"), dict) else {})
     # SCHEMA v6.3.33 — the null prior rides inside it only when something is armed (see `V6333`).
     identity_resolution = null_prior_mod.carried(doc, identity_resolution)
     list_vote = list_vote_mod.compiled(doc)
-    lp_block, pack_digests = None, None
-    entry_effects = _entry_effects(_declared_version(doc)) if (_use_pack_list or _lists) else None
-    if _use_pack_list:
-        try:
-            lp_block, pack_digests = pack_list_mod.compile_block(
-                _pl_ctx["pins"], pack_list_mod.inline_block_names(_pl_packs), refs=_ref_uris(doc),
-                anchors_by_type={t: (v or {}).get("anchors") or [] for t, v in effective_lists.items()},
-                refs_resolved=resolution.refs_resolved, literals=resolution.literals, **_pl_ctx["kw"])
-        except pack_list_mod.PackListError as exc:
-            raise CompileError(str(exc)) from exc
+    entry_effects = _entry_effects(_declared_version(doc))
     result.artifact = {
         "artifact": "compiled_domain_bundle",
         "artifact_format": artifact_format_for(doc),
@@ -2822,7 +2342,7 @@ def compile_instance(
             # parent map would be a defect this shape need not be able to hold.
             "children_by_parent": children_by_parent,
             "effective_lists": effective_lists,
-            # SCHEMA v6.3.2 F2 — the type-less veto list, resolved. Always
+            # SCHEMA v6.3.2 — the type-less veto list, resolved. Always
             # present as a key (empty when the instance declares none), because
             # the read site iterates it and a missing key would make "no veto
             # list" and "an old artifact that predates the field" the same
@@ -2835,7 +2355,7 @@ def compile_instance(
         "relationships": relationships,
         "protagonist": protagonist,
         # Schema v6.3.1 `sections` — per-genre-section feature toggles, carried
-        # VERBATIM (2026-09-03, T2 defect 2: the block was dropped here, so
+        # VERBATIM (2026-09-03: the block was dropped here, so
         # sections.<name>.features never reached the engine). Absent = {}.
         "sections": dict(doc.get("sections") or {}),
         # Schema v6.3.13 `gliner_label_aliases` — TYPE_ID -> zero-shot label texts,
@@ -2850,53 +2370,29 @@ def compile_instance(
         **({"identity_resolution": identity_resolution} if identity_resolution else {}),
         # SCHEMA v6.3.22 — the domain's demo question set, verbatim, only when declared.
         **({SCENARIOS_SLOT: dict(doc[SCENARIOS_SLOT])}
-           if _version_tuple(_declared_version(doc)) >= V6322
-           and isinstance(doc.get(SCENARIOS_SLOT), dict) else {}),
+           if isinstance(doc.get(SCENARIOS_SLOT), dict) else {}),
         # SCHEMA v6.3.24 — the compound-formation switch, verbatim, only when declared.
         **({COMPOUND_FORMATION_SLOT: dict(doc[COMPOUND_FORMATION_SLOT])}
-           if _version_tuple(_declared_version(doc)) >= V6324
-           and isinstance(doc.get(COMPOUND_FORMATION_SLOT), dict) else {}),
+           if isinstance(doc.get(COMPOUND_FORMATION_SLOT), dict) else {}),
         # SCHEMA v6.3.25 — how GLiNER is asked for the types, verbatim, only when declared.
         **({GLINER_LABEL_MODE_SLOT: doc[GLINER_LABEL_MODE_SLOT]}
-           if _version_tuple(_declared_version(doc)) >= V6325
-           and GLINER_LABEL_MODE_SLOT in doc else {}),
+           if GLINER_LABEL_MODE_SLOT in doc else {}),
         # SCHEMA v6.3.29 — the declared NER models, RESOLVED (registry labels, licence, notice; the
         # per-genre sets; the digest). Present for every instance at 6.3.29 or above (required there).
         **({NER_MODELS_SLOT: ner_models} if ner_models is not None else {}),
         # SCHEMA v6.3.31 — the embedded-master factors, verbatim, only when declared.
         **({EMBEDDED_MASTER_FACTORS_SLOT: doc[EMBEDDED_MASTER_FACTORS_SLOT]}
-           if _version_tuple(_declared_version(doc)) >= V6331
-           and EMBEDDED_MASTER_FACTORS_SLOT in doc else {}),
+           if EMBEDDED_MASTER_FACTORS_SLOT in doc else {}),
         # SCHEMA v6.3.42 — the list-vote levers: declared cells verbatim, omitted ones FILLED at the dictionary's
         # bootstrap; absent below 6.3.42.
         **({LIST_VOTE_SLOT: list_vote} if list_vote is not None else {}),
         # SCHEMA v6.3.45 — the relationship defaults (the seat-choice defaults every predicate inherits), verbatim.
         **({RELATIONSHIP_DEFAULTS_SLOT: doc[RELATIONSHIP_DEFAULTS_SLOT]}
-           if _version_tuple(_declared_version(doc)) >= V6345 and RELATIONSHIP_DEFAULTS_SLOT in doc else {}),
+           if RELATIONSHIP_DEFAULTS_SLOT in doc else {}),
         # SCHEMA v6.3.48 — the relation model's declaration, verbatim, only when declared (see RELATION_MODEL_SLOT).
         **({RELATION_MODEL_SLOT: doc[RELATION_MODEL_SLOT]}
-           if _version_tuple(_declared_version(doc)) >= V6348 and RELATION_MODEL_SLOT in doc else {}),
+           if RELATION_MODEL_SLOT in doc else {}),
         **({"entry_effects": entry_effects} if entry_effects is not None else {}),
-        # THE PACK, INCLUDED — not pointed at. `resolved_from` (a filename core
-        # walked the filesystem for) and `pin_check` (frozen prose nothing ever
-        # evaluated) are deliberately absent: no field here names a path, and
-        # the pin is enforced above as a compile-time refusal instead.
-        **({} if _lists else {
-            "linguistic_packs": lp_block,
-        } if _use_pack_list else {"linguistic_pack": {
-            "pinned": pin,
-            "name": pack_identity.get("name"),
-            "version": pack_identity.get("version"),
-            "included": sorted(included_vocabulary),
-            "vocabulary": included_vocabulary,
-            "vocabulary_digest": vocabulary_digest(included_vocabulary),
-            "refs_resolved": resolution.refs_resolved,
-            "literals": resolution.literals,
-            # SCHEMA v6.3.18 (compiled_shape row `linguistic_pack.attributes`): how a
-            # consumer must read a block, as the pinned release declares it. Emitted only
-            # when non-empty, so an artifact whose release carries none keeps its bytes.
-            **({"attributes": pack_attributes} if pack_attributes else {}),
-        }}),
         "compile_provenance": {
             # THE INSTANCE bytes, and only those: `land_instance.py` exists so
             # that this digest chains to a real git object a reader can verify
@@ -2906,20 +2402,6 @@ def compile_instance(
             # the tokens actually included, minted after inclusion) and
             # `pack_digest` below (over the pack file text).
             "source_digest": _digest(instance_text),
-            **({} if _lists else {"pack_digests": pack_digests,} if _use_pack_list
-               else {"pack_digest": _digest(pack_text)}),
-            **({} if _lists else {"note": (
-                "Digests, not timestamps: the same inputs compile to the same "
-                "bytes, so two artifacts can be diffed. "
-                "source_digest = sha256(instance yaml text as utf-8)[:16]; "
-                + ("pack_digests = {pin: sha256(pack yaml text as utf-8)[:16]} for every pack read; "
-                   if _use_pack_list else "pack_digest = sha256(pack yaml text as utf-8)[:16]; ")
-                + VOCABULARY_DIGEST_FORMULA
-                + " (64 hex, full length, minted AFTER the pack is included). "
-                "The bundle's own version hash is sha256 over these final, "
-                "self-contained artifact bytes, so it covers the included "
-                "tokens by construction."
-            )}),
             **({"compiled_at": compiled_at} if compiled_at else {}),
             **({"arm_of": arm_of, "arm_added_fields": arm_added}
                if arm_of is not None else {}),
@@ -2930,33 +2412,22 @@ def compile_instance(
                 "emitter_receipt_sha256": emitter["receipt_sha256"]} if emitter else {}),
             # R&D PACK BLOCKS, for an R&D artifact only: the blocks it carries BY REQUEST.
             **({"rd_pack_blocks": sorted(set(rd_pack_blocks))} if rd_pack_blocks else {}),
-            # THE PACK-BLOCK RECEIPT: repo path at compile time + sha256 of its bytes.
-            # Absent on a grandfathered (landed-unstamped) instance, so no landed artifact moves.
-            **(dict(receipt_stamp) if receipt_stamp else {}),
             # THE MASTER SNAPSHOTS (schema 6.3.32): declared URI, resolved snapshot id, how it was resolved.
             # Absent below 6.3.32 and when no type declares master data, so no landed artifact moves.
             **({master_ref_mod.PROVENANCE_KEY: master_snapshots} if master_snapshots else {}),
         },
     }
-    if master_snapshots and not _lists:
-        result.artifact["compile_provenance"]["note"] += master_ref_mod.NOTE
-    if _lists:
-        result.artifact = _core_list_layer(doc, result.artifact)
-    result.pack_receipt = pack_receipt
+    result.artifact = _core_list_layer(doc, result.artifact)
     return result
 
 
 def _prompt_content_carry_problems(artifact: dict, source: dict) -> list[str]:
     """Schema v6.3.22's prompt-content slots, each carried verbatim or not at all (both ways)."""
     problems: list[str] = []
-    declares = _version_tuple(_declared_version(source)) >= V6322
 
     def check(where: str, declared: dict, carried: dict, slots: tuple[str, ...]) -> None:
         for slot in slots:
-            if slot in declared and not declares:
-                problems.append(f"{where}.{slot} is declared but the instance's "
-                                "bundle_schema_version is pre-6.3.22, which does not define it")
-            elif slot in declared and carried.get(slot) != declared[slot]:
+            if slot in declared and carried.get(slot) != declared[slot]:
                 problems.append(f"{where}.{slot} declared in the instance, not carried verbatim "
                                 "(v6.3.22)")
             elif slot not in declared and slot in carried:
@@ -3034,9 +2505,9 @@ def _model_label_carry_problems(artifact: dict, source: dict) -> list[str]:
 
 def _without_list_layer(block, source: dict):
     """At schema >= 6.3.47 core's list layer writes `ner_models.dependency_roles` (and its `__origins` /
-    `__removed`) into the resolved block (CTO I36); the carry check compares the rest with what this compiler
+    `__removed`) into the resolved block; the carry check compares the rest with what this compiler
     resolves. Below 6.3.47 the block is compared whole."""
-    if not (_list_layer_compile(source) and isinstance(block, dict)):
+    if not isinstance(block, dict):
         return block
     return {k: v for k, v in block.items() if not k.startswith("dependency_roles")}
 
@@ -3071,16 +2542,14 @@ def _ner_models_carry_problems(artifact: dict, source: dict) -> list[str]:
 
 
 def _embedded_master_carry_problems(artifact: dict, source: dict) -> list[str]:
-    """Schema v6.3.31's slots, each carried verbatim or not at all (both ways). Below 6.3.31 `master_data`
-    must stay out of the artifact, as it always has."""
+    """Schema v6.3.31's slots, each carried verbatim or not at all (both ways)."""
     problems: list[str] = []
-    at = _version_tuple(_declared_version(source)) >= V6331
 
     def check(where: str, slots: tuple, declared: dict, carried: dict) -> None:
         for slot in slots:
-            if at and slot in declared and carried.get(slot) != declared[slot]:
+            if slot in declared and carried.get(slot) != declared[slot]:
                 problems.append(f"{where}{slot} declared in the instance, not carried verbatim (v6.3.31)")
-            elif (not at or slot not in declared) and slot in carried:
+            elif slot not in declared and slot in carried:
                 problems.append(f"{where}{slot} is in the artifact and the instance declares none at 6.3.31+")
 
     lists = (artifact.get("ontology") or {}).get("effective_lists") or {}
@@ -3101,7 +2570,7 @@ def _embedded_master_carry_problems(artifact: dict, source: dict) -> list[str]:
 def _relation_model_carry_problems(artifact: dict, source: dict) -> list[str]:
     """Schema v6.3.48's `relation_model`: carried verbatim when the instance declares it at >= 6.3.48, absent otherwise."""
     want = (source.get(RELATION_MODEL_SLOT)
-            if _version_tuple(_declared_version(source)) >= V6348 and RELATION_MODEL_SLOT in source else None)
+            if RELATION_MODEL_SLOT in source else None)
     got = artifact.get(RELATION_MODEL_SLOT)
     if want is None and got is not None:
         return [f"{RELATION_MODEL_SLOT} is in the artifact and the instance does not declare it at >= 6.3.48"]
@@ -3115,8 +2584,6 @@ def _section_carry_problems(artifact: dict, source: dict) -> list[str]:
     NOT_CARRIED_SECTIONS with its reason. (`migration.key_preservation_problems` compares an old bundle with a new one,
     so a section that never reached any bundle, as `relation_model` did not, is invisible to it; this compares the
     SOURCE with the artifact.)"""
-    if _version_tuple(_declared_version(source)) < V6348:
-        return []
     return [f"top-level section `{k}` is declared by the instance and absent from the artifact (carry it, or name it "
             f"in NOT_CARRIED_SECTIONS with its reason)"
             for k in source if k not in artifact and k not in NOT_CARRIED_SECTIONS]
@@ -3136,15 +2603,14 @@ def _list_vote_carry_problems(artifact: dict, source: dict) -> list[str]:
 def _rel_mass_carry_problems(artifact: dict, source: dict) -> list[str]:
     """Schema v6.3.35's `relationships.<REL>.evidence_weights`, carried verbatim or not at all (both ways)."""
     problems: list[str] = []
-    at = _version_tuple(_declared_version(source)) >= V6335
     for name, spec in (source.get("relationships") or {}).items():
         if not isinstance(spec, dict):
             continue
         carried = (artifact.get("relationships") or {}).get(name) or {}
         for slot in REL_V6335_BLOCKS:
-            if at and slot in spec and carried.get(slot) != spec[slot]:
+            if slot in spec and carried.get(slot) != spec[slot]:
                 problems.append(f"relationships.{name}.{slot} declared in the instance, not carried verbatim (v6.3.35)")
-            elif (not at or slot not in spec) and slot in carried:
+            elif slot not in spec and slot in carried:
                 problems.append(f"relationships.{name}.{slot} is in the artifact and the instance declares none at "
                                 "6.3.35+")
     return problems
@@ -3153,9 +2619,8 @@ def _rel_mass_carry_problems(artifact: dict, source: dict) -> list[str]:
 def _seat_choice_carry_problems(artifact: dict, source: dict) -> list[str]:
     """Schema v6.3.45's seat choice: `relationships.<REL>.seat_choice` / `.contradictors` and the top-level
     `relationship_defaults`, carried verbatim or not at all (both ways). On the artifact side core's list carriers are
-    set aside and a `{ref}` is read in its compiled form, as the cue check does (I52, I57)."""
+    set aside and a `{ref}` is read in its compiled form, as the cue check does."""
     problems: list[str] = []
-    at = _version_tuple(_declared_version(source)) >= V6345
 
     def same(got, want) -> bool:
         return _without_list_carriers(got, source) == _cue_refs_as_compiled(want, source)
@@ -3164,88 +2629,18 @@ def _seat_choice_carry_problems(artifact: dict, source: dict) -> list[str]:
             continue
         carried = (artifact.get("relationships") or {}).get(name) or {}
         for slot in REL_V6345_BLOCKS:
-            if at and slot in spec and not same(carried.get(slot), spec[slot]):
+            if slot in spec and not same(carried.get(slot), spec[slot]):
                 problems.append(f"relationships.{name}.{slot} declared in the instance, not carried verbatim (v6.3.45)")
-            elif (not at or slot not in spec) and slot in carried:
+            elif slot not in spec and slot in carried:
                 problems.append(f"relationships.{name}.{slot} is in the artifact and the instance declares none at "
                                 "6.3.45+")
     want = source.get(RELATIONSHIP_DEFAULTS_SLOT)
     got = artifact.get(RELATIONSHIP_DEFAULTS_SLOT)
-    if at and want is not None and not same(got, want):
+    if want is not None and not same(got, want):
         problems.append(f"{RELATIONSHIP_DEFAULTS_SLOT} declared in the instance, not carried verbatim (v6.3.45)")
-    elif (not at or want is None) and got is not None:
+    elif want is None and got is not None:
         problems.append(f"{RELATIONSHIP_DEFAULTS_SLOT} is in the artifact and the instance declares none at 6.3.45+")
     return problems
-
-
-def _rd_pack_blocks_for(doc: dict, blocks: tuple[str, ...]) -> tuple[str, ...]:
-    """The R&D-requested pack blocks, after the one check that keeps them off every seed.
-
-    See `compile_instance`'s docstring. An empty request is the common case and returns `()`, so
-    the include below is the four derived authorities exactly as before."""
-    names = tuple(str(b).strip() for b in blocks if str(b).strip())
-    if not names:
-        return ()
-    from .rd_emit import RD_VERSION  # lazy: rd_emit shells out to this module
-
-    version = str(((doc or {}).get("identity") or {}).get("domain_version") or "")
-    if not RD_VERSION.match(version):
-        raise CompileError(
-            f"--rd-pack-block {list(names)} on an instance whose domain_version is {version!r}. "
-            "Only an R&D artifact (`<semver>-rd…`, scripts/v63/rd_emit.py) may carry a pack block "
-            "no core rule, contract or ref declares: on a seed of record it would be a block in "
-            "the bytes that no declaration explains.")
-    return names
-
-
-def _check_pin(pin: str, pack_version: str, result: CompileResult) -> None:
-    """Is the pack we were handed the one the instance pinned?
-
-    A pin of `linguistic/en@6` is a MAJOR pin and accepts any 6.x; `@6.0.0`
-    accepts only that release.
-
-    A MISMATCH RAISES. It used to return the sentence
-    "pinned X, pack Y — MISMATCH" into `linguistic_pack.pin_check`, where
-    nothing in any repo ever read it — so the artifact carried its own defect
-    as prose and shipped anyway. Now that the pack's TOKENS are baked into the
-    artifact, compiling against the wrong pack does not mislabel an artifact,
-    it MAKES a wrong one, and there is nothing downstream that could catch it.
-
-    The three UNDER-SPECIFIED cases stay warnings, deliberately: an absent pin,
-    a pin with no @version, and a pack with no declared version are all
-    findings about the DECLARATIONS, not evidence that the wrong pack was
-    used. Refusing on them would block every scratch compile; the CTO's
-    exact-pin rule of record is enforced where instances are authored, not
-    here.
-    """
-    if not pin:
-        result.warnings.append(
-            "the instance declares no linguistic_pack pin, so nothing constrains "
-            "which pack release this compiled against."
-        )
-        return
-    if "@" not in pin:
-        result.warnings.append(f"pin {pin!r} carries no @version")
-        return
-
-    _, _, pinned = pin.partition("@")
-    if not pack_version:
-        result.warnings.append("the pack declares no identity.version")
-        return
-
-    pinned_parts = pinned.split(".")
-    actual_parts = pack_version.split(".")
-    if actual_parts[: len(pinned_parts)] == pinned_parts:
-        return
-
-    raise CompileError(
-        f"PIN MISMATCH: the instance pins {pinned!r} and this compile was "
-        f"handed pack {pack_version!r}. A pack release must never silently "
-        "move a compiled bundle — and this compile INCLUDES the pack's tokens "
-        "in the artifact, so proceeding would mint a bundle built from a pack "
-        "its own identity disclaims. Compile against the pinned pack, or "
-        "re-pin the instance deliberately."
-    )
 
 
 def _precision_list(precision: object, lever: str, list_field: str) -> list | None:
@@ -3258,7 +2653,7 @@ def _precision_list(precision: object, lever: str, list_field: str) -> list | No
     to know which spelling the author used: the bare enum carries no list, which
     is `None` — "the domain said nothing" — and never `[]`, which would be "the
     domain declared an empty lexicon". Those are different facts and the whole
-    F1 finding is that an empty one admits everything.
+    finding is that an empty one admits everything.
     """
     if not isinstance(precision, dict):
         return None
@@ -3295,47 +2690,6 @@ def _resolve_list(raw, pack_index: uri_mod.PackIndex) -> list[dict]:
             continue
         out.append({"tokens": tokens, "source": source, **adornments})
     return out
-
-
-# ---------------------------------------------------------------------------
-# CLI — the whole chain, including the assertions, in one command
-# ---------------------------------------------------------------------------
-def archived_release_of(artifact: dict, pack_path: Path | str | None = None) -> str:
-    """The EARLIER release this artifact was built against, or "" for the latest.
-
-    Read from the artifact's own `linguistic_pack.version` rather than passed in,
-    so a caller checking bytes off disk gets the same answer as the compile that
-    made them. "" when the artifact is on the newest release — which is every new
-    emission, and is why the gate that governs what ships is untouched.
-    """
-    version = str(((artifact.get("linguistic_pack") or {}).get("version")) or "")
-    if not version:
-        return ""
-    base = Path(pack_path) if pack_path else (
-        Path(__file__).resolve().parents[2] / "references/common/en-linguistic-v6.yaml")
-    known = pack_release.releases(base)
-    if not known or version == known[-1]:
-        return ""
-    return version if version in known else ""
-
-
-def _blocks_in_release(version: str,
-                       pack_path: Path | str | None = None, *,
-                       receipt: dict | None = None) -> frozenset:
-    """Which required blocks the archived release `version` actually carries.
-
-    Read from the release file's own bytes. An empty set for a release with no
-    file, which makes every block "not in it" — correct: a release this archive
-    cannot show is a release nothing can be asserted about.
-    """
-    base = Path(pack_path) if pack_path else (
-        Path(__file__).resolve().parents[2] / "references/common/en-linguistic-v6.yaml")
-    path = pack_release.release_path(base, version)
-    if not path.is_file():
-        return frozenset()
-    doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    return frozenset(name for name in pack_blocks.required_blocks(receipt)
-                     if pack_blocks.pack_block_values(doc, name))
 
 
 def _v6327_carry_problems(artifact: dict, source: dict) -> list[str]:
@@ -3381,48 +2735,7 @@ def _v6327_carry_problems(artifact: dict, source: dict) -> list[str]:
     return problems
 
 
-def _pack_list_carry_problems(artifact: dict, source: dict, pack_receipt: dict | None) -> list[str]:
-    """SCHEMA v6.3.44: the `linguistic_packs` block as written — the format, every block the listed packs carry (no
-    more, no less), the digest over what is carried, every required block present (or an attributed gap), the pin
-    list as the instance wrote it, and no single-pack key left behind."""
-    problems: list[str] = []
-    if artifact.get("artifact_format") != artifact_format_for(source):
-        problems.append(f"artifact_format is {artifact.get('artifact_format')!r}, not {artifact_format_for(source)} "
-                        "(schema >= 6.3.44 pins the pack list, format 4)")
-    for dead in ("linguistic_pack",):
-        if dead in artifact:
-            problems.append(f"`{dead}` is in a schema >= 6.3.44 artifact; `linguistic_packs` replaces it")
-    if "pack_digest" in (artifact.get("compile_provenance") or {}):
-        problems.append("compile_provenance.pack_digest is in a schema >= 6.3.44 artifact; `pack_digests` replaces it")
-    lp = artifact.get("linguistic_packs")
-    if not isinstance(lp, dict) or not isinstance(lp.get("vocabulary"), dict):
-        return problems + ["linguistic_packs.vocabulary is absent from the artifact"]
-    vocab = lp["vocabulary"]
-    pins = ((source.get("identity") or {}).get("linguistic_packs")) or []
-    if lp.get("pinned") != pins:
-        problems.append(f"linguistic_packs.pinned is {lp.get('pinned')!r}, the instance pins {pins!r}")
-    if sorted(vocab) != (lp.get("included") or []):
-        problems.append("linguistic_packs.included does not list the blocks inlined")
-    if sorted(lp.get("sources") or {}) != sorted(vocab):
-        problems.append("linguistic_packs.sources does not name a source for exactly the blocks inlined")
-    if not (artifact.get("entry_effects") or {}).get("kinds"):
-        problems.append("entry_effects is absent from a schema >= 6.3.44 artifact")
-    if lp.get("vocabulary_digest") != pack_list_mod.vocabulary_digest(vocab):
-        problems.append("linguistic_packs.vocabulary_digest does not match the tokens the artifact carries")
-    version = _declared_version(source)
-    for name in pack_blocks.required_blocks(pack_receipt, tuple(cues_mod.ref_blocks(source)),
-                                            bundle_schema_version=version):
-        if name not in vocab and pack_blocks.gap_for(name) is None:
-            problems.append(f"linguistic_packs.vocabulary.{name} is absent and no attributed gap accounts for it")
-    for e in vocab.get("corporate_legal_forms") or []:
-        if e.get("enabled") is not True:
-            problems.append(f"corporate_legal_forms carries a disabled entry ({e.get('form')!r}); the compile "
-                            "inlines enabled entries only")
-            break
-    return problems
-
-
-def _assert_carried(artifact: dict, source: dict, *, pack_receipt: dict | None = None) -> list[str]:
+def _assert_carried(artifact: dict, source: dict) -> list[str]:
     """Post-write checks on the ARTIFACT, not on an in-memory object.
 
     The protagonist block was once resolved and then not emitted: the instance
@@ -3542,15 +2855,6 @@ def _assert_carried(artifact: dict, source: dict, *, pack_receipt: dict | None =
     problems.extend(_section_carry_problems(artifact, source))
     problems.extend(_seat_choice_carry_problems(artifact, source))
     problems.extend(_rel_mass_carry_problems(artifact, source))
-    # Schema v6.3.14 — a pack block the instance's OWN version requires
-    # (`required_pack_blocks:`), asserted on the artifact as written.
-    carried_vocab = (artifact.get("linguistic_packs") or artifact.get("linguistic_pack") or {}).get("vocabulary") or {}
-    for block in (() if _list_layer_compile(source) else
-                  later_slots_mod.required_pack_blocks(_declared_version(source))):
-        if not carried_vocab.get(block):
-            problems.append(f"pack block {block!r} is required at schema "
-                            f"{_declared_version(source)} and the artifact does not carry it")
-
     # THE `bind` BLOCK (schema v6.3.6), asserted on the artifact AS WRITTEN.
     #
     # It rides through `_resolve_list` as an ordinary adornment, which is exactly
@@ -3643,13 +2947,13 @@ def _assert_carried(artifact: dict, source: dict, *, pack_receipt: dict | None =
                     problems.append(
                         f"ontology.{type_name}.{lever} = {spec[lever]!r} in the "
                         f"instance, {block.get(lever)!r} in the artifact "
-                        "(v6.3.2 F1/F3)")
+                        "(v6.3.2)")
                 if lever not in spec and lever in block:
                     problems.append(
                         f"ontology.{type_name}.{lever} is in the artifact and NOT "
                         "in the instance — an undeclared lever reads as a value "
                         "the domain chose")
-            # THE DOMAIN PROSE (core F5). Asserted here for the reason the whole
+            # THE DOMAIN PROSE. Asserted here for the reason the whole
             # function exists: `definition` reaches the artifact through the same
             # per-key copy the levers do, and its ENTIRE failure history is that
             # the copy was never written — the instance declared it, the artifact
@@ -3675,7 +2979,7 @@ def _assert_carried(artifact: dict, source: dict, *, pack_receipt: dict | None =
         carried = (artifact.get("ontology") or {}).get("suppress")
         if carried is None:
             problems.append(
-                "ontology.suppress is absent from the artifact (v6.3.2 F2). The "
+                "ontology.suppress is absent from the artifact (v6.3.2). The "
                 "key is emitted even when empty: a missing key makes 'no veto "
                 "list' and 'an artifact predating the field' the same thing.")
         elif len(carried) != declared_suppress:
@@ -3699,22 +3003,6 @@ def _assert_carried(artifact: dict, source: dict, *, pack_receipt: dict | None =
             f"bundle_schema_version {(source.get('identity') or {}).get('bundle_schema_version')!r}, "
             "which does not define it. An undeclared key must not travel.")
 
-    if not declares_v632(source):
-        for parent, body in source_ont.items():
-            if not isinstance(body, dict):
-                continue
-            for type_name, spec in body.items():
-                if not (type_name.isupper() and isinstance(spec, dict)):
-                    continue
-                early = [lever for lever in TYPE_LEVERS if lever in spec]
-                if early:
-                    problems.append(
-                        f"ontology.{type_name} declares {early} but the instance "
-                        "declares a pre-6.3.2 schema version")
-        if "suppress" in source_ont:
-            problems.append(
-                "ontology.suppress is declared but the instance declares a "
-                "pre-6.3.2 schema version")
 
     # SCHEMA v6.3.7 — the CUE SET and the two ROLE SUB-BLOCKS, on the artifact
     # AS WRITTEN. Same argument as the `bind` assertion above, and the same
@@ -3826,25 +3114,18 @@ def _assert_carried(artifact: dict, source: dict, *, pack_receipt: dict | None =
 
     for name, spec in (source.get("relationships") or {}).items():
         compiled_rel = (artifact.get("relationships") or {}).get(name) or {}
-        if not declares_v632(source):
-            early = [b for b in REL_V632_BLOCKS if b in spec]
-            if early:
-                problems.append(
-                    f"relationships.{name} declares {early} but the instance "
-                    "declares a pre-6.3.2 schema version")
-            continue
         for rel_block in REL_V632_BLOCKS:
             expected_block = spec.get(rel_block)
             if rel_block == "formation":
                 compiled_block = _compiled_formation(source, name)
-                # `is None`, not `or`: below 6.3.26 a block holding only RR-4's invariant
+                # `is None`, not `or`: below 6.3.26 a block holding only the retired invariant
                 # compiles to `{}`, which is falsy and still the value the compile wrote.
                 expected_block = expected_block if compiled_block is None else compiled_block
             if rel_block in spec and compiled_rel.get(rel_block) != expected_block:
                 problems.append(
                     f"relationships.{name}.{rel_block} declared in the instance "
                     f"and {'DROPPED from' if rel_block not in compiled_rel else 'CHANGED in'}"
-                    " the artifact (v6.3.2 F1/F6/F7)")
+                    " the artifact (v6.3.2)")
             if rel_block not in spec and rel_block in compiled_rel:
                 problems.append(
                     f"relationships.{name}.{rel_block} is in the artifact and "
@@ -3869,17 +3150,10 @@ def _assert_carried(artifact: dict, source: dict, *, pack_receipt: dict | None =
                         "lexicon nobody authored reads downstream as a domain "
                         "decision, and the domain made none")
                 continue
-            if not declares_v633(source):
-                problems.append(
-                    f"{where} is declared but the instance declares "
-                    f"bundle_schema_version "
-                    f"{(source.get('identity') or {}).get('bundle_schema_version')!r}, "
-                    "which is pre-6.3.3 and does not define it")
-                continue
             if compiled_list is None:
                 problems.append(
                     f"{where} declared in the instance and DROPPED from the "
-                    "artifact (v6.3.3 F1 lever content) — an enabled sieve with "
+                    "artifact (v6.3.3 lever content) — an enabled sieve with "
                     "no content admits everything, which is the exact ACTS-ADMITS "
                     "defect this field was added to close")
                 continue
@@ -3895,111 +3169,13 @@ def _assert_carried(artifact: dict, source: dict, *, pack_receipt: dict | None =
                         "that reached the engine unexpanded matches nothing and "
                         "says nothing (the ontology.suppress lesson)")
 
-    if _list_layer_compile(source):
-        return problems   # no pack is included at >= 6.3.47 (CTO I36): the list layer is core's
-    if pack_list_mod.uses_pack_list(_declared_version(source)):
-        problems.extend(_pack_list_carry_problems(artifact, source, pack_receipt))
-        return problems
-    pack_block = artifact.get("linguistic_pack") or {}
-    # AGAINST THE FORMAT THIS INSTANCE PINS, not against the constant. A frozen
-    # artifact recompiled at its own schema version carries 2 and is correct;
-    # judging it against today's constant would report every frozen record as
-    # broken the moment the constant moved (AMENDMENT-5, item 4).
-    expected_format = artifact_format_for(source)
-    if artifact.get("artifact_format") != expected_format:
-        problems.append(
-            f"artifact_format is {artifact.get('artifact_format')!r}, not "
-            f"{expected_format} — the format an instance declaring "
-            f"bundle_schema_version {_declared_version(source)!r} pins. Core "
-            "refuses to load a format it does not know."
-        )
-    vocabulary = pack_block.get("vocabulary")
-    if not isinstance(vocabulary, dict):
-        problems.append("linguistic_pack.vocabulary is absent from the artifact")
-    else:
-        # The asker, across all THREE authorities. A block the self-reference
-        # contract declares and the artifact does not carry is not "core's
-        # accessors read this" — saying so would send the reader to the wrong
-        # repo for a rule that lives in this one.
-        _rules = dict(pack_blocks.contract_declared_blocks())
-        _rules.update(pack_blocks.declared_rule_blocks(pack_receipt))
-        # AN ARCHIVED EARLIER RELEASE cannot carry a block ratified after it, and
-        # this artifact is the one that release produces — see
-        # `pack_blocks.resolve`, which emits the loud notice. Asking history for
-        # a block written later is the defect named, pointed at a pack.
-        _archived = archived_release_of(artifact)
-        _in_release = _blocks_in_release(_archived, receipt=pack_receipt) if _archived else None
-        for name in pack_blocks.required_blocks(pack_receipt):
-            if vocabulary.get(name):
-                continue
-            # EXCUSED ONLY IF THAT RELEASE CANNOT CARRY IT. A block the release
-            # HAS and the artifact dropped is a carry loss on any release, and
-            # excusing it would soften the gate for every archived artifact at
-            # once — which is what the first cut of this allowance did.
-            if _in_release is not None and name not in _in_release:
-                continue
-            gap = pack_blocks.gap_for(name)
-            asker = _rules.get(name, "core's native-bundle accessors")
-            if gap is None:
-                problems.append(
-                    f"linguistic_pack.vocabulary.{name} is empty or absent — "
-                    f"{asker} reads this block at run time and no attributed "
-                    f"gap in pack_blocks.PACK_BLOCK_GAPS accounts for it"
-                )
-            elif vocabulary.get(name) is not None:
-                problems.append(
-                    f"linguistic_pack.vocabulary.{name} is present but EMPTY. "
-                    f"A registered gap ({gap.bug}) means the block is ABSENT; "
-                    "an empty list would tell core the pack was consulted and "
-                    "had nothing, which is the silent-empty-set failure "
-                    "this check exists to refuse"
-                )
-        if sorted(vocabulary) != (pack_block.get("included") or []):
-            problems.append("linguistic_pack.included does not list the blocks inlined")
-        if pack_block.get("vocabulary_digest") != vocabulary_digest(vocabulary):
-            problems.append(
-                "linguistic_pack.vocabulary_digest does not match the tokens the "
-                "artifact carries"
-            )
-    # SCHEMA v6.3.18: every attribute the pinned release declares is in the bytes, and
-    # nothing else is. Judged against the RELEASE the artifact names (its archived file),
-    # so a frozen artifact is judged against the pack it was made from.
-    if _version_tuple(_declared_version(source)) >= V6318:
-        carried_attrs = pack_block.get("attributes") or {}
-        _rel_path = pack_release.release_path(
-            Path(__file__).resolve().parents[2] / "references/common/en-linguistic-v6.yaml",
-            str(pack_block.get("version") or ""))
-        if _rel_path.is_file():
-            want = pack_blocks.pack_block_attributes(
-                yaml.safe_load(_rel_path.read_text(encoding="utf-8")) or {})
-            if carried_attrs != want:
-                problems.append(
-                    f"linguistic_pack.attributes is {carried_attrs!r}, but pack release "
-                    f"{pack_block.get('version')} declares {want!r} — a block attribute the "
-                    "artifact drops is a pack declaration core cannot read (schema v6.3.18)")
-    for dead in ("pin_check", "resolved_from"):
-        if dead in pack_block:
-            problems.append(
-                f"linguistic_pack.{dead} is back in the artifact — it was "
-                "removed; no field here names a path or freezes unread prose"
-            )
-
     return problems
-
 
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--instance", required=True, type=Path)
-    ap.add_argument("--pack", type=Path,
-                    default=Path(__file__).resolve().parents[2] / "references/common/en-linguistic-v6.yaml",
-                    help="the single pack (schema < 6.3.44); not read at 6.3.44, which pins a pack list")
-    ap.add_argument("--candidate-packs", action="store_true",
-                    help="schema >= 6.3.44: let the pack list resolve UNRATIFIED candidates (an arm or R&D compile; "
-                         "--arm-of implies it)")
-    ap.add_argument("--pack-list-root", type=Path, default=None,
-                    help="schema >= 6.3.44: resolve the pack list under this directory (a scratch arm's packs)")
     ap.add_argument("--output", required=True, type=Path)
     ap.add_argument("--arm-of", metavar="BASE_BUNDLE_SHA256", default=None,
                     help="compile a scratch ARM of the landed base whose bundle.json has "
@@ -4011,16 +3187,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--emitter-receipt", type=Path, default=None,
                     help="the receipt that emitter wrote; its repo path and sha256 are stamped")
     ap.add_argument("--rd-pack-block", action="append", default=[], metavar="BLOCK",
-                    help="R&D artifacts only (domain_version `<semver>-rd…`): inline this pack block "
-                         "although no core rule declares it; stamped into "
-                         "compile_provenance.rd_pack_blocks. Repeatable.")
-    ap.add_argument("--pack-receipt", type=Path, default=None,
-                    help="REPRODUCING HISTORY: compile against this rule -> pack-block receipt instead of "
-                         "references/contracts/core-sieve-pack-blocks.json, UNSTAMPED, to reproduce an artifact "
-                         "made before the receipt was recorded (compile_provenance then did not record it). An instance whose landed "
-                         "artifact records `pack_receipt_sha256` compiles under that receipt automatically, "
-                         "and naming a different one here is REFUSED. New emissions pass nothing and are "
-                         "stamped with the receipt they used.")
+                    help="record this pack block name in compile_provenance.rd_pack_blocks (an R&D emission's "
+                         "request). Nothing is inlined or checked: a bundle at 6.3.48 or newer includes no pack. "
+                         "Repeatable.")
     ap.add_argument("--master-snapshot", action="append", default=[], metavar="DOMAIN=SHA256",
                     help="schema v6.3.32+: ASSERT that this domain's `@current` references resolve to this "
                          "snapshot id (the recorded one when reproducing a landed artifact, else the live "
@@ -4033,7 +3202,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--require-engine", metavar="KGSPIN_CORE_COMMIT", default=None,
                     help="compile only when the installed kgspin-core was installed from this full commit (refused "
                          "otherwise); the installed kgspin-core is used and recorded in compile_provenance.engine. "
-                         "Without it, and without a .claude/pins.yaml, the installed kgspin-core is used as well")
+                         "Without it, and without KGSPIN_BLUEPRINT_CORE_PINS set, the installed kgspin-core is used as well")
     ap.add_argument("--against", type=Path, default=None,
                     help="schema v6.3.23+: the predecessor the tuning-mode cop diffs this emission "
                          "against — an OVERRIDE (default: the instance's own content at git HEAD, "
@@ -4085,16 +3254,12 @@ def main(argv: list[str] | None = None) -> int:
     # already answer this way (`REFUSING to land ...`, exit 2); this makes the
     # compile match, so a refusal looks the same wherever the chain refuses.
     try:
-        result = compile_instance(args.instance, args.pack, arm_of=args.arm_of, emitter=emitter,
+        result = compile_instance(args.instance, arm_of=args.arm_of, emitter=emitter,
                                   rd_pack_blocks=tuple(args.rd_pack_block),
-                                  pack_receipt_path=args.pack_receipt,
                                   amendment_predecessor=predecessor,
                                   master_snapshot=master_ref_mod.parse_explicit(args.master_snapshot),
-                                  allow_candidate_packs=args.candidate_packs,
-                                  pack_list_root=args.pack_list_root,
                                   **({"masterdata_root": args.masterdata_root}
                                      if args.masterdata_root is not None else {}))
-        pack_receipt = result.pack_receipt
     except CompileError as exc:
         print(f"REFUSING to compile {args.instance.name}: {exc}")
         print(f"  no output written to {args.output}")
@@ -4104,7 +3269,7 @@ def main(argv: list[str] | None = None) -> int:
 
     artifact = json.loads(args.output.read_text(encoding="utf-8"))
     source = yaml.safe_load(args.instance.read_text(encoding="utf-8"))
-    problems = _assert_carried(artifact, source, pack_receipt=pack_receipt)
+    problems = _assert_carried(artifact, source)
 
     print(f"wrote {args.output}")
     print(f"  source_digest {artifact['compile_provenance']['source_digest']}")
@@ -4163,31 +3328,29 @@ def main(argv: list[str] | None = None) -> int:
         found = [_precision_list(r.get("precision"), lever, field) for r in rels.values()]
         carried = [x for x in found if x is not None]
         return len(carried), sum(len(x) for x in carried)
-    if declares_v633(source):
-        print("         lever content " + " · ".join(
-            f"{field} {n}/{len(rels)} rels, {tokens} entries"
-            for lever, field in PRECISION_CONTENT_LISTS
-            for n, tokens in [_lists(lever, field)]))
+    print("         lever content " + " · ".join(
+        f"{field} {n}/{len(rels)} rels, {tokens} entries"
+        for lever, field in PRECISION_CONTENT_LISTS
+        for n, tokens in [_lists(lever, field)]))
     # v6.3.7 — the CUE SETS and the multi-role ANCHOR ROLES, printed with their
     # numbers for exactly the reason the lever content above is: "the predicate
     # has a cue block" was the claim, and a cue block with a threshold nothing
     # can reach is the same no-op the empty lexicons were. A run that prints
     # `offers 8 tokens, threshold 1.0, available mass 4.6` says the thing that
     # matters; `cues 1/6` says only that a block arrived.
-    if _version_tuple(_declared_version(source)) >= V637:
-        for rel, block in cues_mod.blocks(source):
-            block = block if isinstance(block, dict) else {}
-            print(f"  v6.3.7 cues {rel}: {len(block.get('tokens') or ())} tokens · "
-                  f"threshold {block.get('threshold')} · available mass "
-                  f"{cues_mod.available_mass(source, rel):g} · vector sha "
-                  f"{conformance.cue_vector_digest(source, rel)[:16]}")
-        for where, predicate, weight in roles_mod.triggers(source):
-            print(f"         trigger role {where} -> {predicate} @ {weight}")
-        flagged = sorted(cues_mod.type_signature_pairs(source))
-        if flagged:
-            print("         type_signature " + " · ".join(
-                f"{rel} {sorted(cues_mod.type_signature_pairs(source)[rel])}"
-                for rel in flagged))
+    for rel, block in cues_mod.blocks(source):
+        block = block if isinstance(block, dict) else {}
+        print(f"  v6.3.7 cues {rel}: {len(block.get('tokens') or ())} tokens · "
+              f"threshold {block.get('threshold')} · available mass "
+              f"{cues_mod.available_mass(source, rel):g} · vector sha "
+              f"{conformance.cue_vector_digest(source, rel)[:16]}")
+    for where, predicate, weight in roles_mod.triggers(source):
+        print(f"         trigger role {where} -> {predicate} @ {weight}")
+    flagged = sorted(cues_mod.type_signature_pairs(source))
+    if flagged:
+        print("         type_signature " + " · ".join(
+            f"{rel} {sorted(cues_mod.type_signature_pairs(source)[rel])}"
+            for rel in flagged))
     for warning in result.warnings:
         print(f"  WARN {warning}")
     for problem in problems:

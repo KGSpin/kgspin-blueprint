@@ -1,45 +1,43 @@
 """Generate the linguistic packs: per-language legal-form packs, en 7.0.0 and global 1.0.0 (candidates).
 
-    python3 -I -m scripts.v63.legal_form_packs [--out DIR] [--log PATH] [--check]
+    python3 -I -m scripts.v63.legal_form_packs --curation DIR --log PATH [--out DIR] [--check]
 
 Inputs (all tracked, all read-only):
   * references/common/linguistic/sources/elf-code-list-v1.6.csv      GLEIF ELF code list v1.6 (sha256 pinned)
   * references/common/linguistic/sources/company-cue-words.yaml      the company cue words (content; rule 3)
-  * docs/sprints/sprint-adr110-legal-forms-20261113/curation/supplement-sources.yaml and
-    curation/lists/supplement-candidates.tsv                        the tagged supplement (kept whole)
+  * <curation>/supplement-sources.yaml and
+    <curation>/lists/supplement-candidates.tsv                      the tagged supplement (kept whole; --curation)
   * references/common/en-linguistic-v6.6.1.yaml                       the en base (blocks carried byte-for-byte,
     except the named edits in `en_pack`)
 
 Outputs (deterministic: the same inputs give the same bytes):
   * <out>/<lang>-linguistic-v1.0.0.yaml for every ELF language but en; <out>/en-linguistic-v7.0.0.yaml;
     <out>/global-linguistic-v1.0.0.yaml. Default <out>: references/common/linguistic/candidates/ (UNRATIFIED).
-  * the build log (default docs/sprints/sprint-adr110-legal-forms-20261113/artifacts/pack-build-log.md): every
-    file's sha256, and every disabled entry with its reason.
+  * the build log (--log PATH): every file's sha256, and every disabled entry with its reason.
 
 THE LIST DECIDES (2026-11-13). Every ELF form and every supplement spelling is an
 ENABLED entry, with exception rules fixed in advance: an entry whose key equals a company cue word is disabled
-(R5: a word is in one block only), an entry whose key is empty is disabled ("empty key"), and an entry whose key is
+(a word is in one block only), an entry whose key is empty is disabled ("empty key"), and an entry whose key is
 one character is disabled ("single-character key"; core's load refusal d). No evidence count,
 audit, class list, override or held row decides an entry.
 
 SPELLED-OUT NAMES. Every active ELF row's local legal-form name is a form of that
-row (`kind: name`), so `Limited Liability Company` and `LLC` reach the matcher alike, under the same rules, plus one
-(F7): an entry made only of names whose spelling is an English WordNet 3.0 lemma is disabled,
+row (`kind: name`), so `Limited Liability Company` and `LLC` reach the matcher alike, under the same rules, plus one more
+rule: an entry made only of names whose spelling is an English WordNet 3.0 lemma is disabled,
 "ordinary word: ambiguous in running text".
 
-ONE KEY, IGNORING CASE AND PUNCTUATION (E1, F2,
-F5.6). The key is core's `surface.legal_forms.form_key`: NFC, casefolded, letters and digits only. `L.L.C.` = `LLC` =
+ONE KEY, IGNORING CASE AND PUNCTUATION. The key is core's `surface.legal_forms.form_key`: NFC, casefolded, letters and digits only. `L.L.C.` = `LLC` =
 `llc`; `Co., Ltd.` = `Co Ltd`. Spellings equal under the key are one entry; there is no `case` to choose.
 
-HONORIFICS GET THE LEGAL-FORM TREATMENT (F11).
+HONORIFICS GET THE LEGAL-FORM TREATMENT.
 Each language pack's `vocabulary.honorifics` (marked `consolidated_by: global`) holds that language's titles and
 suffixes as records `{form, kind: title | suffix, source}`: English as today (the 50 values of en 6.6.1, a value is a
 `suffix` when its key is the key of a Faker `en` `suffixes*` value), every other language from the pinned Faker
 40.36.0 locale files (`scripts/v63/faker_titles.py`; an empty, declared block where Faker has none). Global 1.0.0
 consolidates them into one `honorifics` record per (key, kind), every record enabled except: an empty or one-character
-key, and the one-block rule against `company_cue_words`, the en `function_words` and the en `name_particles` (F11a
-item 2). The WordNet test stays in F7's own scope (legal-form entries made only of full names; F11a item 5): it never
-tests an honorific. A key in both `corporate_legal_forms` and `honorifics` stays enabled in both (F11 item 4).
+key, and the one-block rule against `company_cue_words`, the en `function_words` and the en `name_particles`. The WordNet test stays in its own
+scope (legal-form entries made only of full names): it never
+tests an honorific. A key in both `corporate_legal_forms` and `honorifics` stays enabled in both.
 
 `--check` regenerates into a temporary directory and fails if any committed candidate differs (the generator is
 the product; the candidates are never edited by hand).
@@ -60,13 +58,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-SPRINT = ROOT / "docs" / "sprints" / "sprint-adr110-legal-forms-20261113"
-CUR = SPRINT / "curation"
 ELF = ROOT / "references" / "common" / "linguistic" / "sources" / "elf-code-list-v1.6.csv"
 ELF_SHA = "c55edc421e49ce362457f772d6bfa41f5fc63ecaadea74db5735722625506ef4"
 EN_BASE = ROOT / "references" / "common" / "en-linguistic-v6.6.1.yaml"
 OUT = ROOT / "references" / "common" / "linguistic" / "candidates"
-LOG = SPRINT / "artifacts" / "pack-build-log.md"
 ELF_SOURCE = "gleif-elf-code-list@1.6"
 LEGACY_SOURCE = "en-linguistic@6.6.1"
 LANG_VERSION = "1.0.0"
@@ -78,7 +73,7 @@ CUE_SOURCE = ROOT / "references" / "common" / "linguistic" / "sources" / "compan
 #: The recorded disables of legal-form keys.
 #: Content, read whole; each entry disables one key with its
 #: recorded reason. No key list in code.
-CEO_DISABLES_SOURCE = ROOT / "references" / "common" / "linguistic" / "sources" / "ceo-disables.yaml"
+RECORDED_DISABLES_SOURCE = ROOT / "references" / "common" / "linguistic" / "sources" / "recorded-disables.yaml"
 EMPTY_KEY_REASON = "empty key"
 SINGLE_CHARACTER_REASON = "single-character key"
 #: No hand list: the words are read from the pack.
@@ -106,9 +101,9 @@ def wordnet_lemmas() -> frozenset:
 
 
 def ordinary_word(spelling: str, lemmas: frozenset) -> bool:
-    """F7.2: the spelling's words, case-folded and joined by `_`, form a WordNet 3.0 lemma."""
+    """the spelling's words, case-folded and joined by `_`, form a WordNet 3.0 lemma."""
     return "_".join(w.casefold() for w in unicodedata.normalize("NFC", spelling).split()) in lemmas
-#: The en name particles (F11a item 2): moved whole from core, read from their content file.
+#: The en name particles: moved whole from core, read from their content file.
 NAME_PARTICLES_SOURCE = ROOT / "references" / "common" / "linguistic" / "sources" / "en-name-particles.yaml"
 NAME_CONNECTIVES_SOURCE = ROOT / "references" / "common" / "linguistic" / "sources" / "en-name-connectives.yaml"
 #: Two closed en word classes, language facts; each value cited in its source file.
@@ -120,42 +115,40 @@ SEAT_GRAMMAR_SECTIONS = ("semantics", "word_classes", "morphology")
 HON_CUE_REASON = "company cue word: a word is in one block only"
 HON_PARTICLE_REASON = "name particle: a word is in one block only"
 HON_KINDS = ("title", "suffix")
-R5_REASON = "company word, not a legal form; carried in company_cue_words (ADR-110 decision 5)"
-ADR = "FLEET-ADR-110 (global and per-language linguistic packs; one sourced legal-form list)"
+R5_REASON = "company word, not a legal form; carried in company_cue_words (a word is in one block only)"
+ADR = "global and per-language linguistic packs; one sourced legal-form list"
 
 
 #: The en 6.6.1 base is carried byte-for-byte except these named edits (each is also listed in the build log and in
 #: the pack's identity.provenance).
 EN_EDITS = [
-    "vocabulary.corporate_suffixes and vocabulary.corporate_legal_suffixes retired (ADR-110); vocabulary.legal_forms "
+    "vocabulary.corporate_suffixes and vocabulary.corporate_legal_suffixes retired; vocabulary.legal_forms "
     "(consolidated by global) and vocabulary.company_cue_words added",
-    "word_classes.indefinite_determiners: the literal YAML boolean `false` is the word `no`, written quoted (BUG-923)",
-    "vocabulary.brand_symbols: the ASCII spellings (R), (TM) and (SM) join the four glyphs (CTO ruling G5)",
+    "word_classes.indefinite_determiners: the literal YAML boolean `false` is the word `no`, written quoted",
+    "vocabulary.brand_symbols: the ASCII spellings (R), (TM) and (SM) join the four glyphs",
     "word_classes.anaphora_tokens: the English personal, possessive and reflexive pronouns, moved whole from "
-    "references/contracts/self-reference-shape.yaml `pronouns` (v2 rule 3; CTO ruling G6)",
+    "references/contracts/self-reference-shape.yaml `pronouns` (v2 rule 3)",
     "morphology.proper_noun_patterns, all_capitals_patterns, non_terminal_period_patterns, name_token_patterns: the "
-    "written-form pattern blocks, from references/common/linguistic/sources/en-written-form-patterns.yaml (CEO ruling "
-    "F1; CTO F5, F12 c07/c08)",
+    "written-form pattern blocks, from references/common/linguistic/sources/en-written-form-patterns.yaml",
     "vocabulary.honorifics: the same 50 values as records {form, kind: title | suffix, source}, consolidated by "
-    "global (CEO F11; CTO F11a); a value is a suffix when its key is a Faker en suffixes* key",
+    "global; a value is a suffix when its key is a Faker en suffixes* key",
     "word_classes.name_particles: the 17 surname particles, moved whole from kgspin-core signature_blocks.py:107-110 "
-    "@ c16a4ad5a via references/common/linguistic/sources/en-name-particles.yaml (CTO F11a item 2)",
+    "@ c16a4ad5a via references/common/linguistic/sources/en-name-particles.yaml",
     "word_classes.name_connectives: the words that may join the tokens of one name (of, and, for, the), moved from "
     "kgspin-core spine_bindings.py:1758,1762,1765 @ c16a4ad5a via references/common/linguistic/sources/"
-    "en-name-connectives.yaml (CTO F12 item 1; c04)",
-    "word_classes.interrogatives and word_classes.function_verbs (named by c52): two closed word classes (language facts), from the "
+    "en-name-connectives.yaml",
+    "word_classes.interrogatives and word_classes.function_verbs: two closed word classes (language facts), from the "
     "standard closed class, each value cited, via references/common/linguistic/sources/en-interrogatives.yaml "
-    "and en-function-verbs.yaml (CTO-20261114-c48, c52)",
+    "and en-function-verbs.yaml",
     "semantics.dependency_roles, semantics.clause_punctuation, semantics.word_order and "
     "word_classes.possessive_clitics: the parser and language facts kgspin-core's seat code hard-codes, values equal "
-    "to its literals at 99ba3e4f7, each cited, via references/common/linguistic/sources/en-seat-grammar.yaml "
-    "(CTO-20261118-b1, CEO \"A\")",
+    "to its literals at 99ba3e4f7, each cited, via references/common/linguistic/sources/en-seat-grammar.yaml",
     "semantics.dependency_roles gains the groups core's seat readers read (auxiliary_passive ... name_part, determiner, "
     "and the part-of-speech *_tags groups), semantics.clause_punctuation gains clause_cut, appositive_delimiter and "
     "clause_insertion, and morphology.past_participle is added; values equal core's literals at 99ba3e4f7, each cited "
-    "in en-seat-grammar.yaml (CTO-20261118-b3)",
+    "in en-seat-grammar.yaml",
     "morphology.relative_pronoun: the feature that marks a relative pronoun (PronType: Rel), equal to core's literals at "
-    "99ba3e4f7, cited in en-seat-grammar.yaml (CTO-20261118-b5)",
+    "99ba3e4f7, cited in en-seat-grammar.yaml",
 ]
 PATTERN_SOURCE = ROOT / "references" / "common" / "linguistic" / "sources" / "en-written-form-patterns.yaml"
 
@@ -215,21 +208,21 @@ class PackError(Exception):
     pass
 
 
-def read_ceo_disables() -> dict[str, dict]:
+def read_recorded_disables() -> dict[str, dict]:
     """The recorded disables, by key (core's form_key). Each entry names its block (corporate_legal_forms only),
-    a non-empty reason and ledger id; a key may appear once."""
-    doc = yaml.safe_load(CEO_DISABLES_SOURCE.read_text(encoding="utf-8")) or {}
+    a non-empty reason and the id of the decision record; a key may appear once."""
+    doc = yaml.safe_load(RECORDED_DISABLES_SOURCE.read_text(encoding="utf-8")) or {}
     out = {}
     for e in doc.get("entries") or []:
         key = str(e.get("key") or "")
         if not key or key != norm_key(key):
-            raise PackError(f"ceo-disables.yaml: key {key!r} is not a normalised key")
+            raise PackError(f"recorded-disables.yaml: key {key!r} is not a normalised key")
         if e.get("block") != "corporate_legal_forms":
-            raise PackError(f"ceo-disables.yaml: {key}: block must be corporate_legal_forms, not {e.get('block')!r}")
-        if not str(e.get("reason") or "").strip() or not str(e.get("ledger") or "").strip():
-            raise PackError(f"ceo-disables.yaml: {key}: reason and ledger must be non-empty")
+            raise PackError(f"recorded-disables.yaml: {key}: block must be corporate_legal_forms, not {e.get('block')!r}")
+        if not str(e.get("reason") or "").strip() or not str(e.get("record") or "").strip():
+            raise PackError(f"recorded-disables.yaml: {key}: reason and record must be non-empty")
         if key in out:
-            raise PackError(f"ceo-disables.yaml: {key} appears twice")
+            raise PackError(f"recorded-disables.yaml: {key} appears twice")
         out[key] = e
     return out
 
@@ -310,7 +303,7 @@ def read_name_particles() -> list[str]:
 
 
 def honorific_entries() -> dict[str, list[dict]]:
-    """lang -> honorific records {form, kind, source} (F11). en: today's 50 values, in order, each a
+    """lang -> honorific records {form, kind, source}. en: today's 50 values, in order, each a
     `suffix` when its key is the key of a Faker `en` suffixes* value, else a `title`; other languages: Faker."""
     from . import faker_titles
     try:
@@ -388,11 +381,12 @@ def read_elf():
     return rows
 
 
-def read_supplement():
-    """The tagged supplement, whole (CTO L4): its sources and jurisdictions, and its candidate spellings."""
-    sources = yaml.safe_load((CUR / "supplement-sources.yaml").read_text(encoding="utf-8"))
+def read_supplement(curation: Path):
+    """The tagged supplement, whole: its sources and jurisdictions, and its candidate spellings, read from the
+    curation directory `curation`."""
+    sources = yaml.safe_load((curation / "supplement-sources.yaml").read_text(encoding="utf-8"))
     supp = []
-    for line in (CUR / "lists" / "supplement-candidates.tsv").read_text(encoding="utf-8").splitlines():
+    for line in (curation / "lists" / "supplement-candidates.tsv").read_text(encoding="utf-8").splitlines():
         if line and not line.startswith("#"):
             form, lang, note = line.split("\t")
             supp.append((nfc(form), lang))
@@ -414,7 +408,7 @@ def language_entries(elf_rows, sources, supp, cue_words):
         by_lang[r["lang"]].append({k: r[k] for k in ("elf_code", "country", "subdivision", "jurisdiction", "name",
                                                        "name_transliterated", "forms", "source")})
     juris = sources.get("jurisdictions") or {}
-    # The sources file is keyed by the v1 key spelling; it is read by the legal-form key (E1), so a source lookup
+    # The sources file is keyed by the v1 key spelling; it is read by the legal-form key, so a source lookup
     # never depends on how the file spells its keys.
     src = {norm_key(k): v for k, v in (sources.get("supplements") or {}).items()}
     present = {norm_key(f["form"]) for es in by_lang.values() for e in es for f in e["forms"]}
@@ -431,7 +425,7 @@ def language_entries(elf_rows, sources, supp, cue_words):
     legacy_spellings = set(en_legacy_tokens())
     for form, lang in supp:
         if norm_key(form) in present:
-            continue  # ELF (or an earlier supplement) already carries this spelling under the key (E1: a duplicate)
+            continue  # ELF (or an earlier supplement) already carries this spelling under the key (a duplicate)
         k = norm_key(form)
         if k in src:
             s = list(src[k]["source"])
@@ -469,8 +463,7 @@ def language_pack(lang: str, entries: list, honorifics: list = ()) -> str:
                         "provenance": {"generator": "scripts/v63/legal_form_packs.py",
                                        "sources": [ELF_SOURCE, "the tagged supplement", "faker@40.36.0 (honorifics)"],
                                        "design": ADR}},
-           "_status": "CANDIDATE - NOT RATIFIED (ADR-110 Task 4). Lands only through scripts/ratify_pack_block.py "
-                      "--pack-release against a CTO signature.",
+           "_status": "CANDIDATE - NOT RATIFIED. A maintainer reviews it before it lands.",
            "_conforms_to": "linguistic-pack.SCHEMA-v7.0.yaml",
            "vocabulary": {"legal_forms": legal_forms_block(lang, entries),
                           "honorifics": honorifics_block(lang, list(honorifics))}}
@@ -514,18 +507,18 @@ def en_pack(entries: list, cue_words: list[str], honorifics: list = ()) -> str:
     for b in RETIRED + ("honorifics",):
         if b not in spans:
             raise PackError(f"en 6.6.1 has no vocabulary.{b}")
-    # the honorifics block is re-written as records (F11), so its 6.6.1 span is cut with the retired two
+    # the honorifics block is re-written as records, so its 6.6.1 span is cut with the retired two
     cut = sorted((spans[b] for b in RETIRED + ("honorifics",)), reverse=True)
     text = base
     for s, e in cut:
         text = text[:s] + text[e:]
     new_blocks = {"company_cue_words": {
-        "description": "Words that make a candidate a COMPANY but are not legal forms (ADR-110 decision 5).",
+        "description": "Words that make a candidate a COMPANY but are not legal forms (a word is in one block only).",
         "consumers": ["COMPANY typing (typing only: never a strip set, fold or cut; an anchor sourced from this "
                       "list is surface: keep)"],
         "values": list(cue_words),
-        "provenance": "MOVED from vocabulary.corporate_legal_suffixes (en-linguistic 6.6.1) by FLEET-ADR-110 "
-                      "decision 5."},
+        "provenance": "MOVED from vocabulary.corporate_legal_suffixes (en-linguistic 6.6.1): a company word is not a "
+                      "legal form."},
         "legal_forms": legal_forms_block("en", entries),
         "honorifics": honorifics_block("en", list(honorifics))}
     blob = "".join("  " + ln if ln.strip() else ln for ln in dump(new_blocks).splitlines(keepends=True))
@@ -543,10 +536,10 @@ def en_pack(entries: list, cue_words: list[str], honorifics: list = ()) -> str:
                         f"    design: {ADR}\n", 1)
     # `no` was written bare and loads as boolean false.
     text = _span_edit(text, "word_classes", "indefinite_determiners", "\n    - false\n", "\n    - 'no'\n")
-    # G5: ASCII brand marks, after the four glyphs.
+    # ASCII brand marks, after the four glyphs.
     text = _span_edit(text, "vocabulary", "brand_symbols", "\n    - \u2120\n",
                       "\n    - \u2120\n" + "".join(f"    - {t}\n" for t in BRAND_ASCII))
-    # G6 / rule 3: anaphora_tokens, at the end of word_classes.
+    # anaphora_tokens, at the end of word_classes.
     ana = {"anaphora_tokens": {
         "description": "Words that point without naming: the English personal, possessive and reflexive pronouns.",
         "consumers": ["self-reference contract (`pronouns` class)", "self-reference words (core)"],
@@ -554,7 +547,7 @@ def en_pack(entries: list, cue_words: list[str], honorifics: list = ()) -> str:
         "provenance": "MOVED whole from references/contracts/self-reference-shape.yaml closed_classes.pronouns (v2 rule 3)."},
         "name_particles": {
         "description": "Surname particles written inside a personal name (van, de, von, bin ...).",
-        "consumers": ["global-linguistic honorifics (one-block rule: a particle is not an honorific; CTO F11a)",
+        "consumers": ["global-linguistic honorifics (one-block rule: a particle is not an honorific)",
                       "signature-block name lines (core; `_NAME_PARTICLES` is the reader of record until core reads "
                       "this block)"],
         "values": read_name_particles(),
@@ -562,24 +555,24 @@ def en_pack(entries: list, cue_words: list[str], honorifics: list = ()) -> str:
                       "(references/common/linguistic/sources/en-name-particles.yaml)."},
         "name_connectives": {
         "description": "Words that may join the tokens of one name (\"Bank of America\", \"Fund for the Arts\").",
-        "consumers": ["proper-noun name run (core held row C5: birth_slugs, the trailing and split connectives; read "
+        "consumers": ["proper-noun name run (core's birth_slugs: the trailing and split connectives; read "
                       "whole)"],
         "values": read_name_connectives(),
         "provenance": "MOVED, words only, from kgspin-core src/kgspin_core/flow/spine_bindings.py:1758,1762,1765 @ "
                       "c16a4ad5a (references/common/linguistic/sources/en-name-connectives.yaml); `&` stays a "
-                      "punctuation constant in core (CTO-20261114-c04)."},
+                      "punctuation constant in core."},
         "interrogatives": {
         "description": "The English interrogative (wh-) words that open a question (what, which, who ...).",
         "consumers": ["demo graph-RAG retrieval (stop words; read whole)"],
         "values": read_cited_word_class(INTERROGATIVES_SOURCE),
-        "provenance": "Language fact (CTO-20261114-c48): the Penn Treebank "
+        "provenance": "Language fact: the Penn Treebank "
                       "wh-word tags; each value cited in references/common/linguistic/sources/en-interrogatives.yaml."},
         "function_verbs": {
         "description": "Auxiliary and modal verbs other than the passive BE forms in auxiliaries: do, does, did, "
-                       "have, has, had, can, could, may, might, must, shall, should, will, would (CTO-20261114-c52).",
+                       "have, has, had, can, could, may, might, must, shall, should, will, would.",
         "consumers": ["demo graph-RAG retrieval (stop words; read whole)"],
         "values": read_cited_word_class(FUNCTION_VERBS_SOURCE),
-        "provenance": "Language fact (CTO-20261114-c48): the standard closed "
+        "provenance": "Language fact: the standard closed "
                       "class (Huddleston & Pullum 2002, ch. 3; Penn Treebank MD); each value cited in "
                       "references/common/linguistic/sources/en-function-verbs.yaml."}}
     seat = read_seat_grammar()
@@ -591,7 +584,7 @@ def en_pack(entries: list, cue_words: list[str], honorifics: list = ()) -> str:
     blob = "".join("  " + ln if ln.strip() else ln for ln in dump(seat["semantics"]).splitlines(keepends=True))
     end = _block_spans(text, "semantics")["__end__"][0]
     text = text[:end] + blob + text[end:]
-    # F1: the written-form pattern blocks, at the end of morphology.
+    # the written-form pattern blocks, at the end of morphology.
     blob = "".join("  " + ln if ln.strip() else ln
                    for ln in dump({**pattern_blocks(), **seat["morphology"]}).splitlines(keepends=True))
     end = _block_spans(text, "morphology")["__end__"][0]
@@ -601,8 +594,7 @@ def en_pack(entries: list, cue_words: list[str], honorifics: list = ()) -> str:
                                                          for x in EN_EDITS), "provenance edits")
     head_end = text.index("\nvocabulary:")
     head = re.sub(r"(?ms)^_status:.*?(?=^_conforms_to:)",
-                  "_status: CANDIDATE - NOT RATIFIED (ADR-110 Task 4). Lands only through scripts/ratify_pack_block.py "
-                  "--pack-release against a CTO signature.\n", text[:head_end + 1])
+                  "_status: CANDIDATE - NOT RATIFIED. A maintainer reviews it before it lands.\n", text[:head_end + 1])
     head = re.sub(r"(?m)^_conforms_to:.*$", "_conforms_to: linguistic-pack.SCHEMA-v7.0.yaml", head)
     return head + text[head_end + 1:]
 
@@ -692,36 +684,36 @@ def en_function_words(en_text: str) -> list[str]:
 def global_pack(lang_entries: dict, lang_versions: dict, cue_words: list[str],
                 lemmas: frozenset = frozenset(),
                 function_words: list[str] = (), lang_hon: dict | None = None,
-                particles: list[str] = (), ceo_disables: dict | None = None) -> tuple[str, list[dict]]:
-    """The consolidated list. Every key is enabled except R5 (its key is a company cue word or, F7a.6, an en function
-    word), an empty key, a single-character key, F7 and a recorded disable (`ceo-disables.yaml`). Returns the pack text and the disabled entries (for the build
+                particles: list[str] = (), recorded_disables: dict | None = None) -> tuple[str, list[dict]]:
+    """The consolidated list. Every key is enabled except one whose key is a company cue word or an en function
+    word, an empty key, a single-character key, an all-names ordinary word and a recorded disable (`recorded-disables.yaml`). Returns the pack text and the disabled entries (for the build
     log)."""
     cons = consolidate(lang_entries)
     cue = {norm_key(w) for w in cue_words}
     fwords = {norm_key(w) for w in function_words}
-    ceo = dict(ceo_disables or {})
-    missing = sorted(set(ceo) - set(cons))
+    recorded = dict(recorded_disables or {})
+    missing = sorted(set(recorded) - set(cons))
     if missing:
-        raise PackError(f"ceo-disables.yaml names key(s) not in corporate_legal_forms: {missing}")
+        raise PackError(f"recorded-disables.yaml names key(s) not in corporate_legal_forms: {missing}")
     entries, disabled = [], []
     for key in sorted(cons, key=lambda k: canonical(cons[k]["spellings"])):
         m = cons[key]
         form = canonical(m["spellings"])
         aliases = sorted(s for s in m["spellings"] if s != form)
-        # F7: an entry made ONLY of ISO full local names (kind `name`) whose spelling is an
+        # an entry made ONLY of ISO full local names (kind `name`) whose spelling is an
         # English WordNet lemma is ambiguous in running text: kept, disabled. One test, no survivor list; the
-        # abbreviations are not re-tested (E1).
+        # abbreviations are not re-tested.
         ordinary = m["kinds"] == {"name"} and any(ordinary_word(s, lemmas) for s in m["spellings"])
         reason = (EMPTY_KEY_REASON if not key else SINGLE_CHARACTER_REASON if len(key) == 1
                   else R5_REASON if key in cue else FUNCTION_WORD_REASON if key in fwords
                   else ORDINARY_WORD_REASON if ordinary else None)
-        if key in ceo:
+        if key in recorded:
             if reason is not None:
-                raise PackError(f"ceo-disables.yaml: {key} is already disabled ({reason}); the entry is redundant")
-            rec = ceo[key]
+                raise PackError(f"recorded-disables.yaml: {key} is already disabled ({reason}); the entry is redundant")
+            rec = recorded[key]
             for fld, have in (("form", form), ("elf_codes", sorted(m["elf_codes"]))):
                 if fld in rec and (sorted(rec[fld]) if fld == "elf_codes" else rec[fld]) != have:
-                    raise PackError(f"ceo-disables.yaml: {key}: recorded {fld} {rec[fld]!r} differs from the "
+                    raise PackError(f"recorded-disables.yaml: {key}: recorded {fld} {rec[fld]!r} differs from the "
                                     f"source's {have!r}")
             reason = str(rec["reason"])
         enabled = reason is None
@@ -743,50 +735,49 @@ def global_pack(lang_entries: dict, lang_versions: dict, cue_words: list[str],
     doc = {"identity": {"pack_schema_version": SCHEMA, "name": "global-linguistic", "version": GLOBAL_VERSION,
                         "kind": "global",
                         "description": "Language-independent consolidation: one legal-form list with one matching "
-                                       "decision per normalised form (FLEET-ADR-110).",
+                                       "decision per normalised form.",
                         "provenance": {"generator": "scripts/v63/legal_form_packs.py",
                                        "sources": ["the imported language packs' legal_forms blocks",
-                                                   "the company cue words (R5: a word is in one block only)",
-                                                   "linguistic/en word_classes.function_words (R5, F7a.6)",
-                                                   "the imported language packs' honorifics blocks (CEO F11)",
-                                                   "linguistic/en word_classes.name_particles (F11a)",
-                                                   "references/common/linguistic/sources/ceo-disables.yaml (recorded "
-                                                   "CEO disables, by key; CTO-20261114-c45)"],
+                                                   "the company cue words (a word is in one block only)",
+                                                   "linguistic/en word_classes.function_words",
+                                                   "the imported language packs' honorifics blocks",
+                                                   "linguistic/en word_classes.name_particles",
+                                                   "references/common/linguistic/sources/recorded-disables.yaml "
+                                                   "(recorded disables, by key)"],
                                        "design": ADR}},
-           "_status": "CANDIDATE - NOT RATIFIED (ADR-110 Task 4). Lands only through scripts/ratify_pack_block.py "
-                      "--pack-release against a CTO signature.",
+           "_status": "CANDIDATE - NOT RATIFIED. A maintainer reviews it before it lands.",
            "_conforms_to": "linguistic-pack.SCHEMA-v7.0.yaml",
            "imports": ([{"pack": f"linguistic/{lang}@{lang_versions[lang]}", "block": "legal_forms"}
                         for lang in sorted(lang_versions)]
                        + [{"pack": f"linguistic/{lang}@{lang_versions[lang]}", "block": "honorifics"}
                           for lang in sorted(lang_versions)]),
            "vocabulary": {"corporate_legal_forms": {
-               "description": "One record per legal-form key (NFC, casefolded, letters and digits only; CEO E1), "
+               "description": "One record per legal-form key (NFC, casefolded, letters and digits only), "
                               "consolidated from the imported legal_forms blocks. Every record is enabled except "
-                              "one whose key is a company cue word or an en function word (R5), an empty or one-character key, "
-                              "an all-names ordinary word (F7), and a key recorded in ceo-disables.yaml (each with "
-                              "its CEO reason and ledger id). "
+                              "one whose key is a company cue word or an en function word, an empty or one-character key, "
+                              "an all-names ordinary word, and a key recorded in recorded-disables.yaml (each with "
+                              "its recorded reason and decision record id). "
                               "Disabled records are the audit record; the compile inlines enabled records only.",
                "attributes": {"position": "end_of_name"},
                "consumers": ["COMPANY trailing anchor (end of name)", "signature-block reader",
                              "identity strip sets (legal forms only; never company_cue_words)"],
                "source": "consolidated from the imported legal_forms blocks (ISO 20275 whole + the tagged "
                          "supplement)",
-               # F8: the pinned third-party lists this block is built from (name, version, sha256, file).
+               # the pinned third-party lists this block is built from (name, version, sha256, file).
                "pinned_sources": [
                    {"name": "gleif-elf-code-list", "version": "1.6", "sha256": ELF_SHA,
                     "file": str(ELF.relative_to(ROOT))},
                    {"name": "wordnet", "version": "3.0",
                     "sha256": hashlib.sha256((WORDNET / "manifest.json").read_bytes()).hexdigest(),
                     "file": str((WORDNET / "manifest.json").relative_to(ROOT)),
-                    "use": "F7: an all-names entry whose spelling is a lemma is disabled"}],
+                    "use": "an all-names entry whose spelling is a lemma is disabled"}],
                "entries": entries},
                "honorifics": {
                    "description": "One record per honorific (key, kind), consolidated from the imported honorifics "
-                                  "blocks (CEO F11). kind `title` is written before a name, `suffix` after it "
+                                  "blocks. kind `title` is written before a name, `suffix` after it "
                                   "(post-nominal). Every record is enabled except an empty or one-character key and a "
                                   "key that is a company cue word, an en function word or an en name particle (a word "
-                                  "is in one block only; CTO F11a). The compile inlines the enabled forms and aliases "
+                                  "is in one block only). The compile inlines the enabled forms and aliases "
                                   "as one flat list of strings, and expands `honorifics/titles` and "
                                   "`honorifics/suffixes` per kind.",
                    "consumers": ["PERSON anchors (titles leading, suffixes trailing; surface strip)",
@@ -804,14 +795,14 @@ def _faker_pinned() -> dict:
             "sha256": hashlib.sha256((faker_titles.FAKER / "manifest.json").read_bytes()).hexdigest(),
             "file": str((faker_titles.FAKER / "manifest.json").relative_to(ROOT)),
             "use": "honorifics of every language but en (titles from prefixes*, suffixes from suffixes*; MIT; not an "
-                   "authority, N4)"}
+                   "authority)"}
 
 
 # ---------------------------------------------------------------- driver
 
-def build() -> tuple[dict[str, str], list[dict]]:
+def build(curation: Path) -> tuple[dict[str, str], list[dict]]:
     elf_rows = read_elf()
-    sources, supp = read_supplement()
+    sources, supp = read_supplement(curation)
     cue_words = read_cue_words()
     langs = language_entries(elf_rows, sources, supp, cue_words)
     hon = honorific_entries()
@@ -831,25 +822,26 @@ def build() -> tuple[dict[str, str], list[dict]]:
     en_text = files[f"en-linguistic-v{EN_VERSION}.yaml"]
     text, disabled = global_pack(langs, versions, cue_words, wordnet_lemmas(), en_function_words(en_text),
                                  lang_hon=hon, particles=en_name_particles(en_text),
-                                 ceo_disables=read_ceo_disables())
+                                 recorded_disables=read_recorded_disables())
     files[f"global-linguistic-v{GLOBAL_VERSION}.yaml"] = text
     return files, disabled
 
 
 def build_log(files: dict[str, str], disabled: list[dict]) -> str:
-    L = ["# ADR-110 pack build log (generated by `scripts/v63/legal_form_packs.py`; do not edit)", "",
-         "Candidates under `references/common/linguistic/candidates/`, UNRATIFIED. Each lands only through "
-         "`scripts/ratify_pack_block.py --pack-release` against a CTO signature naming these sha256 values.", "",
-         "`corporate_legal_forms`: one key per entry, ignoring case and punctuation (CEO E1). Every entry is enabled "
-         "except those below (R5 incl. en function words (F7a.6), the empty-key and single-character rules, F7, the "
-         "recorded CEO disables of `sources/ceo-disables.yaml`; CTO L4, F2, c45).", "",
+    L = ["# Linguistic pack build log (generated by `scripts/v63/legal_form_packs.py`; do not edit)", "",
+         "Candidates under `references/common/linguistic/candidates/`, UNRATIFIED. Each lands only after a maintainer "
+         "reviews it against these sha256 values.", "",
+         "`corporate_legal_forms`: one key per entry, ignoring case and punctuation. Every entry is enabled "
+         "except those below (a company cue word or en function word, the empty-key and single-character rules, an "
+         "all-names ordinary word, the "
+         "recorded disables of `sources/recorded-disables.yaml`).", "",
          "| file | sha256 |", "|---|---|"]
     L += [f"| `{n}` | `{sha(t)}` |" for n, t in sorted(files.items())]
     legal = [d for d in disabled if d.get("block") != "honorifics"]
     hon = [d for d in disabled if d.get("block") == "honorifics"]
     L += ["", f"## Disabled entries ({len(legal)})", "", "| key | form | reason |", "|---|---|---|"]
     L += [f"| `{d['key']}` | {d['form']} | {d['reason']} |" for d in legal]
-    L += ["", f"## Disabled honorifics ({len(hon)}; the one-block rule and the key rules, CEO F11 / CTO F11a)", "",
+    L += ["", f"## Disabled honorifics ({len(hon)}; the one-block rule and the key rules)", "",
           "| key | kind | form | reason (languages) |", "|---|---|---|---|"]
     for d in hon:
         cells = ["`" + d["key"] + "`", d["kind"], d["form"], d["reason"] + " (" + ", ".join(d["languages"]) + ")"]
@@ -860,12 +852,14 @@ def build_log(files: dict[str, str], disabled: list[dict]) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--curation", type=Path, required=True,
+                    help="the curation directory holding supplement-sources.yaml and lists/supplement-candidates.tsv")
     ap.add_argument("--out", type=Path, default=OUT)
-    ap.add_argument("--log", type=Path, default=LOG)
+    ap.add_argument("--log", type=Path, required=True, help="where the build log is written (or checked)")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
     try:
-        files, disabled = build()
+        files, disabled = build(a.curation)
     except PackError as exc:
         print(f"REFUSED: {exc}", file=sys.stderr)
         return 2

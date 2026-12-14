@@ -1,4 +1,4 @@
-"""The PORTED single-authority lint exemptions (CTO ruling 2026-10-19, tech-v6.3.22-v14 promotion, option 2, on the
+"""The PORTED single-authority lint exemptions (decided 2026-10-19 for the tech-v6.3.22-v14 promotion, on the
 2026-09-25 stoplist precedent): keywords may repeat tokens of `category_heads` and anchors may repeat tokens of
 `list_delimiters` ONLY for a leaf the instance lists in a well-formed `identity.provenance.ported_leaves` record, on a
 stamped instance. Every other leaf, every pairing across blocks, and a stamped instance without the record keep the

@@ -319,7 +319,7 @@ def test_the_key_is_the_pair_not_bv_alone() -> None:
     assert "MEASURED" in rule, "the collision must be stated as measured, not possible"
     assert "9,433" in rule, "the measurement must carry its magnitude"
     assert "two bundles, one hash" in rule
-    assert "FLEET-ADR-093" in rule, "the evidence must name where it can be checked"
+    assert "bundle-identity verification" in rule, "the evidence must name the measurement it rests on"
 
 
 def test_the_export_names_no_instance_identifiers() -> None:
@@ -338,7 +338,7 @@ def test_the_export_names_no_instance_identifiers() -> None:
     offenders = pattern.findall(EXPORT.read_text(encoding="utf-8"))
     assert not offenders, (
         "instance identifiers leaked into the generic export: "
-        f"{sorted(set(offenders))} — cite FLEET-ADR-093 for the measurement instead "
+        f"{sorted(set(offenders))} — cite the bundle-identity verification for the measurement instead "
         "of naming the bundles or hashes it was measured on."
     )
 

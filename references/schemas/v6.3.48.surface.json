@@ -460,12 +460,12 @@
     },
     "identity/linguistic_pack": {
       "surface": "DEPLOYMENT",
-      "why": "Bound at compile. Core reads the compiler-built `linguistic_pack` block (flow/native_bundle.py:759), never this URI; the pin is governance, not content.",
+      "why": "Retired (DEPRECATED from 6.3.44): the compiler refuses the key, and core never reads it.",
       "overrides": {}
     },
     "identity/linguistic_packs": {
       "surface": "DEPLOYMENT",
-      "why": "Bound at compile. Core reads the compiler-built `linguistic_packs` block, never these pins; the pins are governance, not content.",
+      "why": "Retired (DEPRECATED from 6.3.47): the compiler refuses the key, and core never reads it.",
       "overrides": {}
     },
     "identity/name": {
@@ -791,7 +791,7 @@
             "version": "3.0",
             "sha256": "70b39ac062ee60665c2bf6d507095f2832e1b212555b4090ef5a9b40ea37ace0",
             "file": "references/common/linguistic/sources/wordnet-3.0/manifest.json",
-            "use": "F7: an all-names entry whose spelling is a lemma is disabled"
+            "use": "an all-names entry whose spelling is a lemma is disabled"
           }
         ]
       },
@@ -869,7 +869,7 @@
             "version": "40.36.0",
             "sha256": "86a369a2a1ad654098d7649b0601778f45258e5f6cf7682690ad481dc79692ee",
             "file": "references/common/linguistic/sources/faker-40.36.0/manifest.json",
-            "use": "honorifics of every language but en (titles from prefixes*, suffixes from suffixes*; MIT; not an authority, N4)"
+            "use": "honorifics of every language but en (titles from prefixes*, suffixes from suffixes*; MIT; not an authority)"
           }
         ]
       },
@@ -1121,7 +1121,7 @@
     },
     "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/confidence_floor": {
       "surface": "TUNABLE",
-      "why": "F3, the per-type admission floor; read at flow/native_bundle.py:249.",
+      "why": "The per-type admission floor; read at flow/native_bundle.py:249.",
       "overrides": {},
       "tuning_mode": "calibrated",
       "tuning_mode_why": "The per-type admission floor; a threshold on a measured score, set from the matrix with counts.",
@@ -1298,7 +1298,7 @@
     },
     "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/span_completion": {
       "surface": "BOOTSTRAP_ONLY",
-      "why": "BOOTSTRAP_ONLY since 6.3.43: the slot is a setting, not a lever: whether a truncated span of this type may be completed before admission; once set right, new data should not change it. Its `failure_modes` stay as descriptive data. Until 6.3.42 it was TUNABLE, on this reasoning, whose engine read is unchanged: F1 entity side; read at flow/native_bundle.py:209 and:224.",
+      "why": "BOOTSTRAP_ONLY since 6.3.43: the slot is a setting, not a lever: whether a truncated span of this type may be completed before admission; once set right, new data should not change it. Its `failure_modes` stay as descriptive data. Until 6.3.42 it was TUNABLE, on this reasoning, whose engine read is unchanged: the entity-side lever; read at flow/native_bundle.py:209 and:224.",
       "overrides": {},
       "failure_modes": {
         "enable": [
@@ -1406,7 +1406,7 @@
     },
     "ontology/suppress": {
       "surface": "TUNABLE",
-      "why": "F2, the type-less veto list; read at flow/native_bundle.py:283.",
+      "why": "The type-less veto list; read at flow/native_bundle.py:283.",
       "overrides": {},
       "tuning_mode": "local",
       "tuning_mode_why": "The type-less veto list; one entry per edit, the editor's.",
@@ -1927,12 +1927,12 @@
     },
     "relationships/<REL_NAME>/extraction_hints": {
       "surface": "AGENTIC",
-      "why": "A5-ratified enum flags. MEASURED: the three mentions are the capability declaration in capabilities/vocabularies.py:6,15,119.",
+      "why": "Ratified enum flags. MEASURED: the three mentions are the capability declaration in capabilities/vocabularies.py:6,15,119.",
       "overrides": {}
     },
     "relationships/<REL_NAME>/formation": {
       "surface": "TUNABLE",
-      "why": "F7, ONE policy block; read per predicate at flow/native_bundle.py:416 and consumed by execution/_native_formation.py:129.",
+      "why": "ONE policy block; read per predicate at flow/native_bundle.py:416 and consumed by execution/_native_formation.py:129.",
       "overrides": {},
       "tuning_mode": "policy",
       "tuning_mode_why": "Container of the formation modes."
@@ -1949,7 +1949,7 @@
     },
     "relationships/<REL_NAME>/formation/claim_precedence": {
       "surface": "STRUCTURAL",
-      "why": "An invariant, not a lever: it decides which of two competing readings of ONE clause is formed at all. Core RR-B2-1, \"both schema_default: STRUCTURAL like co_member_invariant\".",
+      "why": "An invariant, not a lever: it decides which of two competing readings of ONE clause is formed at all. Core rules \"both schema_default: STRUCTURAL like co_member_invariant\".",
       "overrides": {},
       "read_events": [
         "rel_endpoint_binding/claim_precedence"
@@ -1957,7 +1957,7 @@
     },
     "relationships/<REL_NAME>/formation/clause_subject_precedence": {
       "surface": "STRUCTURAL",
-      "why": "An invariant, not a lever: it decides WHO fills the subject seat, before any score is read. A sweep that could flip it would re-admit the reversed deals it exists to close core RR-B2-1, \"both schema_default: STRUCTURAL like co_member_invariant\".",
+      "why": "An invariant, not a lever: it decides WHO fills the subject seat, before any score is read. A sweep that could flip it would re-admit the reversed deals it exists to close; core rules \"both schema_default: STRUCTURAL like co_member_invariant\".",
       "overrides": {},
       "read_events": [
         "endpoint_direction/clause_subject"
@@ -2230,7 +2230,7 @@
     },
     "relationships/<REL_NAME>/precision": {
       "surface": "TUNABLE",
-      "why": "F1 edge side, the whole block; read per predicate at flow/native_bundle.py:343 and consumed by execution/_native_precision.py:139.",
+      "why": "The edge-side levers, the whole block; read per predicate at flow/native_bundle.py:343 and consumed by execution/_native_precision.py:139.",
       "overrides": {},
       "tuning_mode": "policy",
       "tuning_mode_why": "Container with a MIXED interior; every child carries its own mode. This value governs only a leaf that resolves to the container itself (an unmodelled interior key) — a block-level shape change, so policy."
@@ -2378,7 +2378,7 @@
     },
     "relationships/<REL_NAME>/relation_kind": {
       "surface": "BOOTSTRAP_ONLY",
-      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: the predicate's invariant class (standard vs cross_hub). Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: F11 structural invariant class; read at flow/native_bundle.py:464.",
+      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: the predicate's invariant class (standard vs cross_hub). Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: the structural invariant class; read at flow/native_bundle.py:464.",
       "overrides": {},
       "failure_modes": {
         "set": [
@@ -2583,7 +2583,7 @@
     },
     "relationships/<REL_NAME>/self_loop": {
       "surface": "BOOTSTRAP_ONLY",
-      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: whether the predicate may hold of an entity and itself. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: F6; read at flow/native_bundle.py:370.",
+      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: whether the predicate may hold of an entity and itself. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: the same-entity policy; read at flow/native_bundle.py:370.",
       "overrides": {},
       "failure_modes": {
         "disable": [
@@ -2800,7 +2800,7 @@
       "since": "6.3.26",
       "legal_through": "6.3.25",
       "reason": "a co-member pair is decided at the `re_observe` collapse by `relationships.<REL_NAME>.formation.co_member_pairs` (TUNABLE, per entity type; absent = refuse, the identical behaviour). Declare a `co_member_pairs` cell instead; an absent map is what `refuse` meant.",
-      "ruling": "design DESIGN-20261006-co-member-pairs-mention-list-id APPROVED (\"the behaviour lives at the relationship -> entity level\")"
+      "ruling": "approved design: \"the behaviour lives at the relationship -> entity level\""
     },
     {
       "key": "symmetric",
@@ -2930,7 +2930,7 @@
       "since": "6.3.5",
       "legal_through": "6.3.4",
       "reason": "Fingerprint compile input",
-      "ruling": "This keeps happening.\""
+      "ruling": "Deprecated: the mechanism it fed is gone."
     },
     {
       "key": "object_type",

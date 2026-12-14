@@ -4,9 +4,9 @@ Schema amendment, 2026-09-01: how an observation combines a candidate's
 marker array is a PIPELINE decision, and the variants settle by RUNNING -- the
 way the original flow set did. Three are declared:
 
-    family_collapsed      the bootstrap-era default: A12 key at family grain,
+    family_collapsed      the bootstrap-era default: the aggregation key at family grain,
                           max-calibrated survivor.
-    span_pooled_bounded   span-aware A12 key plus bounded pooling (diminishing
+    span_pooled_bounded   span-aware aggregation key plus bounded pooling (diminishing
                           returns on multiplicity).
     interval_lb           calibrated-posterior lower-bound gating.
 

@@ -139,7 +139,7 @@ def problems(doc: dict) -> list[str]:
     if current == PLAIN_SET:
         # Schema v6.3.29: a sub-type of a RESERVED parent (OTHER) is never asked of GLiNER — no NER model
         # types into it (`scripts/v63/ner_models.py` refuses a `model_label` there) — so plain_set's
-        # completeness rule does not reach it (Q4).
+        # completeness rule does not reach it.
         from . import ner_models as ner_models_mod
         reserved = ner_models_mod.reserved_parents() if _version(doc) >= ner_models_mod.V6329 else frozenset()
         missing = [f"{parent}.{name}" for parent, name, spec in declared_types

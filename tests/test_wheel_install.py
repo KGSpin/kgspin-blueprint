@@ -64,7 +64,7 @@ def _tracked(rel: str) -> list[str]:
 
 def _build_wheel(work: Path) -> Path:
     """sdist, then the wheel from the sdist, from a copy of the files git would ship (tracked, plus untracked files
-    git does not ignore), so nothing local (bytecode, a sprint folder, a virtual environment) can reach the wheel."""
+    git does not ignore), so nothing local (bytecode, a scratch folder, a virtual environment) can reach the wheel."""
     out = _run(["git", "-C", str(REPO), "ls-files", "-co", "--exclude-standard"], cwd=REPO)
     tree = work / "tree"
     for rel in out.splitlines():

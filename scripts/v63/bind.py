@@ -199,7 +199,7 @@ def declared_versions(archive_dir: Path | str = deprecations.ARCHIVE) -> dict[st
     Read from the archives and nothing else, so no version number for a kind is
     ever written in code. The archive is frozen history, which is what makes "the
     first version declaring it" a stable fact — with one recorded exception, `dobj`,
-    appended in place to 6.3.6 (CTO 2026-09-11), which therefore reads as 6.3.6.
+    appended in place to 6.3.6 (2026-09-11), which therefore reads as 6.3.6.
     """
     archive_dir = Path(archive_dir)
     signature = tuple(sorted(
@@ -471,9 +471,9 @@ def duplicate_token_conflicts(doc: dict) -> list[Problem]:
     AN UNBOUND ENTRY COUNTS. It contributes "no constraint" for its tokens, and
     "no constraint" versus a constraint is exactly the disagreement core refuses
     — it is also the SILENT one, because an unconstrained match admits everything
-    the constrained one was written to exclude. That is how the first draft of
-    this sprint's own edit was caught: `is indicated for` sat in the landed
-    UNBOUND control entry and the sprint plan put it in a bound group too.
+    the constrained one was written to exclude. That is how a first draft of
+    an edit was caught: `is indicated for` sat in the landed
+    UNBOUND control entry and the draft put it in a bound group too.
 
     The comparison is on the block AS DECLARED. Two entries declaring one token
     with the SAME bind are not a conflict (core compares specs for equality), and

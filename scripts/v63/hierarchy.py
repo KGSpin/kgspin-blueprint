@@ -11,7 +11,7 @@ One reader for both gates (`conformance.py` at validate, `compile_v63.py` at com
 
 Below 6.3.44 `later_slots` owns the refusal of the key (declared_since 6.3.44). Refusals that would need a type or
 predicate name in code (a PERSON or PRODUCT parent; `acquired` / `divested`) are not written: bootstrap review is
-the protection there (CTO ruling on the blueprint re-plan, item 7).
+the protection there.
 """
 from __future__ import annotations
 

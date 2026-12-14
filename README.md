@@ -65,11 +65,14 @@ references/
   schemas/v6.3.48.entry-grammar.json   the grammar of list entries and references
   schemas/ea-sidecar-v1.json           the schema of the per-run usage sidecar
   common/linguistic/                   the language packs a bundle includes (global@1.0.0, en@7.0.0, en-defaults@1.1.0)
+  common/failure-mode-taxonomy-v3.yaml the failure codes the schema's `failure_modes` cite (definitions only)
   genres/                              genre declarations (SEC filings, news, papers, clinical trials, ...)
   pipelines/                           reference pipeline declarations
   flows/                               the extraction flows a run names (fan_out_*, discovery_*, agentic_*)
   ner_models.yaml, normalizers*.yaml   the registries of NER models and normalizers the compiler checks against
   contracts/core-evidence-families.json   the evidence families the engine declares
+  FILE-CHECKSUMS.json                  the sha256 of every shipped file here and under examples/ outside schemas/ and
+                                       flows/ (each has its own PUBLIC-CHECKSUMS.json); README files are prose
 examples/
   twowiki.v6.3.48.yaml                 an example bundle for the 2WikiMultiHopQA benchmark
   twowiki.v6.3.48.compiled.json        its compiled form, as the engine loads it
@@ -135,6 +138,16 @@ schema declares 259 fields and marks each with who sets it:
 
 The `linguistic_packs` section holds the 36 pack lists, and `agentic` holds 3 of the 4 prompt fields. A starting
 bundle carries its numbers at their declared starting values (`lineage: bootstrap`), and the compile says so.
+
+## Failure codes
+
+Many tunable fields in the schema carry `failure_modes`, naming the failure codes the field is a remedy for
+(`FN-MEN-MISSED`, `FP-PRD-SENSE`, ...). The codes are defined in
+`references/common/failure-mode-taxonomy-v3.yaml`: a vocabulary for classifying extraction misses (`FN`, something
+the text expresses is missing) and false edges or entities (`FP`, something the text does not support), by the stage
+of reading where it goes wrong (layout, orthography, segmentation, mention, span, category, reference, grounding,
+predication, argument, attribute, tense, polarity). The file holds definitions only: which edit to a bundle
+addresses a mode is not part of it.
 
 ## Checking a bundle
 

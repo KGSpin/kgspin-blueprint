@@ -130,7 +130,7 @@ V6311 = (6, 3, 11)
 COREFERENCE_WORDS = ("protagonist", "disabled")
 
 #: The `reason_code` a refused ambiguous signature carries, verbatim. It is the
-#: string kgspin-core ledgers and the string the sprint's demo signal asserts on,
+#: string kgspin-core ledgers and the string a reader asserts on,
 #: so it is declared once and formatted into the message rather than typed twice.
 AMBIGUOUS_REASON_CODE = "ambiguous_type_signature"
 
@@ -176,38 +176,6 @@ def ref_declared_for(version: str,
     if not path.is_file():
         return False
     return ref_declared(dictionary.load(path))
-
-
-def ref_blocks(doc: dict) -> tuple[str, ...]:
-    """Every PACK BLOCK name a `cues.tokens[].ref` in this document points at.
-
-    Schema v6.3.8. The block has to be INLINED in the compiled artifact or core
-    resolves the ref against a pack that does not carry it — a cue that matches
-    nothing, scores nothing, and reads in the bundle exactly like a cue that
-    works. That is the silent-missing-block defect arriving through the cue block, so the
-    include set is DERIVED from the declaration rather than remembered, exactly
-    as `pack_blocks.contract_declared_blocks` derives the self-reference
-    contract's residue class.
-
-    The LEAF of the URI is the block name, which is the same reading
-    `pack_blocks.contract_declared_blocks` takes of a residue path and the same
-    one `pack_blocks.pack_block_values` takes of a block: the artifact is FLAT,
-    so a section is how the PACK is laid out and never part of a block's name.
-    """
-    out: set[str] = set()
-    for _rel, block in blocks(doc):
-        if not isinstance(block, dict):
-            continue
-        for record in block.get("tokens") or ():
-            if not isinstance(record, dict):
-                continue
-            ref = record.get("ref")
-            if not isinstance(ref, str) or not ref.strip():
-                continue
-            leaf = ref.strip().rsplit("/", 1)[-1].strip()
-            if leaf:
-                out.add(leaf)
-    return tuple(sorted(out))
 
 
 def declares(doc: dict) -> bool:
@@ -503,8 +471,8 @@ def ambiguous_type_signatures(doc: dict) -> list[Problem]:
     """Two FLAGGED predicates admitting one pair. The refusal, named.
 
     The message carries `reason_code=ambiguous_type_signature`, both predicate
-    names and the pair — the shape kgspin-core ledgers and the shape this
-    sprint's demo signal S1 asserts on verbatim. A refusal that named only the
+    names and the pair — the shape kgspin-core ledgers and the shape a
+    reader asserts on verbatim. A refusal that named only the
     pair would leave the author to find which two predicates claim it.
     """
     pairs = type_signature_pairs(doc)
@@ -525,79 +493,6 @@ def ambiguous_type_signatures(doc: dict) -> list[Problem]:
                 "claimants make the answer depend on authoring order. Flag one of "
                 "them, or narrow a seat."))
     return out
-
-
-def doubly_declared_marks(doc: dict, resolve_tokens) -> list[Problem]:
-    """A cue token that is ALSO a token of a trigger-use anchor for that rel.
-
-    DECIDED 2026-09-12, on a review finding: THE MARK IS DECLARED
-    ONCE. The design of record declared it twice — `trigger: {predicate: offers,
-    weight: 1.0}` on the ®/™/℠ anchor entry (§2.1) AND `{token: "®|™", weight:
-    1.0}` in the cue vector (§2.2, "the mark, as a cue (same entry as 2.1 via
-    ref)"). Two declarations of one cue sum to twice its weight in any consumer
-    that has not implemented the distinct-match rule perfectly, and 2.0 against a
-    threshold of 1.0 claims every sentence carrying a mark — the spray the block
-    replaces, arriving through the block itself. The dictionary's distinct-MATCH
-    rule stays as belt; this is the braces.
-
-    WHY REFUSE RATHER THAN DE-DUPLICATE. The compiler cannot know which of the
-    two the author meant, and silently dropping one would make the landed
-    artifact disagree with the instance somebody read. The author declares it
-    once; the gate names the two declarations that collided.
-
-    `resolve_tokens(entry) -> list[str]` IS THE CALLER'S, because the anchor's
-    tokens are a pack `{ref: ...}` in practice (`brand_symbols` -> ®, ™, ©) and
-    the pack is not in hand here. The compiler holds it; this module holds the
-    rule. Same division as everywhere else in this package.
-
-    The cue side is split on `|`, because a cue token is a literal that may spell
-    an alternation (`®|™`). That is not a regex parser and does not pretend to
-    be: it catches the case the ruling is about and says nothing about any other.
-    """
-    out: list[Problem] = []
-    for where, predicate, _weight in roles_mod.triggers(doc):
-        entry = _entry_at(doc, where)
-        marks = {str(tok).strip() for tok in (resolve_tokens(entry) or ())
-                 if str(tok).strip()}
-        if not marks:
-            continue
-        spec = ((doc.get("relationships") or {}) or {}).get(predicate)
-        block = spec.get("cues") if isinstance(spec, dict) else None
-        if not isinstance(block, dict):
-            continue
-        for i, record in enumerate(block.get("tokens") or ()):
-            if not isinstance(record, dict):
-                continue
-            token = str(record.get("token") or "")
-            alternatives = {a.strip() for a in token.split("|") if a.strip()}
-            shared = sorted(alternatives & marks)
-            if not shared:
-                continue
-            out.append(Problem(
-                ERROR,
-                f"relationships.{predicate}.cues.tokens[{i}] declares "
-                f"{token!r}, which is ALSO a token of the trigger-use anchor at "
-                f"{where} ({', '.join(shared)}). THE MARK IS DECLARED ONCE (CTO "
-                "2026-09-12): the anchor's `trigger.weight` IS the mark's cue. "
-                "Two declarations of one cue sum to twice its weight in any "
-                "consumer that has not implemented the distinct-match rule "
-                "perfectly, and which one the author meant is not something a "
-                "compiler may guess. Remove the cue record, or drop the "
-                "`trigger` role from the anchor."))
-    return out
-
-
-def _entry_at(doc: dict, dotted: str) -> object:
-    """The node at a dotted path, list indices included. `None` if it is not there."""
-    node: object = doc
-    for part in str(dotted).split("."):
-        if isinstance(node, dict):
-            node = node.get(part)
-        elif isinstance(node, list) and part.isdigit() and int(part) < len(node):
-            node = node[int(part)]
-        else:
-            return None
-    return node
 
 
 def formation_warnings(doc: dict) -> list[Problem]:
@@ -831,8 +726,7 @@ def _kind_of(value: object) -> str:
     }.get(type(value), type(value).__name__)
 
 
-#: Schema v6.3.21 — kgspin-core's formation-landing flags (sprint-landing-companion-br6-flags-
-#: br5-category-heads-20260925; core CONSUMER-MEMO 2026-09-25). Each maps to the value shape core
+#: Schema v6.3.21 — kgspin-core's formation-landing flags. Each maps to the value shape core
 #: validates at LOAD: a bool for the three STRUCTURAL arms; a bare integer (never a bool) with a
 #: floor for the two TUNABLE magnitudes. Below 6.3.21 `later_slots` has already refused the key.
 V6321 = (6, 3, 21)
@@ -847,7 +741,7 @@ def formation_landing_problems(doc: dict) -> list[Problem]:
 
     The authoring-time half of core's load check: `true`/`false` for the three arms; an
     integer (a YAML bool is not one) at or above its floor for the two magnitudes — `>= 0`
-    for K2's gap, `>= 1` for S1's floor (core refuses 0). Only for an instance at 6.3.21 or
+    for the clause gap, `>= 1` for the floor (core refuses 0). Only for an instance at 6.3.21 or
     above; the version gate below it is `later_slots`'."""
     if _schema_version(doc) < V6321:
         return []

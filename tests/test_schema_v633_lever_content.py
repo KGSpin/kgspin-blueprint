@@ -1,4 +1,4 @@
-"""Schema v6.3.3: the F1 lever CONTENT gets a domain home, and one field is renamed.
+"""Schema v6.3.3: the lever CONTENT gets a domain home, and one field is renamed.
 
 Four claims, kept apart
 because they fail for different reasons:
@@ -8,7 +8,7 @@ because they fail for different reasons:
      rename is not discovered by this test, it is DECLARED here and cross-checked
      against the dictionary's own `legacy_key_index:`. A schema bump that quietly
      re-words a field is how `v5.1` silently re-sectioned five ratified fields.
-  2. THE RENAME RESOLVES (gate G-E). An author who writes the old name must be
+  2. THE RENAME RESOLVES. An author who writes the old name must be
      told where it WENT, not that it is unknown — and must be told it under
      `licensing_cue` and nowhere else, because the name collision with the dead
      pipeline knob is the entire reason the rename happened.
@@ -63,7 +63,7 @@ FIXTURE = FIXTURES / "conformant-bundle-v633.yaml"
 # -- 1. additivity, with the one declared rename -----------------------------
 
 
-# -- 2. the rename resolves (G-E) --------------------------------------------
+# -- 2. the rename resolves --------------------------------------------------
 
 
 # -- 3. both sieve spellings stay legal --------------------------------------
@@ -108,7 +108,7 @@ def test_declares_v633_reads_the_identity_header() -> None:
 
 def test_the_bare_enum_spelling_carries_no_list_rather_than_an_empty_one() -> None:
     """`None` is "the domain said nothing"; `[]` is "the domain declared an empty
-    lexicon". The F1 finding is that an empty one admits everything, so the two
+    lexicon". The finding is that an empty one admits everything, so the two
     must not collapse."""
     assert compile_v63._precision_list(
         {"generic_endpoint_sieve": "enabled"},

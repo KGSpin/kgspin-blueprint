@@ -1,9 +1,9 @@
 """The declarations this repo has made ahead of core, in one place.
 
-Schema v6.3.2's feature parity adds SPEC F4's `clean_candidates`
-step and SPEC F8's fan-out `policy:` blocks to the six flows of record and,
+Schema v6.3.2's feature parity adds the `clean_candidates`
+step and the fan-out `policy:` blocks to the six flows of record and,
 by the cell contract ("a cell IS its parent plus its named levers"), to every
-experimental cell that descends from them. Core's companion sprint registers
+experimental cell that descends from them. Core's companion change registers
 both in the SAME window; until its commit lands, core's capability-registry
 EXPORT does not carry them.
 

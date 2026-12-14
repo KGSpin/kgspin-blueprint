@@ -142,8 +142,8 @@ class Deprecation:
     def loud_failure(self) -> str:
         """The message a gate owes an author who declares this key.
 
-        Gate G-E: "declaring a killed key must fail compile naming its
-        disposition, never fail silently." `unknown key 'hub_eligible'` is true
+        The rule: declaring a killed key fails compile naming its
+        disposition, never silently. `unknown key 'hub_eligible'` is true
         and useless — it reads as a typo, and the author's next move is to look
         for the correct spelling of a field that no longer exists.
         """

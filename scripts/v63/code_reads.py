@@ -6,7 +6,7 @@ engine-read SCHEMA slot. That question has a blind spot the unserved-keys work e
 a read core makes of a key NO schema declares is not a slot, so the schema half cannot
 see it, and the unserved reads went unmeasured for nine days. This half starts from the
 other end — core's own read-sites artifact — and asks, per read, where the bed carries
-it (CTO rulings 2026-09-18, gate 2: "bed completeness counts every CODE read").
+it (the gate rule: "bed completeness counts every CODE read").
 
     python -m scripts.v63.code_reads receive [--core ../kgspin-core]
     python -m scripts.v63.code_reads check

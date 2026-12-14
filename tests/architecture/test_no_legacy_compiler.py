@@ -1,7 +1,7 @@
 """No caller of the retired `kgspin compile` CLI remains in blueprint.
 
 kgspin-core deletes the `kgspin compile` CLI and `ExtractionBundle` in a
-parallel sprint. Blueprint's `scripts/compile_bundle.py` was the fleet's only
+parallel change. Blueprint's `scripts/compile_bundle.py` was the fleet's only
 production caller (inventory of 2026-09-08) and is now deleted, so
 `scripts/v63/compile_v63.py` is the one compiler.
 
@@ -240,7 +240,7 @@ def live_references_to_retired_paths(source: str) -> list[str]:
 
     COMMENTS AND DOCSTRINGS ARE DELIBERATELY EXEMPT, and the exemption is the
     design rather than a concession. A retirement has to be explainable in the
-    files it touched: the notes this sprint left behind say what was deleted, why
+    files it touched: the notes the change left behind say what was deleted, why
     the claim is dead or where its successor is, and a lint that treats those as
     violations makes the honest record the thing that fails the build. The repo
     has learned that lesson before, in a vocabulary lint that could not tell an
@@ -333,7 +333,7 @@ def test_the_lint_does_not_fire_on_a_retirement_note() -> None:
     lint that gets deleted along with the explanation."""
     innocent = (
         '"""Module docstring: `compile_bundle.py` was retired in favour of\n'
-        '`compile_v63`; see the sprint dev-report."""\n'
+        '`compile_v63`; see the change notes."""\n'
         "# RETIRED: propagation_contract.py read the wrapper's tier-1 set.\n"
         "def go():\n"
         '    """Was `compile_bundle.propagate_*`; now nothing."""\n'

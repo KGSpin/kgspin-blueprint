@@ -9,7 +9,7 @@ not tunable), each keeping its failure_modes and read_events.
      other composition row and every slot is v6.3.42's;
   3. the row is `confirmed`, names core's ref 219248a7e and carries core's read sites as `file:line`;
   4. the 6.3.43 entry-grammar export carries the confirmed row and is otherwise the 6.3.42 export (versions and
-     digests aside), so a tuning tool's spec stops marking R1 `(unconfirmed)` once it reads 6.3.43;
+     digests aside), so a tuning tool's spec stops marking the row `(unconfirmed)` once it reads 6.3.43;
   5. the migration chain has a content-free 6.3.42 -> 6.3.43 step;
   6. MUST-FAIL: the guard refuses a render that moves anything else in the row.
 """
@@ -35,9 +35,10 @@ def _row(doc: dict) -> dict:
     return row
 
 
-def test_the_migration_chain_steps_6342_to_6343():
+def test_no_step_lands_on_6343_an_older_bundle_is_rebuilt():
     from scripts.v63 import migration
-    (step,) = [s for s in migration.VERSION_STEPS if (s.frm, s.to) == ("6.3.42", "6.3.43")]
-    assert step.why.startswith("CONTENT-FREE")
+    assert not any((s.frm, s.to) == ("6.3.42", "6.3.43") for s in migration.VERSION_STEPS)
+    with pytest.raises(migration.MigrationError, match="rebuilt on the current schema"):
+        migration.step_to("6.3.43")
 
 

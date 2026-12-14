@@ -13,7 +13,7 @@ REFUSED AT BOTH GATES (`problems`, read by `Conformance` and by `compile_v63`), 
   validator.master_data.version   the tag is neither `current` nor `sha256-<64 lowercase hex>` (`@v1` included)
   validator.master_data.domain    `<domain>` is not a directory under the content root
 
-RESOLVED AT COMPILE (`resolve`), the receipt-provenance pattern (`receipt_provenance.py`) in three parts:
+RESOLVED AT COMPILE (`resolve`), in three parts:
 
   RECORD   every declared URI becomes one `compile_provenance.master_snapshots` entry
            {type, declared, resolved_sha256, resolution: pinned | current, pointer_sha256}, sorted by type;
@@ -193,14 +193,14 @@ def _current(root: Path, domain: str) -> dict:
     if not path.is_file():
         raise MasterRefError(f"{CURRENT_UNSET} domain {domain!r} has no CURRENT pointer "
                              f"(references/masterdata/{domain}/CURRENT), so `@current` cannot be resolved. A "
-                             "CURRENT is written only by the promotion mechanism (CTO R56); until then pin the "
+                             "CURRENT is written only by the promotion mechanism; until then pin the "
                              "snapshot by hash: master/<domain>/<set>@sha256-<id>")
     found = md_promotion.current_problems(root / domain)  # format-1 blocked check stays in resolve()
     if found:
         raise MasterRefError(" ; ".join(f"{CURRENT_PREFIX}{key} domain {domain!r}: references/masterdata/{domain}/"
                                         f"CURRENT: {msg}" for key, msg in found)
                              + " — `@current` resolves only through a CURRENT written by `promote` with its receipt "
-                             "(CTO R56)")
+                             "(the promotion mechanism)")
     doc = md_common.load(path)
     return {**doc, "_sha256": _sha256(path)}
 
@@ -273,14 +273,6 @@ def resolve(doc: dict, source_digest: str, *, content_root: Path | str = CONTENT
             entry["current_sha256"] = current_sha
         out.append(entry)
     return out
-
-
-#: Appended to `compile_provenance.note` ONLY on an artifact that carries the key, so no other artifact moves.
-NOTE = (" master_snapshots (schema 6.3.32, FLEET-ADR-108 section 6.4) = one entry per type declaring "
-        "master_data: the declared URI, resolved_sha256 (the MasterSnapshot id), resolution (pinned = the "
-        "URI names the hash; current = resolved through references/masterdata/<domain>/CURRENT, whose "
-        "sha256 is current_sha256), pointer_sha256 = sha256 of the snapshot pointer file; reproduction "
-        "reuses the recorded hash.")
 
 
 def parse_explicit(values: list[str] | None) -> dict[str, str]:

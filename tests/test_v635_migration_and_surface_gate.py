@@ -35,21 +35,19 @@ from scripts.v63 import compile_v63, dictionary, migration, surface  # noqa: E40
 #: The scalar endpoint sites the landed v6.3.4 instance carries: 6 rels x 2 seats.
 
 
-@pytest.fixture(scope="module")
-def step():
-    return migration.step_to("6.3.5")
-
-
 # -- the step ---------------------------------------------------------------
 
-def test_the_step_exists_and_is_declared_not_improvised(step):
-    assert (step.frm, step.to) == ("6.3.4", "6.3.5")
-    assert step.ruling and step.why
+def test_a_step_onto_an_older_version_is_refused_with_the_rebuild_message():
+    """6.3.48 is the first public schema: the 6.3.4 -> 6.3.5 step is not shipped, and asking for it says why."""
+    with pytest.raises(migration.MigrationError) as exc:
+        migration.step_to("6.3.5")
+    assert "migrates bundles from schema 6.3.48 onward; an older bundle is rebuilt on the current schema" in str(
+        exc.value)
 
 
 def test_a_step_onto_an_undeclared_version_is_refused():
     with pytest.raises(migration.MigrationError) as exc:
-        migration.step_to("6.3.9")
+        migration.step_to("6.3.49")
     assert "not improvised at the command line" in str(exc.value)
 
 

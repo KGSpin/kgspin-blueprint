@@ -104,7 +104,7 @@ relationships:
 protagonist:
   declaration_type: CORPORATE_LEADER
   self_reference:
-    - {tokens: "fixture"}          # CEO 2026-09-11: a LOWERCASE bare head noun.
+    - {tokens: "fixture"}          # a LOWERCASE bare head noun.
     # Was `the Fixture` until the anchor-head-noun amendment, which refuses a
     # capitalised token AND a determiner-led one. A fixture whose job is to be
     # conformant has to move with the rule it is conformant to.

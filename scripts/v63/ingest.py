@@ -41,8 +41,7 @@ A FOURTH STATE, ADDED 2026-09-28:
 NOTHING IN THIS FILE NAMES A NORMALIZER OR A PLUGIN. The chains are genre
 content; this module knows the SHAPE of an entry and the three states, and
 nothing about which components exist — that is the engine registry's, and core
-resolves against it. The same rule `scripts/v63/bind.py` keeps for kinds and
-`scripts/v63/selfref.py` for closed classes.
+resolves against it. The same rule `scripts/v63/bind.py` keeps for kinds.
 
 WHY THE WARNING IS RAISED AT VALIDATION AND NOT AT "COMPILE". There is no genre
 compiler in this repo — a genre is READ (by `run_gates`, by

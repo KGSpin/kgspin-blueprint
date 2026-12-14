@@ -1,11 +1,10 @@
 """The R&D EMITTER: a landed instance + a declared `rd_overlay` block -> an R&D artifact.
 
-WHAT THIS IS FOR. kgspin-core's R&D branch (sprint-rd-typing-identity-distribution-all-
-known-classes-20260924) measures mechanisms whose fields no released schema, pack or genre
-declares yet. The CTO's day-1 ruling (Eng B1, UPHELD) keeps every domain literal out of core:
+WHAT THIS IS FOR. kgspin-core's R&D branch measures mechanisms whose fields no released schema, pack or genre
+declares yet. A standing rule keeps every domain literal out of core:
 core holds ONLY a reader for one top-level block, `rd_overlay`, with empty defaults and a
-closed allow-list, and the block's CONTENT is emitted here, from core's `blueprint-requests.md`,
-through a named generator with a receipt (Eng B2). This module is that generator.
+closed allow-list, and the block's CONTENT is emitted here, from the requested values,
+through a named generator with a receipt. This module is that generator.
 
 WHAT IT EMITS, and what it refuses to be.
   * an INSTANCE — the input instance under a new `domain_version` (`--domain-version`). With
@@ -28,16 +27,11 @@ and value ranges core's reader enforces (`flow/_rd_overlay.py` on the branch), a
 The emitter checks the fields against the spec's own allow-list and ranges, so a transcription
 error is a refusal here rather than a `MalformedArtifact` in core at load.
 
-PACK-ONLY R&D. core removed its
-`rd_overlay` reader with the subtype-prior landing, and its formation R&D branch reads a pack block the way main
-reads every block: from `linguistic_pack.vocabulary`. So a spec may instead (or as well) declare
-  * `pack_blocks:` — blocks the compiled artifact carries BY NAME although no core rule declares them yet
-    (`compile_v63 --rd-pack-block`, which refuses any non-R&D domain_version and stamps
-    `compile_provenance.rd_pack_blocks`);
-  * `pack_repin: {from, to}` — the instance re-pins the pack (emitted by `bootstrap_edit`, never by this
-    module). The compiled leaves a re-pin may move are then allowed and nothing else: the pin itself,
-    the `linguistic_pack` block, `pack_digest`, and the tokens of an `ontology.effective_lists` entry
-    whose `source` is a `linguistic/…` pack block — each one traced, not waved through.
+PACK-ONLY R&D. A spec may instead (or as well) declare
+  * `pack_blocks:` — block names passed to `compile_v63 --rd-pack-block`, which records them in
+    `compile_provenance.rd_pack_blocks` and nothing else (a bundle at 6.3.48 or newer includes no pack, so no
+    block is inlined; the R&D domain_version is checked here, by `emit`, not by the compiler).
+A spec that declares `pack_repin:` is refused: a 6.3.48 bundle pins no pack.
 With no `fields:` the artifact carries NO `rd_overlay` block (core main ignores one and no branch reads it).
 
 NAMING. `<name>-v<base>-rd…` (e.g. `financial-v6.3.18-rd-i`): a semver pre-release of the base,
@@ -90,7 +84,6 @@ class Spec:
     declared_predicates: tuple[str, ...] = ()
     raw_sha256: str = ""
     pack_blocks: tuple[str, ...] = ()
-    pack_repin: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -124,9 +117,8 @@ def load_spec(path: Path) -> Spec:
                                                    ("fields", "allow_list", "ranges")):
         if not raw.get(key):
             raise RdEmitError(f"{Path(path).name} declares no `{key}:`")
-    repin = dict(raw.get("pack_repin") or {})
-    if repin and not (repin.get("from") and repin.get("to")):
-        raise RdEmitError("`pack_repin:` names both the pin it moves `from:` and the pin `to:`")
+    if raw.get("pack_repin"):
+        raise RdEmitError("`pack_repin:` is not supported: a bundle at schema 6.3.48 or newer pins no pack")
     src = raw["source"]
     if not (src.get("path") and src.get("sha256")):
         raise RdEmitError("`source:` must name the request file and its sha256")
@@ -136,8 +128,7 @@ def load_spec(path: Path) -> Spec:
                 ranges=dict(raw.get("ranges") or {}),
                 declared_predicates=tuple(raw.get("declared_predicates") or ()),
                 raw_sha256=_sha(raw_bytes),
-                pack_blocks=tuple(str(b) for b in raw.get("pack_blocks") or ()),
-                pack_repin=repin)
+                pack_blocks=tuple(str(b) for b in raw.get("pack_blocks") or ()))
 
 
 def _field_leaves(node, path=()):
@@ -198,17 +189,13 @@ def _dump_yaml(document) -> str:
                           width=migration.DUMP_WIDTH, default_flow_style=False)
 
 
-def _compile(instance_text: str, pack: Path, workdir: Path,
-             pack_blocks: tuple[str, ...] = (), pack_receipt: Path | None = None) -> dict:
+def _compile(instance_text: str, workdir: Path, pack_blocks: tuple[str, ...] = ()) -> dict:
     workdir.mkdir(parents=True, exist_ok=True)
     src, out = workdir / "rd-instance.yaml", workdir / "rd-compiled.json"
     src.write_text(instance_text, encoding="utf-8")
-    argv = [sys.executable, "-m", "scripts.v63.compile_v63", "--instance", str(src),
-            "--pack", str(pack), "--output", str(out)]
+    argv = [sys.executable, "-m", "scripts.v63.compile_v63", "--instance", str(src), "--output", str(out)]
     for block in pack_blocks:
         argv += ["--rd-pack-block", block]
-    if pack_receipt is not None:     # reproducing an emission made under a superseded receipt only
-        argv += ["--pack-receipt", str(pack_receipt)]
     run = subprocess.run(argv, cwd=REPO, capture_output=True, text=True)
     if run.returncode != 0:
         raise RdEmitError("compile_v63 refused the R&D instance:\n"
@@ -216,35 +203,13 @@ def _compile(instance_text: str, pack: Path, workdir: Path,
     return json.loads(out.read_text(encoding="utf-8"))
 
 
-#: The compiled leaves a declared pack re-pin / by-name block may move (see the module docstring).
-_REPIN_PREFIXES = ("identity.linguistic_pack", "linguistic_pack.", "compile_provenance.pack_digest")
-
-
-def _pack_move_allowed(path: str, spec: Spec, compiled: dict) -> bool:
-    if spec.pack_blocks and (path.startswith("compile_provenance.rd_pack_blocks")
-                             or any(path.startswith(f"linguistic_pack.vocabulary.{b}")
-                                    for b in spec.pack_blocks)
-                             or path.startswith(("linguistic_pack.included",
-                                                 "linguistic_pack.vocabulary_digest"))):
-        return True
-    if not spec.pack_repin:
-        return False
-    if path.startswith(_REPIN_PREFIXES):
-        return True
-    # A token of an effective list that the pack SUPPLIES: allowed only when that entry's
-    # `source` is a pack block, so a re-pin can never carry an instance-authored token move.
-    m = re.match(r"^ontology\.effective_lists\.([^.]+)\.([^.]+)\.(\d+)\.tokens(\.\d+)?$", path)
-    if not m:
-        return False
-    try:
-        entry = compiled["ontology"]["effective_lists"][m.group(1)][m.group(2)][int(m.group(3))]
-    except (KeyError, IndexError, TypeError):
-        return False
-    return str(entry.get("source") or "").startswith("linguistic/")
+def _pack_move_allowed(path: str, spec: Spec) -> bool:
+    """The one compiled leaf a by-name block request moves: the provenance stamp that records it."""
+    return bool(spec.pack_blocks) and path.startswith("compile_provenance.rd_pack_blocks")
 
 
 def emit(instance: Path, spec: Spec, *, domain_version: str, relabel: bool, base: Path,
-         pack: Path, workdir: Path, pack_receipt: Path | None = None) -> Emission:
+         workdir: Path) -> Emission:
     if not RD_VERSION.match(domain_version):
         raise RdEmitError(
             f"domain_version {domain_version!r} is not `<semver>-rd[-tag]`. An R&D artifact "
@@ -294,39 +259,24 @@ def emit(instance: Path, spec: Spec, *, domain_version: str, relabel: bool, base
                               "pass --relabel")
         instance_text, instance_moved = raw.decode("utf-8"), []
 
-    if spec.pack_repin:
-        pinned = str(((yaml.safe_load(instance_text) or {}).get("identity") or {})
-                     .get("linguistic_pack") or "")
-        if pinned != spec.pack_repin["to"] or str(ident.get("linguistic_pack")) != pinned:
-            raise RdEmitError(f"the spec declares a re-pin to {spec.pack_repin['to']!r}; the "
-                              f"instance pins {pinned!r}. The re-pin is bootstrap_edit's to emit.")
     base_bytes = Path(base).read_bytes()
     base_doc = json.loads(base_bytes)
-    if spec.pack_repin:
-        was = str(((base_doc.get("identity") or {}).get("linguistic_pack")) or "")
-        if was != spec.pack_repin["from"]:
-            raise RdEmitError(f"the spec declares a re-pin from {spec.pack_repin['from']!r}; the "
-                              f"base artifact pins {was!r}")
-    compiled = _compile(instance_text, pack, workdir, spec.pack_blocks, pack_receipt)
+    compiled = _compile(instance_text, workdir, spec.pack_blocks)
     compiled_moved = migration.changed_leaves(base_doc, compiled)
     allowed_prefixes = tuple(f"relationships.{p}." for p in spec.declared_predicates)
     stray = [p for p in compiled_moved if p not in BOOKKEEPING
              and not p.startswith(allowed_prefixes)
-             and not _pack_move_allowed(p, spec, compiled)]
+             and not _pack_move_allowed(p, spec)]
     if stray:
         raise RdEmitError("the compiled artifact moved leaves outside bookkeeping and the "
                           f"declared predicates {list(spec.declared_predicates)}: {stray[:10]}")
 
     pack_lines = []
-    if spec.pack_blocks or spec.pack_repin:
+    if spec.pack_blocks:
         pack_lines = [
-            f"    pack                {_rel(pack)} (sha256 {_sha(Path(pack).read_bytes())})",
-            f"    pack re-pin         {spec.pack_repin.get('from', '-')} -> "
-            f"{spec.pack_repin.get('to', '-')}" if spec.pack_repin else "    pack re-pin         none",
-            f"    pack blocks by name {', '.join(spec.pack_blocks) or 'none'} "
+            f"    pack blocks by name {', '.join(spec.pack_blocks)} "
             "(compile_v63 --rd-pack-block; stamped compile_provenance.rd_pack_blocks)",
-        ] + [f"      {b} = {json.dumps(((compiled.get('linguistic_pack') or {}).get('vocabulary') or {}).get(b))}"
-             for b in spec.pack_blocks]
+        ]
     lines = [
         f"# R&D emission receipt — {spec.variant}",
         "",
@@ -388,7 +338,6 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--relabel", action="store_true")
     ap.add_argument("--base", required=True, type=Path,
                     help="the landed compiled artifact of the seed the R&D derives from")
-    ap.add_argument("--pack", default=REPO / "references/common/en-linguistic-v6.yaml", type=Path)
     ap.add_argument("--out-instance", required=True, type=Path)
     ap.add_argument("--out-artifact", required=True, type=Path)
     ap.add_argument("--receipt", required=True, type=Path)
@@ -397,7 +346,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         spec = load_spec(args.spec)
         result = emit(args.instance, spec, domain_version=args.domain_version,
-                      relabel=args.relabel, base=args.base, pack=args.pack, workdir=args.workdir)
+                      relabel=args.relabel, base=args.base, workdir=args.workdir)
     except RdEmitError as exc:
         print(f"REFUSING to emit: {exc}", file=sys.stderr)
         return 2

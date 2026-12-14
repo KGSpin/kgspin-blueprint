@@ -4,8 +4,8 @@
   "schema_version": "6.3.48",
   "generator": "scripts/schema/export_entry_grammar.py",
   "provenance": {
-    "schema_sha256": "fa6e9d9f318b9d73d6f6bcdd942d2f8dd5d4d9acedda2e12f919921a4e3b1e15",
-    "surface_export_sha256": "b250ca0aa50571b7aa139e19b046863dd65e41cef83ceb0d7bb4e683f658e95c",
+    "schema_sha256": "f0329576246bf35547ebdfd5fbc9f9f34f7bb4c55fa7d0039b9ce99f4613eedb",
+    "surface_export_sha256": "b8a091b5afe590ea0451c3535a728eb86dc0259fc8a314b4c36a7d694aa974e7",
     "readers": {
       "scripts/v63/adornments.py": "Documented in the field description.",
       "scripts/v63/anchor_birth.py": "Documented in the field description.",
@@ -705,7 +705,7 @@
       "tier": "label",
       "sugar": "suppress",
       "use": "suppress",
-      "guidance": "NEW IN 6.3.2 (F2). TYPE-LESS VETO ENTRIES - a surface matched here never graduates to a candidate of ANY type. The entry construct and the legal adornments are the ones declared in the spaCy-tier reference above; the discriminator is the existing `use` value `suppress`, so this introduces no new anchor-object semantics. PRECEDENCE IS UNCHANGED AND LOAD-BEARING - `resolve` OUTRANKS `suppress`, so a document-scoped self-reference or a registered alias still resolves even when its surface is suppressed here. Positive typing evidence does NOT outrank it - a veto is a veto, which is the difference between this and a compositional stoplist entry. Force-TYPING is not the same mechanism and is not here - a trailing `corporate_legal_suffixes` anchor with the `assert` discriminator on the COMPANY type already does it.",
+      "guidance": "NEW IN 6.3.2. TYPE-LESS VETO ENTRIES - a surface matched here never graduates to a candidate of ANY type. The entry construct and the legal adornments are the ones declared in the spaCy-tier reference above; the discriminator is the existing `use` value `suppress`, so this introduces no new anchor-object semantics. PRECEDENCE IS UNCHANGED AND LOAD-BEARING - `resolve` OUTRANKS `suppress`, so a document-scoped self-reference or a registered alias still resolves even when its surface is suppressed here. Positive typing evidence does NOT outrank it - a veto is a veto, which is the difference between this and a compositional stoplist entry. Force-TYPING is not the same mechanism and is not here - a trailing `corporate_legal_suffixes` anchor with the `assert` discriminator on the COMPANY type already does it.",
       "entry_construct": {
         "forms": [
           "literal",
@@ -1226,7 +1226,7 @@
       "confirmation": {
         "by": "Documented in the field description.",
         "verdict": "corrected",
-        "core_ref": "core re-checks the lines at its T7 on the final tree)",
+        "core_ref": "core re-checks the lines on the final tree)",
         "correction": "read sites now implemented; own evidence = own CALIBRATED POOLED mass (every live typing marker except seat_prior and sibling); tie-break; raw score round(loo, 6), no marker at loo 0; outcome events; bound over unbound"
       },
       "read_site": [
@@ -1252,7 +1252,7 @@
         "by": "Documented in the field description.",
         "verdict": "confirmed",
         "core_ref": "Documented in the field description.",
-        "note": "`counted` holds at most one of role / seat_prior per type: ONE agreeing family, counting toward the quorum (D1); a tie keeps the quorum-counting family, then the alphabetically first"
+        "note": "`counted` holds at most one of role / seat_prior per type: ONE agreeing family, counting toward the quorum; a tie keeps the quorum-counting family, then the alphabetically first"
       },
       "read_site": [
         "src/kgspin_core/algebra/observation.py:91 (grouping RELATIONSHIP_TYPING_FAMILIES = {role, seat_prior}); :97 (one_relationship_vote); :494 (applied once in observe(), after the provenance dedupe)",
@@ -1428,7 +1428,7 @@
             "version": "3.0",
             "sha256": "70b39ac062ee60665c2bf6d507095f2832e1b212555b4090ef5a9b40ea37ace0",
             "file": "references/common/linguistic/sources/wordnet-3.0/manifest.json",
-            "use": "F7: an all-names entry whose spelling is a lemma is disabled"
+            "use": "an all-names entry whose spelling is a lemma is disabled"
           }
         ]
       }
@@ -1513,7 +1513,7 @@
             "version": "40.36.0",
             "sha256": "86a369a2a1ad654098d7649b0601778f45258e5f6cf7682690ad481dc79692ee",
             "file": "references/common/linguistic/sources/faker-40.36.0/manifest.json",
-            "use": "honorifics of every language but en (titles from prefixes*, suffixes from suffixes*; MIT; not an authority, N4)"
+            "use": "honorifics of every language but en (titles from prefixes*, suffixes from suffixes*; MIT; not an authority)"
           }
         ]
       }

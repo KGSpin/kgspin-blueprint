@@ -328,16 +328,3 @@ def kv_template_problems(doc: dict) -> list[str]:
 
 
 # -- required_pack_blocks (v6.3.14): read from the instance's own version --------------
-
-def required_pack_blocks(version: str, archive_dir: Path | str = deprecations.ARCHIVE
-                         ) -> tuple[str, ...]:
-    """The pack blocks the dictionary AT `version` requires of a compiled artifact
-    (its `required_pack_blocks:` header). Empty for any version whose dictionary
-    declares none, so no artifact below the declaring version moves."""
-    path = deprecations.archive_for(str(version), Path(archive_dir))
-    if not path.is_file():
-        return ()
-    import yaml
-    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    header = raw.get("required_pack_blocks") or {}
-    return tuple(str(b["block"]) for b in header.get("blocks") or () if b.get("block"))

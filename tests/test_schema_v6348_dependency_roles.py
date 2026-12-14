@@ -42,12 +42,12 @@ def test_compile_refuses_the_old_place_and_not_the_new_one():
 # -- the defaults include and the rubric skeleton ---------------------------------------------------------------------
 
 
-# -- Phase 2 migration (T4) ------------------------------------------------------------------------------------------
+# -- Phase 2 migration ------------------------------------------------------------------------------------------
 
 
 def test_the_model_declaration_accepts_dependency_roles_from_6348_only():
-    """T1b: `ner_models.dependency_roles` is a key of the declaration at 6.3.48 (the lorem inline base writes it there);
-    at 6.3.47 it is refused by name. The resolved block never carries it (core's list layer writes it, I36)."""
+    """`ner_models.dependency_roles` is a key of the declaration at 6.3.48 (the lorem inline base writes it there);
+    at 6.3.47 it is refused by name. The resolved block never carries it (core's list layer writes it)."""
     from scripts.v63 import ner_models
     block = {"merge": "vote", "models": [], "dependency_roles": ROLES}
     at48 = ner_models.declaration_problems(block, where="ner_models", at=(6, 3, 48))

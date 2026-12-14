@@ -112,7 +112,7 @@ class Retraction:
     6.3.7 and were gone in 6.3.8. An author with a week-old instance writes a key
     that was correct when they wrote it, and a refusal saying only that the
     header does not declare it reads as a TYPO — it sends them looking for the
-    correct spelling of a field that no longer exists. That is gate G-E's
+    correct spelling of a field that no longer exists. That is the
     argument for `legacy_key_index.deprecated:`, and a retracted ROLE needs it at
     least as badly as a retracted key, because the role vocabulary is the one
     place in this schema where the legal set is data.
@@ -582,7 +582,7 @@ def check_entry_at(where: str, entry: object, contract_: Contract,
     # module, exactly as it defers `bind`'s kinds to `bind.py`). The two
     # deferrals met in the middle and the key passed. That hole is harmless while
     # the role is legal and is the whole question once it is not: the instance
-    # this sprint edits carries the block, and an author who deletes `use:` and
+    # being edited carries the block, and an author who deletes `use:` and
     # leaves the block behind must not be told their instance is clean.
     out_retracted: list[Problem] = []
     if isinstance(entry, dict) and declared:

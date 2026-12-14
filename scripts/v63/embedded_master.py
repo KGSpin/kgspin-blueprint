@@ -13,7 +13,7 @@ ask this module, so an author is told one thing wherever they ask. Refused from 
 
   * `value`            the flag or a genre override is outside `subj | obj | off`;
   * `unmastered_seat`  `subj`/`obj` names a seat that does not resolve to EXACTLY ONE type with a
-                       `master_data` declaration — zero, or two or more (R8b). The OTHER seat may carry
+                       `master_data` declaration — zero, or two or more. The OTHER seat may carry
                        several types: the vote goes toward each of them and pooled typing decides;
   * `undirected`       the flag is on for a `direction: undirected` predicate (the deprecated `symmetric`
                        alias included): a mastered head seat has no meaning without direction;
@@ -107,7 +107,7 @@ def _seat_problem(doc: dict, rel: str, spec: dict, value: str, where: str) -> li
     if len(mastered) != 1:
         out.append(f"{UNMASTERED_SEAT} {where} is {value!r}, and the {seat_key} seat {seat} resolves to "
                    f"{len(mastered)} type(s) with a `{MASTER_SLOT}` declaration {mastered}; the flagged seat "
-                   "must resolve to EXACTLY ONE (R8b) — the other seat may carry several")
+                   "must resolve to EXACTLY ONE — the other seat may carry several")
     if direction_mod.effective(spec) == direction_mod.UNDIRECTED:
         out.append(f"{UNDIRECTED} {where} is {value!r} on an undirected predicate; a mastered head seat has "
                    "no meaning without direction")
@@ -122,7 +122,7 @@ def _factor_problems(where: str, record: object) -> list[str]:
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) \
             or not 0 <= value <= 1:
         out.append(f"{BAD_FACTOR} {where}.value is {value!r}; the schema declares a finite number in [0, 1] "
-                   "(0 = the family votes nothing for that genre, R8c)")
+                   "(0 = the family votes nothing for that genre)")
     if record["lineage"] not in LINEAGES:
         out.append(f"{BAD_FACTOR} {where}.lineage is {record['lineage']!r}; the schema declares "
                    f"{list(LINEAGES)}")

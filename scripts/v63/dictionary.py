@@ -38,11 +38,11 @@ from . import loader
 
 # Keys that describe a field rather than being one.
 #
-# `bootstrap` joined in v6.3.8 (AMENDMENT-2).
+# `bootstrap` joined in v6.3.8.
 # It is THE VALUE A GENERATOR WRITES INTO THIS SLOT when nobody has measured one
 # — metadata about the field, exactly as `example:` is, and it is here rather
 # than being read off `example:` because the two are different claims. An
-# `example:` teaches the CONVENTION ("N7: the example must teach the
+# `example:` teaches the CONVENTION ("the example must teach the
 # convention"); a `bootstrap:` is the number that actually lands, and reading a
 # lands-in-production value off an illustrative one is the category error this
 # repo keeps a `lineage:` field to avoid.
@@ -123,10 +123,10 @@ RESERVED = frozenset(
 #
 # `required_pack_blocks` joined in v6.3.14: pack blocks the compiled artifact must
 # carry for an instance at that version or above (2026-09-18). A fact about the
-# VERSION, read by `scripts/v63/pack_blocks.py`, never a slot an instance writes.
+# VERSION, never a slot an instance writes. The compiler includes no pack at 6.3.48 and does not read it.
 #
 # `compiled_shape` joined in v6.3.15: the compiled artifact's shape per compiled key — the
-# rows core's loader applies (request BLUEPRINT-REQ-20260918-compiled-shape-declaration).
+# rows core's loader applies.
 # A fact about what the compiler makes, never a slot an instance writes.
 #
 # `tuning_mode_contract` joined in v6.3.23, on `surface_contract`'s argument: presence turns the
@@ -173,7 +173,7 @@ class Node:
     #: (schema v6.3.8). `None` where the dictionary declares none, which is every
     #: slot but one today — an absent bootstrap means "this slot has no default
     #: and a generator must not invent one", which is the standing rule
-    #: (RCA 2026-08-10) and must stay distinguishable from a bootstrap of 0.
+    #: and must stay distinguishable from a bootstrap of 0.
     bootstrap: object = None
     #: Sub-paths BENEATH this slot that carry a different surface, as declared
     #: `{"<dotted suffix, `*` matches one segment>": SURFACE}`. One slot needs it
@@ -187,7 +187,7 @@ class Node:
     repairs: list = field(default_factory=list)
     # Populated on the root only: the dictionary's `legacy_key_index:` header,
     # verbatim. Carried rather than dropped because the conformance gate owes an
-    # author who writes a renamed key its DESTINATION (G-E), and the only place
+    # author who writes a renamed key its DESTINATION, and the only place
     # that fact lives is the version's own dictionary.
     legacy_key_index: dict = field(default_factory=dict)
     #: Populated on the root only: the dictionary's `surface_contract:` header.
@@ -219,7 +219,7 @@ class Node:
     #: `relationships.<p>.confidence_floor`, keyed by core's rel-evidence SOURCE
     #: and overridden per predicate. Carried rather than dropped for the reason
     #: `evidence_family_defaults` is: a number that lives in a generator is a
-    #: calibration claim no bundle can be read against (RCA 2026-08-10).
+    #: calibration claim no bundle can be read against.
     #: `scripts/v63/rel_floors.py` is the one reader.
     relationship_floor_defaults: dict = field(default_factory=dict)
     #: Populated on the root only: the dictionary's own `schema_version:` header.

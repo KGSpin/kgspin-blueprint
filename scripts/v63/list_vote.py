@@ -14,8 +14,7 @@ THE FILL (`compiled`). An instance at 6.3.42 or above that omits a child compile
 the archived dictionary at the instance's own version states it — read, never written here — so every bundle of
 record compiled at 6.3.42 carries `list_vote.min_margin = {value: 0.4, lineage: bootstrap}`. Below 6.3.42 nothing
 is filled and nothing is carried, so every landed artifact compiles to the bytes it compiled to before. The fill is
-at COMPILE and never in a migration: writing a calibration cell into an instance is what a migration may never do
-(RCA 2026-08-10).
+at COMPILE and never in a migration: writing a calibration cell into an instance is what a migration may never do.
 """
 
 from __future__ import annotations

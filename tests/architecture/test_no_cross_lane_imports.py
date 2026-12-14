@@ -1,22 +1,22 @@
-"""Blueprint production code imports no OTHER LANE's package.
+"""Blueprint production code imports no OTHER KGSpin repository's package.
 
-WHAT THE RULE IS FOR. Three lanes run in parallel on one spec: one lane emits the
+WHAT THE RULE IS FOR. Three parts work in parallel from one spec: one emits the
 domain instance, blueprint LANDS and compiles it, kgspin-core READS the compiled
-artifact. That split only buys anything if the lanes are coupled by ARTIFACTS — a
+artifact. That split only buys anything if the parts are coupled by ARTIFACTS — a
 digest, a landed file, a manifest — and not by imports. An import makes
 blueprint's compile depend on whichever revision of a sibling happens to be
 installed, which is how a compiled artifact starts meaning different things on two
 machines with the same inputs; and it makes a sibling's refactor break this
 build for no reason a reader of either repo can see.
 
-So: cross-lane data enters through DECLARED paths, enumerated below, and nothing
+So: data from another repository enters through DECLARED paths, enumerated below, and nothing
 else.
 
 THE FORBIDDEN SET IS DERIVED, NOT LISTED. Any top-level `kgspin_*` package other
-than this repo's own DECLARED DEPENDENCIES is another lane's. Derived rather than
-enumerated for two reasons: a list of names goes stale the day the fleet gains a
-repo — `kgspin_admin`, `kgspin_api`, `kgspin_mcp` are all lanes a hardcoded pair
-would have missed — and an architecture test should express the RULE, not a
+than this repo's own DECLARED DEPENDENCIES is another repository's. Derived rather than
+enumerated for two reasons: a list of names goes stale the day a new KGSpin package
+appears — any package beyond a hardcoded pair would have been missed —
+and an architecture test should express the RULE, not a
 snapshot of who exists.
 
 TWO DECLARED EXCEPTIONS, both pre-existing, both named with the reason and the
@@ -86,7 +86,7 @@ def test_the_forbidden_set_actually_forbids_and_actually_permits() -> None:
     A predicate that answered `False` to everything would make every test below
     pass while checking nothing."""
     assert _is_other_lane("kgspin_core.flow.native_bundle")
-    assert _is_other_lane("kgspin_admin")
+    assert _is_other_lane("kgspin_someother")
     assert not _is_other_lane("kgspin_errors")
     assert not _is_other_lane("kgspin_interface.schema")
     assert not _is_other_lane("yaml")

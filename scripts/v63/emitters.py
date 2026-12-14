@@ -18,11 +18,10 @@ rule is "every artifact through a named generator with a receipt"):
     into `compile_provenance.emitter` + `emitter_receipt` + `emitter_receipt_sha256`.
 
   * `scripts/v63/bootstrap_edit.py` — the CONTENT emitter, when its output is PARKED under
-    `compiled/candidates/` rather than promoted (sprint-landing-companion-v6320-…-20260924,
-    CTO step-1 ruling Q2 option (b): financial-v6.3.20 is the seed core's landing measures
-    against and NOT the seed of record, so it waits under `candidates/` beside v6.3.19). Same
-    stamp as the migration candidate (`compile_v63 --emitter … --emitter-receipt …`), the
-    receipt being the bootstrap-edit receipt the sprint wrote. Promotion out of `candidates/`
+    `compiled/candidates/` rather than promoted (financial-v6.3.20 is the seed core's landing
+    measures against and NOT the seed of record, so it waits under `candidates/` beside v6.3.19).
+    Same stamp as the migration candidate (`compile_v63 --emitter … --emitter-receipt …`), the
+    receipt being the bootstrap-edit receipt the edit wrote. Promotion out of `candidates/`
     is a re-landing at the seed path, where no emitter claims it (a seed of record).
 
 Two emitters claim `compiled/candidates/*/bundle.json`; a parked artifact is resolved to the
@@ -64,7 +63,7 @@ RD_EMIT = Emitter(
     compiled=("references/bundles/compiled/*-rd*/bundle.json",
               "references/bundles/compiled/candidates/*-rd*/bundle.json"),
     instances=("references/bundles/domains/*/*-rd*.yaml",),
-    receipts=("docs/sprints/*/rd/rd-emit-receipt-*.md",),
+    receipts=("docs/receipts/*/rd/rd-emit-receipt-*.md",),
     emitter_key="rd_emitter",
     receipt_key="rd_receipt_sha256",
 )
@@ -74,7 +73,7 @@ MIGRATION = Emitter(
     module="scripts/v63/migration.py",
     compiled=("references/bundles/compiled/candidates/*/bundle.json",),
     instances=("references/bundles/domains/*/*.yaml",),
-    receipts=("docs/sprints/*/migration-receipt*.md", "docs/sprints/*/artifacts/migration-receipt*.md"),
+    receipts=("docs/receipts/*/migration-receipt*.md", "docs/receipts/*/artifacts/migration-receipt*.md"),
     emitter_key="emitter",
     receipt_key="emitter_receipt_sha256",
 )
@@ -84,7 +83,7 @@ BOOTSTRAP_EDIT = Emitter(
     module="scripts/v63/bootstrap_edit.py",
     compiled=("references/bundles/compiled/candidates/*/bundle.json",),
     instances=("references/bundles/domains/*/*.yaml",),
-    receipts=("docs/sprints/*/artifacts/bootstrap-edit-receipt-*.md",),
+    receipts=("docs/receipts/*/artifacts/bootstrap-edit-receipt-*.md",),
     emitter_key="emitter",
     receipt_key="emitter_receipt_sha256",
 )

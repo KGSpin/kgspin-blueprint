@@ -98,7 +98,7 @@ def build() -> dict:
     return {
         "artifact": "lorem_phenomena_tags", "format": 1, "generator": "python3 -m scripts.v63.phenomena_tags build",
         "rule": "a passage lists every phenomenon its TEXT contains; a tag describes the text, never an expected outcome "
-                "(FLEET-ADR-109 decision 4)",
+                "(a phenomenon tag is a fact about the text)",
         "dictionary": {"path": _rel(DICT), "sha256": _sha(DICT)},
         "draft": {"path": _rel(DRAFT), "sha256": _sha(DRAFT), "spacy": draft.get("spacy"), "model": draft.get("model")},
         "review": {"path": _rel(REVIEW), "sha256": _sha(REVIEW),

@@ -15,7 +15,7 @@ FIX = ROOT / "tests" / "fixtures" / "adr110"
 SAMPLE = FIX / "compiled-linguistic-packs-sample.json"
 NEGATIVE = FIX / "compiled-linguistic-packs-negative.json"
 
-#: Contract amendment A6 (v2 round): no per-entry `case`, no `override`; one `case` in the block's attributes.
+#: The contract: no per-entry `case`, no `override`; one `case` in the block's attributes.
 ENTRY_KEYS = {"form", "enabled", "elf_codes", "languages", "jurisdictions", "source", "source_kind", "aliases"}
 LP_KEYS = {"pinned", "packs", "included", "vocabulary", "vocabulary_digest", "refs_resolved", "literals", "attributes",
            "sources"}  # `sources`: one source per inlined block
@@ -32,7 +32,7 @@ def _digest(vocab):
 
 
 def _key(form):
-    """Contract A7 (E1): NFC, casefold, letters and digits only."""
+    """The contract's matching key: NFC, casefold, letters and digits only."""
     return "".join(c for c in unicodedata.normalize("NFC", form).casefold() if c.isalnum())
 
 
@@ -104,7 +104,7 @@ def test_attributes(sample):
     lp = sample["linguistic_packs"]
     a = lp["attributes"]["corporate_legal_forms"]
     assert a["position"] == "end_of_name"
-    assert "case" not in a and "final_period" not in a, "one key, case and punctuation ignored (A7)"
+    assert "case" not in a and "final_period" not in a, "one key, case and punctuation ignored"
     assert a["consolidated_from"] == [i["pack"] for i in lp["packs"][0]["imports"]]
 
 
@@ -138,7 +138,7 @@ def test_negative_differs_by_one_disabled_entry(sample):
     assert len(extra) == 1 and len(nv) == len(sv) + 1
     bad = extra[0]
     assert bad["enabled"] is False and bad["disabled_reason"]
-    assert bad["form"] in sample["linguistic_packs"]["vocabulary"]["company_cue_words"], "R5 is the disabled kind"
+    assert bad["form"] in sample["linguistic_packs"]["vocabulary"]["company_cue_words"], "a company cue word is the disabled kind"
     # a reader's enabled filter recovers the sample's block exactly
     assert [e for e in nv if e.get("enabled", True)] == sv
     assert neg["linguistic_packs"]["vocabulary_digest"] == _digest(neg["linguistic_packs"]["vocabulary"])

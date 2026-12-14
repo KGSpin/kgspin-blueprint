@@ -13,7 +13,7 @@ values of the assignments named in `FIELDS` are read by a CLOSED evaluator of th
 Anything else is a refusal naming the file, the field and the line: a value is never skipped silently.
 
 The field decides the kind (no hand classification): a `prefixes*` field is a TITLE (written before the name), a
-`suffixes*` field is a SUFFIX (post-nominal: generational or a degree; CTO F11a N3).
+`suffixes*` field is a SUFFIX (post-nominal: generational or a degree).
 """
 from __future__ import annotations
 

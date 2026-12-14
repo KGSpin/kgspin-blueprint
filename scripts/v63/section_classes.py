@@ -7,8 +7,8 @@ enum), optionally SUB-REGIONS of a section that take their own class (`layout_si
 because a section is not always one class), and how the engine reads each form
 (`section_classes: {<class>: {route: <engine path>}}`). This module is the ONE reader of all three: the genre
 conformance gate (`Conformance._section_classes`, which `run_gates` and `genre_candidate` both run) refuses
-through it, so every reader refuses with one text. `classify_lines` is the REFERENCE RESOLUTION core D0
-implements (and the sprint's region simulation runs).
+through it, so every reader refuses with one text. `classify_lines` is the REFERENCE RESOLUTION core
+implements (and a region simulation runs).
 
 THE REFUSALS, each by key:
 
@@ -120,9 +120,9 @@ SUB_PATTERN_UNSAFE = "genre.sub_regions.pattern_unsafe"
 SUB_PATTERN_BACKREFERENCE = "genre.sub_regions.pattern_backreference"
 SUB_INDEX_OPEN_INVALID = "genre.sub_regions.index_open_patterns_invalid"
 SUB_INDEX_SCOPE_INCOMPLETE = "genre.sub_regions.index_scope_incomplete"
-#: MATCH-TIME BOUND (Eng MAJOR-1): every `sub_regions` pattern — heading, next-line, inline,
+#: MATCH-TIME BOUND: every `sub_regions` pattern — heading, next-line, inline,
 #: incorporation, referring heading — sees at most the first MAX_LINE_CHARS characters of a stripped line. Stated in
-#: the genre registry schema (`sub_regions` description) and in CONSUMER-MEMO-A0; core D0 applies the same cap.
+#: the genre registry schema (`sub_regions` description); core applies the same cap.
 MAX_LINE_CHARS = 4096
 KEYS = (UNKNOWN, ROUTE_UNKNOWN, ROUTE_NAMES_FLOW, UNDECLARED_SECTION, ROUTE_MISSING,
         SUB_PATTERN_INVALID, SUB_LABEL_GROUP_MISSING, SUB_CLASS_UNKNOWN, SUB_DEFAULT_MISSING,
@@ -421,7 +421,7 @@ def problems(document: object, *, schema_path: Path | str = GENRE_SCHEMA) -> lis
     return out
 
 
-# -- the reference resolution (what core D0 implements; the region simulation runs it) ----------------------
+# -- the reference resolution (what core implements; the region simulation runs it) ----------------------
 
 @dataclass(frozen=True)
 class Line:

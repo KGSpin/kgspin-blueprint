@@ -5,7 +5,7 @@
 
 A receipt (`<domain>/receipts/<receipt_id>.json`) is the interface's PromotionReceipt copied verbatim by the adapter's
 `masterdata promote`. CURRENT (`<domain>/CURRENT`, masterdata-current/2) names its receipt, and every value in it is
-derived from that receipt (see `render_current`). Both are written by `promote` only (R56).
+derived from that receipt (see `render_current`). Both are written by `promote` only.
 
 RECEIPT CHECKS (every file under receipts/; keys masterdata.receipt.*):
 
@@ -26,7 +26,7 @@ CURRENT CHECKS (keys masterdata.current.*, mirrored at compile as compile.master
   no_receipt          the receipt file is absent, or set_by/receipt_id names none
   receipt_mismatch    the receipt names another snapshot or domain, its sha differs, it is a refused receipt, or
                       its rule_version / round_master_version disagree with the manifest
-  not_from_receipt    CURRENT's bytes are not the canonical rendering from its receipt (R56: no hand-seeding)
+  not_from_receipt    CURRENT's bytes are not the canonical rendering from its receipt (no hand-seeding)
   parent_mismatch     the receipt's parent is not the previous CURRENT's snapshot (null for the first promotion,
                       and then no other promoted receipt may exist)
   discovery_overlap   the receipt's measurement documents intersect an included edit-log entry's discovery set
@@ -37,9 +37,9 @@ CURRENT CHECKS (keys masterdata.current.*, mirrored at compile as compile.master
 
 WHAT THESE CHECKS ESTABLISH: internal consistency, not authenticity. A receipt that hashes, binds and bounds
 correctly could still have been typed by hand. Authenticity rests on two facts outside this code: `promote` is
-the only writer, and the CTO commits the bytes it wrote.
+the only writer, and a maintainer commits the bytes it wrote.
 
-DOMAIN-GENERIC (CTO R57): no domain, source, alias or seat type is named here.
+DOMAIN-GENERIC: no domain, source, alias or seat type is named here.
 """
 from __future__ import annotations
 
@@ -104,7 +104,7 @@ def confidence_for(m: int, alpha: float = FAMILYWISE_ALPHA) -> float:
 
 def min_firing_documents(m: int, alpha: float = FAMILYWISE_ALPHA, threshold: float = THRESHOLD) -> int:
     """The least n at which zero confirmed contexts clears the floor: the smallest n with
-    (1 - threshold)^n <= alpha/m. m = 1 gives 29; m = 3 gives 39 (CTO R83). Computed, never typed."""
+    (1 - threshold)^n <= alpha/m. m = 1 gives 29; m = 3 gives 39. Computed, never typed."""
     n = math.ceil(math.log(alpha / m) / math.log(1.0 - threshold))
     while (1.0 - threshold) ** n > alpha / m:
         n += 1
@@ -278,7 +278,7 @@ def current_problems(domain_dir: Path, blocked=None) -> list[tuple[str, str]]:
                                   f"{doc['receipt_id']}"))
     if not receipt_path.is_file():
         return out + [("no_receipt", f"names receipt {doc['receipt']}, which does not exist: a CURRENT without its "
-                                     "receipt is a promotion without a record (R56)")]
+                                     "receipt is a promotion without a record")]
     receipt_bytes = receipt_path.read_bytes()
     try:
         receipt = json.loads(receipt_bytes)
@@ -298,7 +298,7 @@ def current_problems(domain_dir: Path, blocked=None) -> list[tuple[str, str]]:
     if path.read_text(encoding="utf-8") != render_current(receipt, receipt_bytes):
         out.append(("not_from_receipt", "the file is not the canonical rendering from its receipt "
                                         "(masterdata-current/2 `rendering`); CURRENT is written by `promote`, never "
-                                        "by hand (R56)"))
+                                        "by hand"))
     before = receipt.get("current_before")
     promoted = {rid: r for rid, r in receipts(domain_dir).items() if r.get("outcome") == "promoted"}
     previous = None

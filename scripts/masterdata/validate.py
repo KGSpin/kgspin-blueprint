@@ -28,7 +28,7 @@ REFUSED, each with its structured key:
                                          (kgspin-interface 0.54.0 `master_snapshot_id`, recomputed as a check)
   masterdata.snapshot.too_large          a pointer over the size cap (records stay off-repo)
   masterdata.snapshot.edit_log_head_mismatch   a pointer's edit_log_head is not the log's head at its
-                                         edit_log_position (CTO R97 D6)
+                                         edit_log_position
   masterdata.snapshot.edit_log_head_missing    a pointer with edit_log_position > 0 and no edit_log_head
   masterdata.edit.*                      the edit log (see scripts/masterdata/edit_log.py)
   masterdata.receipt.*                   a promotion receipt (see scripts/masterdata/promotion.py)
@@ -47,7 +47,7 @@ Prints each problem, then `masterdata: <n> problems`; exits 1 when there are any
 declaration's id and sha256 (`<rules id>@sha256-<hex>+<sources id>@sha256-<hex>`), the contract this repo
 EMITS for the adapter's manifest.
 
-DOMAIN-GENERIC (CTO R57): no domain, source or seat type is named here.
+DOMAIN-GENERIC: no domain, source or seat type is named here.
 """
 from __future__ import annotations
 
@@ -198,13 +198,13 @@ def _snapshots(domain_dir: Path, root: Path) -> list[str]:
 
 
 def _snapshot_head(domain_dir: Path, doc: dict, where: str) -> list[str]:
-    """R97 D6: a pointer past position 0 names the edit log's head at its position, and that head must be the log's."""
+    """A pointer past position 0 names the edit log's head at its position, and that head must be the log's."""
     pos, pinned = doc.get("edit_log_position") or 0, doc.get("edit_log_head")
     if not isinstance(pos, int) or pos <= 0:
         return []
     if pinned is None:
         return [f"masterdata.snapshot.edit_log_head_missing {where}: edit_log_position {pos} with no edit_log_head; "
-                "position alone does not identify the log's content (CTO R97 D6)"]
+                "position alone does not identify the log's content"]
     have = edit_log.head(domain_dir, pos)
     if have != pinned:
         return [f"masterdata.snapshot.edit_log_head_mismatch {where}: edit_log_head {pinned} at position {pos}, "

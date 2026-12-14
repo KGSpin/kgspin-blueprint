@@ -24,7 +24,7 @@ REFUSED, each with its own key:
                                    out-of-coverage condition lists (a form the coverage refuses to bind must
                                    never be peeled by the normalizer: the policy file's "variant (b)")
 
-DOMAIN-GENERIC (CTO R57): no domain, authority, token or type of record is named here.
+DOMAIN-GENERIC: no domain, authority, token or type of record is named here.
 """
 from __future__ import annotations
 

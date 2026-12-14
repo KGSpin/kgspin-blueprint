@@ -117,8 +117,7 @@ def problems(doc: dict, *, archive_dir: Path | str = ARCHIVE_DIR) -> list[str]:
         return []
     if not _version(doc):
         # A version this module cannot read must REFUSE, never skip: `()` sorts below every
-        # version, so without this an unparsable string would wave both slots through
-        # (vp-eng test-eval MINOR 3).
+        # version, so without this an unparsable string would wave both slots through.
         raw = ((doc or {}).get("identity") or {}).get("bundle_schema_version")
         return [f"identity.bundle_schema_version {raw!r} is not a dotted numeric version, so whether "
                 f"`{SLOT}` / `{FORMATION_SLOT}` are declared at it cannot be decided"]

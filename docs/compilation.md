@@ -29,6 +29,21 @@ kgspin-core installed in the environment and records it in `compile_provenance.e
 `commit` when the install recorded one). `--require-engine <commit>` compiles only when that installed kgspin-core
 was installed from that exact commit (an install from its git repository records it) and refuses otherwise.
 
+To compile against a kgspin-core checkout instead of the installed one, set `KGSPIN_BLUEPRINT_CORE_PINS` to a YAML
+file that lists pins, one mapping per repository:
+
+```yaml
+- {repo: kgspin-core, sha: <full commit>}                         # the build pin: the one entry without `for`
+- {repo: kgspin-core, sha: <commit>, for: <what it is for>}       # other entries are ignored here
+```
+
+The compile then imports kgspin-core from a checkout of that commit: the entry's `checkout` directory when it names
+one. Without `checkout`, a compiler run from a checkout of this repository looks for `kgspin-core-wt-<first 7
+characters of the commit>` beside that checkout; an installed package has no repository beside it, so there the pin
+must name `checkout`. The compile refuses when the file named does not exist, when no build pin is listed, when an
+installed package's pin names no `checkout`, or when the checkout is not at the pinned commit. Without the variable,
+the installed kgspin-core is used.
+
 ## Using a compiled bundle
 
 kgspin-core loads `bundle.json` directly. A compiled bundle carries `bundle_schema_version` and `artifact_format`,

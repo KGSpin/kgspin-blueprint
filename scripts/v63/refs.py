@@ -1,7 +1,7 @@
-"""Compile-time ref resolution (A13) against the LANDED v6 pack.
+"""Compile-time ref resolution against the LANDED v6 pack.
 
-A3 gives the grammar: `<artifact>/<path...>/<list>`, lower_snake, arbitrary
-depth. A13 says RESOLUTION happens at compile, "where the compiler holds the full
+The grammar: `<artifact>/<path...>/<list>`, lower_snake, arbitrary
+depth. RESOLUTION happens at compile, "where the compiler holds the full
 set" — a bundle checked on its own cannot know whether `linguistic/vocabulary/
 office_titles` names anything, and guessing is how a typo ships.
 
@@ -74,7 +74,7 @@ PROTAGONIST_SUGARS = ("self_reference",)
 #: parent-to-child union in `compile_v63`, and a type-less list has no tier
 #: to union across — folding it in there would make the compile look for
 #: `ontology.<PARENT>.suppress` and `ontology.<PARENT>.<TYPE>.suppress`,
-#: which the schema does not declare. `ontology.suppress` (v6.3.2, SPEC F2).
+#: which the schema does not declare. `ontology.suppress` (v6.3.2).
 ONTOLOGY_LEVEL_SUGARS = ("suppress",)
 SUGAR_FIELDS = ONTOLOGY_SUGARS + PROTAGONIST_SUGARS + ONTOLOGY_LEVEL_SUGARS
 
@@ -142,7 +142,7 @@ def _entry(entry, pack, resolution, path, index) -> ResolvedEntry | None:
         if values is None:
             resolution.errors.append(
                 f"{where}: ref {address!r} addresses an artifact the compiler was "
-                "not given. A13 says resolution happens where the full set is "
+                "not given. Resolution happens where the full set is "
                 "held; this compile holds the linguistic pack only."
             )
             return None

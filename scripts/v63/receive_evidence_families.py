@@ -4,7 +4,7 @@
 kgspin-core produces evidence under a set of
 named FAMILIES, and `ontology.<parent>.<T>.evidence_weights.<family>` is the only
 place a weight for one can live — core holds no number of its own. Until this
-sprint the two sides agreed about that set by habit: an artifact that omitted a
+receipt existed the two sides agreed about that set by habit: an artifact that omitted a
 family did not fail, it produced a family whose weight nobody had declared, and
 the engine refused the marker at the read site. `span_claim` is the measured
 instance — no artifact ever declared `evidence_weights.<T>.span_claim`, so 261
@@ -30,9 +30,9 @@ core-evidence-families.json`, generated on core's side by
 `scripts/spec/export_evidence_families.py --write` from the authority module
 `src/kgspin_core/capabilities/evidence_families.py`. There is no fallback and
 deliberately so — `receive_sieve_blocks` needed one because core's published
-contract did not yet carry its roster, and the AMENDMENT-1 ruling on this sprint
+contract did not yet carry its roster, and the rule here
 is that a contract this repo SYNTHESISES is not a contract ("no contract
-synthesis", BLOCKER-2). If core's file is absent this refuses and says so.
+synthesis"). If core's file is absent this refuses and says so.
 
 Usage:
 
@@ -68,7 +68,7 @@ EXPORT_REL = "docs/contracts/core-evidence-families.json"
 #: `scripts/bootstrap_domain_v0.py`, and by nothing else.
 RECEIPT = REPO_ROOT / "references" / "contracts" / "core-evidence-families.json"
 
-#: The REL-EVIDENCE SOURCE keys this repo depends on (T0).
+#: The REL-EVIDENCE SOURCE keys this repo depends on.
 #: Transcribed rather than copied wholesale
 #: for the reason `FAMILY_KEYS` is: a field core adds does not silently become
 #: something this repo claims to honour.
@@ -134,7 +134,7 @@ def _git_sha(repo: Path) -> str | None:
 def _dirty(repo: Path, rel: str) -> bool | None:
     """Does the sibling have UNCOMMITTED changes to the file being read?
 
-    Recorded rather than refused: a receipt taken while core's sprint is running
+    Recorded rather than refused: a receipt taken while core's work is in progress
     is legitimate and normal, and what a reader needs is to KNOW that the bytes
     came from a working tree rather than from a commit.
     """
@@ -251,10 +251,9 @@ def relationship_sources_from_export(doc: dict) -> list[dict] | None:
     as absence, which is the same rule `families_from_export` applies with the
     one difference that a family roster is not optional.
 
-    NO SYNTHESIS, BY RULING (AMENDMENT-1 BLOCKER-2 of the RCA round, carried into
-    this sprint as MAJOR-2): the ids are core's. If core exports names other than
-    the three this sprint expects, these are the ones that land and the dev-report
-    says so — a rename here would be this repo deciding what core produces.
+    NO SYNTHESIS, BY RULE: the ids are core's. If core exports names other than
+    the three this repo expects, these are the ones that land and the change that
+    takes the receipt says so — a rename here would be this repo deciding what core produces.
     """
     if "relationship_sources" not in doc:
         return None
@@ -334,8 +333,8 @@ def build(core: Path) -> dict:
         ),
         "_why_not_read_live": (
             "Reaching into the sibling checkout at compile time would let a "
-            "neighbour's uncommitted edit decide what this repo refuses "
-            "(BUG-048). The sibling is read by this generator; the compile reads "
+            "neighbour's uncommitted edit decide what this repo refuses. "
+            "The sibling is read by this generator; the compile reads "
             "only the bytes below."
         ),
         "_contract": " ".join(str(doc.get("_contract") or "").split()) or None,
@@ -454,7 +453,7 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError:
             current_doc = {}
         fresh_doc = json.loads(fresh)
-        # THE SOURCE ROSTER IS PART OF THE ROSTER (T0).
+        # THE SOURCE ROSTER IS PART OF THE ROSTER.
         # A moved `relationship_sources` moves
         # what this repo refuses at compile — a floor map's legal cell names —
         # exactly as a moved family list does, so it is drift and not provenance.
@@ -492,7 +491,7 @@ def main(argv: list[str] | None = None) -> int:
              " (core published no `bootstrap_families`: the whole roster)"))
     print(f"  detectors  {', '.join(doc['detector_families'])}")
     sources = relationship_source_names(doc)
-    no_sources = ("NONE — core has not exported `relationship_sources` (T0); a floor MAP will be refused "
+    no_sources = ("NONE — core has not exported `relationship_sources`; a floor MAP will be refused "
                   "at compile and a scalar floor still compiles")
     print(f"  rel sources {len(sources)}: {', '.join(sources) or no_sources}")
     print(f"  core       {doc.get('core_sha')} "

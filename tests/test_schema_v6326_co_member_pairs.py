@@ -1,4 +1,4 @@
-"""Schema v6.3.26 — `formation.co_member_pairs` (TUNABLE, per entity type) replaces RR-4's invariant; lorem v20;
+"""Schema v6.3.26 — `formation.co_member_pairs` (TUNABLE, per entity type) replaces the co-member invariant; lorem v20;
 flow-AST re-pinned to kgspin-core 43dc7208c.
 
   1. The dictionary: `co_member_pairs` TUNABLE `policy`, declared from 6.3.26, no `bootstrap:`;
@@ -43,10 +43,10 @@ LOREM_19, LOREM_20 = DOMAINS / "lorem/lorem-v6.3.8-v19.yaml", DOMAINS / "lorem/l
 
 # -- 3. the migration step ---------------------------------------------------------------------------------------
 
-def test_the_6325_to_6326_step_is_registered_and_names_the_deprecation():
-    step = migration.step_to("6.3.26")
-    assert (step.frm, step.to) == ("6.3.25", "6.3.26")
-    assert "co_member_invariant" in step.why and "ADR-113" in step.ruling
+def test_no_step_lands_on_6326_an_older_bundle_is_rebuilt():
+    """6.3.48 is the first public schema: the 6.3.25 -> 6.3.26 step is not shipped, and asking for it says why."""
+    with pytest.raises(migration.MigrationError, match="rebuilt on the current schema"):
+        migration.step_to("6.3.26")
 
 
 

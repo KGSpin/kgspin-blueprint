@@ -23,11 +23,9 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from scripts.v63 import emitters, migration  # noqa: E402
-from scripts.v63.pack_blocks import RECEIPT_F8DD7437  # noqa: E402
 
 DOMAINS = REPO / "references/bundles/domains"
-PACK = REPO / "references/common/en-linguistic-v6.yaml"
-COMPANION = REPO / "docs/sprints/sprint-rd-companion-migration-6318-declarations-6319-lorem-classes-20260924"
+COMPANION = REPO / "docs/receipts/rd-companion-migration-6318"
 
 
 # -- every covered artifact names its emitter + a receipt on disk -------------------------------
@@ -48,11 +46,11 @@ COMPANION = REPO / "docs/sprints/sprint-rd-companion-migration-6318-declarations
     (["--emitter", "python -m scripts.v63.rd_emit", "--emitter-receipt",
       str(COMPANION / "rd/rd-emit-receipt-rd.md")], "not a registered emitter"),
     (["--emitter", "python -m scripts.v63.migration", "--emitter-receipt",
-      str(COMPANION / "dev-report.md")], "not a receipt on disk"),
+      str(COMPANION / "notes.md")], "not a receipt on disk"),
 ])
 def test_the_compiler_refuses_an_unsanctioned_stamp(tmp_path: Path, argv: list, why: str) -> None:
     run = subprocess.run([sys.executable, "-m", "scripts.v63.compile_v63", "--instance",
-                          str(DOMAINS / "financial/financial-v6.3.19.yaml"), "--pack", str(PACK),
+                          str(DOMAINS / "financial/financial-v6.3.19.yaml"),
                           "--output", str(tmp_path / "x.json"), *argv], cwd=REPO, capture_output=True, text=True)
     assert run.returncode == 2 and why in run.stdout, run.stdout
     assert not (tmp_path / "x.json").exists()

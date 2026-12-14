@@ -36,7 +36,7 @@ WHAT THE GATE ACTUALLY CHECKS, and what it deliberately does not:
   THE PREDECESSOR IS THE LANDED RECORD. For an emission being landed, it is the
   bytes already at the destination — `scripts/land_instance.py` holds those
   anyway. For an instance already on disk it is the file's content at git HEAD,
-  because "landed" in this repo means "committed" (CTO ruling 2026-08-31: the
+  because "landed" in this repo means "committed" (the
   generator is the author, the landed copy is the record). NO PREDECESSOR IS
   REPORTED, never assumed clean: a first landing has nothing to diff, and
   silence there would read exactly like a clean diff.
@@ -54,8 +54,8 @@ WHAT THE GATE ACTUALLY CHECKS, and what it deliberately does not:
 
   A STAMP IS SPENT WHEN IT LANDS. It authorises the emission it ARRIVES with, and
   an emission whose stamp is byte-equal to its predecessor's is carrying the
-  PREVIOUS authorisation forward, not presenting a new one. Found by the sprint's
-  own demo and it is not a corner case: a bundle instance is emitted by copying
+  PREVIOUS authorisation forward, not presenting a new one. Found by a demo
+  run and it is not a corner case: a bundle instance is emitted by copying
   the record and editing it, so the stamp the migration step writes is inherited
   by every emission after it — which would have made the first stamped landing a
   permanent licence to move any non-TUNABLE slot in that instance, for ever, with
@@ -125,7 +125,7 @@ import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import dictionary, loader
+from . import dictionary, loader, schema_floor
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -629,9 +629,9 @@ class Verdict:
                 f"`tuning_mode: {POLICY}` slot against {self.predecessor}, and carries "
                 f"no effective `{SENSITIVITY_STAMP}` stamp:\n  {detail}{defects}\n"
                 f"  A policy slot is a structural constant swept by the SENSITIVITY BED "
-                f"over the full matrix, or measured by a CTO-ruled probe; it has no "
+                f"over the full matrix, or measured by a ruled probe; it has no "
                 f"probability to calibrate and no case to nudge it from. If this change is "
-                f"a sensitivity-bed arm or a CTO-ruled measured probe registered in "
+                f"a sensitivity-bed arm or a ruled measured probe registered in "
                 f"`{SENSITIVITY_RECORD}`, stamp it — `{SENSITIVITY_STAMP}: {{bed_id, "
                 f"arm_id}}`; from schema 6.3.48 the stamp must name an arm registered "
                 f"there. `{STAMP}` does not cover it "
@@ -843,7 +843,7 @@ def _mode_stamp(after: dict, before: dict, key: str,
 
 
 def _sensitivity_resolves(root: dictionary.Node) -> bool:
-    """Must a fresh sensitivity stamp resolve against the record on this dictionary? (6.3.48 on; CTO b238 (1))"""
+    """Must a fresh sensitivity stamp resolve against the record on this dictionary? (6.3.48 on)"""
     key = version_key(root.schema_version)
     return key is not None and key >= SENSITIVITY_RESOLVES_SINCE
 
@@ -1153,6 +1153,10 @@ def main(argv: list[str] | None = None) -> int:
               f"{len(moded)} TUNABLE slot(s) carry no `tuning_mode:`: {moded[:5]}")
         return 2
     after = loader.load_repaired(args.instance).data or {}
+    older = schema_floor.refusal("surface", after)
+    if older:
+        print(f"REFUSING: {older}")
+        return 2
     if args.against:
         before = loader.load_repaired(args.against).data
         where = str(args.against)

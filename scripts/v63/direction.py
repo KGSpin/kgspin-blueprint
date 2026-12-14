@@ -24,9 +24,12 @@ ONE READER FOR BOTH GATES, in the form `co_member` set: `Conformance` (validate)
 Below 6.3.27 `direction` does not exist: `later_slots` refuses it by name, and `problems` returns
 nothing there — every landed instance compiles to the bytes it compiled to before.
 
-THE SCHEDULE IS READ, NOT WRITTEN. The alias map and the refusal version come from the archived
-dictionary's `legacy_key_index.deprecation_scheduled` entry for `symmetric` (the first archive that
-declares one), so moving the date is a schema edit, never an edit here.
+THE SCHEDULE IS READ, NOT WRITTEN. The refusal version comes from the archived dictionary: its
+`legacy_key_index.deprecation_scheduled` entry for `symmetric` (the first archive that declares one) or,
+in an archive where the deprecation has taken effect (6.3.48, the only one this package ships), its
+`legacy_key_index.deprecated` entry. The scheduled entry also carries the alias map; the deprecated entry
+states the same map in its reason (`symmetric: true` is `direction: undirected`, `false` is `directed`),
+which is `ALIAS_MAP` here.
 """
 
 from __future__ import annotations
@@ -45,6 +48,9 @@ ROLE = "protagonist_role"
 V6327 = (6, 3, 27)
 ADR = "relation direction is declared by definition"
 SECTION = "deprecation_scheduled"
+TAKEN_EFFECT = "deprecated"
+#: the alias map the 6.3.48 `deprecated` entry states in its reason
+ALIAS_MAP = {True: "undirected", False: "directed"}
 
 BAD_VALUE = "validator.direction.value"
 MISSING = "validator.direction.missing"
@@ -84,6 +90,9 @@ def _scheduled(archive_dir: str) -> tuple[tuple[int, ...], str, dict] | None:
                         f"legacy_key_index.{SECTION} ({ALIAS}) in v{version} maps {alias!r}; it must "
                         f"map true and false onto exactly {list(VALUES)}")
                 return _vkey(entry.get("since")), str(entry.get("path") or ""), mapping
+        for entry in index.get(TAKEN_EFFECT) or ():
+            if isinstance(entry, dict) and entry.get("key") == ALIAS:
+                return _vkey(entry.get("since")), str(entry.get("path") or ""), dict(ALIAS_MAP)
     return None
 
 

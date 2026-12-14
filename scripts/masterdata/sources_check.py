@@ -13,11 +13,11 @@ REFUSED, each with its structured key:
                                                     set name's domain segment is not `domain`
   masterdata.sources.undeclared_or_refused_program  a set fed by, a precedence order naming, or a
                                                     merge/filter rule naming a program the file does not
-                                                    declare; a program whose name is refused (R50, R63);
+                                                    declare; a program whose name is refused;
                                                     a program feeding a set the file does not declare
   masterdata.sources.seat_type                      a set declared twice, or a set (and its seat type) no
                                                     declared program feeds
-  masterdata.sources.surface                        (format 2, CTO R85) a precedence surface not named by alias
+  masterdata.sources.surface                        (format 2) a precedence surface not named by alias
                                                     kind: anything but `alias:<kind>` / `first:<s>|<s>...` over
                                                     a kind the file declares in `alias_kinds` — a RAW-ROW name
                                                     (`name`, `aliases`, `brand`) is instance shape, not generic
@@ -26,7 +26,7 @@ REFUSED, each with its structured key:
                                                     step with empty content; a token list named but not
                                                     declared; a token list whose sha256 is not its tokens'
 
-DOMAIN-GENERIC (R57): no domain, program or seat type is named here. The step vocabulary is mechanism
+DOMAIN-GENERIC: no domain, program or seat type is named here. The step vocabulary is mechanism
 (what a step DOES); every token list and pattern a step applies is content, and lives in the declaration.
 """
 from __future__ import annotations
@@ -115,7 +115,7 @@ def _match_key_problems(key: dict) -> list[str]:
 
 
 def _surface_problems(surface: object, kinds: set[str], where: str) -> list[str]:
-    """Format 2 (R85): `alias:<kind>` for a declared kind, or `first:<a>|<b>...` over such surfaces."""
+    """Format 2: `alias:<kind>` for a declared kind, or `first:<a>|<b>...` over such surfaces."""
     text = str(surface)
     parts = text[len("first:"):].split("|") if text.startswith("first:") else [text]
     if text.startswith("first:") and len(parts) < 2:
@@ -125,7 +125,7 @@ def _surface_problems(surface: object, kinds: set[str], where: str) -> list[str]
         kind = part[len("alias:"):] if part.startswith("alias:") else None
         if kind is None:
             out.append(f"{SURFACE} {where}: {part!r} is not named by alias kind; a surface is `alias:<kind>` or "
-                       f"`first:<surface>|<surface>` over the declared kinds {sorted(kinds)} (CTO R85: a raw-row "
+                       f"`first:<surface>|<surface>` over the declared kinds {sorted(kinds)} (a raw-row "
                        "name is instance shape)")
         elif kind not in kinds:
             out.append(f"{SURFACE} {where}: alias kind {kind!r} is not declared in alias_kinds {sorted(kinds)}")
@@ -152,7 +152,7 @@ def problems(doc: dict, *, domain_dir: str | None = None) -> list[str]:
     for name, prog in programs.items():
         if any(r in name for r in REFUSED_PROGRAM_NAMES):
             out.append(f"{PROGRAM} program {name!r} is a refused master source name {list(REFUSED_PROGRAM_NAMES)} "
-                       "(CTO R50, R63: extracted relation rows are never masters)")
+                       "(extracted relation rows are never masters)")
         if prog["set"] not in sets:
             out.append(f"{PROGRAM} program {name!r} feeds set {prog['set']!r}, which is not declared")
     fed = {p["set"] for p in doc["programs"]}
@@ -186,7 +186,7 @@ def problems(doc: dict, *, domain_dir: str | None = None) -> list[str]:
 
 
 def summary(doc: dict) -> str:
-    """One line naming what the declaration declares (the AC5 line)."""
+    """One line naming what the declaration declares."""
     progs = ", ".join(sorted(p["name"] for p in doc["programs"]))
     sets = ", ".join(sorted(s["name"] for s in doc["sets"]))
     keys = {k["id"]: k for k in doc["match_keys"]}

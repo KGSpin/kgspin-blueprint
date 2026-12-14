@@ -1,0 +1,185 @@
+schema_version: 1
+name: failure-mode-taxonomy
+version: 3
+# Version 3. Version 2 had 33 modes; version 3 adds ten span modes keyed on the cause of a span difference (after
+# FP-SPN-LONG) and FN-MEN-LABELSILENT (after FN-MEN-BELOWFLOOR), and gives FN-SPN-SHORT and FP-SPN-LONG a note: they
+# stay as the fallback for a finding that carries no token pair. No other mode changed.
+# Failure codes: a vocabulary for classifying what goes wrong when text is read into facts (a missed fact or a
+# false one), in linguistic, orthographic and ontological terms, with no domain terminology. Definitions only:
+# which edit to a bundle addresses a mode is not part of this file.
+# A mode is a CLASS of failure. Where the failure is the same and only the text differs, that difference is a
+# phenomenon (the `phenomena:` names below), not a second mode.
+# Spine: stage x direction. FN = something the text expresses is missing or degraded in the output;
+# FP = the output carries something the text does not support.
+# Distinctness: two modes on one span are two distinct errors to solve; `not:` names the neighbouring
+# mode to pick instead.
+# Scope: every failure observable within one document; a cross-document cause adds no mode.
+# `fixable_in_bundle: false` = no bundle field addresses the mode today; `note:` says why where one is given.
+# `phenomena:` the kinds of text the mode is known to occur on (descriptive, not a closed list).
+stages:
+  LAY: layout — which regions of the page reach the text stream
+  ORT: orthography — the written form of characters and words
+  SEG: segmentation — sentence and chunk boundaries
+  MEN: mention — whether a referring expression is found
+  SPN: span — which tokens a mention covers
+  CAT: category — the ontological class assigned to a referent
+  REF: reference — which mentions denote the same referent
+  GND: grounding — linking a referent to an external record
+  PRD: predication — whether a relation is formed, and under which predicate
+  ARG: argument assignment — which referent fills which argument position
+  ATR: attribute — values carried by a fact
+  TNS: tense — temporal location of a fact
+  POL: polarity and mood — whether a fact is asserted
+modes:
+  # ── LAY ─────────────────────────────────────────────────────────────────────
+  - {id: FN-LAY-LOST, stage: LAY, direction: FN, fixable_in_bundle: false, phenomena: [tabular_layout, display_text, peritext],
+     definition: "Content the document expresses never reaches the text stream, because its region is excluded or its layout is not linearised.",
+     not: "FN-MEN-MISSED (the text is read; the mention is not found)"}
+  - {id: FP-LAY-NONCONTENT, stage: LAY, direction: FP, phenomena: [peritext, citation, display_text],
+     definition: "Text that does not assert content (framing text, citations, labels) is read as asserted content.",
+     not: "FP-POL-NONASSERTED (prose that is stated but not asserted)"}
+  # ── ORT ─────────────────────────────────────────────────────────────────────
+  - {id: FP-ORT-DAMAGED, stage: ORT, direction: FP, fixable_in_bundle: false, phenomena: [surface_damage],
+     definition: "A damaged written form is output as a name or value.",
+     not: "FP-SPN-LONG (clean tokens, wrong extent)"}
+  - {id: FN-ORT-DAMAGED, stage: ORT, direction: FN, fixable_in_bundle: false, phenomena: [surface_damage, mixed_script],
+     definition: "Damage to the written form hides an expression that clean text would have yielded.",
+     not: "FN-MEN-MISSED (clean text, nothing proposed)"}
+  # ── SEG ─────────────────────────────────────────────────────────────────────
+  - {id: FN-SEG-OVERSPLIT, stage: SEG, direction: FN, fixable_in_bundle: false, phenomena: [boundary_ambiguity],
+     definition: "A false sentence boundary separates the parts of one expressed fact.",
+     not: "FN-PRD-XSENT (the text itself spans two sentences)"}
+  - {id: FP-SEG-UNDERSPLIT, stage: SEG, direction: FP, fixable_in_bundle: false, phenomena: [display_text, tabular_layout],
+     definition: "A missed boundary joins two units, and a fact is formed across them.",
+     not: "FP-PRD-UNLICENSED (one unit, no licensing predicate)"}
+  # ── MEN ─────────────────────────────────────────────────────────────────────
+  - {id: FN-MEN-MISSED, stage: MEN, direction: FN, phenomena: [proper_name, multiword_name, classifying_marker, coordination, embedded_name],
+     definition: "A referring expression in clean, segmented text is never proposed as a mention.",
+     not: "FN-MEN-BELOWFLOOR (proposed, then rejected)"}
+  - {id: FN-MEN-BELOWFLOOR, stage: MEN, direction: FN, phenomena: [proper_name, conventional_capitalisation, lexical_ambiguity],
+     definition: "A mention is proposed but its accumulated evidence stays below the class's admission floor.",
+     not: "FN-CAT-NONE (admitted without a class)"}
+  # FN-MEN-LABELSILENT: its definition is the single `definition:` line that follows.
+  - {id: FN-MEN-LABELSILENT, stage: MEN, direction: FN, phenomena: [proper_name, derived_form],
+     definition: "A class's model label draws no model votes, while another producer votes for the class.",
+     not: "FN-MEN-MISSED (no producer proposes the mention), FN-MEN-BELOWFLOOR (votes arrive but stay below the floor)"}
+  - {id: FP-MEN-NONREF, stage: MEN, direction: FP, phenomena: [generic_noun_phrase, display_text, conventional_capitalisation, lexical_ambiguity, metalinguistic_use],
+     definition: "A non-referring expression (a common noun phrase, a label, a heading) is read as a referring mention.",
+     not: "FP-LAY-NONCONTENT (a whole region read as content)"}
+  # ── SPN ─────────────────────────────────────────────────────────────────────
+  - {id: FN-SPN-SHORT, stage: SPN, direction: FN, phenomena: [multiword_name, classifying_marker, embedded_name],
+     definition: "A mention's span ends before the last token of the name.",
+     not: "FP-SPN-LONG",
+     note: "fallback only: a finding that carries no token pair (a tool may still emit it there); retired from every schema slot, which names the cause-keyed SPN codes instead"}
+  - {id: FP-SPN-LONG, stage: SPN, direction: FP, phenomena: [apposition, classifying_marker, multiword_name, parenthetical],
+     definition: "A mention's span extends over adjacent tokens that are not part of the name.",
+     not: "FP-ORT-DAMAGED (damage inside a token), FP-REF-CONFLATED (two referents joined)",
+     note: "fallback only: a finding that carries no token pair (a tool may still emit it there); retired from every schema slot, which names the cause-keyed SPN codes instead"}
+  # The SPN codes keyed on the cause. Each describes only what differs from gold: never a fix, a setting or a
+  # text-shape rule.
+  - {id: FN-SPN-NAMECUT, stage: SPN, direction: FN, phenomena: [multiword_name, embedded_name],
+     definition: "The engine span is a strict part of the gold name.",
+     not: "FN-SPN-SUFFIX, FN-SPN-MAKER, FN-SPN-HONORIFIC, FN-SPN-ROLE (a declared decoration missing)"}
+  - {id: FP-SPN-OVERRUN, stage: SPN, direction: FP, phenomena: [multiword_name, apposition],
+     definition: "The engine span contains the gold name plus extra text.",
+     not: "FP-SPN-SUFFIX, FP-SPN-MAKER, FP-SPN-HONORIFIC, FP-SPN-ROLE (a declared decoration extra)"}
+  - {id: FN-SPN-SUFFIX, stage: SPN, direction: FN, phenomena: [classifying_marker, multiword_name],
+     definition: "A declared legal suffix the gold name carries is missing from the engine span. A drop the type's surface_policy calls for is not a failure.",
+     not: "FN-SPN-NAMECUT (part of the gold name missing)"}
+  - {id: FP-SPN-SUFFIX, stage: SPN, direction: FP, phenomena: [classifying_marker, multiword_name],
+     definition: "The engine span carries a declared legal suffix the gold name does not.",
+     not: "FP-SPN-OVERRUN (other extra text)"}
+  - {id: FN-SPN-MAKER, stage: SPN, direction: FN, phenomena: [embedded_name, multiword_name],
+     definition: "A declared maker lead the gold name carries is missing from the engine span. A drop the type's surface_policy calls for is not a failure.",
+     not: "FN-SPN-NAMECUT (part of the gold name missing)"}
+  - {id: FP-SPN-MAKER, stage: SPN, direction: FP, phenomena: [embedded_name, multiword_name],
+     definition: "The engine span carries a declared maker lead the gold name does not.",
+     not: "FP-SPN-OVERRUN (other extra text)"}
+  - {id: FN-SPN-HONORIFIC, stage: SPN, direction: FN, phenomena: [classifying_marker, proper_name],
+     definition: "A declared honorific the gold name carries is missing from the engine span. A drop the type's surface_policy calls for is not a failure.",
+     not: "FN-SPN-NAMECUT (part of the gold name missing)"}
+  - {id: FP-SPN-HONORIFIC, stage: SPN, direction: FP, phenomena: [classifying_marker, proper_name],
+     definition: "The engine span carries a declared honorific the gold name does not.",
+     not: "FP-SPN-OVERRUN (other extra text)"}
+  - {id: FN-SPN-ROLE, stage: SPN, direction: FN, phenomena: [classifying_marker, apposition],
+     definition: "A declared role word the gold name carries is missing from the engine span. A drop the type's surface_policy calls for is not a failure.",
+     not: "FN-SPN-NAMECUT (part of the gold name missing)"}
+  - {id: FP-SPN-ROLE, stage: SPN, direction: FP, phenomena: [classifying_marker, apposition],
+     definition: "The engine span carries a declared role word the gold name does not.",
+     not: "FP-SPN-OVERRUN (other extra text)"}
+  # ── CAT ─────────────────────────────────────────────────────────────────────
+  - {id: FN-CAT-NONE, stage: CAT, direction: FN, phenomena: [proper_name, embedded_name],
+     definition: "An admitted referent carries no ontological class, or one too weak to be used.",
+     not: "FP-CAT-WRONG"}
+  - {id: FP-CAT-WRONG, stage: CAT, direction: FP, phenomena: [proper_name, metonymy, embedded_name, derived_form, lexical_ambiguity],
+     definition: "A referent is assigned the wrong ontological class.",
+     not: "FN-CAT-NONE"}
+  # ── REF ─────────────────────────────────────────────────────────────────────
+  - {id: FN-REF-UNBOUND, stage: REF, direction: FN, phenomena: [anaphora, author_deixis, name_variant],
+     definition: "An expression that denotes a referent given elsewhere in the text is not bound to it.",
+     not: "FP-REF-SPLIT (two mentions of one referent output as two referents)"}
+  - {id: FP-REF-SPLIT, stage: REF, direction: FP, phenomena: [name_variant, orthographic_variant, parenthetical],
+     definition: "Mentions of one referent are output as distinct referents.",
+     not: "FN-REF-UNBOUND (an anaphoric expression left unresolved)"}
+  - {id: FP-REF-CONFLATED, stage: REF, direction: FP, phenomena: [name_variant, embedded_name, lexical_ambiguity],
+     definition: "Mentions of two distinct referents are output as one referent.",
+     not: "FP-GND-WRONG (conflated through an external record)"}
+  # ── GND ─────────────────────────────────────────────────────────────────────
+  - {id: FN-GND-UNLINKED, stage: GND, direction: FN, phenomena: [proper_name, name_variant],
+     definition: "A referent that has an external record is not linked to it.",
+     not: "FP-GND-WRONG"}
+  - {id: FP-GND-WRONG, stage: GND, direction: FP, phenomena: [name_variant, lexical_ambiguity, generic_noun_phrase],
+     definition: "A mention is linked to the wrong external record.",
+     not: "FP-REF-CONFLATED"}
+  # ── PRD ─────────────────────────────────────────────────────────────────────
+  - {id: FN-PRD-TRIGGER, stage: PRD, direction: FN, phenomena: [lexical_trigger, nominalization],
+     definition: "A relation is expressed by a lexical trigger that is not recognised.",
+     not: "FN-PRD-CONSTRUCTION (no lexical trigger)"}
+  - {id: FN-PRD-CONSTRUCTION, stage: PRD, direction: FN, phenomena: [implicit_relation, apposition, possessive, classifying_marker],
+     definition: "A relation carried by construction alone is not formed.",
+     not: "FN-PRD-TRIGGER"}
+  - {id: FN-PRD-BELOWFLOOR, stage: PRD, direction: FN, phenomena: [lexical_trigger, epistemic_hedge],
+     definition: "A relation is proposed but its accumulated evidence stays below the predicate's floor.",
+     not: "FN-PRD-SELECTION"}
+  # Not fixable in a bundle: a seat's allowed types are set at bootstrap (see `note:`).
+  - {id: FN-PRD-SELECTION, stage: PRD, direction: FN, fixable_in_bundle: false, phenomena: [lexical_trigger],
+     definition: "A relation is proposed but an argument's class falls outside the predicate's selectional restrictions.",
+     not: "FP-CAT-WRONG (the argument's class is itself wrong)",
+     note: "A seat's allowed types change only at bootstrap or by a stamped manual edit. A finding whose endpoint type differs from the gold type is FP-CAT-WRONG."}
+  - {id: FN-PRD-UNBOUND, stage: PRD, direction: FN, phenomena: [passive_voice, clausal_embedding, coordination, ellipsis, quantification],
+     definition: "An argument the text expresses is not bound to the predicate: a position is left empty, or a conjunct's relation is not formed.",
+     not: "FP-ARG-ATTACHMENT (bound to the wrong referent)"}
+  - {id: FN-PRD-XSENT, stage: PRD, direction: FN, fixable_in_bundle: false, phenomena: [cross_sentence_argument],
+     definition: "A relation whose arguments the text places in different sentences is not formed.",
+     not: "FN-SEG-OVERSPLIT"}
+  - {id: FP-PRD-UNLICENSED, stage: PRD, direction: FP, phenomena: [lexical_trigger, coordination, generic_noun_phrase, metalinguistic_use],
+     definition: "A relation is output with no licensing predicate in the text for those arguments.",
+     not: "FP-POL-NONASSERTED (licensed but not asserted), FP-PRD-SENSE"}
+  - {id: FP-PRD-SENSE, stage: PRD, direction: FP, phenomena: [lexical_trigger, lexical_ambiguity],
+     definition: "The right arguments are related under the wrong predicate.",
+     not: "FP-PRD-UNLICENSED"}
+  # ── ARG ─────────────────────────────────────────────────────────────────────
+  - {id: FP-ARG-INVERTED, stage: ARG, direction: FP, phenomena: [passive_voice, nominalization],
+     definition: "The right referents fill the predicate's argument positions in reverse.",
+     not: "FP-ARG-ATTACHMENT"}
+  - {id: FP-ARG-ATTACHMENT, stage: ARG, direction: FP, phenomena: [clausal_embedding, coordination, reflexive_construction, author_deixis],
+     definition: "An argument position is filled by the wrong referent.",
+     not: "FP-ARG-INVERTED, FN-PRD-UNBOUND"}
+  # ── ATR ─────────────────────────────────────────────────────────────────────
+  - {id: FN-ATR-MISSED, stage: ATR, direction: FN, fixable_in_bundle: false, phenomena: [numeric_expression, date_expression, classifying_marker],
+     definition: "A value the text attaches to a fact is not carried.",
+     not: "FN-TNS-QUALIFIER (a temporal qualifier)"}
+  - {id: FP-ATR-WRONG, stage: ATR, direction: FP, fixable_in_bundle: false, phenomena: [numeric_expression, date_expression],
+     definition: "A value attached to a fact is wrong.",
+     not: "FP-TNS-SCOPE"}
+  # ── TNS ─────────────────────────────────────────────────────────────────────
+  - {id: FP-TNS-SCOPE, stage: TNS, direction: FP, fixable_in_bundle: false, phenomena: [temporal_marking],
+     definition: "A fact is output at the wrong temporal location.",
+     not: "FP-POL-NONASSERTED (never asserted as realised)"}
+  - {id: FN-TNS-QUALIFIER, stage: TNS, direction: FN, fixable_in_bundle: false, phenomena: [temporal_marking],
+     definition: "A temporal qualifier the text gives is not carried on the fact.",
+     not: "FN-ATR-MISSED"}
+  # ── POL ─────────────────────────────────────────────────────────────────────
+  - {id: FP-POL-NONASSERTED, stage: POL, direction: FP, phenomena: [negation, irrealis_mood, reported_speech, epistemic_hedge],
+     definition: "A proposition the text does not assert (denied, conditional, planned, reported or hedged) is output as asserted fact.",
+     not: "FP-LAY-NONCONTENT (a citation region), FP-TNS-SCOPE"}

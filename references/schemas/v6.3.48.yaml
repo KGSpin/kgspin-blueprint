@@ -158,7 +158,7 @@ bind_contract:
 # WHY IT IS NOT IN THE INSTANCE EITHER. Because the migration step that lands
 # 6.3.6 is CONTENT-FREE: writing a weight into every type of every bundle would
 # be authoring calibration content in a schema hop, which is the one thing a
-# migration may never do (RCA 2026-08-10).
+# migration may never do.
 #
 # FILLED ONLY WHERE THE FAMILY IS USED. See `applies_when`. An absent lever must
 # stay absent (the v6.3.2 placement rule); a `role` row on a type nothing votes
@@ -200,7 +200,7 @@ evidence_family_defaults:
     sign: positive
     counts_toward_quorum: true
     applies_when: EVERY extracted type, unconditionally.
-    why: "it is in core's receipt and it was not in the withdrawn fallback list, which is the clearest available evidence for why AMENDMENT-1 withdrew that list. Weighted as a MODEL family (0.7) because that is what core's receipt says it is: `scored: true`, one settled typing claim per candidate from `source_id=agentic` at the model's own confidence."
+    why: "it is in core's receipt and it was not in the withdrawn fallback list, which is the clearest available evidence for why that list was withdrawn. Weighted as a MODEL family (0.7) because that is what core's receipt says it is: `scored: true`, one settled typing claim per candidate from `source_id=agentic` at the model's own confidence."
   anchor:
     value: 0.85
     lineage: bootstrap
@@ -252,7 +252,7 @@ evidence_family_defaults:
     counts_toward_quorum: true
     required_since: "6.3.31"
     applies_when: "EVERY extracted type"
-    why: "A scoreless family: `scored`, `emits_marker` and `sign` are written from the amendment (D14(g): a marker per fire, positive) and are re-checked against core's receipt when core publishes the family (dependency X1). `required_since` floors the completeness gate."
+    why: "A scoreless family: `scored`, `emits_marker` and `sign` are written from the amendment (a marker per fire, positive) and are re-checked against core's receipt when core publishes the family. `required_since` floors the completeness gate."
   role:
     value: 0.5
     lineage: bootstrap
@@ -281,7 +281,7 @@ evidence_family_defaults:
         read_events: ["seat_prior/excluded_self_cycle"]
         surface_why: >-
           An invariant, not a lever: it decides whether one source may count
-          twice (A12) — as the proposer of an edge and as an agreeing family on
+          twice — as the proposer of an edge and as an agreeing family on
           the edge's own endpoints. A sweep that could flip it would re-admit
           the endpoints the proposal alone admits (both heading-class junk
           subjects on the five filings among them), so it is STRUCTURAL like
@@ -290,7 +290,7 @@ evidence_family_defaults:
         ruling: "Documented in the field description."
         value: enum excluded_from_own_endpoints
         example: excluded_from_own_endpoints
-    why: "NEW IN 6.3.8. at 0.5 a seat prior is half of the two-family quorum, so it can join a decision and can never make one. Lineage `bootstrap` says so machine-readably, exactly as every other cell in this table does, so a result depending on it is visibly measuring the bootstrap rather than a measurement. IT REPLACES A FAMILY THIS SCHEMA NEVER DECLARED. kgspin-core ledgered evidence under the family name `span_claim`, which appears in no dictionary on this line and therefore in no `evidence_weights` map any instance could calibrate: the engine produced a family the bundle format had no cell for, so the read site refused the marker every time. Core's receipt puts a number on it `evidence_weights.<T>.span_claim` missing meant 261 claimed sentences across GOOGL/MSFT/AMZN/GS typed NOTHING. `span_claim` is NOT a `legacy_key_index.deprecated:` entry, because that section answers for keys THIS SCHEMA ONCE DECLARED and there is nothing here to have declared it; Core refuses the old id at load and points at this name. IT IS ALSO NO LONGER CUE-PATH-ONLY: the prior lives in rel formation, so it applies on EVERY flow and to a model-proposed member as much as to a cue-claimed one (core's D1)."
+    why: "NEW IN 6.3.8. at 0.5 a seat prior is half of the two-family quorum, so it can join a decision and can never make one. Lineage `bootstrap` says so machine-readably, exactly as every other cell in this table does, so a result depending on it is visibly measuring the bootstrap rather than a measurement. IT REPLACES A FAMILY THIS SCHEMA NEVER DECLARED. kgspin-core ledgered evidence under the family name `span_claim`, which appears in no dictionary on this line and therefore in no `evidence_weights` map any instance could calibrate: the engine produced a family the bundle format had no cell for, so the read site refused the marker every time. Core's receipt puts a number on it `evidence_weights.<T>.span_claim` missing meant 261 claimed sentences across GOOGL/MSFT/AMZN/GS typed NOTHING. `span_claim` is NOT a `legacy_key_index.deprecated:` entry, because that section answers for keys THIS SCHEMA ONCE DECLARED and there is nothing here to have declared it; Core refuses the old id at load and points at this name. IT IS ALSO NO LONGER CUE-PATH-ONLY: the prior lives in rel formation, so it applies on EVERY flow and to a model-proposed member as much as to a cue-claimed one."
   sibling:
     value: 0.5
     lineage: bootstrap
@@ -327,7 +327,7 @@ evidence_family_defaults:
         surface: STRUCTURAL
         read_site: "schema_default:sibling_vote"
         description: >-
-          SELF-REINFORCEMENT IS BARRED (ruled point b), the principle A12 applies
+          SELF-REINFORCEMENT IS BARRED (ruled point b), the same principle applies
           to one source counted twice. `leave_one_out`: a member's own verdict is
           EXCLUDED from the majority that votes for it — its vote is computed over
           its siblings only. A vote so derived counts toward the quorum ONLY for
@@ -402,7 +402,7 @@ evidence_family_defaults:
     detector: true
     normalization: 0.5
     applies_when: EVERY extracted type, unconditionally.
-    why: "A model family, weighted with the other model families at 0.7, and an UNSCORED one which is the D6 input: spaCy's NER attaches no confidence this engine can use, so a marker of this family carries a CONSTANT in place of the score it does not give. `normalization: DETECTOR READING POLICY DOES NOT LIVE IN THE LANGUAGE PACK. It was staged there first, as a `system.detector_families` pack block, and the staging was WITHDRAWN this dictionary's own opening lines say \"NO anchor rules, NO matching logic, NO tuning surface\", and the pack's closing list records `min_entity_length` as removed on exactly that principle (\"a filter threshold is system policy -> engine default\"). A normalization constant is closer to that removed threshold than to a word list. HERE IT IS DOMAIN-OVERRIDABLE BY CONSTRUCTION, which is the whole gain. The bootstrap emits `evidence_weights.<T>.spacy.normalization` PER TYPE, so a domain that measures spaCy behaving differently on its own corpus moves the cell for that type and nothing else where a pack block would have been one number for every consumer of the language. The engine holds nothing, which is this line's standing rule for every weight. ONLY AN UNSCORED DETECTOR GETS ONE. `gliner` is `scored: true` and gets no `normalization`: a constant beside a real score is a number overriding a measurement. `agentic` is `scored: true` and is not a detector at all. The predicate is `scored: false AND detector: true` read off core's receipt, and `tests/test_offers_rca_round_v638.py` derives the set from the receipt and compares, so the table cannot drift out of agreement with it."
+    why: "A model family, weighted with the other model families at 0.7, and an UNSCORED one which is the graded-bootstrap input: spaCy's NER attaches no confidence this engine can use, so a marker of this family carries a CONSTANT in place of the score it does not give. `normalization: DETECTOR READING POLICY DOES NOT LIVE IN THE LANGUAGE PACK. It was staged there first, as a `system.detector_families` pack block, and the staging was WITHDRAWN this dictionary's own opening lines say \"NO anchor rules, NO matching logic, NO tuning surface\", and the pack's closing list records `min_entity_length` as removed on exactly that principle (\"a filter threshold is system policy -> engine default\"). A normalization constant is closer to that removed threshold than to a word list. HERE IT IS DOMAIN-OVERRIDABLE BY CONSTRUCTION, which is the whole gain. The bootstrap emits `evidence_weights.<T>.spacy.normalization` PER TYPE, so a domain that measures spaCy behaving differently on its own corpus moves the cell for that type and nothing else where a pack block would have been one number for every consumer of the language. The engine holds nothing, which is this line's standing rule for every weight. ONLY AN UNSCORED DETECTOR GETS ONE. `gliner` is `scored: true` and gets no `normalization`: a constant beside a real score is a number overriding a measurement. `agentic` is `scored: true` and is not a detector at all. The predicate is `scored: false AND detector: true` read off core's receipt, and `tests/test_offers_rca_round_v638.py` derives the set from the receipt and compares, so the table cannot drift out of agreement with it."
     # SUBTYPE PRIOR ---- A CELL MEMBER of this family's cell, declared here as `normalization` is. The ROW of `spacy` is
     # the only one that declares it: the prior answers "which child of a spaCy parent does a spaCy label stand for", and
     # no other family's label is a parent.
@@ -450,7 +450,7 @@ evidence_family_defaults:
       a sentence start, in a heading, in a table cell or on a Title-Case line:
       capitalisation there is the position's, not the name's. A type casts the
       vote only when its own `evidence_weights.capitalization` cell is declared.
-    why: "A CORROBORATING vote: Its job is the lift: a model proposal just under its type's floor that is also capitalised mid-sentence is admitted. `scope: declared_only` is NEW: ABSENT = NO VOTE. The bootstrap emits no cell (a bootstrapped bundle changes nothing), the compile fills none, and an instance arms it per type by declaring the cell. `scored`, `emits_marker`, `sign` and `counts_toward_quorum` are written from core's keys and are re-checked against core's receipt when core publishes the family (the `embedded_master` precedent, dependency X1). No `required_since`: the family is never required."
+    why: "A CORROBORATING vote: Its job is the lift: a model proposal just under its type's floor that is also capitalised mid-sentence is admitted. `scope: declared_only` is NEW: ABSENT = NO VOTE. The bootstrap emits no cell (a bootstrapped bundle changes nothing), the compile fills none, and an instance arms it per type by declaring the cell. `scored`, `emits_marker`, `sign` and `counts_toward_quorum` are written from core's keys and are re-checked against core's receipt when core publishes the family (the `embedded_master` precedent). No `required_since`: the family is never required."
   model_label_drop:
     value: 0.0
     lineage: bootstrap
@@ -607,7 +607,7 @@ relationship_floor_defaults:
     references/contracts/core-evidence-families.json -> `relationship_sources`
     (core's export, authority src/kgspin_core/capabilities/relationship_sources.py;
     taken by `python3 -m scripts.v63.receive_evidence_families`)
-  ruling: "the relationship floor is keyed by the rel-evidence SOURCE that formed the edge, at `model_proposal` 0.5 for every predicate EXCEPT `holds_position_at` 0.3, `cue_claim` 0.3 and `anchor` 0.3. Evidence: on AAPL and JPM the H-module's real officer edges land at 0.30-0.35 and its junk at 0.32-0.45, the same band, while a cue-claim edge carries 1.0. Design lineage: DESIGN-20260912-typing-as-distribution sect. 2.2 / sect. 2.4 (D2-lite)."
+  ruling: "the relationship floor is keyed by the rel-evidence SOURCE that formed the edge, at `model_proposal` 0.5 for every predicate EXCEPT `holds_position_at` 0.3, `cue_claim` 0.3 and `anchor` 0.3. Evidence: on AAPL and JPM the H-module's real officer edges land at 0.30-0.35 and its junk at 0.32-0.45, the same band, while a cue-claim edge carries 1.0. Design lineage: the typing-as-distribution design, sect. 2.2 / sect. 2.4."
   _absent_is_still_absent: "A BOOTSTRAP IS NOT A DEFAULT THE ENGINE APPLIES. This table is what a GENERATOR writes into an instance, where an author and a reviewer can see it. A predicate whose instance declares no `confidence_floor` is admitted exactly as it was before 6.3.8 nothing here reaches it, and kgspin-core holds no number of its own."
   by_source:
     model_proposal:
@@ -627,7 +627,7 @@ relationship_floor_defaults:
         declared threshold, capped at 1.0 — or, on the type-signature seam, the
         declared `evidence_weights.<T>.type_signature` plus that sum. Both are
         quantities the ARTIFACT calibrated; neither is a probability. THE
-        FLOOR'S SCOPE (B10): a claimed-span edge exists only when the sum reaches
+        FLOOR'S SCOPE: a claimed-span edge exists only when the sum reaches
         the threshold, so its confidence is exactly 1.0 and no
         `confidence_floor.cue_claim` in [0, 1] (compared with a strict `<`) can
         refuse it; the floor acts on TYPE-SIGNATURE edges, whose confidence is the
@@ -649,7 +649,7 @@ relationship_floor_defaults:
         The anchor entry's declared `signal_strength`, carried through as the
         hit's confidence (0.0 where the entry declares none — the officer-table
         row, whose evidence is the row itself).
-      why: "0.0 BECAUSE A DECLARED ANCHOR IS ADMITTED BY DECLARATION. The artifact named the token, the predicate and the direction; the engine seated it. There is no model and no cue block to be sceptical of the only thing a floor could be compared against here is a number the SAME artifact wrote two fields away, so a positive floor is the domain checking its own declaration against its own declaration. AND A POSITIVE FLOOR HERE DELETES THE BEST EXTRACTION ON THE FILING, which is what settled it. An officer-table row declares NO `signal_strength`, because the evidence IS the row so it arrives at 0.0, and any floor above 0.0 on this source refuses every officer edge on both filings of the artifact of record (AAPL 9/9, JPM 11). Recorded rather than quietly corrected, because the mistake was SYMMETRY three cells, so three similar numbers and symmetry is exactly the reasoning a per-source floor exists to stop. 0.0 IS A FLOOR, NOT AN ABSENT ONE. Core's T0 receipt states the distinction: \"a predicate wanting no floor for a source declares 0.0 there\", while a map that OMITS a cell is refused at load naming it. So this cell is written, at zero, deliberately the difference between an authoring slip and a deliberate exemption is that somebody wrote the exemption down. The cell is TUNABLE per predicate like the other two; what it may not be is raised by symmetry."
+      why: "0.0 BECAUSE A DECLARED ANCHOR IS ADMITTED BY DECLARATION. The artifact named the token, the predicate and the direction; the engine seated it. There is no model and no cue block to be sceptical of the only thing a floor could be compared against here is a number the SAME artifact wrote two fields away, so a positive floor is the domain checking its own declaration against its own declaration. AND A POSITIVE FLOOR HERE DELETES THE BEST EXTRACTION ON THE FILING, which is what settled it. An officer-table row declares NO `signal_strength`, because the evidence IS the row so it arrives at 0.0, and any floor above 0.0 on this source refuses every officer edge on both filings of the artifact of record (AAPL 9/9, JPM 11). Recorded rather than quietly corrected, because the mistake was SYMMETRY three cells, so three similar numbers and symmetry is exactly the reasoning a per-source floor exists to stop. 0.0 IS A FLOOR, NOT AN ABSENT ONE. Core's receipt states the distinction: \"a predicate wanting no floor for a source declares 0.0 there\", while a map that OMITS a cell is refused at load naming it. So this cell is written, at zero, deliberately the difference between an authoring slip and a deliberate exemption is that somebody wrote the exemption down. The cell is TUNABLE per predicate like the other two; what it may not be is raised by symmetry."
   per_predicate:
     _why_exceptions_exist: >-
       A PREDICATE'S EDGES ARE NOT ALWAYS THE SAME POPULATION AS ITS SOURCE'S. The
@@ -768,7 +768,7 @@ legacy_key_index:
       disposition: "DEPRECATED 2026-09-09"
       reason: "Fingerprint compile input"
       why: "The slot declared itself \"Fingerprint compile input (few-shot BY DESIGN)\" at BOTH tiers, and the mechanism it fed is gone: 0 in `src/kgspin_core` the name appears only in prose. CARRY, MEASURED rather than assumed: `compile_v63` has no `examples` in its per-type or per-rel key list, and `examples` occurs 0 times in the landed `references/bundles/compiled/financial-v6.3.4/bundle.json`. Absent from every landed instance, so no content moves with it. The CONTAINER is deprecated rather than its two leaves because `positive` and `negative` are all it has: leaving the container would leave a block whose every setting is a no-op, and `examples: {}` would pass the gate in silence."
-      ruling: "This keeps happening.\""
+      ruling: "Deprecated: the mechanism it fed is gone."
     - key: trigger
       path: ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.anchors[].trigger
       under: anchors
@@ -801,12 +801,11 @@ legacy_key_index:
       disposition: "DEPRECATED 2026-10-07"
       reason: "a co-member pair is decided at the `re_observe` collapse by `relationships.<REL_NAME>.formation.co_member_pairs` (TUNABLE, per entity type; absent = refuse, the identical behaviour). Declare a `co_member_pairs` cell instead; an absent map is what `refuse` meant."
       why: "Declared in 6.3.15 as a `schema_default: refuse` slot no instance could write (\"no per-bundle switch\"), so no landed instance carries it and no content moves with it."
-      ruling: "design DESIGN-20261006-co-member-pairs-mention-list-id APPROVED (\"the behaviour lives at the relationship -> entity level\")"
-    # MOVED HERE IN 6.3.28 from 6.3.27's `deprecation_scheduled:` (the schedule
-    # 6.3.27 declared, now enforced). `scripts/v63/direction.py` reads the alias
-    # map and the refusal version from the 6.3.27 archive, the version that
-    # scheduled it; this entry is what makes the general deprecation gate refuse
-    # the key from 6.3.28 at both gates.
+      ruling: "approved design: \"the behaviour lives at the relationship -> entity level\""
+    # MOVED HERE IN 6.3.28 from `deprecation_scheduled:` (the schedule is now
+    # enforced). `scripts/v63/direction.py` reads the refusal version from this
+    # entry; this entry is also what makes the general deprecation gate refuse
+    # the key at both gates.
     - key: symmetric
       path: relationships.<REL_NAME>.symmetric
       since: "6.3.28"
@@ -917,9 +916,8 @@ identity:
     surface: DEPLOYMENT
     read_site: "identity.linguistic_pack.blocks"
     surface_why: >-
-      Bound at compile. Core reads the compiler-built `linguistic_pack` block
-      (flow/native_bundle.py:759), never this URI; the pin is governance, not
-      content.
+      Retired (DEPRECATED from 6.3.44): the compiler refuses the key, and core
+      never reads it.
     description: Pack version this bundle's refs resolve against at compile
       (governance - a pack release never silently moves a compiled bundle).
     value: uri@version
@@ -927,9 +925,9 @@ identity:
   linguistic_packs:
     surface: DEPLOYMENT
     declared_since: "6.3.44"
-    read_site: "linguistic_packs"
-    surface_why: "Bound at compile. Core reads the compiler-built `linguistic_packs` block, never these pins; the pins are governance, not content."
-    description: "NEW IN 6.3.44. The packs this bundle's refs resolve against, as exact `linguistic/<stem>@X.Y.Z` pins resolved under references/common/linguistic/ (a major or minor pin is refused: no latest pointer exists on this line): the global pack and one language pack, e.g. `[linguistic/global@1.0.0, linguistic/en@7.0.0]`. REQUIRED at 6.3.44 and above, where it replaces the singular `linguistic_pack` (DEPRECATED from 6.3.44). The compile inlines every block of every listed pack (a block the global pack consolidates arrives only through it) into the artifact's `linguistic_packs` block, and refuses a list that breaks a pack-list refusal (scripts/v63/pack_list.py, refusals 1-7 and 9)."
+    read_site: "none (retired: the compiler refuses the key)"
+    surface_why: "Retired (DEPRECATED from 6.3.47): the compiler refuses the key, and core never reads it."
+    description: "NEW IN 6.3.44. The packs this bundle's refs resolve against, as exact `linguistic/<stem>@X.Y.Z` pins resolved under references/common/linguistic/ (a major or minor pin is refused: no latest pointer exists on this line): the global pack and one language pack, e.g. `[linguistic/global@1.0.0, linguistic/en@7.0.0]`. REQUIRED at 6.3.44 and above, where it replaces the singular `linguistic_pack` (DEPRECATED from 6.3.44). DEPRECATED from 6.3.47, so a 6.3.48 bundle does not declare it: the compiler refuses the key, and no pack is included in the artifact (a bundle names its lists through `include`)."
     value: list of uri@X.Y.Z
     example: ["linguistic/global@1.0.0", "linguistic/en@7.0.0"]
     # DEPRECATED from 6.3.47: no pack pins; see `include` and `vocabulary` (legacy_key_index.deprecated).
@@ -1085,7 +1083,7 @@ identity:
       surface: BOOTSTRAP_ONLY
       read_site: "identity"
       surface_why: "Written by a GUARDED TUNING SESSION, never by the editor: the provisional authorisation for calibrated leaves a session measured, which yields to a calibration stamp unconditionally."
-      description: "DECLARED IN 6.3.29 (backlog TD-adr015-am2-session-stamp-dictionary- declaration; admitted in code by `scripts/v63/conformance.py` for 6.3.25 through 6.3.28). The fields `scripts/v63/surface.py` SESSION_FIELDS names session_id, readout_sha256, receipt_sha256, n_docs, candidates_tested, round_count, guards, holdout_outcome, validation_status, lineage (`session-measured`), leaves, provisional (true), expires_on_calibration (true), disclaimer. Its shape and guard reading are refused by `surface._session_defects` at validate and at compile. NO `declared_since:` ON PURPOSE: the stamp is not new here and a written `declared_since` would make `later_slots` refuse it on the 6.3.25 instance in service (financial-v6.3.29-retune-20261017)."
+      description: "DECLARED IN 6.3.29 (admitted in code by `scripts/v63/conformance.py` for 6.3.25 through 6.3.28). The fields `scripts/v63/surface.py` SESSION_FIELDS names session_id, readout_sha256, receipt_sha256, n_docs, candidates_tested, round_count, guards, holdout_outcome, validation_status, lineage (`session-measured`), leaves, provisional (true), expires_on_calibration (true), disclaimer. Its shape and guard reading are refused by `surface._session_defects` at validate and at compile. NO `declared_since:` ON PURPOSE: the stamp is not new here and a written `declared_since` would make `later_slots` refuse it on the 6.3.25 instance in service (financial-v6.3.29-retune-20261017)."
       value: map stamp field -> value
       example: {session_id: "retune-20261014-finance", lineage: session-measured, provisional: true}
     ported_leaves:
@@ -1219,7 +1217,7 @@ ontology:
       value: entry list
       example:
         # bare ref inherits the declared defaults (preceding, window 3) —
-        # declare only deviations (N7: the example must teach the convention)
+        # declare only deviations (the example must teach the convention)
         - {tokens: {ref: linguistic/semantics/negation_markers}}
         - {tokens: "formerly", window: 2}
     <DOMAIN_TYPE>:
@@ -1450,9 +1448,9 @@ ontology:
           enable: [FN-SPN-NAMECUT]
           disable: [FP-SPN-OVERRUN]
         read_site: "ontology.<TYPE>.span_completion"
-        surface_why: "BOOTSTRAP_ONLY since 6.3.43: the slot is a setting, not a lever: whether a truncated span of this type may be completed before admission; once set right, new data should not change it. Its `failure_modes` stay as descriptive data. Until 6.3.42 it was TUNABLE, on this reasoning, whose engine read is unchanged: F1 entity side; read at flow/native_bundle.py:209 and:224."
-        description: NEW IN 6.3.2 (F1). Whether the entity-side precision lever
-          may COMPLETE a truncated span for this type before admission - the D1
+        surface_why: "BOOTSTRAP_ONLY since 6.3.43: the slot is a setting, not a lever: whether a truncated span of this type may be completed before admission; once set right, new data should not change it. Its `failure_modes` stay as descriptive data. Until 6.3.42 it was TUNABLE, on this reasoning, whose engine read is unchanged: the entity-side lever; read at flow/native_bundle.py:209 and:224."
+        description: NEW IN 6.3.2. Whether the entity-side precision lever
+          may COMPLETE a truncated span for this type before admission - the
           diagnosis of 2026-08-07 attributed 274 of 640 binding failures to
           fragments (`Tensor` where the document says `Tensor Processing Unit`).
           The mechanism was built on 2026-08-08 and never enabled because it had
@@ -1478,7 +1476,7 @@ ontology:
         tuning_mode: policy
         tuning_mode_why: "Documented in the field description."
         declared_since: "6.3.25"
-        read_site: "core:pending kgspin-core branch feature-wireup-20261003 (contract CONTRACT-20261003-feature-wireup-fields section 1)"
+        read_site: "core:pending (the feature wire-up fields)"
         surface_why: "The zero-shot label TEXT is the whole contract with GLiNER; the type id is the world-graph join key and never changes, so the text is the lever. On the tech seed one plain label finds 15 of 59 gold offerings where the bare id finds 0."
         description: >-
           NEW IN 6.3.25. The ONE plain-language label a zero-shot entity model
@@ -1508,8 +1506,8 @@ ontology:
         tuning_mode_why: >-
           The per-type admission floor; a threshold on a measured score, set from the matrix with counts.
         read_site: "ontology.<TYPE>.confidence_floor"
-        surface_why: "F3, the per-type admission floor; read at flow/native_bundle.py:249."
-        description: "NEW IN 6.3.2 (F3). The minimum admission score for a candidate of THIS type. This is the TUNABLE floor - per type, customer-facing. The fan-out floor is a different quantity and lives in pipeline policy (spec rule 3); the two are not interchangeable and neither defaults to the other. AMENDED IN PLACE - VALUE float >= 0, in evidence units. One evidence unit is one family's strongest calibrated vote (at most 1.0). A type's evidence is the sum of its agreeing families' strongest votes, less the strongest vote of each family against it (mass-only votes excluded). The floor passes only evidence STRICTLY GREATER than it - a floor of 1.1 demands more than one family's worth of net evidence. There is no upper bound, because the most a type can reach is the number of families eligible for it; a floor above that is legal and never passes."
+        surface_why: "The per-type admission floor; read at flow/native_bundle.py:249."
+        description: "NEW IN 6.3.2. The minimum admission score for a candidate of THIS type. This is the TUNABLE floor - per type, customer-facing. The fan-out floor is a different quantity and lives in pipeline policy (spec rule 3); the two are not interchangeable and neither defaults to the other. AMENDED IN PLACE - VALUE float >= 0, in evidence units. One evidence unit is one family's strongest calibrated vote (at most 1.0). A type's evidence is the sum of its agreeing families' strongest votes, less the strongest vote of each family against it (mass-only votes excluded). The floor passes only evidence STRICTLY GREATER than it - a floor of 1.1 demands more than one family's worth of net evidence. There is no upper bound, because the most a type can reach is the number of families eligible for it; a floor above that is legal and never passes."
         value: float >= 0, in evidence units
         example: 0.5
       # ---- NON-NER TYPING FOR THE RESERVED PARENT (NEW IN 6.3.29) ----
@@ -1557,8 +1555,8 @@ ontology:
       The type-less veto list; one entry per edit, the editor's.
     read_site: "ontology.suppress"
     surface_why: >-
-      F2, the type-less veto list; read at flow/native_bundle.py:283.
-    description: "NEW IN 6.3.2 (F2). TYPE-LESS VETO ENTRIES - a surface matched here never graduates to a candidate of ANY type. The entry construct and the legal adornments are the ones declared in the spaCy-tier reference above; the discriminator is the existing `use` value `suppress`, so this introduces no new anchor-object semantics. PRECEDENCE IS UNCHANGED AND LOAD-BEARING - `resolve` OUTRANKS `suppress`, so a document-scoped self-reference or a registered alias still resolves even when its surface is suppressed here. Positive typing evidence does NOT outrank it - a veto is a veto, which is the difference between this and a compositional stoplist entry. Force-TYPING is not the same mechanism and is not here - a trailing `corporate_legal_suffixes` anchor with the `assert` discriminator on the COMPANY type already does it."
+      The type-less veto list; read at flow/native_bundle.py:283.
+    description: "NEW IN 6.3.2. TYPE-LESS VETO ENTRIES - a surface matched here never graduates to a candidate of ANY type. The entry construct and the legal adornments are the ones declared in the spaCy-tier reference above; the discriminator is the existing `use` value `suppress`, so this introduces no new anchor-object semantics. PRECEDENCE IS UNCHANGED AND LOAD-BEARING - `resolve` OUTRANKS `suppress`, so a document-scoped self-reference or a registered alias still resolves even when its surface is suppressed here. Positive typing evidence does NOT outrank it - a veto is a veto, which is the difference between this and a compositional stoplist entry. Force-TYPING is not the same mechanism and is not here - a trailing `corporate_legal_suffixes` anchor with the `assert` discriminator on the COMPANY type already does it."
     value: entry list
     example:
       - {tokens: {ref: linguistic/vocabulary/office_titles}, use: suppress}
@@ -1598,7 +1596,7 @@ relationships:
       tuning_mode_why: >-
         All-or-nothing across the predicates and sent to the relation model (relex by default; see relation_model) as one label set, so a label is swept as an arm, not nudged per case.
       declared_since: "6.3.25"
-      read_site: "core:pending kgspin-core branch feature-wireup-20261003 (contract CONTRACT-20261003-feature-wireup-fields section 1)"
+      read_site: "core:pending (the feature wire-up fields)"
       surface_why: >-
         The zero-shot label TEXT the relation model (relex by default; see relation_model) is asked for the predicate; the predicate
         id is the join key and never changes, so the text is the lever.
@@ -1683,7 +1681,7 @@ relationships:
         set: [FP-ARG-ATTACHMENT]
       read_site: "relationships.<REL>.anchor_scan"
       surface_why: "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: which side the document's main entity takes. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: Read at flow/native_bundle.py:486; it decides direction where the two seats share a type."
-      description: "Which side the protagonist takes in this rel (maps production registrant_role directly B2; the old direction enum expressed the wrong thing and is dead). FROM 6.3.16 it seats the registrant only in an EMPTY seat an explicit active clause subject takes the subject seat first (`formation.clause_subject_precedence`), and per clause a same-type predicate that seats the registrant in its own protagonist seat suppresses this one's opposite reading (`formation.claim_precedence`). FROM 6.3.27 REFUSED on an undirected predicate (`direction` undirected, or the `symmetric` true alias), as there is no side to take."
+      description: "Which side the protagonist takes in this rel (maps production registrant_role directly; the old direction enum expressed the wrong thing and is dead). FROM 6.3.16 it seats the registrant only in an EMPTY seat an explicit active clause subject takes the subject seat first (`formation.clause_subject_precedence`), and per clause a same-type predicate that seats the registrant in its own protagonist seat suppresses this one's opposite reading (`formation.claim_precedence`). FROM 6.3.27 REFUSED on an undirected predicate (`direction` undirected, or the `symmetric` true alias), as there is no side to take."
       value: enum subject | object | either
       example: object
     hierarchy:
@@ -1743,7 +1741,7 @@ relationships:
       failure_modes:
         set: [FP-PRD-SENSE]
       read_site: "relationships.<REL>.relation_kind"
-      surface_why: "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: the predicate's invariant class (standard vs cross_hub). Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: F11 structural invariant class; read at flow/native_bundle.py:464."
+      surface_why: "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: the predicate's invariant class (standard vs cross_hub). Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: the structural invariant class; read at flow/native_bundle.py:464."
       description: Structural invariant class.
       value: enum standard | cross_hub
       example: standard
@@ -1883,7 +1881,7 @@ relationships:
       declared_since: "6.3.31"
       read_site: "core:pending — span stage, execution/_cue_claim.py second trigger"
       surface_why: "It changes span BIRTH (replay class `rerun:full`), so an arm that flips it is an arm artifact or a governed bootstrap edit, never a per-case edit."
-      description: "NEW IN 6.3.31. `subj` - a token-bounded longest-alias match of a master surface of the SUBJECT seat's type, at the head of a proper-noun-shaped run, births the WHOLE run as a candidate of the OBJECT seat's type(s); the master surface becomes a sub-span mention bound to its record, and the edge forms after the host is admitted. `obj` - the mirror (an OBJECT-seat master heads a run of the SUBJECT seat's type). `off` - nothing. ABSENT = `off`; NO `bootstrap:` default is declared. REFUSED at validate and compile (`scripts/v63/embedded_master.py`): a value outside the enum (`validator.embedded_master.value`); `subj` or `obj` on a seat that does not resolve to EXACTLY ONE type with a `master_data` declaration - zero or two or more (R8b; the OTHER seat may carry several types) (`.unmastered_seat`); the flag on a `direction: undirected` predicate (`.undirected`). A flag that is on requires `embedded_master_factors` (`.factor`). Carried verbatim into `relationships.<REL>`."
+      description: "NEW IN 6.3.31. `subj` - a token-bounded longest-alias match of a master surface of the SUBJECT seat's type, at the head of a proper-noun-shaped run, births the WHOLE run as a candidate of the OBJECT seat's type(s); the master surface becomes a sub-span mention bound to its record, and the edge forms after the host is admitted. `obj` - the mirror (an OBJECT-seat master heads a run of the SUBJECT seat's type). `off` - nothing. ABSENT = `off`; NO `bootstrap:` default is declared. REFUSED at validate and compile (`scripts/v63/embedded_master.py`): a value outside the enum (`validator.embedded_master.value`); `subj` or `obj` on a seat that does not resolve to EXACTLY ONE type with a `master_data` declaration - zero or two or more (the OTHER seat may carry several types) (`.unmastered_seat`); the flag on a `direction: undirected` predicate (`.undirected`). A flag that is on requires `embedded_master_factors` (`.factor`). Carried verbatim into `relationships.<REL>`."
       value: enum subj | obj | off
       example: subj
     embedded_master_by_genre:
@@ -2150,7 +2148,7 @@ relationships:
       value: float 0-1 OR map <REL_SOURCE> -> float 0-1 OR map <MASS_CELL> -> float >= 0, in evidence units
       # THE EXAMPLE IS THE BOOTSTRAP MAP, cells and all, including `anchor: 0.0`
       # — which is the one value in it a reader would otherwise assume was a
-      # placeholder. 0.0 IS A FLOOR AND IS NOT AN ABSENT ONE: core's T0 receipt
+      # placeholder. 0.0 IS A FLOOR AND IS NOT AN ABSENT ONE: core's receipt
       # states it in as many words ("a predicate wanting no floor for a source
       # declares 0.0 there"), and the distinction is load-bearing, because an
       # OMITTED cell is refused at load while a 0.0 cell is a deliberate
@@ -2443,10 +2441,10 @@ relationships:
     extraction_hints:
       surface: AGENTIC
       read_site: "relationships"
-      surface_why: "A5-ratified enum flags. MEASURED: the three mentions are the capability declaration in capabilities/vocabularies.py:6,15,119."
+      surface_why: "Ratified enum flags. MEASURED: the three mentions are the capability declaration in capabilities/vocabularies.py:6,15,119."
       description: Behavior flags, ENUMS ONLY - defined in the engine reference
         (authority); no free-text flags.
-      value: "map of declared-flag -> enum. PROVISIONAL AUTHORITY until the capability registry lands (A5) - flags: subject_coreference | object_coreference_to_main | allow_parent_type; values: enabled | disabled."
+      value: "map of declared-flag -> enum. PROVISIONAL AUTHORITY until the capability registry lands - flags: subject_coreference | object_coreference_to_main | allow_parent_type; values: enabled | disabled."
       example: {subject_coreference: enabled, allow_parent_type: disabled}
     precision:
       surface: TUNABLE
@@ -2455,13 +2453,13 @@ relationships:
         Container with a MIXED interior; every child carries its own mode. This value governs only a leaf that resolves to the container itself (an unmodelled interior key) — a block-level shape change, so policy.
       read_site: "relationships.<REL>.precision"
       surface_why: >-
-        F1 edge side, the whole block; read per predicate at
+        The edge-side levers, the whole block; read per predicate at
         flow/native_bundle.py:343 and consumed by
         execution/_native_precision.py:139.
-      description: NEW IN 6.3.2 (F1). The EDGE-SIDE precision levers for this
+      description: NEW IN 6.3.2. The EDGE-SIDE precision levers for this
         rel, in the order the legacy `_precision_levers` pass ran them (span
         completion is the entity-side half and lives on the type). Built
-        2026-08-08 against the D1 diagnosis and never enabled, and 245 of 640
+        2026-08-08 against the diagnosis and never enabled, and 245 of 640
         binding failures were generic endpoints. Per rel because the same
         surface is a generic endpoint for one predicate and the whole point of
         another.
@@ -2581,7 +2579,7 @@ relationships:
           Read inside the precision block at flow/native_bundle.py:348.
         description: Refuse a binding whose endpoint carries a citation shape
           (`X et al`, a reference-list residue). These are never entities of the
-          domain and were the fourth D1 class. TWO SPELLINGS, both legal - the
+          domain and were the fourth class of that diagnosis. TWO SPELLINGS, both legal - the
           6.3.2 bare enum and the 6.3.3 BLOCK below, exactly as
           `generic_endpoint_sieve`. NEW IN 6.3.3 the block form and
           `reject_pattern`; an enabled sieve with NO patterns rejects nothing.
@@ -2620,8 +2618,8 @@ relationships:
       failure_modes:
         disable: [FP-ARG-ATTACHMENT]
       read_site: "relationships.<REL>.self_loop"
-      surface_why: "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: whether the predicate may hold of an entity and itself. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: F6; read at flow/native_bundle.py:370."
-      description: "NEW IN 6.3.2 (F6). What to do when both seats of this rel resolve to the SAME entity. Meaningful chiefly on rels declared `symmetric`, where the June 2026 forensics found `competes_with(AMD, Advanced Micro Devices)` - one company, two surfaces, an edge to itself. `allow` keeps it, which a reflexive predicate may legitimately want."
+      surface_why: "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: whether the predicate may hold of an entity and itself. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: the same-entity policy; read at flow/native_bundle.py:370."
+      description: "NEW IN 6.3.2. What to do when both seats of this rel resolve to the SAME entity. Meaningful chiefly on rels declared `symmetric`, where the June 2026 forensics found `competes_with(AMD, Advanced Micro Devices)` - one company, two surfaces, an edge to itself. `allow` keeps it, which a reflexive predicate may legitimately want."
       value: enum refuse | allow
       example: refuse
     formation:
@@ -2630,9 +2628,9 @@ relationships:
       tuning_mode_why: "Container of the formation modes."
       read_site: "relationships.<REL>.formation"
       surface_why: >-
-        F7, ONE policy block; read per predicate at flow/native_bundle.py:416 and
+        ONE policy block; read per predicate at flow/native_bundle.py:416 and
         consumed by execution/_native_formation.py:129.
-      description: "NEW IN 6.3.2 (F7). Declared as four flags rather than one switch so a probe can show which of them is actually doing the work - core wires only the ones the anchor-object roles do not already cover (spec F7), and a flag whose behaviour is already covered must still be declarable or the test cannot tell the difference between \"covered\" and \"not wired\"."
+      description: "NEW IN 6.3.2. Declared as four flags rather than one switch so a probe can show which of them is actually doing the work - core wires only the ones the anchor-object roles do not already cover, and a flag whose behaviour is already covered must still be declarable or the test cannot tell the difference between \"covered\" and \"not wired\"."
       enumeration:
         surface: BOOTSTRAP_ONLY
         failure_modes:
@@ -2743,7 +2741,7 @@ relationships:
           sweep that flipped it would change what an edge MEANS (a claimed list
           member versus nothing), the same reason `object_seat` is STRUCTURAL.
           Authored with a stamp, never swept.
-        description: "NEW IN 6.3.20 (kgspin-core design rev 3 section 10 e; blueprint-requests rev 3 row 5.3). DEFAULT ABSENT, which is today's behaviour. `true` arms the CUE-CLAIMED LIST FORMER for this predicate the list unit a cue of this predicate claims, whose members become objects WITHOUT arming the pairwise type-signature former; that former is armed by `type_signature` alone, and `type_signature` keeps arming both, as it always has. The two flags are therefore not exclusive: a predicate may write `list_unit_claim: true` with `type_signature: false` (the list unit only core's measured need: on `competes_with` every TRUE edge came from the list unit and all 14 pairwise edges were non-TRUE), or `type_signature: true` alone (both, unchanged), or both `true` (both; the list flag is then redundant and the compile does not object). Meaningful only for a predicate that declares `cues` a list is CLAIMED by a cue and inert without one. `false` arms nothing and is the same as absent. Read on core's landing branch by `_form_list_units`; PENDING on core's main line. DECLARED, NOT SET"
+        description: "NEW IN 6.3.20 (the kgspin-core list-former design). DEFAULT ABSENT, which is today's behaviour. `true` arms the CUE-CLAIMED LIST FORMER for this predicate the list unit a cue of this predicate claims, whose members become objects WITHOUT arming the pairwise type-signature former; that former is armed by `type_signature` alone, and `type_signature` keeps arming both, as it always has. The two flags are therefore not exclusive: a predicate may write `list_unit_claim: true` with `type_signature: false` (the list unit only core's measured need: on `competes_with` every TRUE edge came from the list unit and all 14 pairwise edges were non-TRUE), or `type_signature: true` alone (both, unchanged), or both `true` (both; the list flag is then redundant and the compile does not object). Meaningful only for a predicate that declares `cues` a list is CLAIMED by a cue and inert without one. `false` arms nothing and is the same as absent. Read on core's landing branch by `_form_list_units`; PENDING on core's main line. DECLARED, NOT SET"
         value: boolean
         example: true
       # ---- THE FORMATION-LANDING FLAGS (NEW IN 6.3.21) ----
@@ -2758,7 +2756,7 @@ relationships:
       acquirer_clause_licence:
         surface: STRUCTURAL
         declared_since: "6.3.21"
-        read_site: "core:pending kgspin-core landing core:kgspin_core.flow.spine_bindings (trigger rule + admission: K1, K2 and the nominal empty-agent read), validated at load by execution/_native_formation.py FORMATION_FEATURES; nothing on core's main line reads it"
+        read_site: "core:pending kgspin-core landing core:kgspin_core.flow.spine_bindings (trigger rule + admission: the agent licence, the clause test and the nominal empty-agent read), validated at load by execution/_native_formation.py FORMATION_FEATURES; nothing on core's main line reads it"
         read_events: ["clause_licence/clause_licence_read", "subject_outside_clause", "model_proposal_agent_unlicensed"]
         surface_why: >-
           It selects WHICH SEATING RULE governs the agent: armed, the subject seat
@@ -2767,16 +2765,15 @@ relationships:
           Unarmed, neither check runs. A sweep that flipped it would change who
           an edge's subject can be, not how confident the edge is.
         description: >-
-          NEW IN 6.3.21 (kgspin-core formation R&D element K; blueprint-requests
-          BR-6; core CONSUMER-MEMO 2026-09-25). DEFAULT ABSENT. `true` arms K for
-          this predicate: K2 — the subject stands in the trigger's clause (no
+          NEW IN 6.3.21 (kgspin-core's clause licence). DEFAULT ABSENT. `true` arms it for
+          this predicate: the clause test — the subject stands in the trigger's clause (no
           `; : ( )` between them, at most `subject_clause_gap_tokens` words, one
-          balanced comma insertion directly after the subject allowed); K1 — a
+          balanced comma insertion directly after the subject allowed); the agent licence — a
           MODEL PROPOSAL of this predicate is admitted only with the agent the
           sentence's own reading licenses. Meant for a predicate whose agent takes
           the subject seat and whose two seats share a type (a deal between two
           companies: `acquired`, `divested`). `false` arms nothing. ABSENT: while
-          no predicate of the artifact writes the key, core's landing arms K on
+          no predicate of the artifact writes the key, core's landing arms it on
           every predicate with `protagonist_role: subject` whose seats share a
           type (its transitional fallback); once any predicate writes it, absent
           is unarmed.
@@ -2791,11 +2788,11 @@ relationships:
         tuning_mode_why: >-
           A gap bound in tokens; no probability to measure, swept.
         declared_since: "6.3.21"
-        read_site: "core:pending kgspin-core landing core:kgspin_core.flow.spine_bindings (K2 clause test), validated at load by execution/_native_formation.py FORMATION_FEATURES; nothing on core's main line reads it"
+        read_site: "core:pending kgspin-core landing core:kgspin_core.flow.spine_bindings (clause test), validated at load by execution/_native_formation.py FORMATION_FEATURES; nothing on core's main line reads it"
         read_events: ["subject_outside_clause"]
         surface_why: "A magnitude of an armed rule, not a rule: how many words may stand between the subject and the trigger inside one clause."
         description: >-
-          NEW IN 6.3.21. K2's G, the most words allowed between the subject and
+          NEW IN 6.3.21. The clause test's gap, the most words allowed between the subject and
           the trigger verb for the two to be read as one clause. Integer >= 0.
           NO DEFAULT (the hierarchy rule): the schema declares none, the compile
           materialises none. ABSENT = core applies its design constant (4, the
@@ -2807,7 +2804,7 @@ relationships:
       possessor_parent:
         surface: STRUCTURAL
         declared_since: "6.3.21"
-        read_site: "core:pending kgspin-core landing core:kgspin_core.flow.spine_bindings (trigger rule: O1), validated at load by execution/_native_formation.py FORMATION_FEATURES; nothing on core's main line reads it"
+        read_site: "core:pending kgspin-core landing core:kgspin_core.flow.spine_bindings (trigger rule: possessor parent), validated at load by execution/_native_formation.py FORMATION_FEATURES; nothing on core's main line reads it"
         read_events: ["possessor_parent_displaced"]
         surface_why: >-
           It selects WHO FILLS THE PARENT SEAT: armed, the possessor of the
@@ -2815,8 +2812,8 @@ relationships:
           registrant would otherwise default into. A sweep that flipped it would
           change which entity is the parent, not how confident the edge is.
         description: >-
-          NEW IN 6.3.21 (element O; BR-6; core CONSUMER-MEMO 2026-09-25). DEFAULT
-          ABSENT. `true` arms O1 for this predicate: a possessive `<X>'s` standing
+          NEW IN 6.3.21 (the possessor rule). DEFAULT
+          ABSENT. `true` arms it for this predicate: a possessive `<X>'s` standing
           before the trigger, followed only by a few lower-case modifier words,
           with X a written form of a typed identity, seats X as the parent.
           Meant for a predicate whose PARENT takes the object seat
@@ -2838,8 +2835,8 @@ relationships:
           label, a role fragment, a code fragment): armed, the edge is refused at
           admission whichever producer formed it. An admission rule, not a score.
         description: >-
-          NEW IN 6.3.21 (element S; BR-6's structural-token arming flag, re-homed
-          per predicate by core's CONSUMER-MEMO 2026-09-25). DEFAULT ABSENT.
+          NEW IN 6.3.21 (element S; the structural-token arming flag, declared
+          per predicate). DEFAULT ABSENT.
           `true` arms S for this predicate's edges. The shapes are orthographic
           and read from the document's own casing and the artifact's own anchor
           words — no vocabulary is declared for them. `false` arms nothing.
@@ -2871,7 +2868,7 @@ relationships:
         read_site: "relationships.<REL>.formation.co_member_pairs"
         read_events: ["co_member_pairs/co_member_provisional", "co_member_pairs/co_member_kept", "co_member_pairs/co_member_retracted"]
         surface_why: "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: whether co-listed members of a type relate under this predicate. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: co-listed companies in a competitor sentence are peers, co-listed products are one maker's portfolio. Which cells cross is therefore domain content measured per cell, not an invariant read by kgspin-core at the `re_observe` collapse and validated at load (`flow/native_bundle.py::_check_formation_map`)."
-        description: "NEW IN 6.3.26. KEY DOMAIN - a DOMAIN_TYPE the instance declares. VALUE - `cross` or `refuse`. A pair of this predicate's candidates whose two endpoint MENTIONS share one list (the mention's `list_id`) and whose bind would refuse them as `coordinated_members` is HELD at bind (`co_member_provisional`) and DECIDED at the `re_observe` collapse by the cell for the pair's SETTLED type: `cross` keeps it (`co_member_kept`; `re_observe` emits the instance), `refuse` retracts it (`co_member_retracted`). An endpoint whose type never settles, or a mixed-type pair, is retracted whatever the cells say. ABSENT (the map, or a type it does not list) = `refuse`, which is RR-4's behaviour and byte-identical to it on the admitted graph. Scope is relationship x type: a `cross` cell crosses every list on which the model proposes this predicate. NO `bootstrap:` default is declared: absence is core's reading, not a value the bootstrap writes. REFUSED at validate and compile (`scripts/v63/co_member.py`), as core refuses at load: a value that is not a map; a key that is not a declared domain type (a spaCy parent included); a value outside `cross | refuse`. Carried verbatim inside `relationships.<REL>.formation`. Replaces `co_member_invariant` (DEPRECATED in 6.3.26, see `legacy_key_index.deprecated`)."
+        description: "NEW IN 6.3.26. KEY DOMAIN - a DOMAIN_TYPE the instance declares. VALUE - `cross` or `refuse`. A pair of this predicate's candidates whose two endpoint MENTIONS share one list (the mention's `list_id`) and whose bind would refuse them as `coordinated_members` is HELD at bind (`co_member_provisional`) and DECIDED at the `re_observe` collapse by the cell for the pair's SETTLED type: `cross` keeps it (`co_member_kept`; `re_observe` emits the instance), `refuse` retracts it (`co_member_retracted`). An endpoint whose type never settles, or a mixed-type pair, is retracted whatever the cells say. ABSENT (the map, or a type it does not list) = `refuse`, which is the retired invariant's behaviour and byte-identical to it on the admitted graph. Scope is relationship x type: a `cross` cell crosses every list on which the model proposes this predicate. NO `bootstrap:` default is declared: absence is core's reading, not a value the bootstrap writes. REFUSED at validate and compile (`scripts/v63/co_member.py`), as core refuses at load: a value that is not a map; a key that is not a declared domain type (a spaCy parent included); a value outside `cross | refuse`. Carried verbatim inside `relationships.<REL>.formation`. Replaces `co_member_invariant` (DEPRECATED in 6.3.26, see `legacy_key_index.deprecated`)."
         value: map DOMAIN_TYPE -> enum cross | refuse
         example: {COMPANY: cross}
       # ---- THE SCHEMA-DEFAULT FORMATION INVARIANT (NEW IN 6.3.15) ----
@@ -2897,14 +2894,14 @@ relationships:
         declared_since: "6.3.16"
         read_site: "schema_default:endpoint_direction"
         read_events: ["endpoint_direction/clause_subject"]
-        surface_why: "An invariant, not a lever: it decides WHO fills the subject seat, before any score is read. A sweep that could flip it would re-admit the reversed deals it exists to close core RR-B2-1, \"both schema_default: STRUCTURAL like co_member_invariant\"."
+        surface_why: "An invariant, not a lever: it decides WHO fills the subject seat, before any score is read. A sweep that could flip it would re-admit the reversed deals it exists to close; core rules \"both schema_default: STRUCTURAL like co_member_invariant\"."
         description: >-
           For a predicate whose two seats share a type: an EXPLICIT CLAUSE SUBJECT —
           a typed candidate immediately governing the trigger verb in ACTIVE voice —
           takes the subject seat. `protagonist_role` seats the registrant only in an
           EMPTY seat (a nominal trigger, an agentless passive). A trigger preceded by
           an auxiliary or followed by the agent marker of a passive is never read as
-          having an explicit subject (the agent marker itself is RR-1, deferred).
+          having an explicit subject (the agent marker itself is deferred).
         value: enum explicit_subject_first
         example: explicit_subject_first
       claim_precedence:
@@ -2915,7 +2912,7 @@ relationships:
         read_events: ["rel_endpoint_binding/claim_precedence"]
         surface_why: >-
           An invariant, not a lever: it decides which of two competing readings of
-          ONE clause is formed at all. Core RR-B2-1, "both schema_default:
+          ONE clause is formed at all. Core rules "both schema_default:
           STRUCTURAL like co_member_invariant".
         description: >-
           Inside one clause (coordinating-conjunction boundaries), when the anchor of
@@ -2966,25 +2963,25 @@ vocabulary:
     read_site: vocabulary.corporate_legal_forms_position
     read_by: legal-form block attributes at load (legal_forms.py:151-164) (the legal-form matcher)
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) legal-form block attributes at load (legal_forms.py:151-164) (the legal-form matcher). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `corporate_legal_forms.position`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: legal-form block attributes at load (legal_forms.py:151-164) (the legal-form matcher). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `corporate_legal_forms.position`; a bundle reaches it by `{ref}` or writes it inline."
     value: one scalar, or a `{ref}` to a single
   office_titles:
     surface: BOOTSTRAP_ONLY
     declared_since: 6.3.47
     entry_type: words
     read_site: vocabulary.office_titles
-    read_by: G14 (mention_cluster)
+    read_by: mention_cluster
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) G14 (mention_cluster). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `office_titles`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: mention_cluster. Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `office_titles`; a bundle reaches it by `{ref}` or writes it inline."
     value: list of strings, `{ref}` and `{not}` records
   office_titles_adjacency_requires:
     surface: BOOTSTRAP_ONLY
     declared_since: 6.3.47
     entry_type: single
     read_site: vocabulary.office_titles_adjacency_requires
-    read_by: T1 (spine_bindings.py:4655) (anchor_assert)
+    read_by: spine_bindings.py:4655 (anchor_assert)
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) T1 (spine_bindings.py:4655) (anchor_assert). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `office_titles.adjacency_requires`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: spine_bindings.py:4655 (anchor_assert). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `office_titles.adjacency_requires`; a bundle reaches it by `{ref}` or writes it inline."
     value: one scalar, or a `{ref}` to a single
   function_words:
     surface: BOOTSTRAP_ONLY
@@ -3000,18 +2997,18 @@ vocabulary:
     declared_since: 6.3.47
     entry_type: words
     read_site: vocabulary.definite_determiners
-    read_by: G1, G5, G6, G8, G9, G10, G13, G16, G17, G21, G22, G24, G25, G26 (suppression and the readers listed)
+    read_by: suppression and other readers
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) G1, G5, G6, G8, G9, G10, G13, G16, G17, G21, G22, G24, G25, G26 (suppression and the readers listed). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `definite_determiners`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: suppression and other readers. Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `definite_determiners`; a bundle reaches it by `{ref}` or writes it inline."
     value: list of strings, `{ref}` and `{not}` records
   indefinite_determiners:
     surface: BOOTSTRAP_ONLY
     declared_since: 6.3.47
     entry_type: words
     read_site: vocabulary.indefinite_determiners
-    read_by: G1, G5, G6, G10, G16, G17, G21 (suppression)
+    read_by: suppression
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) G1, G5, G6, G10, G16, G17, G21 (suppression). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `indefinite_determiners`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: suppression. Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `indefinite_determiners`; a bundle reaches it by `{ref}` or writes it inline."
     value: list of strings, `{ref}` and `{not}` records
   determiners:
     surface: BOOTSTRAP_ONLY
@@ -3063,81 +3060,81 @@ vocabulary:
     declared_since: 6.3.47
     entry_type: words
     read_site: vocabulary.name_connectives
-    read_by: Q5 (_connective_res (birth_slugs))
+    read_by: _connective_res (birth_slugs)
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) Q5 (_connective_res (birth_slugs)). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `name_connectives`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: _connective_res (birth_slugs). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `name_connectives`; a bundle reaches it by `{ref}` or writes it inline."
     value: list of strings, `{ref}` and `{not}` records
   agent_markers:
     surface: BOOTSTRAP_ONLY
     declared_since: 6.3.47
     entry_type: words
     read_site: vocabulary.agent_markers
-    read_by: G20 (nominal_seating)
+    read_by: nominal_seating
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) G20 (nominal_seating). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `agent_markers`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: nominal_seating. Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `agent_markers`; a bundle reaches it by `{ref}` or writes it inline."
     value: list of strings, `{ref}` and `{not}` records
   copulas:
     surface: BOOTSTRAP_ONLY
     declared_since: 6.3.47
     entry_type: words
     read_site: vocabulary.copulas
-    read_by: G26 (list_member_birth)
+    read_by: list_member_birth
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) G26 (list_member_birth). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `copulas`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: list_member_birth. Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `copulas`; a bundle reaches it by `{ref}` or writes it inline."
     value: list of strings, `{ref}` and `{not}` records
   brand_symbols:
     surface: BOOTSTRAP_ONLY
     declared_since: 6.3.47
     entry_type: words
     read_site: vocabulary.brand_symbols
-    read_by: G30, G31 (endpoint_provenance)
+    read_by: endpoint_provenance
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) G30, G31 (endpoint_provenance). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `brand_symbols`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: endpoint_provenance. Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `brand_symbols`; a bundle reaches it by `{ref}` or writes it inline."
     value: list of strings, `{ref}` and `{not}` records
   proper_noun_patterns:
     surface: BOOTSTRAP_ONLY
     declared_since: 6.3.47
     entry_type: pattern
     read_site: vocabulary.proper_noun_patterns
-    read_by: B1, B2, B5, B6, B7, B8 (the surface pattern readers)
+    read_by: the surface pattern readers
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) B1, B2, B5, B6, B7, B8 (the surface pattern readers). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `proper_noun_patterns`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: the surface pattern readers. Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `proper_noun_patterns`; a bundle reaches it by `{ref}` or writes it inline."
     value: list of {key, pattern, meaning, enabled?} records, `{ref}` and `{not}` records
   non_terminal_period_patterns:
     surface: BOOTSTRAP_ONLY
     declared_since: 6.3.47
     entry_type: pattern
     read_site: vocabulary.non_terminal_period_patterns
-    read_by: B1, B8 (the sentence-break readers)
+    read_by: the sentence-break readers
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) B1, B8 (the sentence-break readers). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `non_terminal_period_patterns`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: the sentence-break readers. Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `non_terminal_period_patterns`; a bundle reaches it by `{ref}` or writes it inline."
     value: list of {key, pattern, meaning, enabled?} records, `{ref}` and `{not}` records
   name_token_patterns:
     surface: BOOTSTRAP_ONLY
     declared_since: 6.3.47
     entry_type: pattern
     read_site: vocabulary.name_token_patterns
-    read_by: B3, B5 (the name-token readers)
+    read_by: the name-token readers
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) B3, B5 (the name-token readers). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `name_token_patterns`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: the name-token readers. Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `name_token_patterns`; a bundle reaches it by `{ref}` or writes it inline."
     value: list of {key, pattern, meaning, enabled?} records, `{ref}` and `{not}` records
   all_capitals_patterns:
     surface: BOOTSTRAP_ONLY
     declared_since: 6.3.47
     entry_type: pattern
     read_site: vocabulary.all_capitals_patterns
-    read_by: B4 (the all-capitals reader)
+    read_by: the all-capitals reader
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) B4 (the all-capitals reader). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `all_capitals_patterns`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: the all-capitals reader. Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `all_capitals_patterns`; a bundle reaches it by `{ref}` or writes it inline."
     value: list of {key, pattern, meaning, enabled?} records, `{ref}` and `{not}` records
   clause_punctuation:
     surface: BOOTSTRAP_ONLY
     declared_since: 6.3.47
     entry_type: map
     read_site: vocabulary.clause_punctuation
-    read_by: E2; C1, C4, C5, C6 (parser facts (run entry))
+    read_by: parser facts (run entry)
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) E2; C1, C4, C5, C6 (parser facts (run entry)). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `clause_punctuation`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: parser facts (run entry). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `clause_punctuation`; a bundle reaches it by `{ref}` or writes it inline."
     value: map of the fixed keys below, each a list of strings, `{ref}` and `{not}` records; a `{ref}` may supply the whole
       map
     map_entry_type: words
@@ -3152,27 +3149,27 @@ vocabulary:
     declared_since: 6.3.47
     entry_type: words
     read_site: vocabulary.possessive_clitics
-    read_by: E2; C2, C3, C7, C8, C10, C11 (parser facts (run entry))
+    read_by: parser facts (run entry)
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) E2; C2, C3, C7, C8, C10, C11 (parser facts (run entry)). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `possessive_clitics`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: parser facts (run entry). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `possessive_clitics`; a bundle reaches it by `{ref}` or writes it inline."
     value: list of strings, `{ref}` and `{not}` records
   word_order:
     surface: BOOTSTRAP_ONLY
     declared_since: 6.3.47
     entry_type: single
     read_site: vocabulary.word_order
-    read_by: E2; C7 (parser facts (run entry))
+    read_by: parser facts (run entry)
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) E2; C7 (parser facts (run entry)). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `word_order`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: parser facts (run entry). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `word_order`; a bundle reaches it by `{ref}` or writes it inline."
     value: one scalar, or a `{ref}` to a single
   past_participle:
     surface: BOOTSTRAP_ONLY
     declared_since: 6.3.47
     entry_type: map
     read_site: vocabulary.past_participle
-    read_by: E2; C13 (parser facts (run entry))
+    read_by: parser facts (run entry)
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) E2; C13 (parser facts (run entry)). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `past_participle`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: parser facts (run entry). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `past_participle`; a bundle reaches it by `{ref}` or writes it inline."
     value: map of the fixed keys below, each a list of strings, `{ref}` and `{not}` records; a `{ref}` may supply the whole
       map
     map_entry_type: words
@@ -3184,9 +3181,9 @@ vocabulary:
     declared_since: 6.3.47
     entry_type: map
     read_site: vocabulary.relative_pronoun
-    read_by: E2; C14 (parser facts (run entry))
+    read_by: parser facts (run entry)
     surface_why: "Language content the engine reads. An entry brought in by a `{ref}` is reference content: an edit belongs to the included file and files a tuning warning."
-    description: "NEW IN 6.3.47. Read by core at inventory row(s) E2; C14 (parser facts (run entry)). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `relative_pronoun`; a bundle reaches it by `{ref}` or writes it inline."
+    description: "NEW IN 6.3.47. Read by core: parser facts (run entry). Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it (decision 7). Restated from the pack block `relative_pronoun`; a bundle reaches it by `{ref}` or writes it inline."
     value: map of the fixed keys below, each a list of strings, `{ref}` and `{not}` records; a `{ref}` may supply the whole
       map
     map_entry_type: words
@@ -3245,9 +3242,9 @@ ner_models:
     declared_since: 6.3.48
     entry_type: map
     read_site: ner_models.dependency_roles
-    read_by: E2; C7, C9, C12 (parser facts (run entry))
+    read_by: parser facts (run entry)
     surface_why: "The declared parser's dependency labels: they change with the declared `syntax` model and are set once with it. Never a tuning move."
-    description: "NEW PLACE IN 6.3.48. The declared `syntax` model's dependency labels, one fixed key per role core reads (read at the run's entry: inventory rows E2; C7, C9, C12). Set once with the model declaration: never a tuning move, and a genre's `ner_models_override` carries its own. Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it. Written inline, or by `{ref}` to a named list of the included files. COMPILED: a compiled bundle holds every declared list under `list_fields`, flat, exactly the resolver's output: `F`, `F__origins`, `F__removed`; the resolver record (`files` with sha256, `includes`, `resolver` version) at `compile_provenance.list_fields`. Sources keep `vocabulary.<field>` and `ner_models.dependency_roles`."
+    description: "NEW PLACE IN 6.3.48. The declared `syntax` model's dependency labels, one fixed key per role core reads (read at the run's entry). Set once with the model declaration: never a tuning move, and a genre's `ner_models_override` carries its own. Absent means absent: nothing is implied, and core refuses a missing field by name only when a mechanism the flow runs reads it. Written inline, or by `{ref}` to a named list of the included files. COMPILED: a compiled bundle holds every declared list under `list_fields`, flat, exactly the resolver's output: `F`, `F__origins`, `F__removed`; the resolver record (`files` with sha256, `includes`, `resolver` version) at `compile_provenance.list_fields`. Sources keep `vocabulary.<field>` and `ner_models.dependency_roles`."
     value: map of the fixed keys below, each a list of strings, `{ref}` and `{not}` records; a `{ref}` may supply the whole
       map
     map_entry_type: words
@@ -3317,7 +3314,7 @@ gliner_label_mode:
   failure_modes:
     set: [FN-MEN-MISSED, FP-CAT-WRONG]
   declared_since: "6.3.25"
-  read_site: "core:pending kgspin-core branch feature-wireup-20261003 (contract CONTRACT-20261003-feature-wireup-fields section 1)"
+  read_site: "core:pending (the feature wire-up fields)"
   surface_why: "BOOTSTRAP_ONLY since 6.3.43: the slot is a setting, not a lever: whether GLiNER is asked for the type ids (with aliases) or for the declared plain labels; once set right, new data should not change it. Its `failure_modes` stay as descriptive data. Until 6.3.42 it was TUNABLE, on this reasoning, whose engine read is unchanged: Whether GLiNER is asked for the type ids (two passes with aliases) or for the declared plain labels (one pass). Measured on the tech seed: the plain set finds 26 of 59 offerings and 23 of 24 leaders where the bare ids find 0 and 0."
   description: >-
     NEW IN 6.3.25. `legacy_union` — today: GLiNER is asked for the type ids, then
@@ -3343,7 +3340,7 @@ required_pack_blocks:
   description: >-
     Pack blocks the compiled artifact MUST carry for an instance at this schema
     version or above, beyond the ones core's accessors and capability receipt
-    already require (`scripts/v63/pack_blocks.py`). A header, not an instance slot:
+    already require. A header, not an instance slot:
     no instance writes it. VERSION-GATED so no artifact compiled below 6.3.14
     moves. A pack that lacks a listed block is REFUSED at compile, as for any
     required block.
@@ -3521,7 +3518,7 @@ composition_contract:
     confirmation:
       by: "Documented in the field description."
       verdict: corrected
-      core_ref: "core re-checks the lines at its T7 on the final tree)"
+      core_ref: "core re-checks the lines on the final tree)"
       correction: >-
         read sites now implemented; own evidence = own CALIBRATED POOLED mass (every live typing marker except seat_prior
         and sibling); tie-break; raw score round(loo, 6), no marker at loo 0; outcome events; bound over unbound
@@ -3563,7 +3560,7 @@ composition_contract:
       core_ref: "Documented in the field description."
       note: >-
         `counted` holds at most one of role / seat_prior per type: ONE agreeing family, counting toward the
-        quorum (D1); a tie keeps the quorum-counting family, then the alphabetically first
+        quorum; a tie keeps the quorum-counting family, then the alphabetically first
     read_site:
     - >-
       src/kgspin_core/algebra/observation.py:91 (grouping RELATIONSHIP_TYPING_FAMILIES = {role, seat_prior});
@@ -3753,7 +3750,7 @@ compiled_shape:
   version: v10
   surface: STRUCTURAL
   declared_since: "6.3.15"
-  _amended_6_3_44: "v9 -> v10 IN A NEW VERSION: the rows `linguistic_packs`, `identity.linguistic_packs`, `compile_provenance.pack_digests` and `relationships.<REL>.hierarchy` join, `core_status: pending`. At 6.3.44 the artifact carries `linguistic_packs` in place of `linguistic_pack` (`artifact_format` 4). Every other row is unchanged."
+  _amended_6_3_44: "v9 -> v10 IN A NEW VERSION: the row `relationships.<REL>.hierarchy` joins, `core_status: pending`. Every other row is unchanged. The rows `linguistic_pack`, `identity.linguistic_pack`, `linguistic_pack.attributes`, `linguistic_packs`, `identity.linguistic_packs`, `compile_provenance.pack_digests` and `linguistic_packs.sources` are not part of this table: a 6.3.48 artifact carries no included pack and no pack pin, and core refuses an artifact that does."
   _amended_6_3_42: "v8 -> v9 IN A NEW VERSION: the row `list_vote` joins, `core_status: Every other row is unchanged."
   _amended_6_3_33: "v7 -> v8 IN A NEW VERSION: the row `identity_resolution.null_prior` joins, `core_status: Every other row is unchanged."
   _amended_6_3_31: "v6 -> v7 IN A NEW VERSION: the row `embedded_master_factors` joins, `core_status: `ontology.<T>.master_data` needs no row of its own: it rides in `ontology.effective_lists.<TYPE>`, and that row's meaning now names it; `embedded_master` and `embedded_master_by_genre` ride inside `relationships.<REL>`, a row that exists. Every other row is unchanged."
@@ -3761,7 +3758,7 @@ compiled_shape:
   _amended_6_3_25: "v4 -> v5 IN A NEW VERSION: the rows `gliner_label_mode` and `relationships.<REL>.model_label` join, both `core_status: pending` core reads them on its feature-wireup branch only. The type's `model_label` needs no row of its own: it rides in `ontology.effective_lists.<TYPE>` beside `definition`, and that row's meaning now names it. Every other row is unchanged."
   _amended_6_3_24: "v3 -> v4 IN A NEW VERSION: the row `compound_formation` joins, `core_status: pending` core reads it on its vote-attribution branch only. `surface_policy` needs no row of its own: it rides in `ontology.effective_lists.<TYPE>` beside `span_completion`, and that row's meaning now names it. Every other row is unchanged."
   _amended_6_3_19: "v2 -> v3 IN A NEW VERSION: the rows `identity_resolution` and `relationships.<REL_NAME>.seats` join, both `core_status: pending` core reads them on its R&D branch only, and its generated `_compiled_shape.py` carries neither. Every other row still matches core's table row for row."
-  _amended_6_3_18: "v1 -> v2 IN A NEW VERSION: the row `linguistic_pack.attributes` joins, `core_status: pending` until core's generated `_compiled_shape.py` carries it (batch 3). A row marked pending is declared AHEAD of core; every other row still matches core's table row for row, and 6.3.17 keeps its eleven."
+  _amended_6_3_18: "v1 -> v2 IN A NEW VERSION: a row marked `core_status: pending` is declared AHEAD of core; every other row still matches core's table row for row, and 6.3.17 keeps its eleven."
   read_site: "core:flow/native_bundle.py (loader restructure by flow/_compiled_shape.py)"
   ruling: "declare the eleven rows core generated from compile_v63, with a test that core's table matches row for row."
   rows:
@@ -3789,18 +3786,6 @@ compiled_shape:
       projector: "scripts/v63/compile_v63.py::compile_instance"
       projector_anchor: "\"evidence_weights\": evidence_weights,"
       meaning: "each type's family cells, lifted to the top level of the artifact"
-    - compiled_key: "linguistic_pack"
-      yaml_path: "identity.linguistic_pack"
-      sources: ["identity.linguistic_pack"]
-      projector: "scripts/v63/compile_v63.py::compile_instance"
-      projector_anchor: "\"linguistic_pack\": {"
-      meaning: "the pack the instance pins, INCLUDED (vocabulary, blocks, name, version, digest)"
-    - compiled_key: "identity.linguistic_pack"
-      yaml_path: "identity.linguistic_pack.ref"
-      sources: ["identity.linguistic_pack"]
-      projector: "scripts/v63/compile_v63.py::compile_instance"
-      projector_anchor: "\"identity\": identity,"
-      meaning: "the pin STRING as the instance wrote it (core reads it as identity.linguistic_pack.ref)"
     - compiled_key: "artifact"
       yaml_path: "compile_provenance.artifact"
       sources: []
@@ -3830,50 +3815,7 @@ compiled_shape:
       sources: []
       projector: "scripts/v63/compile_v63.py::compile_instance"
       projector_anchor: "\"compile_provenance\": {"
-      meaning: "compiler metadata: source_digest, pack_digest, note (and arm stamps)"
-    - compiled_key: "linguistic_pack.attributes"
-      yaml_path: "identity.linguistic_pack.attributes"
-      sources: ["identity.linguistic_pack"]
-      projector: "scripts/v63/compile_v63.py::compile_instance"
-      projector_anchor: "**({\"attributes\": pack_attributes} if pack_attributes else {}),"
-      declared_since: "6.3.18"
-      core_status: pending
-      read_events: ["anchor_assert/adjacency_requires"]
-      meaning: "the block ATTRIBUTES of the pinned pack release, `{block: {attribute: value}}`, for every block that carries a key the pack schema declares beyond the described-object ones (en-linguistic 6.3.2: `office_titles.adjacency_requires: name_evidence`). Emitted only when non-empty and only for an instance at 6.3.18 or above. Consumer: core's adjacency matcher (`execution/anchor_match. match_adjacent`, batch 3 item 7), which refuses a `position: adjacent` assert from such a block on a candidate without name evidence"
-    - compiled_key: "linguistic_packs"
-      yaml_path: "identity.linguistic_packs"
-      sources: ["identity.linguistic_packs"]
-      projector: "scripts/v63/compile_v63.py::compile_instance"
-      projector_anchor: "\"linguistic_packs\": lp_block,"
-      declared_since: "6.3.44"
-      core_status: pending
-      meaning: "the listed packs, INCLUDED: `{pinned, packs, included, vocabulary, vocabulary_digest, refs_resolved, literals, attributes}` (scripts/v63/pack_list.py::compile_block). Every block of every listed pack is inlined, except a block the global pack consolidates, which arrives only through it; `corporate_legal_forms` carries enabled entries only, one per key. Replaces `linguistic_pack` at 6.3.44, `artifact_format` 4."
-    - compiled_key: "identity.linguistic_packs"
-      yaml_path: "identity.linguistic_packs"
-      sources: ["identity.linguistic_packs"]
-      projector: "scripts/v63/compile_v63.py::compile_instance"
-      projector_anchor: "\"identity\": identity,"
-      declared_since: "6.3.44"
-      core_status: pending
-      meaning: "the pin LIST as the instance wrote it"
-    - compiled_key: "compile_provenance.pack_digests"
-      yaml_path: "compile_provenance.pack_digests"
-      sources: []
-      projector: "scripts/v63/compile_v63.py::compile_instance"
-      projector_anchor: "\"pack_digests\": pack_digests,"
-      declared_since: "6.3.44"
-      core_status: pending
-      meaning: >-
-        every pack read, declared and imported, to `sha256(pack yaml text)[:16]`; replaces the singular
-        `pack_digest` at 6.3.44
-    - compiled_key: "linguistic_packs.sources"
-      yaml_path: "identity.linguistic_packs"
-      sources: ["identity.linguistic_packs"]
-      projector: "scripts/v63/pack_list.py::compile_block"
-      projector_anchor: "\"sources\": sources,"
-      declared_since: "6.3.44"
-      core_status: pending
-      meaning: "per inlined block, where it comes from: `{block: {pack, file, pack_sha256, pinned_lists}}`, the pinned third-party lists each `{name, version, sha256, file}`. Every block here has surface REFERENCE (`reference_blocks:`); a suggested edit is a tuning warning resolved by a pack edit."
+      meaning: "compiler metadata: source_digest, note (and arm stamps)"
     - compiled_key: "entry_effects"
       yaml_path: "entry_effects"
       sources: []
@@ -4013,7 +3955,7 @@ protagonist:
       domain literals. Document-scoped designations register DYNAMICALLY via
       the charter mechanic. resolve OUTRANKS suppress.
     value: entry list
-    example: [{tokens: "company"}, {tokens: "registrant"}, {tokens: "our business"}]   # CORRECTED IN 6.3.7 (selfref Finding 4): bare lowercase head nouns and a closed-class deictic. Domain literals: the pack commons was dissolved, so self-reference follows the domain.
+    example: [{tokens: "company"}, {tokens: "registrant"}, {tokens: "our business"}]   # CORRECTED IN 6.3.7 (a review finding): bare lowercase head nouns and a closed-class deictic. Domain literals: the pack commons was dissolved, so self-reference follows the domain.
   # DECLARED-NAME MINIMUM
   declared_name_min_chars:
     surface: BOOTSTRAP_ONLY
@@ -4295,9 +4237,9 @@ embedded_master_factors:
   description: >-
     NEW IN 6.3.31. The raw signal of an `embedded_master` vote is
     `naked_bound x common_alias_penalty`; the vote is that times the cell weight
-    `evidence_weights.<T>.embedded_master` (D14(g)). Each factor is `{value,
+    `evidence_weights.<T>.embedded_master`. Each factor is `{value,
     lineage}`, value in [0, 1] - 0 is LEGAL and means the family votes nothing for
-    that genre (R8c) - lineage `bootstrap | measured`. Bootstrap `{value: 0.5,
+    that genre - lineage `bootstrap | measured`. Bootstrap `{value: 0.5,
     lineage: bootstrap}`. REQUIRED (with both factors) when any predicate or genre
     override turns `embedded_master` on. REFUSED at validate and compile
     (`validator.embedded_master.factor`, `.genre`). Carried verbatim as the
@@ -4316,7 +4258,7 @@ embedded_master_factors:
     surface_why: "Not a tuning lever in v1: the relationship floor is the one knob. Tuning it later needs a schema version that re-classes it."
     description: >-
       NEW IN 6.3.31. The factor when the head's master is NOT bound to a naked
-      mention elsewhere in the document; 1.0 when it is (D14(c)).
+      mention elsewhere in the document; 1.0 when it is.
     value: "map {value: float 0-1, lineage: bootstrap | measured} (a factor record)"
     bootstrap: {value: 0.5, lineage: bootstrap}
     example: {value: 0.5, lineage: bootstrap}
@@ -4331,8 +4273,7 @@ embedded_master_factors:
     surface_why: "Not a tuning lever in v1: the relationship floor is the one knob. Tuning it later needs a schema version that re-classes it."
     description: >-
       NEW IN 6.3.31. The factor when the matched alias is `common` (the master
-      record's `alias.common`, read, never derived in core); 1.0 when it is not
-      (D14(c), D14(f)).
+      record's `alias.common`, read, never derived in core); 1.0 when it is not.
     value: "map {value: float 0-1, lineage: bootstrap | measured} (a factor record)"
     bootstrap: {value: 0.5, lineage: bootstrap}
     example: {value: 0.5, lineage: bootstrap}

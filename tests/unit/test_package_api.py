@@ -31,10 +31,24 @@ def test_a_checkout_reads_the_repository_in_place() -> None:
 
 
 def test_the_version_is_the_project_version() -> None:
-    project = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))["project"]
-    assert bp.__version__ == project["version"]
+    """The version is written once (`__version__`); the build reads it from there, and the changelog names it."""
+    pyproject = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))
+    assert "version" not in pyproject["project"] and pyproject["project"]["dynamic"] == ["version"]
+    assert pyproject["tool"]["hatch"]["version"]["path"] == "src/kgspin_blueprint/__init__.py"
     changelog = (REPO / "CHANGELOG.md").read_text(encoding="utf-8")
     assert f"## [{bp.__version__}]" in changelog
+    assert f"[{bp.__version__}]: https://github.com/kgspin/kgspin-blueprint/compare/" in changelog
+
+
+def test_the_release_check_reads_the_version() -> None:
+    """The release workflow's tag check runs `.github/scripts/package_version.py`; it must print `__version__`."""
+    if not (REPO / ".github").is_dir():
+        pytest.skip("the release workflow is not shipped in the sdist")
+    workflow = (REPO / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+    assert "version=$(python .github/scripts/package_version.py)" in workflow
+    out = subprocess.run([sys.executable, str(REPO / ".github" / "scripts" / "package_version.py")],
+                         capture_output=True, text=True, check=True, cwd=REPO).stdout
+    assert out.strip() == bp.__version__
 
 
 def test_every_shipped_file_is_reachable_by_name() -> None:
@@ -56,9 +70,12 @@ def test_every_shipped_file_is_reachable_by_name() -> None:
 
 
 def test_schema_archive() -> None:
-    assert bp.schema_versions() == ["6.3.27", "6.3.48"]
+    assert bp.schema_versions() == ["6.3.48"]
     assert bp.schema_path() == REPO / "references/schemas/v6.3.48.yaml"
-    assert bp.schema_path("v6.3.27") == bp.schema_path("6.3.27") == REPO / "references/schemas/v6.3.27.yaml"
+    assert bp.schema_path("v6.3.48") == bp.schema_path("6.3.48") == REPO / "references/schemas/v6.3.48.yaml"
+    # 6.3.48 is the first public schema: no older version is shipped
+    with pytest.raises(bp.BlueprintDataError, match="no bundle schema v6.3.27"):
+        bp.schema_path("6.3.27")
     # the schema of record is the version every example declares
     for name in bp.examples():
         doc = yaml.safe_load(bp.example_bundle(name, compiled=False).read_text(encoding="utf-8"))

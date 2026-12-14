@@ -1,39 +1,19 @@
-"""Blueprint's reader of a WRITTEN-FORM PATTERN block (pack schema 7.0; F1, F5).
+"""Blueprint's reader of a WRITTEN-FORM PATTERN block (pack schema 7.0).
 
 A pattern block is named for what a match means (`proper_noun_patterns`: "a token that matches is written as a
 name"). Each entry is `{key, pattern, meaning, enabled}`; `pattern` is a regex in the `regex` module's syntax
 (Unicode classes such as `\\p{Lu}`), the module kgspin-core declares and pins, so blueprint's gate and lints compile
 exactly what core compiles.
 
-A reader matches a text against a block WHOLE: true when ANY enabled entry matches (`regex.search`). Code names no
-entry key and holds no capital test of its own. kgspin-core owns the engine's reader
-(`kgspin_core.surface.patterns.matches`); this module is the same rule for blueprint's lints and gates, reading the
-pack source.
+A reader matches a text against a block WHOLE: true when ANY enabled entry matches (`regex.search`). kgspin-core owns
+the engine's reader (`kgspin_core.surface.patterns.matches`); this module checks a block's shape for blueprint's lint.
 """
 from __future__ import annotations
-
-from dataclasses import dataclass
-from functools import lru_cache
 
 import regex
 
 FIELDS = ("key", "pattern", "meaning", "enabled")
 SECTIONS = ("vocabulary", "word_classes", "morphology", "semantics")
-#: The pack whose blocks blueprint's lints read (the newest en; a candidate until it is ratified).
-LINT_PACK = "linguistic/en@7.0.0"
-
-
-class PatternError(ValueError):
-    pass
-
-
-@dataclass(frozen=True)
-class PatternBlock:
-    name: str
-    compiled: tuple
-
-    def matches(self, text: str) -> bool:
-        return any(p.search(str(text)) for p in self.compiled)
 
 
 def problems(name: str, block: dict) -> list[str]:
@@ -66,21 +46,3 @@ def is_pattern_block(block) -> bool:
     return isinstance(block, dict) and isinstance(block.get("entries"), list) and all(
         isinstance(e, dict) and "pattern" in e for e in block["entries"])
 
-
-def from_pack_doc(pack_doc: dict, name: str) -> PatternBlock:
-    for section in SECTIONS:
-        block = (pack_doc.get(section) or {}).get(name)
-        if block is None:
-            continue
-        bad = problems(name, block)
-        if bad:
-            raise PatternError("; ".join(bad))
-        return PatternBlock(name, tuple(regex.compile(str(e["pattern"])) for e in block["entries"] if e["enabled"]))
-    raise PatternError(f"the pack carries no pattern block `{name}`")
-
-
-@lru_cache(maxsize=None)
-def lint_block(name: str) -> PatternBlock:
-    """The block as blueprint's lints read it: from the pack source `LINT_PACK` (an unratified candidate resolves)."""
-    from . import pack_list
-    return from_pack_doc(pack_list.load_pack(LINT_PACK, allow_candidates=True).doc, name)

@@ -10,7 +10,7 @@ are told one thing wherever an author asks (the `seeding_floor` / `co_member` fo
      models a bundle or genre may pin, each with its artifact hash, language, permitted roles, the
      label set read from the model itself, its load overrides and their hash, and its licence and
      attribution notice. `registry_problems` refuses an entry that is not fully pinned, and above all
-     one with no `license` or no `attribution_notice` (VP Compliance condition 2).
+     one with no `license` or no `attribution_notice` (every model the registry names must carry its licence terms).
 
   2. THE DECLARATION — the bundle's top-level `ner_models` and a genre's `ner_models_override`, the
      same shape: `{merge: vote | priority, models: [entry, ...]}`. `declaration_problems` refuses:
@@ -40,7 +40,7 @@ are told one thing wherever an author asks (the `seeding_floor` / `co_member` fo
                                             parent's), `structured_fields`, a relationship seat
                                             (`subject_types` / `object_types`), `agentic_only: true`
        ontology.OTHER.gliner_alias          a `gliner_label_aliases` key that is an OTHER sub-type
-                                            (GLiNER is NER; sprint plan Q4)
+                                            (GLiNER is NER)
        ontology.OTHER.model_label           a `model_label` on an OTHER sub-type (the plain_set
                                             analogue of the alias; `model_labels` exempts OTHER
                                             sub-types from plain_set's every-type-has-a-label rule)
@@ -235,18 +235,18 @@ def entry_problems(entry: dict) -> list[str]:
     if "ner" in (roles or []) and not (isinstance(labels, list) and labels
                                          and all(isinstance(x, str) and x for x in labels)
                                          and len(set(labels)) == len(labels)):
-        out.append(f"{who}: a `ner` model needs its label set, read from the model (R8)")
+        out.append(f"{who}: a `ner` model needs its label set, read from the model")
     overrides = entry.get("load_overrides")
     if not isinstance(overrides, dict):
         out.append(f"{who}: load_overrides is not a mapping (write {{}} for none)")
     elif entry.get("overrides_sha256") != overrides_sha256(overrides):
         out.append(f"{who}: overrides_sha256 is not the digest of its load_overrides")
     if not str(entry.get("license") or "").strip():
-        out.append(f"{who}: no `license` — mandatory on every registry entry (VP Compliance condition 2)")
+        out.append(f"{who}: no `license` — mandatory on every registry entry")
     notice = entry.get("attribution_notice")
     if not (isinstance(notice, str) and notice.strip()):
         out.append(f"{who}: no `attribution_notice` — mandatory on every registry entry "
-                   "(VP Compliance condition 2)")
+                   "(every model the registry names must carry its licence terms)")
     elif entry.get("attribution_notice_sha256") != hashlib.sha256(notice.encode("utf-8")).hexdigest():
         out.append(f"{who}: attribution_notice does not hash to attribution_notice_sha256 "
                    "(the notice must travel verbatim)")
@@ -278,7 +278,7 @@ def registry_problems(path: Path | str = REGISTRY) -> list[str]:
 # 2. the declaration (bundle `ner_models`, genre `ner_models_override`)
 # ---------------------------------------------------------------------------------------------
 
-#: schema 6.3.48 (T1b): `ner_models.dependency_roles` is a key of the declaration
+#: schema 6.3.48: `ner_models.dependency_roles` is a key of the declaration
 DEPENDENCY_ROLES_FROM = (6, 3, 48)
 
 
@@ -387,7 +387,7 @@ def declaration_problems(block: object, *, where: str, at: tuple[int, ...] | Non
                 continue
             if target in reserved:
                 out.append(f"ner_models.label_map {who}: {label} -> {target} — `{target}` is the "
-                           "reserved parent no NER model may type into (sprint plan §3)")
+                           "reserved parent no NER model may type into")
             elif target not in vocab and target not in labels:
                 out.append(f"ner_models.label_map {who}: {label} -> {target} — not in the closed parent "
                            f"vocabulary at this schema version {sorted(vocab)} and not a label {name}@{ver} "
@@ -407,7 +407,7 @@ def declaration_problems(block: object, *, where: str, at: tuple[int, ...] | Non
     merge = block.get("merge")
     if merge is None and ner_count >= 2:
         out.append(f"ner_models.merge {where}: {ner_count} `ner` models and no `merge` — declare "
-                   f"{' | '.join(MERGES)} (sprint plan §1)")
+                   f"{' | '.join(MERGES)}")
     elif merge is not None and merge not in MERGES:
         out.append(f"ner_models.merge {where}: {merge!r} is not {' | '.join(MERGES)}")
     return out
@@ -471,7 +471,7 @@ def other_problems(doc: dict, *, registry_path: Path | str = REGISTRY) -> list[s
             if "model_label" in spec:
                 out.append(f"ontology.OTHER.model_label {where}.model_label: GLiNER is NER, and `{name}` sits "
                            f"under the reserved parent `{parent}` — it is never asked of GLiNER, so it carries "
-                           "no model_label (sprint plan Q4; plain_set does not require one here)")
+                           "no model_label (plain_set does not require one here)")
             agentic = spec.get(AGENTIC_ONLY)
             if AGENTIC_ONLY in spec and not isinstance(agentic, bool):
                 out.append(f"{where}.{AGENTIC_ONLY}: {agentic!r} is not a boolean")
@@ -496,7 +496,7 @@ def other_problems(doc: dict, *, registry_path: Path | str = REGISTRY) -> list[s
     if isinstance(aliases, dict):
         for type_id in sorted(set(map(str, aliases)) & other_types):
             out.append(f"ontology.OTHER.gliner_alias gliner_label_aliases.{type_id}: GLiNER is NER, and "
-                       f"`{type_id}` sits under the reserved parent (sprint plan Q4: refused)")
+                       f"`{type_id}` sits under the reserved parent (refused)")
     return out
 
 
@@ -529,7 +529,7 @@ def genre_problems(genre_doc: dict, *, at: tuple[int, ...] | None = None, parent
                                registry_path=registry_path)
     block = genre_doc[GENRE_SLOT]
     if isinstance(block, dict) and "merge" not in block:
-        out.append(f"ner_models.merge {GENRE_SLOT}: an override declares its own `merge` (sprint plan §2)")
+        out.append(f"ner_models.merge {GENRE_SLOT}: an override declares its own `merge`")
     if not str(((genre_doc.get("identity") or {}).get("version")) or "").strip():
         out.append(f"ner_models.genre_version {GENRE_SLOT}: a genre that declares an override declares "
                    "`identity.version` — changing the override is a genre version bump")
@@ -587,7 +587,7 @@ def effective(doc: dict, *, registry_path: Path | str = REGISTRY,
     digest}`. `models` is the DOMAIN set, used for every document whose bound genre declares no
     override (an unlisted domain/genre pair runs, so the domain set is the default, not a fallback
     from a failed lookup). `by_genre` carries only genres that override it, each REPLACING the domain
-    set wholesale (sprint plan §2: no entry-by-entry merge across two files). `digest` is sha256 over
+    set wholesale (no entry-by-entry merge across two files). `digest` is sha256 over
     the canonical JSON of the other three keys — the bundle digest covers it by construction."""
     at = version(doc)
     if not at or at < V6329:
@@ -630,11 +630,20 @@ def main(argv: list[str] | None = None) -> int:
         for p in found:
             print(f"    {p}")
         return 1 if found else 0
+    from . import schema_floor
+
     failed = 0
     for path in args.paths:
         doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-        found = genre_problems(doc) if "genre_schema_version" in (doc.get("identity") or {}) \
-            else effective(doc)[1]
+        if not isinstance(doc, dict) or not isinstance(doc.get("identity") or {}, dict):
+            failed += 1
+            print(f"REFUSED  {path}\n    not a bundle or genre file: the document (and its `identity`) must be a mapping")
+            continue
+        if "genre_schema_version" in (doc.get("identity") or {}):
+            found = genre_problems(doc)
+        else:
+            older = schema_floor.refusal("ner_models", doc)
+            found = [older] if older else effective(doc)[1]
         failed += bool(found)
         print(f"{'REFUSED' if found else 'ok     '}  {path}")
         for p in found:

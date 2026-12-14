@@ -10,7 +10,7 @@ Each line is one entry in CANONICAL form — `json.dumps(entry, sort_keys=True, 
 ensure_ascii=False)` plus one newline — and carries `position` (1-based, contiguous) and `prev_sha256` (the sha256
 of the previous line's canonical bytes; 64 zeros for the first). The HEAD at position p is the sha256 of line p's
 canonical bytes; through the chain it commits to the whole prefix. A snapshot pointer records it as
-`edit_log_head` (R97 D6), and `head --position p` prints it for the adapter's manifest.
+`edit_log_head`, and `head --position p` prints it for the adapter's manifest.
 
 REFUSED by `check`, each with its own key:
 
@@ -37,13 +37,13 @@ every other line is format 1 and keeps its bytes. The append tool picks the form
   masterdata.edit.derivation_arith   share is not masters_with_token / masters_total exactly, k > n, or a
                                      share_cutoff entry whose share is below its threshold
   masterdata.edit.derivation_family  family_size or selection_method missing, family_size < 1, top_k missing under
-                                     top_k (or present under share_cutoff), or top_k > family_size (VP DS #3)
+                                     top_k (or present under share_cutoff), or top_k > family_size
   masterdata.edit.derivation_snapshot  snapshot_id names no manifest under the domain's snapshots/
   masterdata.edit.derivation_script  the script resolves on this host and its sha256 is not script_sha256 (a script
                                      that does not resolve here is reported `script=unverified` by `status`)
   masterdata.edit.review_method      a reviewed alias.add whose audit.method is missing or does not start with
-                                     `direct_source_text` (CTO r2 ruling 2026-11-02)
-  masterdata.edit.review_underpowered  a reviewed alias.add with audit.correct < REVIEW_MIN_CORRECT (CTO r2 ruling)
+                                     `direct_source_text`
+  masterdata.edit.review_underpowered  a reviewed alias.add with audit.correct < REVIEW_MIN_CORRECT
   masterdata.edit.review_arith       audit.correct > audit.audited, or ci95_wilson is not the Wilson 95% interval of
                                      correct/audited at three decimals
   masterdata.edit.review_pending     reviewer or reviewed_on is null: a DRAFT, appendable only once the human review
@@ -60,7 +60,7 @@ wrapper object carrying them under "draft") as if it were appended, in order, af
 STATUS IS DERIVED, NEVER STORED. An add is `withdrawn` once a later withdraw names it; otherwise it is `of-record`
 when it sits at or below the edit_log_position of the snapshot CURRENT names, else `candidate`.
 
-DOMAIN-GENERIC (CTO R57): a domain is a directory; no domain, source, alias or seat type of record is named here.
+DOMAIN-GENERIC: a domain is a directory; no domain, source, alias or seat type of record is named here.
 """
 from __future__ import annotations
 
@@ -79,7 +79,7 @@ EDITS_DIR = "edits"
 LOG_NAME = "edit-log.jsonl"
 GENESIS = "0" * 64
 FORMAT = 1           # a line with neither `derivation` nor `review`
-FORMAT_EXTENDED = 2  # a line carrying `derivation` or `review` (RR-B1)
+FORMAT_EXTENDED = 2  # a line carrying `derivation` or `review`
 DERIVATION_METHOD = "master_list_token_frequency/1"
 GENERIC_TOKEN = "generic_token"
 SELECTION_METHODS = ("share_cutoff", "top_k")
@@ -299,11 +299,11 @@ def _review_problems(e: dict, at: str) -> list[str]:
     method = audit.get("method")
     if not isinstance(method, str) or not method.startswith(REVIEW_METHOD_PREFIX):
         out.append(f"masterdata.edit.review_method {at}: audit.method {method!r}; a reviewed alias rests on a direct "
-                   f"audit of model output against source text (`{REVIEW_METHOD_PREFIX}*`, CTO r2 ruling 2026-11-02)")
+                   f"audit of model output against source text (`{REVIEW_METHOD_PREFIX}*`)")
     n, k = audit.get("audited"), audit.get("correct")
     if isinstance(k, int) and k < REVIEW_MIN_CORRECT:
         out.append(f"masterdata.edit.review_underpowered {at}: {k} audited correct rows < {REVIEW_MIN_CORRECT} "
-                   "(CTO r2 ruling 2026-11-02); hold it as a candidate for the master round")
+                   "; hold it as a candidate for the master round")
     if isinstance(n, int) and isinstance(k, int):
         if k > n:
             out.append(f"masterdata.edit.review_arith {at}: audit.correct {k} > audit.audited {n}")
@@ -560,7 +560,7 @@ def _review_text(r: dict) -> str:
 
 def discovery_lines(domain_dir: Path | str) -> list[str]:
     """Each entry's discovery_set.doc_ids: the documents its evaluation excludes from the forward window and every
-    holdout for the same predicate (CONSUMER-MEMO-BC, VP DS #5)."""
+    holdout for the same predicate."""
     out = []
     for e in entries(domain_dir):
         t, d = e.get("target") or {}, e.get("discovery_set")

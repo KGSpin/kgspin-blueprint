@@ -1,10 +1,10 @@
 """The anchor object: sugar defaults, legal adornments, and EFFECTIVE rendering.
 
-Requirement R8 (flag C8): "Adornment DEFAULTS per sugar (not only legal values)
+The requirement: "Adornment DEFAULTS per sugar (not only legal values)
 + the conformance tool must render EFFECTIVE adornments (literal + inherited
 defaults) for any entry."
 
-PROVISIONAL AUTHORITY. R8 places this table in the engine capability registry,
+PROVISIONAL AUTHORITY. The requirement places this table in the engine capability registry,
 which does not exist yet (it is the code round's first deliverable). Until it
 does, the table below is transcribed from anchor-object.SPEC-v6.3.md — the
 ratified source — and every cell records where it came from. Three states, kept
@@ -18,12 +18,12 @@ distinct on purpose:
                here would put engine behaviour in a gate module where nobody
                would look for it.
 
-C8 IS CLOSED (CTO, 2026-08-29). All eight formerly-undeclared defaults are now
+EVERY DEFAULT IS DECLARED (2026-08-29). All eight formerly-undeclared defaults are now
 declared in the anchor spec's "Declared adornment DEFAULTS" table and are
 transcribed below. UNDECLARED is kept as a state, not deleted: it is how the
 next admitted-but-undeclared adornment gets reported instead of guessed.
 
-A17 MIGRATION RULE, also enforced here: any legacy stoplist entry surviving
+THE MIGRATION RULE, also enforced here: any legacy stoplist entry surviving
 lean-start migration carries an EXPLICIT `match:` — no entry may rely on either
 era's default across the migration boundary.
 """
@@ -44,7 +44,7 @@ class Sugar:
     name: str
     use: str
     defaults: dict[str, str]       # adornment -> default value
-    undeclared: tuple[str, ...]    # admitted, but no default declared (C8 gap)
+    undeclared: tuple[str, ...]    # admitted, but no default declared
     legal: dict[str, tuple[str, ...] | None]  # adornment -> legal values (None = free-form)
 
 
@@ -147,7 +147,7 @@ SUGARS: dict[str, Sugar] = {
     "stoplist": Sugar(
         name="stoplist",
         use="suppress",
-        defaults={"match": "whole_surface", "case": "insensitive"},   # R4 + F7
+        defaults={"match": "whole_surface", "case": "insensitive"},   # the declared defaults
         undeclared=(),
         # SCHEMA v6.3.36 - `zero_determiner` (the zero-determiner sieve). ADMITTED here, as
         # this table is version-free; its version floor, its `case: positional` requirement and its tier (a domain
@@ -156,11 +156,11 @@ SUGARS: dict[str, Sugar] = {
         # version would be a key those versions never declared.
         legal={"match": _SUPPRESS_MATCH, "case": _CASE, "zero_determiner": (True, False)},
     ),
-    # `ontology.suppress` (schema v6.3.2, SPEC F2) — the TYPE-LESS veto list.
+    # `ontology.suppress` (schema v6.3.2) — the TYPE-LESS veto list.
     # Same discriminator and the same union as `stoplist`, because it IS the
     # same anchor-object semantics applied at a different scope; declared as its
     # own sugar rather than aliased so a finding says which list it came from,
-    # and so the A17 rule (which is about MIGRATED stoplist entries crossing the
+    # and so the migration rule (which is about MIGRATED stoplist entries crossing the
     # lean-start boundary) does not fire on a field that has no legacy to
     # migrate from.
     "suppress": Sugar(
@@ -194,7 +194,7 @@ SUGARS: dict[str, Sugar] = {
         legal={"rule": None},
     ),
     # `negation` (use=negate) has no row in the anchor spec's union table, but
-    # its two adornments now carry declared defaults (F7 closure): a cue with no
+    # its two adornments now carry declared defaults: a cue with no
     # window would otherwise have no defined reach.
     "negation": Sugar(
         name="negation",
@@ -320,13 +320,13 @@ def render(entry: object, sugar_name: str) -> EffectiveEntry:
 def undeclared_defaults() -> list[tuple[str, str]]:
     """Every (sugar, adornment) the spec admits without declaring a default.
 
-    This IS the C8 finding, enumerated. The registry closes it by declaring them.
+    These are the undeclared defaults, enumerated. The registry closes it by declaring them.
     """
     return [(s.name, key) for s in SUGARS.values() for key in s.undeclared]
 
 
 def a17_violations(entries: list, sugar_name: str) -> list[str]:
-    """A17: a migrated stoplist entry must carry an EXPLICIT match adornment."""
+    """A migrated stoplist entry must carry an EXPLICIT match adornment."""
     if sugar_name != "stoplist":
         return []
     out = []
@@ -335,7 +335,7 @@ def a17_violations(entries: list, sugar_name: str) -> list[str]:
         if "match" not in literal:
             out.append(
                 f"stoplist entry {entry!r} relies on a default `match:` across the "
-                "migration boundary — A17 requires it explicit"
+                "migration boundary — the migration rule requires it explicit"
             )
     return out
 
@@ -344,7 +344,7 @@ def a17_violations(entries: list, sugar_name: str) -> list[str]:
 
 #: the adornments whose LEGAL VALUES the compile enforces from this table, because kgspin-core refuses an illegal one at
 #: load (capabilities/adornments.py `_ANCHOR_MATCH` / `_SUPPRESS_MATCH` / RESERVED_SURFACES @ d097a0193). Conformance
-#: has always enforced the whole table at validate (`render`); until this sprint the compile enforced none of it, so an
+#: has always enforced the whole table at validate (`render`); until then the compile enforced none of it, so an
 #: entry validate refused still compiled to bytes core could not load.
 COMPILE_ENFORCED = ("match", "surface")
 BAD_VALUE = "validator.adornment.value"

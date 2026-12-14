@@ -4,7 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "kgspin-blueprint"
-version = "0.2.1"
+# The version is `__version__` in src/kgspin_blueprint/__init__.py, the one place it is written.
+dynamic = ["version"]
 description = "The KGSpin bundle schema with its field documentation, the language packs, genres, flows and pipelines a bundle reads, example bundles, and the bundle compiler."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -74,6 +75,9 @@ override-dependencies = [
     "kgspin-errors @ git+https://github.com/kgspin/kgspin-errors.git@v0.1.0",
     "kgspin-interface @ git+https://github.com/kgspin/kgspin-interface.git@v0.59.0",
 ]
+
+[tool.hatch.version]
+path = "src/kgspin_blueprint/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/kgspin_blueprint"]

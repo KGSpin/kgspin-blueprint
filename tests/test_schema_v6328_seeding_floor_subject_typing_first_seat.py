@@ -33,7 +33,7 @@ from scripts.v63 import (bed_manifest, compile_v63, deprecations, direction, lat
 from scripts.v63.conformance import ERROR, Conformance  # noqa: E402
 
 SCHEMAS = REPO / "references/schemas"
-V6327, V6328 = SCHEMAS / "v6.3.27.yaml", SCHEMAS / "v6.3.28.yaml"
+V6328 = SCHEMAS / "v6.3.28.yaml"
 DOMAINS = REPO / "references/bundles/domains"
 FIN_29, FIN_30 = DOMAINS / "financial/financial-v6.3.29.yaml", DOMAINS / "financial/financial-v6.3.30.yaml"
 TECH_9, TECH_10 = DOMAINS / "tech/tech-v6.3.22-v9.yaml", DOMAINS / "tech/tech-v6.3.22-v10.yaml"
@@ -60,8 +60,10 @@ def _node(*path: str) -> dict:
 # -- 3. the migration step -------------------------------------------------------------------------------------------
 
 
-def test_the_6327_to_6328_step_is_registered():
-    assert any(s.frm == "6.3.27" and s.to == "6.3.28" for s in migration.VERSION_STEPS)
+def test_no_step_lands_on_6328_an_older_bundle_is_rebuilt():
+    assert not any(s.frm == "6.3.27" for s in migration.VERSION_STEPS)
+    with pytest.raises(migration.MigrationError, match="rebuilt on the current schema"):
+        migration.step_to("6.3.28")
 
 
 # -- 4. the candidates -----------------------------------------------------------------------------------------------

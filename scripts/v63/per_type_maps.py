@@ -24,8 +24,8 @@ registry does not, and a test keeps that list empty (a new map is refused covera
 set, never silently unchecked).
 
 The seat set is the predicate's LITERAL `subject_types` / `object_types` names, as core compares them (no parent
-expansion). Each seat set is built ONCE per predicate, as a set, before its map cells are read (VP Eng r1:
-no per-cell rescan).
+expansion). Each seat set is built ONCE per predicate, as a set, before its map cells are read (no per-cell
+rescan).
 
 ONE READER FOR BOTH GATES: `compile_v63` (compile, every variant) and `Conformance` (validate) ask `problems`.
 """

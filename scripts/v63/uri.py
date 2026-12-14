@@ -1,4 +1,4 @@
-"""The one URI grammar (ruling A3), and resolution against a linguistic pack.
+"""The one URI grammar, and resolution against a linguistic pack.
 
     <artifact>/<path...>/<list>[@<version>]
 
@@ -11,7 +11,7 @@ Two kinds of failure are reported separately and must not be conflated:
   MALFORMED   — the string is not a URI under the grammar. A gate error.
   UNRESOLVED  — well-formed, but nothing at that address in the artifact given.
                 Cross-artifact key validation happens AT COMPILE, where the
-                compiler holds the full set (A13); a bundle checked alone cannot
+                compiler holds the full set; a bundle checked alone cannot
                 resolve master/ or calib/ addresses and says so rather than
                 guessing.
 """
@@ -81,7 +81,7 @@ def parse(raw: str) -> tuple[Uri | None, UriProblem | None]:
             raw,
             "segment(s) "
             + ", ".join(repr(b) for b in bad)
-            + " are not lower_snake (ratified A3 grammar)",
+            + " are not lower_snake (the ref grammar)",
         )
     return Uri(artifact, path, version, raw), None
 
