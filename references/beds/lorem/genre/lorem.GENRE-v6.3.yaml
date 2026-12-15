@@ -1,0 +1,119 @@
+# lorem: the document form of the lorem passages. FOR ENGINE TESTING, NOT FOR USE.
+#
+# `layout_signals` and `section_classes` are sec_filing's (references/genres/sec_filing.GENRE-v6.3.yaml), so a lorem
+# passage can exercise the section-class rules a filing's genre declares: heading patterns, the exhibit sub-regions,
+# the exhibit index, `class_by_label`, incorporation by reference and the four routes. Only the identity, ingest,
+# processed_by and eligible_domains are the genre's own.
+identity:
+  genre_schema_version: '6.3'
+  version: 6.3.0
+  name: lorem
+  description: 'For engine testing, not for use. The lorem passages'' made-up document form: plain-text passages laid out with the form structure
+    of a periodic filing (numbered Items, an exhibit index, tabular statements, a signature page), so the section-class dispatch
+    can be exercised by construction.'
+  status: designed
+processed_by: []
+self_reference: null
+ingest:
+  normalizer: null
+  plugins: []
+  text_of_record: stored
+  note: 'The declared empty chain. Lorem passages are authored as plain text (references/beds/lorem/passages/), so there
+    is nothing to normalize. processed_by is empty because the passages run on their own flow
+    (references/beds/lorem/flow/), which no pipeline names.'
+eligible_domains:
+- lorem
+layout_signals:
+  signature_block:
+    shape: signature_block
+    note: Officers sign for the registrant. Recognized by execution/signature_blocks.py, which emits one parseable synthetic
+      sentence per signatory and assigns no types itself — the section that motivated the shape class.
+    heading_patterns:
+    - (?i)^signatures$
+    heading_consumes_tokens: true
+    section_class: signature
+  exhibit:
+    shape: prose
+    note: 'Attached agreements and instruments. Named by the domain dictionary''s own sections example, and by core''s exhibit
+      recognizers. Prose-shaped: the exhibit''s STRUCTURE is ordinary running text, and what differs is which features a domain
+      wants running over it.'
+    heading_patterns:
+    - (?i)^item\s+15\.
+    - (?i)^exhibit index$
+    - (?i)^exhibits?(?:,| and) financial statement schedules\.?$
+    - (?i)^index to exhibits$
+    heading_consumes_tokens: true
+    sub_regions:
+      heading_pattern: (?i)^\*{0,2}(?:exhibit\s+)?(?P<label>\d{1,3})(?:[.(][0-9A-Za-z]{1,4}\)?)*\*{0,2}$
+      next_line_pattern: ^(?=[A-Za-z0-9])(?:.*?\b[A-Za-z][A-Za-z'’-]+\b){3}
+      inline_heading_pattern: ^\*{0,2}(?:(?i:exhibit)\s+)?(?P<label>\d{1,3})(?:[.(][0-9A-Za-z]{1,4}\)?)*\*{0,2}\s+(?=[A-Z])(?:.*?\b[A-Za-z][A-Za-z'’-]+\b){3}
+      index_open_patterns:
+      - (?i)^item\s+15\.
+      - (?i)^exhibit index$
+      - (?i)^exhibits?(?:,| and) financial statement schedules\.?$
+      - (?i)^index to exhibits$
+      index_heading_pattern: ^\*{0,2}\((?P<label>\d{1,3})\)(?:[.(][0-9A-Za-z]{1,4}\)?)*\*{0,2}$
+      index_inline_heading_pattern: ^\*{0,2}\((?P<label>\d{1,3})\)(?:[.(][0-9A-Za-z]{1,4}\)?)*\*{0,2}\s+(?=[A-Z])(?:.*?\b[A-Za-z][A-Za-z'’-]+\b){3}
+      class_by_label:
+        '4': boilerplate
+        '10': boilerplate
+        '21': boilerplate
+        '23': boilerplate
+        '31': boilerplate
+        '32': boilerplate
+        '101': boilerplate
+      default_class: prose
+      incorporated_by_reference:
+      - referring_section: form_items
+        referring_heading: (?i)^item\s+7\.(?!\s*a\b)
+        patterns:
+        - (?i)\bincorporated\b[^.]{0,200}?\bby reference\b[^.]{0,200}?\bexhibit\s+(?P<label>\d{1,3})\b
+        - (?i)\bexhibit\s+(?P<label>\d{1,3})(?:\.\d{1,3})?\b[^.]{0,200}?\bincorporated\b[^.]{0,60}?\bby reference\b
+      - referring_section: financial_statements
+        patterns:
+        - (?i)\bincorporated\b[^.]{0,200}?\bby reference\b[^.]{0,200}?\bexhibit\s+(?P<label>\d{1,3})\b
+        - (?i)\bexhibit\s+(?P<label>\d{1,3})(?:\.\d{1,3})?\b[^.]{0,200}?\bincorporated\b[^.]{0,60}?\bby reference\b
+  table_of_contents:
+    shape: heading_index
+    note: Navigational structure whose surfaces are document furniture rather than entities — the shape class exists precisely
+      to say that.
+  financial_statements:
+    shape: table
+    note: Tabular rows, normalized by execution/table_to_sentences.py, which inserts one synthetic sentence per row at the
+      table's own document position.
+    heading_patterns:
+    - (?i)^item\s+8\.
+    heading_consumes_tokens: true
+    section_class: table
+  cover_page:
+    shape: key_value_block
+    note: 'The filing''s `Key: Value` header metadata (registrant name, CIK, state of incorporation). Recognized by execution/metadata_kv_blocks.py,
+      whose own description is the reason this is its own section: entities here are never co-located with a relationship
+      anchor.'
+  risk_factors:
+    shape: prose
+    note: 'READING, not a citation: Item 1A is prose-shaped and structurally indistinguishable from the rest of the running
+      text. It is declared separately because it is the section most likely to want its own toggles (dense with company names
+      in non-relational context), and a name cannot be attached later to a region the genre never declared.'
+    heading_patterns:
+    - (?i)^item\s+1a\.
+    heading_consumes_tokens: true
+    section_class: prose
+  form_items:
+    shape: prose
+    note: 'Every other numbered Item of the form (Items 1, 1B, 1C, 2-7A, 9-14). Declared because a named region closes
+      only at the next declared heading pattern: without it, the Item 1A region would run through Items 1B-7 and Item 8''s
+      through Items 9-14. The pattern names no title, only a numbered Item line less the three the sections above name.'
+    heading_patterns:
+    - (?i)^item\s+(?!1a\.|8\.|15\.)\d{1,2}[a-c]?\.
+    heading_consumes_tokens: true
+    section_class: prose
+section_classes:
+  prose:
+    route: default
+  table:
+    route: table
+  boilerplate:
+    route: skip
+  signature:
+    route: signature

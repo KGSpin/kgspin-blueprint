@@ -1,0 +1,10 @@
+{
+ "passage": "GN2085",
+ "fields": [
+  "ontology.effective_lists.COMPANY.stoplist",
+  "protagonist.declaration_type",
+  "protagonist.self_reference",
+  "relationships.offers.formation.subject_coreference",
+  "relationships.offers.protagonist_role"
+ ]
+}

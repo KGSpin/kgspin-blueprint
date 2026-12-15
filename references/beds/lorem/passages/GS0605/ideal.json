@@ -1,0 +1,30 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "GS0605",
+ "entities": [
+  {
+   "name": "Corvane Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Sarnet Suite",
+   "type": "COMMERCIAL_OFFERING"
+  },
+  {
+   "name": "Nimbrel Scanner",
+   "type": "COMMERCIAL_OFFERING"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Corvane Corporation",
+   "predicate": "offers",
+   "object": "Sarnet Suite"
+  },
+  {
+   "subject": "Corvane Corporation",
+   "predicate": "offers",
+   "object": "Nimbrel Scanner"
+  }
+ ]
+}

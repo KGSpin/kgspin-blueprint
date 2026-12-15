@@ -615,16 +615,28 @@ def _entry_leaves(doc: dict) -> bool:
         return False
 
 
+def _declared_bed(doc: dict) -> bool:
+    """True when `doc` declares `identity.kind: conformance_bed` (the lorem bed does; no shipped example does)."""
+    return (doc.get("identity") or {}).get("kind") == "conformance_bed"
+
+
 def _typed_leaves(doc: dict) -> bool:
-    """True when `doc` is a bed instance at or after TYPED_LEAVES_FROM (its containers are listed as typed leaves)."""
+    """True when `doc` is a bed instance at or after TYPED_LEAVES_FROM (its containers are listed as typed leaves), or
+    an instance declaring `identity.kind: conformance_bed` at schema GRAMMAR_LEAVES_FROM or later, whose schema
+    declares those leaves as slots of their own (a bed whose `domain_version` carries no `-v<n>` line index, such as
+    the lorem bed, is dated by its schema). Any other instance reads exactly as before."""
     n = _line_index((doc.get("identity") or {}).get("domain_version"))
-    return n is not None and n >= TYPED_LEAVES_FROM
+    return (n is not None and n >= TYPED_LEAVES_FROM) or (
+        _declared_bed(doc) and _schema_tuple(doc) >= GRAMMAR_LEAVES_FROM)
 
 
 def _sieve_leaves(doc: dict) -> bool:
-    """True when `doc` is a bed instance at or after SIEVE_LEAVES_FROM (its two precision sieves are typed leaves)."""
+    """True when `doc` is a bed instance at or after SIEVE_LEAVES_FROM (its two precision sieves are typed leaves), or
+    an instance declaring `identity.kind: conformance_bed` at schema GRAMMAR_LEAVES_FROM or later (see
+    `_typed_leaves`)."""
     n = _line_index((doc.get("identity") or {}).get("domain_version"))
-    return n is not None and n >= SIEVE_LEAVES_FROM
+    return (n is not None and n >= SIEVE_LEAVES_FROM) or (
+        _declared_bed(doc) and _schema_tuple(doc) >= GRAMMAR_LEAVES_FROM)
 
 
 def _typed_key(doc: dict, key: str) -> bool:
@@ -786,7 +798,9 @@ def fields(doc: dict) -> list[tuple[str, str]]:
             if "threshold" in cues:
                 out.append((f"{base}.cues.threshold", f"{slot}/cues/threshold"))
             for i, _record in enumerate(cues.get("tokens") or ()):
-                out.append((f"{base}.cues.tokens[{i}].weight", f"{slot}/cues/tokens"))
+                # A declared conformance bed lists the weight as its own leaf; any other instance as before
+                out.append((f"{base}.cues.tokens[{i}].weight",
+                            f"{slot}/cues/tokens/weight" if _declared_bed(doc) else f"{slot}/cues/tokens"))
                 # Item (2): a token's `stem` is a swept field of the tuning workflow's spec
                 # (`relationships.<p>.cues.tokens[i].stem`); enumerated where the record writes it
                 if isinstance(_record, dict) and "stem" in _record:

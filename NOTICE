@@ -20,6 +20,22 @@ examples/*.compiled.json (the compiled example bundles)
   A compiled bundle carries the lists of the packs it includes, so these
   files carry the same derived values.
 
+references/beds/lorem/bundle/* (the lorem test bundle and its compiled form)
+  The bundle writes its lists inline instead of including a pack. Its
+  legal-form list derives from the GLEIF list (2.1): the language packs'
+  entries plus one GLEIF entry (E.U.) the packs leave out. Its honorific
+  list (titles and suffixes) derives from Faker (2.2). The compiled form
+  carries the same values.
+
+references/lexicon/wordnet-3.0/ (the ordinary-word list)
+  Its lemma lists (*.lemmas.gz) are derived from the WordNet 3.0 data files
+  (the lemmas of data.noun, data.verb and data.adj that occur in lowercase),
+  its exception lists (*.exc) come from the WordNet 3.0 distribution, and
+  morphy-detach.json transcribes the suffix tables of WordNet 3.0's
+  lib/morph.c (2.3). The WordNet licence is
+  shipped beside them as references/lexicon/wordnet-3.0/LICENSE; manifest.json
+  names the upstream archive and its sha256.
+
 references/ner_models.yaml
   A registry of named-entity models. It carries, verbatim, the licence
   notices of the two models it names (spaCy en_core_web_sm, MIT; scispaCy
@@ -60,7 +76,8 @@ references/ner_models.yaml
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
     THE SOFTWARE.
 
-2.3 WordNet 3.0 (its lemmas decide which legal-form entries are disabled)
+2.3 WordNet 3.0 (its lemmas decide which legal-form entries are disabled, and
+    references/lexicon/wordnet-3.0/ is derived from it)
   Source:  Princeton University, https://wordnet.princeton.edu/
   Licence: the WordNet 3.0 License. The licence text:
 

@@ -1,0 +1,17 @@
+{
+ "passage": "GS0184",
+ "fields": [
+  "relationships.advises.confidence_floor.model_proposal",
+  "relationships.advises.formation.acquirer_clause_licence",
+  "relationships.advises.formation.possessor_parent",
+  "relationships.advises.formation.structural_token_endpoint",
+  "relationships.advises.formation.structural_token_min_lower_occurrences",
+  "relationships.advises.formation.subject_clause_gap_tokens",
+  "relationships.advises.seats.object.confidence_floor.COMPANY",
+  "relationships.advises.seats.object.dominance_ratio",
+  "relationships.advises.seats.subject.confidence_floor.CORPORATE_LEADER",
+  "relationships.advises.seats.subject.confidence_floor.PERSON",
+  "relationships.advises.seats.subject.dominance_ratio"
+ ],
+ "main_entity": "SpinCo"
+}

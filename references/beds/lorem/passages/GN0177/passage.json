@@ -1,0 +1,7 @@
+{
+ "passage": "GN0177",
+ "fields": [
+  "relationships.competes_with.relation_kind",
+  "relationships.competes_with.self_loop"
+ ]
+}

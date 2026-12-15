@@ -1,0 +1,17 @@
+{
+ "passage": "E114",
+ "fields": [
+  "relationships.bound_offering.confidence_floor.anchor",
+  "relationships.bound_offering.confidence_floor.model_proposal",
+  "relationships.bound_offering.formation.acquirer_clause_licence",
+  "relationships.bound_offering.formation.possessor_parent",
+  "relationships.bound_offering.formation.structural_token_endpoint",
+  "relationships.bound_offering.formation.structural_token_min_lower_occurrences",
+  "relationships.bound_offering.formation.subject_clause_gap_tokens",
+  "relationships.bound_offering.protagonist_role",
+  "relationships.bound_offering.seats.object.confidence_floor.COMMERCIAL_OFFERING",
+  "relationships.bound_offering.seats.object.dominance_ratio",
+  "relationships.bound_offering.seats.subject.confidence_floor.COMPANY",
+  "relationships.bound_offering.seats.subject.dominance_ratio"
+ ]
+}

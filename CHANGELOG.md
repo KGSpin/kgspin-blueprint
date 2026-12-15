@@ -3,6 +3,27 @@
 All notable changes to kgspin-blueprint are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [semantic versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- The lorem bed, `references/beds/lorem/`: a made-up domain for engine testing, not for use. It holds the lorem
+  bundle and its compiled form, its flow and genre, its master-data records, `manifest.json` (every field of the
+  bundle and the passages that exercise it), and the test passages, each with the fields it exercises and an ideal
+  graph written by hand. kgspin-core's engine-contract tests read it at a pinned commit.
+- `references/masterdata/lorem/snapshots/`: the master-data snapshot pointer the lorem bundle names.
+- `references/lexicon/wordnet-3.0/`: the WordNet 3.0 ordinary-word list, with its LICENSE and the sha256 of each
+  file; the lorem check reads it by default.
+- `scripts/beds/lorem_manifest.py` builds or checks the bed's `manifest.json`; `tests/test_lorem_bed.py` checks
+  the bed is complete, current and reproducible.
+
+### Changed
+
+- `scripts/v63/bed_manifest.py`: an instance that declares `identity.kind: conformance_bed` at schema 6.3.46 or later
+  lists its anchor and precision blocks as typed leaves, and a cue token's `weight` under the slot
+  `.../cues/tokens/weight`. Every other instance, the three examples included, gets the same fields as before.
+- The uv overrides name kgspin-core 0.3.2, kgspin-errors 0.1.1 and kgspin-interface 0.59.1.
+
 ## [0.2.1] - 2026-12-14
 
 Schema 6.3.48 is the first public schema of record. This release removes what only served older schema versions,

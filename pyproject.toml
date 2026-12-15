@@ -71,9 +71,9 @@ dev = [
 # kgspin-core's own pyproject points uv at sibling checkouts of kgspin-interface and kgspin-errors; a git install of
 # core has none, so the same release tags are named here. Overrides apply to uv only, never to the published metadata.
 override-dependencies = [
-    "kgspin-core @ git+https://github.com/kgspin/kgspin-core.git@v0.3.0",
-    "kgspin-errors @ git+https://github.com/kgspin/kgspin-errors.git@v0.1.0",
-    "kgspin-interface @ git+https://github.com/kgspin/kgspin-interface.git@v0.59.0",
+    "kgspin-core @ git+https://github.com/kgspin/kgspin-core.git@v0.3.2",
+    "kgspin-errors @ git+https://github.com/kgspin/kgspin-errors.git@v0.1.1",
+    "kgspin-interface @ git+https://github.com/kgspin/kgspin-interface.git@v0.59.1",
 ]
 
 [tool.hatch.version]

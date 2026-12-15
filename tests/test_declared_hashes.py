@@ -3,8 +3,9 @@
 Covered here: the flow checksums (`references/flows/PUBLIC-CHECKSUMS.json`), the genre hashes the grandfathered
 normalizer entries pin (`references/normalizers-grandfathered.yaml`), the hashes `examples/README.md` states for
 the shipped compiled bundles, and `references/FILE-CHECKSUMS.json`, which declares every other shipped file under
-`references/` and `examples/` (genres, language packs, pipelines, contracts, examples, the failure codes). The schema
-files and the sidecar schema are covered by `test_schema_archive_immutability.py`.
+`references/` and `examples/` (genres, language packs, pipelines, contracts, examples, the failure codes, the lorem
+bed, the WordNet 3.0 word list). The word list's own `manifest.json` is also held to its files. The schema files and
+the sidecar schema are covered by `test_schema_archive_immutability.py`.
 """
 
 from __future__ import annotations
@@ -101,3 +102,21 @@ def test_a_folder_with_its_own_checksums_ships_only_declared_files(folder):
 @pytest.mark.parametrize("rel", sorted(_file_checksums()))
 def test_a_reference_or_example_file_hashes_to_its_declared_checksum(rel):
     assert _sha(ROOT / rel) == _file_checksums()[rel], f"{rel} no longer hashes to its declared sha256"
+
+
+# -- the ordinary-word list: references/lexicon/wordnet-3.0/manifest.json ----------------------------------------
+
+LEXICON = ROOT / "references/lexicon/wordnet-3.0"
+
+
+def test_the_word_list_ships_its_licence_and_only_the_files_its_manifest_declares():
+    declared = json.loads((LEXICON / "manifest.json").read_text(encoding="utf-8"))["files"]
+    assert "LICENSE" in declared
+    assert set(declared) == {p.name for p in LEXICON.iterdir() if p.is_file() and p.name not in OS_JUNK} - {"manifest.json"}
+
+
+@pytest.mark.parametrize("name", sorted(json.loads((LEXICON / "manifest.json").read_text(encoding="utf-8"))["files"]))
+def test_a_word_list_file_hashes_to_its_manifest_entry(name):
+    want = json.loads((LEXICON / "manifest.json").read_text(encoding="utf-8"))["files"][name]
+    data = (LEXICON / name).read_bytes()
+    assert (hashlib.sha256(data).hexdigest(), len(data)) == (want["sha256"], want["bytes"]), name

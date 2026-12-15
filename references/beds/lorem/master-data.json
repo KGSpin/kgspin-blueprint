@@ -1,0 +1,68 @@
+{
+ "artifact": "bed_master_data",
+ "generator": "maintained by hand; no script in this repository regenerates it. The 3 made-up records are the ones the passage texts name (see each record's `passages` under provenance)",
+ "bundle": "lorem",
+ "n_records": 3,
+ "records": {
+  "quorrel meridian": {
+   "id": "lorem:ALPHA:Quorrel Meridian",
+   "type": "ALPHA",
+   "source": "lorem-bed",
+   "confidence": 1.0,
+   "surface": "Quorrel Meridian",
+   "common": false
+  },
+  "vashti meridian": {
+   "id": "lorem:BETA:Vashti Meridian",
+   "type": "BETA",
+   "source": "lorem-bed",
+   "confidence": 1.0,
+   "surface": "Vashti Meridian",
+   "common": false
+  },
+  "orchard": {
+   "id": "lorem:COMPANY:Orchard Trelvik Group",
+   "type": "COMPANY",
+   "source": "lorem-bed",
+   "confidence": 1.0,
+   "surface": "Orchard",
+   "common": true,
+   "null_prior_weight": 0.3
+  }
+ },
+ "provenance": {
+  "quorrel meridian": {
+   "passages": [
+    "E519",
+    "E526"
+   ],
+   "common_reason": "invented name; no lexicon lemma"
+  },
+  "vashti meridian": {
+   "passages": [
+    "E144",
+    "E519",
+    "E526"
+   ],
+   "common_reason": "invented name; no lexicon lemma"
+  },
+  "orchard": {
+   "passages": [
+    "E577"
+   ],
+   "common_reason": "whole alias is an ordinary noun lemma (orchard)"
+  }
+ },
+ "record_keys": [
+  "id",
+  "type",
+  "source",
+  "confidence",
+  "surface",
+  "common"
+ ],
+ "optional_record_keys": [
+  "null_prior_weight"
+ ],
+ "key": "kgspin_core.flow.spine_bindings._normalize(surface)"
+}

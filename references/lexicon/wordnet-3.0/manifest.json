@@ -1,0 +1,75 @@
+{
+  "exception_files": {
+    "adj": "adj.exc",
+    "noun": "noun.exc",
+    "verb": "verb.exc"
+  },
+  "files": {
+    "LICENSE": {
+      "bytes": 1625,
+      "sha256": "7731175a77952e259390b496fab905e57118b8d19ad3a8383c67eee724ff443f"
+    },
+    "adj.exc": {
+      "bytes": 23019,
+      "sha256": "8824cc24bbedd797b9702316b27f07cd4c2b76b629539f0a1276f03926758016"
+    },
+    "adj.lemmas.gz": {
+      "bytes": 72306,
+      "sha256": "484a7743ab1d79490b685166b82b461d2160c70bdfd9188e2e9f9527b4039407"
+    },
+    "morphy-detach.json": {
+      "bytes": 1491,
+      "sha256": "23609b82da340729d00fa8cc5fae58ef1852f23518e165c3e6918b76b21c0ca1"
+    },
+    "noun.exc": {
+      "bytes": 38301,
+      "sha256": "2b5d675c380b39ecf595af9fa9d4e7feb1d58c643b0bff08c40ed5bfe41fab7a"
+    },
+    "noun.lemmas.gz": {
+      "bytes": 319087,
+      "sha256": "dd4cf41f95ecd975d74971688380f974d752929fcfed326e2614281840a0e0d0"
+    },
+    "verb.exc": {
+      "bytes": 38033,
+      "sha256": "dbbcf9a601b2d77e934e413b91d90e88ec7f933a8b77cfc00602a923b891b42c"
+    },
+    "verb.lemmas.gz": {
+      "bytes": 36459,
+      "sha256": "a66885a6c12cdec5e1c5002feaf0f0a28ab75fd0bd24c8f74ebb555c88a75628"
+    }
+  },
+  "lemma_counts": {
+    "adj": 20707,
+    "noun": 78601,
+    "verb": 11499
+  },
+  "lemma_files": {
+    "adj": "adj.lemmas.gz",
+    "noun": "noun.lemmas.gz",
+    "verb": "verb.lemmas.gz"
+  },
+  "lemma_rule": "lemmas of data.<pos> that occur lowercase; capitalized-only lemmas dropped; adverbs excluded",
+  "licence": "WordNet 3.0 License (Princeton University; permissive, BSD-style; redistribution with the copyright notice)",
+  "morphy_detach_file": "morphy-detach.json",
+  "morphy_detach_sha256": "23609b82da340729d00fa8cc5fae58ef1852f23518e165c3e6918b76b21c0ca1",
+  "name": "wordnet",
+  "pin": "wordnet-3.0@sha256:640db279c949a88f61f851dd54ebbb22d003f8b90b85267042ef85a3781d3a52+morphy-detach.json@sha256:23609b82da340729d00fa8cc5fae58ef1852f23518e165c3e6918b76b21c0ca1",
+  "pos": [
+    "noun",
+    "verb",
+    "adj"
+  ],
+  "source_files": {
+    "data.adj": "f24b635368be441501c9b8001e9271fd3b30b203f00d91e332979e6f8fe35646",
+    "data.noun": "489f145e0f68877c0be5bd0eb4117adaaac52f38f6204eb8d85dbe2158b614cc",
+    "data.verb": "7fff397e93b4fb152fdaee116747cf1c40d7badedccb4b63f5503e8e962d9102",
+    "lib/morph.c": "26e8cab6cd34ff4627522637b1111861737dade7c6bd029280f84ad40fe2f93a"
+  },
+  "upstream": {
+    "file": "WordNet-3.0.tar.gz",
+    "sha256": "640db279c949a88f61f851dd54ebbb22d003f8b90b85267042ef85a3781d3a52",
+    "url": "https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz"
+  },
+  "upstream_sha256": "640db279c949a88f61f851dd54ebbb22d003f8b90b85267042ef85a3781d3a52",
+  "version": "3.0"
+}

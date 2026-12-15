@@ -1,0 +1,21 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "E3117",
+ "entities": [
+  {
+   "name": "SpinCo",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Kalvory Corporation",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "SpinCo",
+   "predicate": "acquired",
+   "object": "Kalvory Corporation"
+  }
+ ]
+}

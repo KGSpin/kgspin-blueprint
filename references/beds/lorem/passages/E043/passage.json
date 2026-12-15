@@ -1,0 +1,15 @@
+{
+ "passage": "E043",
+ "fields": [
+  "relationships.divested.confidence_floor.anchor",
+  "relationships.divested.confidence_floor.cue_claim",
+  "relationships.divested.confidence_floor.model_proposal",
+  "relationships.divested.excludes",
+  "relationships.divested.formation.object_typing_by_role",
+  "relationships.divested.negation",
+  "relationships.divested.seats.object.confidence_floor.COMPANY",
+  "relationships.divested.seats.object.dominance_ratio",
+  "relationships.divested.seats.subject.confidence_floor.COMPANY",
+  "relationships.divested.seats.subject.dominance_ratio"
+ ]
+}

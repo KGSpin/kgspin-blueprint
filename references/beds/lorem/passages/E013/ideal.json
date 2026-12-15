@@ -1,0 +1,16 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "E013",
+ "entities": [
+  {
+   "name": "Dana Quillon",
+   "type": "PERSON"
+  },
+  {
+   "name": "Tessaly Corporation",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": true
+}

@@ -1,0 +1,8 @@
+{
+ "passage": "E577",
+ "fields": [
+  "identity_resolution.null_prior.arm",
+  "identity_resolution.null_prior.weight.value",
+  "identity_resolution.null_prior.weight_source"
+ ]
+}

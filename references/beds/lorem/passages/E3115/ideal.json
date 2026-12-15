@@ -1,0 +1,12 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "E3115",
+ "entities": [
+  {
+   "name": "Brivane",
+   "type": "COMMERCIAL_OFFERING"
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": true
+}

@@ -1,0 +1,10 @@
+{
+ "passage": "E468",
+ "fields": [
+  "relationships.derives_from.confidence_floor.anchor",
+  "relationships.derives_from.seats.object.confidence_floor.COMMERCIAL_OFFERING",
+  "relationships.derives_from.seats.object.dominance_ratio",
+  "relationships.derives_from.seats.subject.confidence_floor.COMMERCIAL_OFFERING",
+  "relationships.derives_from.seats.subject.dominance_ratio"
+ ]
+}

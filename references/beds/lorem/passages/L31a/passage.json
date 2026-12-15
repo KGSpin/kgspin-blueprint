@@ -1,0 +1,19 @@
+{
+ "passage": "L31a",
+ "fields": [
+  "relationships.holds_position_at.confidence_floor.anchor",
+  "relationships.holds_position_at.confidence_floor.cue_claim",
+  "relationships.holds_position_at.confidence_floor.model_proposal",
+  "relationships.holds_position_at.excludes",
+  "relationships.holds_position_at.formation.acquirer_clause_licence",
+  "relationships.holds_position_at.formation.possessor_parent",
+  "relationships.holds_position_at.formation.structural_token_endpoint",
+  "relationships.holds_position_at.formation.structural_token_min_lower_occurrences",
+  "relationships.holds_position_at.formation.subject_clause_gap_tokens",
+  "relationships.holds_position_at.seats.object.confidence_floor.COMPANY",
+  "relationships.holds_position_at.seats.object.dominance_ratio",
+  "relationships.holds_position_at.seats.subject.confidence_floor.CORPORATE_LEADER",
+  "relationships.holds_position_at.seats.subject.dominance_ratio"
+ ],
+ "main_entity": "SpinCo"
+}

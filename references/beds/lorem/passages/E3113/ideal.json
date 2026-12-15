@@ -1,0 +1,12 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "E3113",
+ "entities": [
+  {
+   "name": "Pellmar Ventures",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": true
+}

@@ -1,0 +1,26 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "E115",
+ "entities": [
+  {
+   "name": "Corvane Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Tove Arland",
+   "type": "CORPORATE_LEADER"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Tove Arland",
+   "predicate": "holds_position_at",
+   "object": "Corvane Corporation"
+  },
+  {
+   "subject": "Corvane Corporation",
+   "predicate": "bound_leader",
+   "object": "Tove Arland"
+  }
+ ]
+}

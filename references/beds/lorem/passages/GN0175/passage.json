@@ -1,0 +1,19 @@
+{
+ "passage": "GN0175",
+ "fields": [
+  "relationships.acquired.confidence_floor.anchor",
+  "relationships.acquired.confidence_floor.model_proposal",
+  "relationships.acquired.formation.acquirer_clause_licence",
+  "relationships.acquired.formation.possessor_parent",
+  "relationships.acquired.formation.structural_token_endpoint",
+  "relationships.acquired.formation.structural_token_min_lower_occurrences",
+  "relationships.acquired.formation.subject_clause_gap_tokens",
+  "relationships.acquired.seats.object.confidence_floor.COMPANY",
+  "relationships.acquired.seats.object.dominance_ratio",
+  "relationships.acquired.seats.subject.confidence_floor.COMPANY",
+  "relationships.acquired.seats.subject.dominance_ratio",
+  "relationships.acquired.signal_strength",
+  "relationships.overlap_floor_high.confidence_floor.cue_claim",
+  "relationships.overlap_floor_low.confidence_floor.cue_claim"
+ ]
+}

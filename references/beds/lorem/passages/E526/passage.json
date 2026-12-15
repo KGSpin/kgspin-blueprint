@@ -1,0 +1,18 @@
+{
+ "passage": "E526",
+ "fields": [
+  "relationships.overlap_floor_low.confidence_floor.anchor",
+  "relationships.overlap_floor_low.confidence_floor.cue_claim",
+  "relationships.overlap_floor_low.excludes",
+  "relationships.overlap_floor_low.formation.structural_token_min_lower_occurrences",
+  "relationships.overlap_floor_low.formation.subject_clause_gap_tokens",
+  "relationships.overlap_floor_low.object_types",
+  "relationships.overlap_floor_low.relation_kind",
+  "relationships.overlap_floor_low.seats.object.confidence_floor.BETA",
+  "relationships.overlap_floor_low.seats.object.dominance_ratio",
+  "relationships.overlap_floor_low.seats.subject.confidence_floor.ALPHA",
+  "relationships.overlap_floor_low.seats.subject.dominance_ratio",
+  "relationships.overlap_floor_low.signal_strength",
+  "relationships.overlap_floor_low.subject_types"
+ ]
+}

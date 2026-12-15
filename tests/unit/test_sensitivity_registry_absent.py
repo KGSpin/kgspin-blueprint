@@ -15,7 +15,8 @@ from scripts.v63 import surface
 REPO = Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.skipif((REPO / "scripts" / "beds").is_dir(), reason="this tree carries an arm registry")
+@pytest.mark.skipif((REPO / "scripts" / "beds" / "sensitivity_arms.py").is_file(),
+                    reason="this tree carries an arm registry")
 def test_a_stamp_without_a_registry_is_a_named_refusal() -> None:
     doc = {"identity": {"provenance": {"sensitivity": {"bed_id": "any", "arm_id": "any"}}}}
     defect = surface._unregistered_sensitivity(doc)

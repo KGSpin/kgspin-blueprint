@@ -1,0 +1,13 @@
+{
+ "passage": "E021",
+ "fields": [
+  "relationships.is_subsidiary_of.confidence_floor.anchor",
+  "relationships.is_subsidiary_of.confidence_floor.cue_claim",
+  "relationships.is_subsidiary_of.confidence_floor.model_proposal",
+  "relationships.is_subsidiary_of.excludes",
+  "relationships.is_subsidiary_of.seats.object.confidence_floor.COMPANY",
+  "relationships.is_subsidiary_of.seats.object.dominance_ratio",
+  "relationships.is_subsidiary_of.seats.subject.confidence_floor.COMPANY",
+  "relationships.is_subsidiary_of.seats.subject.dominance_ratio"
+ ]
+}

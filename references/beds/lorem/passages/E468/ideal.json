@@ -1,0 +1,30 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "E468",
+ "entities": [
+  {
+   "name": "Thulno Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Traerna Solution",
+   "type": "COMMERCIAL_OFFERING"
+  },
+  {
+   "name": "Thenten Solution",
+   "type": "COMMERCIAL_OFFERING"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Thulno Corporation",
+   "predicate": "offers",
+   "object": "Traerna Solution"
+  },
+  {
+   "subject": "Traerna Solution",
+   "predicate": "derives_from",
+   "object": "Thenten Solution"
+  }
+ ]
+}

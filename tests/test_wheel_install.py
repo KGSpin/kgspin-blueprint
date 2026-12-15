@@ -34,7 +34,7 @@ EXAMPLES = ("twowiki", "twowiki-sr", "financial")
 MAPPED = {"references": "kgspin_blueprint/references", "examples": "kgspin_blueprint/examples",
           "scripts/v63": "kgspin_blueprint/scripts/v63", "scripts/masterdata": "kgspin_blueprint/scripts/masterdata",
           "src/kgspin_blueprint": "kgspin_blueprint"}
-DEFAULT_ENGINE = ("kgspin-core==0.3.1",)
+DEFAULT_ENGINE = ("kgspin-core==0.3.2",)
 
 pytestmark = [
     pytest.mark.wheel,

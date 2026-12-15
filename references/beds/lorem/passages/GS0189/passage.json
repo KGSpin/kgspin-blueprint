@@ -1,0 +1,22 @@
+{
+ "passage": "GS0189",
+ "fields": [
+  "relationships.advises.confidence_floor.anchor",
+  "relationships.advises.confidence_floor.cue_claim",
+  "relationships.advises.confidence_floor.model_proposal",
+  "relationships.advises.formation.possessive_is_rel_marker",
+  "relationships.advises.formation.structural_token_min_lower_occurrences",
+  "relationships.advises.formation.subject_clause_gap_tokens",
+  "relationships.advises.formation.subject_coreference",
+  "relationships.advises.object_types",
+  "relationships.advises.protagonist_role",
+  "relationships.advises.relation_kind",
+  "relationships.advises.seats.object.confidence_floor.COMPANY",
+  "relationships.advises.seats.object.dominance_ratio",
+  "relationships.advises.seats.subject.confidence_floor.CORPORATE_LEADER",
+  "relationships.advises.seats.subject.confidence_floor.PERSON",
+  "relationships.advises.seats.subject.dominance_ratio",
+  "relationships.advises.signal_strength",
+  "relationships.advises.subject_types"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "passage": "GN0195",
+ "fields": [
+  "relationships.offers.cues.threshold",
+  "relationships.offers.cues.tokens[0].weight",
+  "relationships.offers.cues.tokens[1].weight",
+  "relationships.offers.cues.tokens[2].weight",
+  "relationships.offers.cues.tokens[3].weight",
+  "relationships.offers.cues.tokens[4].weight",
+  "relationships.offers.cues.tokens[5].weight"
+ ]
+}

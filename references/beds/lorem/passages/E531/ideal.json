@@ -1,0 +1,16 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "E531",
+ "entities": [
+  {
+   "name": "Maxel Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Dirve Games",
+   "type": "GAMMA"
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": true
+}

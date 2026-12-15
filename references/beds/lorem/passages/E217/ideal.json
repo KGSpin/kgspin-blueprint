@@ -1,0 +1,24 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "E217",
+ "entities": [
+  {
+   "name": "Brassvane Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Velmora",
+   "type": "COMPANY",
+   "also": [
+    "Velmora group"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Brassvane Corporation",
+   "predicate": "divested",
+   "object": "Velmora"
+  }
+ ]
+}

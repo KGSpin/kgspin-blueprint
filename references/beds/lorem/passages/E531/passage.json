@@ -1,0 +1,15 @@
+{
+ "passage": "E531",
+ "fields": [
+  "evidence_weights.GAMMA.agentic.value",
+  "evidence_weights.GAMMA.anchor.value",
+  "evidence_weights.GAMMA.gliner.value",
+  "evidence_weights.GAMMA.keyword.value",
+  "evidence_weights.GAMMA.master_data.value",
+  "evidence_weights.GAMMA.role.value",
+  "evidence_weights.GAMMA.seat_prior.value",
+  "evidence_weights.GAMMA.spacy.normalization",
+  "evidence_weights.GAMMA.spacy.value",
+  "evidence_weights.GAMMA.type_signature.value"
+ ]
+}

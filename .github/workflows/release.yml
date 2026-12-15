@@ -27,7 +27,7 @@ concurrency:
 env:
   # The engine the tests compile with, from PyPI (one requirement per line).
   KGSPIN_BLUEPRINT_ENGINE: |
-    kgspin-core==0.3.1
+    kgspin-core==0.3.2
   # CPU-only torch for the engine: the tests run no model.
   PIP_EXTRA_INDEX_URL: https://download.pytorch.org/whl/cpu
 

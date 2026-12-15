@@ -1,0 +1,46 @@
+{
+  "content_hash": "109814e7251a8d4a196c66a2df821529aca6f4dfe88e74fbcf68db9fe285ba70",
+  "domain": "lorem",
+  "edit_log_position": 0,
+  "format_version": 1,
+  "parent_snapshot": null,
+  "rule_version": "none: the lorem master records are maintained by hand; no resolution rules apply",
+  "sets": [
+    {
+      "name": "master/lorem/commercial_offering",
+      "sources": [
+        "lorem_offering"
+      ]
+    },
+    {
+      "name": "master/lorem/company",
+      "sources": [
+        "lorem_company"
+      ]
+    }
+  ],
+  "snapshot_id": "bb8840565fa302f279a54395e45620cfd6810a47d5914d0fafac3b2be466494a",
+  "sources": [
+    {
+      "entity_count": 1,
+      "export_hash": "21a6db0ae4ae2c12e65a96e38c645ec979c35618d448abb77415e9f01e691e7b",
+      "kind": "company_master",
+      "name": "lorem_company",
+      "program": {
+        "code_sha": "unresolvable-hand-maintained-rev",
+        "name": "maintained by hand; no script in this repository regenerates it"
+      }
+    },
+    {
+      "entity_count": 0,
+      "export_hash": "95ee6bac0ac88649e9906e40fc663a6000df7f44fb35916e4fc81080aa8724e0",
+      "kind": "offering_master",
+      "name": "lorem_offering",
+      "program": {
+        "code_sha": "unresolvable-hand-maintained-rev",
+        "name": "maintained by hand; no script in this repository regenerates it"
+      }
+    }
+  ],
+  "stoplist_hash": null
+}

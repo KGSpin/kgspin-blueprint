@@ -73,6 +73,12 @@ references/
   contracts/core-evidence-families.json   the evidence families the engine declares
   FILE-CHECKSUMS.json                  the sha256 of every shipped file here and under examples/ outside schemas/ and
                                        flows/ (each has its own PUBLIC-CHECKSUMS.json); README files are prose
+  beds/lorem/                          the engine's test passages: the lorem bundle (for engine testing, not for
+                                       use), its flow, and each passage with its ideal graph
+  masterdata/lorem/                    the master-data snapshot pointer the lorem bundle names
+  lexicon/wordnet-3.0/                 the WordNet 3.0 ordinary-word list (lemmas per part of speech, exception lists,
+                                       the morphology table) an ordinary-word lexicon is built from; its LICENSE
+                                       and manifest.json (each file's sha256) beside it
 examples/
   twowiki.v6.3.48.yaml                 an example bundle for the 2WikiMultiHopQA benchmark
   twowiki.v6.3.48.compiled.json        its compiled form, as the engine loads it
@@ -83,6 +89,7 @@ examples/
 schema-src/                            JSON Schemas for the sidecar and the entry grammar
 scripts/v63/, scripts/masterdata/      the compiler and the validators it runs
 src/kgspin_blueprint/                  the Python package: finds the data, and the kgspin-blueprint command
+scripts/beds/                          the lorem bed's manifest builder
 docs/                                  the authoring and compilation guides, and the known gaps
 tests/                                 the tests that run on this tree
 ```

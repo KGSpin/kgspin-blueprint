@@ -1,0 +1,109 @@
+{
+ "format": "kgspin.wordnet-morphy-detach/1",
+ "noun_ful": {
+  "rule": "a noun longer than the suffix and ending in it: strip the suffix, detach the stem as a noun, and re-append the suffix to each form",
+  "suffix": "ful"
+ },
+ "noun_no_detach": {
+  "ends_with": [
+   "ss"
+  ],
+  "max_length": 2,
+  "rule": "a noun ending in one of ends_with, or of at most max_length characters, gives no rule forms"
+ },
+ "order": "per POS, every rule whose suffix the token ends with (token longer than the suffix) gives a form, in list order; the caller keeps the forms that are lexicon entries",
+ "rules": {
+  "adj": [
+   [
+    "er",
+    ""
+   ],
+   [
+    "est",
+    ""
+   ],
+   [
+    "er",
+    "e"
+   ],
+   [
+    "est",
+    "e"
+   ]
+  ],
+  "noun": [
+   [
+    "s",
+    ""
+   ],
+   [
+    "ses",
+    "s"
+   ],
+   [
+    "xes",
+    "x"
+   ],
+   [
+    "zes",
+    "z"
+   ],
+   [
+    "ches",
+    "ch"
+   ],
+   [
+    "shes",
+    "sh"
+   ],
+   [
+    "men",
+    "man"
+   ],
+   [
+    "ies",
+    "y"
+   ]
+  ],
+  "verb": [
+   [
+    "s",
+    ""
+   ],
+   [
+    "ies",
+    "y"
+   ],
+   [
+    "es",
+    "e"
+   ],
+   [
+    "es",
+    ""
+   ],
+   [
+    "ed",
+    "e"
+   ],
+   [
+    "ed",
+    ""
+   ],
+   [
+    "ing",
+    "e"
+   ],
+   [
+    "ing",
+    ""
+   ]
+  ]
+ },
+ "source": {
+  "member": "WordNet-3.0/lib/morph.c",
+  "rcs_id": "morph.c,v 1.67 2006/11/14 21:00:23 wn Exp",
+  "sha256": "26e8cab6cd34ff4627522637b1111861737dade7c6bd029280f84ad40fe2f93a",
+  "tables": "sufx/addr pairs, sliced per POS by offsets/cnts"
+ }
+}

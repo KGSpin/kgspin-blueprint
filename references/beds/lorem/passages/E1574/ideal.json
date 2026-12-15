@@ -1,0 +1,21 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "E1574",
+ "entities": [
+  {
+   "name": "Pashti Rastel",
+   "type": "PERSON"
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Pashti Rastel",
+   "predicate": "advises",
+   "object": "Orvik Corporation"
+  }
+ ]
+}

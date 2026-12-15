@@ -1,0 +1,15 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "GS0068",
+ "entities": [
+  {
+   "name": "Vantor Group",
+   "type": "ALPHA",
+   "also": [
+    "Vantor"
+   ]
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": true
+}

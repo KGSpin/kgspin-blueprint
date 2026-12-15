@@ -1,0 +1,87 @@
+# The lorem bed: the engine's test passages
+
+**For engine testing, not for use.** The lorem bundle is a made-up domain whose types and relationships are
+named for the engine mechanism each one exercises, not for anything in the world. Start a real domain from
+`examples/`, not from here.
+
+kgspin-core's engine-contract tests (`python -m kgspin_core.contract`, in kgspin-core) read this folder at a pinned
+blueprint version, and run two checks:
+
+- **Lorem passages.** Each passage is extracted alone, with the lorem bundle and the lorem flow. The graph is
+  compared with the baseline graph core recorded for it, and scored against the passage's ideal graph below.
+- **Field coverage.** Every field of the schema of record that the engine reads either has a passage here tagged at
+  it (the bundle sets it and the passage names it), a read site in core, and a call path from a step of the lorem
+  flow to that read site, or is on kgspin-core's accepted list (`tests/contract/field-coverage-known-gaps.json` in
+  kgspin-core) with a class and a reason. The check does not read the ideal graphs: a passage tagged at a field shows
+  that the field is exercised, not that a fact depends on it.
+
+## Layout
+
+```
+bundle/lorem.v6.3.48.yaml            the lorem bundle instance, at schema 6.3.48
+bundle/lorem.v6.3.48.compiled.json   its compiled form, the bytes the tests load
+flow/lorem_deep.FLOW-v6.3.yaml       the flow every passage runs on: discovery_deep with graduation floor 0
+genre/lorem.GENRE-v6.3.yaml          the passages' document form (sec_filing's layout signals)
+master-data.json                     the made-up master-data records the passages name (maintained by hand)
+manifest.json                        every field of the bundle -> the passages that exercise it (generated)
+passages/<id>/passage.txt            a passage: one to three made-up sentences
+passages/<id>/passage.json           the bundle fields it exercises, and its main entity if it has one
+passages/<id>/ideal.json             the graph it should produce
+```
+
+`references/masterdata/lorem/snapshots/` holds the master-data snapshot pointer the bundle's `master_data` URIs name.
+It describes `master-data.json` with kgspin-interface's snapshot model: one source per set the bundle names
+(`master/lorem/company`, `master/lorem/commercial_offering`), each holding one entity per distinct record id of its
+type (`entity_count`) and the `master_set_export_hash` of that set; `content_hash` is `sha256_hex` of the records;
+the id is `MasterSnapshot.seal`'s. `tests/test_lorem_bed.py` re-derives the pointer and holds the file to it, and
+holds every record to a passage that names it. Both files are kept by hand: no script in this repository writes
+them. The bundle names an offering master set (`master/lorem/commercial_offering`) that holds no records, and the
+ALPHA and BETA records belong to no set in the pointer.
+
+## Identifiers
+
+- A **field id** in `passage.json` and `manifest.json` is the bundle read path the compiler uses
+  (`relationships.divested.negation`); each manifest entry also gives its **schema field**, the slot path as the
+  schema's surface export writes it (`relationships/<REL_NAME>/negation`). kgspin-core's coverage check counts
+  schema fields, and credits a passage only to the schema field it is tagged at: a cue token's weight is
+  `relationships/<REL_NAME>/cues/tokens/weight`, and an anchor's `bind` is tagged at its leaves
+  (`relationships.<REL>.anchors[<i>].bind.subject`, `.object`, `.role_types`).
+- A manifest entry marked `absent_in_instance` is a field the bundle file does not write but the compiled bundle
+  carries (the compiler fills `list_vote.min_margin`); `absent_reads_as` gives the compiled value.
+- A **passage id** is the folder name; its full id is the bed path `references/beds/lorem/passages/<id>`.
+
+## The ideal graph
+
+`ideal.json` (format `kgspin-lorem-ideal/1`) states what the passage should produce, as facts:
+
+| key | each entry is one fact |
+|---|---|
+| `entities` | an admitted entity with this `name` and `type` (`also` lists other accepted spellings) |
+| `relationships` | an admitted relationship `subject` -`predicate`-> `object` |
+| `absent_entities` | no admitted entity with this name |
+| `absent_relationships` | no such relationship |
+| `no_other_relationships` | `true`: one fact, the graph holds no relationship beyond `relationships` |
+
+Names compare without case, spacing, a leading "the", or the marks ™ ® © ℠. The score is facts satisfied out of
+facts stated; it is reported before and after a change and never fails a check by itself.
+
+## Changing the bed
+
+1. Add or edit a passage folder (all three files).
+2. `python -m scripts.beds.lorem_manifest build` rewrites `manifest.json`.
+3. If the bundle instance changed: `python -m scripts.v63.compile_v63 --instance bundle/lorem.v6.3.48.yaml --output
+   bundle/lorem.v6.3.48.compiled.json`.
+4. If `master-data.json` changed: rewrite the snapshot pointer under `references/masterdata/lorem/snapshots/` (the
+   one `tests/test_lorem_bed.py` derives; its id names the file), put its id in the bundle's `master_data` URIs, and
+   compile again.
+5. `pytest tests/test_lorem_bed.py` checks the bed is complete, current and reproducible.
+
+kgspin-core then bumps its pin (`tests/contract/blueprint.pin`) and re-records the affected baselines in one pull
+request.
+
+## What the set is
+
+The passages are made-up text, one to three sentences each. Each names the bundle fields it exercises
+(`passage.json`) and has an ideal graph written by hand for the engine-contract tests; some are negative controls,
+whose ideal graph states that no relationship is found. The bundle is a made-up domain for engine
+testing; its identity block marks it as a test bundle.

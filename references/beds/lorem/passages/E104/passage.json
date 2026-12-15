@@ -1,0 +1,14 @@
+{
+ "passage": "E104",
+ "fields": [
+  "relationships.bound_subsidiary.anchors[0].bind.object",
+  "relationships.bound_subsidiary.anchors[0].bind.subject",
+  "relationships.bound_subsidiary.subject_types",
+  "relationships.is_subsidiary_of.confidence_floor.anchor",
+  "relationships.is_subsidiary_of.confidence_floor.cue_claim",
+  "relationships.is_subsidiary_of.confidence_floor.model_proposal",
+  "relationships.is_subsidiary_of.seats.object.dominance_ratio",
+  "relationships.is_subsidiary_of.seats.subject.confidence_floor.COMPANY",
+  "relationships.is_subsidiary_of.seats.subject.dominance_ratio"
+ ]
+}

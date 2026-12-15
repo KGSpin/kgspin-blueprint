@@ -1,0 +1,26 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "L27a",
+ "entities": [
+  {
+   "name": "SpinCo",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Quenby Ipsum Corp",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Quenby Ipsum Corp",
+   "predicate": "is_subsidiary_of",
+   "object": "SpinCo"
+  },
+  {
+   "subject": "Quenby Ipsum Corp",
+   "predicate": "bound_subsidiary",
+   "object": "SpinCo"
+  }
+ ]
+}
