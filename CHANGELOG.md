@@ -3,6 +3,21 @@
 All notable changes to kgspin-blueprint are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [semantic versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Seven lorem passages for relationship negation (`references/beds/lorem/passages/NG01` to `NG07`), each with its ideal
+  graph, tagged in `manifest.json`: a negated `acquired` anchor (NG01) and a negated `competes_with` anchor with the
+  two-word cue `no longer` (NG02), where no relationship holds; a `not` outside the declared window of three tokens
+  before the anchor (NG03) and a `not` after the anchor, on the side the entry does not declare (NG06), where the
+  relationship holds; a negated `divested` anchor beside an un-negated one in the same sentence (NG04), where only the
+  un-negated pair holds; E043's words without the negation (NG05); and a negated anchor in a relative clause after
+  both names (NG07), where no relationship holds; its `passage.json` carries a `note` naming the known engine gap
+  (the edge is admitted). `passage.json` may carry an optional `note` (the bed README says so). `relationships.acquired.negation` and
+  `relationships.competes_with.negation` are now tagged. `references/FILE-CHECKSUMS.json` lists the new files and the
+  new `manifest.json` sha256.
+
 ## [0.2.2] - 2026-12-17
 
 The entries below were written as each change landed, so a sha256 an entry gives is the file's value right after

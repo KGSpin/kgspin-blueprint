@@ -1,0 +1,7 @@
+{
+ "passage": "NG03",
+ "fields": [
+  "relationships.acquired.anchors",
+  "relationships.acquired.negation"
+ ]
+}

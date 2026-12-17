@@ -25,7 +25,8 @@ genre/lorem.GENRE.yaml               the passages' document form (sec_filing's l
 master-data.json                     the made-up master-data records the passages name (maintained by hand)
 manifest.json                        every field of the bundle -> the passages that exercise it
 passages/<id>/passage.txt            a passage: one to three made-up sentences
-passages/<id>/passage.json           the bundle fields it exercises, and its main entity if it has one
+passages/<id>/passage.json           the bundle fields it exercises, its main entity if it has one, and an
+                                     optional `note` (a known gap the passage records)
 passages/<id>/ideal.json             the graph it should produce
 ```
 

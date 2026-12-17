@@ -1,0 +1,7 @@
+{
+ "passage": "NG02",
+ "fields": [
+  "relationships.competes_with.anchors",
+  "relationships.competes_with.negation"
+ ]
+}

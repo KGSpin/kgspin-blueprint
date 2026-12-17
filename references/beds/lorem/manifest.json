@@ -15,9 +15,9 @@
  },
  "summary": {
   "fields": 643,
-  "TAGGED": 201,
-  "PENDING": 442,
-  "passages": 57
+  "TAGGED": 203,
+  "PENDING": 440,
+  "passages": 64
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -1468,6 +1468,9 @@
    "slot": "relationships/<REL_NAME>/anchors",
    "status": "TAGGED",
    "passages": [
+    "NG01",
+    "NG03",
+    "NG06",
     "XS01",
     "XS03",
     "XS05",
@@ -1476,8 +1479,12 @@
   },
   "relationships.acquired.negation": {
    "slot": "relationships/<REL_NAME>/negation",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "NG01",
+    "NG03",
+    "NG06"
+   ]
   },
   "relationships.acquired.reading_order_first_seat": {
    "slot": "relationships/<REL_NAME>/reading_order_first_seat",
@@ -1742,6 +1749,9 @@
    "slot": "relationships/<REL_NAME>/anchors",
    "status": "TAGGED",
    "passages": [
+    "NG04",
+    "NG05",
+    "NG07",
     "XC0",
     "XC1",
     "XC2",
@@ -1758,7 +1768,10 @@
    "slot": "relationships/<REL_NAME>/negation",
    "status": "TAGGED",
    "passages": [
-    "E043"
+    "E043",
+    "NG04",
+    "NG05",
+    "NG07"
    ]
   },
   "relationships.divested.reading_order_first_seat": {
@@ -2311,13 +2324,16 @@
    "slot": "relationships/<REL_NAME>/anchors",
    "status": "TAGGED",
    "passages": [
+    "NG02",
     "XS07"
    ]
   },
   "relationships.competes_with.negation": {
    "slot": "relationships/<REL_NAME>/negation",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "NG02"
+   ]
   },
   "relationships.competes_with.self_loop": {
    "slot": "relationships/<REL_NAME>/self_loop",
