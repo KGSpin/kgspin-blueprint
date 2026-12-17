@@ -1,7 +1,6 @@
 version: 7.0.0
-description: 'en-linguistic 7.0.0 restated as typed named lists (FLEET-ADR-114; CTO I9): the blocks this pack contributes
-  to the pin list [''linguistic/global@1.0.0'', ''linguistic/en@7.0.0''], as the compiler emits them (no content change).
-  Source pack digest f2d0b9b60af26dc8; the source file is unchanged and stays a CANDIDATE, unratified.'
+description: 'The English language pack, version 7.0.0, as typed named lists: the lists it contributes to the pin list
+  [''linguistic/global@1.0.0'', ''linguistic/en@7.0.0''].'
 lists:
   abbreviations:
     type: words

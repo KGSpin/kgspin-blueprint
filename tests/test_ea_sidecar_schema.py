@@ -1,13 +1,12 @@
-"""The EA-1 usage-sidecar schema is a rendering of its source, and it says only
-what it can actually check.
+"""The EA-1 usage-sidecar schema names its source, and it says only what it can
+actually check.
 
 Three things are under test here
 and they are deliberately separate:
 
-1. **The export is a render, not a snapshot.** A "GENERATED" header is a claim.
-   This repo has already shipped one artifact that carried the banner with no
-   generator behind it, and the fix was to land the generator and hold the file
-   to it. Same shape here: re-render, compare bytes.
+1. **The schema names its source.** Both files are maintained by hand, and the
+   schema's `x-source.source_sha256` must be the sha256 of the source declaration
+   on disk, so a change to one without the other is caught.
 
 2. **The field set is the sidecar design's (§3-§4) and nothing else.** The counter names
    are pinned literally against the design, and the three fields that are NOT
@@ -102,20 +101,20 @@ def _errors(document: dict) -> list:
 
 
 # --------------------------------------------------------------------------
-# 1. The export is a render of the source
+# 1. The export names its source
 # --------------------------------------------------------------------------
 
 
 def test_export_exists() -> None:
     assert EXPORT.is_file(), (
-        f"{EXPORT.relative_to(REPO_ROOT)} is missing. Run:\n"
-        "    python3 scripts/schema/export_ea_sidecar.py"
+        f"{EXPORT.relative_to(REPO_ROOT)} is missing; it is maintained by hand beside "
+        f"{SOURCE.relative_to(REPO_ROOT)}"
     )
 
 
 def test_export_carries_no_wall_clock_stamp() -> None:
-    stamp = _schema()["x-generated"]
-    assert set(stamp) == {"generator", "source", "source_sha256", "hand_edits"}
+    stamp = _schema()["x-source"]
+    assert set(stamp) == {"source", "source_sha256", "maintained"}
     assert len(stamp["source_sha256"]) == 64
 
 
@@ -123,7 +122,7 @@ def test_stamp_digests_the_source_actually_on_disk() -> None:
     import hashlib
 
     expected = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
-    assert _schema()["x-generated"]["source_sha256"] == expected
+    assert _schema()["x-source"]["source_sha256"] == expected
 
 
 
@@ -368,7 +367,7 @@ def test_the_boundary_is_declared() -> None:
 
 
 # --------------------------------------------------------------------------
-# 7. The generator's own refusals
+# 7. Fixture isolation
 # --------------------------------------------------------------------------
 
 

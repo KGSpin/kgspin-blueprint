@@ -4,11 +4,10 @@
   "schema_version": "6.3.48",
   "surface_contract": "v1",
   "source": "references/schemas/v6.3.48.yaml",
-  "generator": "scripts/schema/public_schema.py (over scripts/schema/export_surface.py)",
   "purpose": "WHO may change each slot of the domain-bundle schema. the judge and the editor refuse an amendment on any other surface. Read this rather than re-deriving the tunable set re-deriving it is what this artifact exists to stop.",
   "surfaces": {
     "TUNABLE": {
-      "count": 82,
+      "count": 84,
       "slots": [
         "gliner_label_aliases",
         "identity_resolution",
@@ -43,6 +42,7 @@
         "relation_model/relation_threshold",
         "relationship_defaults",
         "relationship_defaults/seat_choice",
+        "relationship_defaults/seat_choice/sentence_window",
         "relationship_defaults/seat_choice/weights",
         "relationships",
         "relationships/<REL_NAME>/anchors",
@@ -80,6 +80,7 @@
         "relationships/<REL_NAME>/precision/licensing_cue/enabled",
         "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
         "relationships/<REL_NAME>/seat_choice",
+        "relationships/<REL_NAME>/seat_choice/sentence_window",
         "relationships/<REL_NAME>/seat_choice/weights",
         "relationships/<REL_NAME>/seat_prior_seeding_floor",
         "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
@@ -302,7 +303,7 @@
   "slots": {
     "agentic": {
       "surface": "AGENTIC",
-      "why": "Container. the extraction engine has no read site for it at all. MEASURED, and the measurement is a finding: the block is NOT carried into `bundle.json` `compile_v63` emits no `agentic` key so that read site is never fed and core's own fallback applies (\"Absent block = the two guardrail slots render empty\"). AGENTIC is still the surface",
+      "why": "Container. the extraction engine has no read site for it at all. MEASURED, and the measurement is a finding: the block is NOT carried into `bundle.json` the compiler emits no `agentic` key so that read site is never fed and core's own fallback applies (\"Absent block = the two guardrail slots render empty\"). AGENTIC is still the surface",
       "overrides": {}
     },
     "agentic/post_prompt": {
@@ -455,7 +456,7 @@
     },
     "identity/kind": {
       "surface": "BOOTSTRAP_ONLY",
-      "why": "What the instance IS, chosen when it is bootstrapped. No engine read: the landing gate reads it (scripts/v63/conformance.py is_conformance_bed) to scope the single-authority lint, and the compiled artifact does not carry it.",
+      "why": "What the instance IS, chosen when it is bootstrapped. No engine read, and the compiled artifact does not carry it.",
       "overrides": {}
     },
     "identity/linguistic_pack": {
@@ -515,7 +516,7 @@
     },
     "identity/provenance/compiled_at": {
       "surface": "STRUCTURAL",
-      "why": "Issued-only: compiler-stamped. Hand-writing one is already a gate error (MODEL.md sect. 2).",
+      "why": "Issued-only: an author never writes it, and the linter refuses an instance that carries one.",
       "overrides": {}
     },
     "identity/provenance/derivation_ref": {
@@ -1582,6 +1583,21 @@
       "why": "The predicate's meaning: which seat a possessor fills. Set once, not swept.",
       "overrides": {}
     },
+    "relationship_defaults/seat_choice/sentence_window": {
+      "surface": "TUNABLE",
+      "why": "How far, in sentences, a relationship's seats may stand from its anchor or cue; off by default",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "Sentences on each side of a hit whose candidates compete for its seats; set by the sweep with the `sentence_distance` weight that prices it.",
+      "failure_modes": {
+        "raise": [
+          "FP-ARG-ATTACHMENT"
+        ],
+        "lower": [
+          "FN-PRD-UNBOUND"
+        ]
+      }
+    },
     "relationship_defaults/seat_choice/weights": {
       "surface": "TUNABLE",
       "why": "How much each seat signal counts toward a seat's mass",
@@ -2428,6 +2444,21 @@
       "why": "The predicate's meaning: which seat a possessor fills. Set once, not swept.",
       "overrides": {}
     },
+    "relationships/<REL_NAME>/seat_choice/sentence_window": {
+      "surface": "TUNABLE",
+      "why": "How far, in sentences, a relationship's seats may stand from its anchor or cue; off by default",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "Sentences on each side of a hit whose candidates compete for its seats; set by the sweep with the `sentence_distance` weight that prices it.",
+      "failure_modes": {
+        "raise": [
+          "FP-ARG-ATTACHMENT"
+        ],
+        "lower": [
+          "FN-PRD-UNBOUND"
+        ]
+      }
+    },
     "relationships/<REL_NAME>/seat_choice/weights": {
       "surface": "TUNABLE",
       "why": "How much each seat signal counts toward a seat's mass",
@@ -2919,7 +2950,7 @@
       "destination": "ner_models.dependency_roles",
       "since": "6.3.48",
       "legal_through": "6.3.47",
-      "reason": "The labels are the declared parser's, not the language's: they change with the `syntax` model and are set once with it, so they sit under the model declaration, and a genre that replaces the declaration (`ner_models_override`) replaces them with it. The content survives unchanged, so this is a move and not a deprecation: `scripts/v63/migration.py` writes the top-level value at `ner_models.dependency_roles`. `under: \".\"` scopes the entry to the top level, so the new place is never read as the old one.",
+      "reason": "The labels are the declared parser's, not the language's: they change with the `syntax` model and are set once with it, so they sit under the model declaration, and a genre that replaces the declaration (`ner_models_override`) replaces them with it. The content survives unchanged, so this is a move and not a deprecation: the value is written at `ner_models.dependency_roles`. `under: \".\"` scopes the entry to the top level, so the new place is never read as the old one.",
       "ruling": "dependency_roles under the model declaration)"
     },
     {
@@ -2949,7 +2980,7 @@
       "destination": "subject_types",
       "since": "6.3.5",
       "legal_through": "6.3.4",
-      "reason": "Endpoint types are the ARRAY only; a single type is a one-element array, and carrying both spellings is tech debt. The two have never disagreed in any landed instance and could not have been noticed if they had: MEASURED, `compile_v63` carries only the LIST into `bundle.json` (the scalar occurs 0 times in the landed financial-v6.3.4 artifact), so no consumer has ever been handed the scalar — which is why the v8.0 grid measured its 12 rows FLAT. The content survives, so this is a rename and not a deprecation: `scripts/v63/migration.py` converts a scalar-only rel to the list form and strips the scalar where both exist.",
+      "reason": "Endpoint types are the ARRAY only; a single type is a one-element array, and carrying both spellings is tech debt. The two have never disagreed in any landed instance and could not have been noticed if they had: MEASURED, the compiler carries only the LIST into `bundle.json` (the scalar occurs 0 times in the landed financial-v6.3.4 artifact), so no consumer has ever been handed the scalar — which is why the v8.0 grid measured its 12 rows FLAT. The content survives, so this is a rename and not a deprecation: a bundle writes the list form only.",
       "ruling": "a single type is a one-element array; carrying both spellings is tech debt\""
     },
     {
@@ -2974,9 +3005,9 @@
     }
   ],
   "stats": {
-    "slots": 223,
+    "slots": 225,
     "retired": 18,
-    "slots_tunable": 82,
+    "slots_tunable": 84,
     "slots_bootstrap_only": 118,
     "slots_agentic": 4,
     "slots_deployment": 6,
@@ -3082,7 +3113,7 @@
     "bootstrap_stamp": "identity.provenance.bootstrap_edit",
     "modes": {
       "calibrated": {
-        "count": 22,
+        "count": 24,
         "slots": [
           "identity_resolution/null_prior/weight",
           "identity_resolution/null_prior_by_genre/<GENRE_ID>/weight",
@@ -3093,11 +3124,13 @@
           "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/model_label_drop/<LABEL>",
           "relation_model/entity_threshold",
           "relation_model/relation_threshold",
+          "relationship_defaults/seat_choice/sentence_window",
           "relationship_defaults/seat_choice/weights",
           "relationships/<REL_NAME>/confidence_floor",
           "relationships/<REL_NAME>/cues/threshold",
           "relationships/<REL_NAME>/cues/tokens/weight",
           "relationships/<REL_NAME>/evidence_weights",
+          "relationships/<REL_NAME>/seat_choice/sentence_window",
           "relationships/<REL_NAME>/seat_choice/weights",
           "relationships/<REL_NAME>/seats",
           "relationships/<REL_NAME>/seats/object",

@@ -31,18 +31,19 @@ ARCHIVE_DIR = REPO_ROOT / "references" / "schemas"
 #: every artifact already stamped with that version MEANT.
 #:
 #: THE LIFECYCLE, which is the thing to understand here: exactly one archive is
-#: CURRENT at a time (the one `SCHEMA_V2` names). The current one is
-#: regenerated and byte-compared by tests/test_schema_export_reproducible.py,
-#: because it must track its inputs. Every other one is frozen here, because it
-#: must NOT. A version bump moves an archive from the first regime to the
+#: CURRENT at a time (the one `SCHEMA_V2` names). The current one may still be
+#: changed here by pull request, because it is still being authored. Every
+#: other one is frozen here, because it must NOT. A version bump moves an archive from the first regime to the
 #: second — and the entry below is how that move is made explicit rather than
 #: implied.
 FROZEN_ARCHIVES: dict[str, str] = {
     # The one schema this package ships, and the first public schema of record. This release re-issued 6.3.48 with
-    # documentation text changed (no field, type, default or allowed value changed), so its hash differs from the
-    # file shipped in 0.2.0; from this release on its files are never edited. PUBLIC-CHECKSUMS.json records the
-    # same value and the hash of the record it was exported from.
-    "v6.3.48.yaml": "f0329576246bf35547ebdfd5fbc9f9f34f7bb4c55fa7d0039b9ce99f4613eedb",
+    # documentation text changed (and the relation-model texts no longer describe the removed `glirel` backend) and
+    # one optional field added (`seat_choice.sentence_window`, with the `sentence_distance` seat signal that prices it;
+    # absent means the behaviour before it), so its hash differs from the file shipped in 0.2.0; from this release on
+    # its files are never edited. These files are the schema of record; PUBLIC-CHECKSUMS.json records the
+    # same value, so a reader can verify the file.
+    "v6.3.48.yaml": "f2913ed8862ffca3d5351a93a0925b35755c74126d7639852faf2230b699ca31",
 }
 
 #: Artifacts in the archive that are NOT bundle-authoring schemas. They are
@@ -55,17 +56,16 @@ FROZEN_ARCHIVES: dict[str, str] = {
 def test_the_current_archive_is_not_frozen() -> None:
     """The lifecycle, asserted rather than assumed.
 
-    The current version must NOT be in the frozen set — it is regenerated and
-    byte-compared against its inputs instead. A version that is both frozen and
-    regenerated is a contradiction that would surface as a confusing double
-    failure the first time an input moved.
+    The current version must NOT be in the frozen set — it may still be changed
+    by pull request. A version that is both frozen and still being changed is a
+    contradiction that would surface as a confusing failure the first time it
+    moved.
     """
     from kgspin_interface.version import SCHEMA_V2
 
     assert f"v{SCHEMA_V2}.yaml" not in FROZEN_ARCHIVES, (
         f"v{SCHEMA_V2}.yaml is the CURRENT schema and must not be pinned as "
-        "frozen history. Remove it from FROZEN_ARCHIVES; "
-        "test_schema_export_reproducible.py covers the current version."
+        "frozen history. Remove it from FROZEN_ARCHIVES."
     )
 
 
@@ -127,9 +127,7 @@ def test_archive_holds_one_file_per_version_and_nothing_else() -> None:
 def test_every_archived_version_declares_the_version_its_filename_claims() -> None:
     """Filename and content must agree — the loader resolves by filename.
 
-    Covers the declaration too: `v5-declaration.yaml` declares
-    `schema_version: 5-declaration`, so the rule holds without an exemption.
-    An exemption here would be the first hole in the property that makes this
+    No file is exempt: an exemption here would be the first hole in the property that makes this
     directory trustworthy.
     """
     for path in sorted(ARCHIVE_DIR.glob("v*.yaml")):
@@ -166,7 +164,7 @@ def test_the_as_of_mask_is_narrow_and_explained() -> None:
     """
     assert len(AS_OF_FIELDS) == 2, (
         "AS_OF_FIELDS changed. Every entry suspends byte-equality for part of a "
-        "frozen archive — adding one needs a ruling, not a commit."
+        "frozen archive — adding one needs a new schema version, not an edit."
     )
     for field_path, reason in AS_OF_FIELDS.items():
         assert len(reason) > 80, f"{field_path}: reason too thin to justify a mask"

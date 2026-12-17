@@ -1,0 +1,8 @@
+{
+ "passage": "XD3",
+ "fields": [
+  "relationships.divested.anchors",
+  "relationships.divested.seat_choice.sentence_window",
+  "relationships.divested.seat_choice.weights.sentence_distance.value"
+ ]
+}

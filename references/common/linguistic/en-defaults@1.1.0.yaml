@@ -1,9 +1,8 @@
 version: 1.1.0
-description: 'The en defaults include (FLEET-ADR-114 decision 5): every list field the 6.3.48 schema declares, set to its
-  reference into the 7.0.0 line (global@1.0.0 + en@7.0.0, candidates, unratified). Derived from the dictionary''s field table
-  (core''s read-site inventory), never chosen by hand. A bundle includes it in one line and may override any field. Fields
-  with no list in that line stay unset: determiners, list_introducers. The parser''s dependency roles sit under the model
-  declaration (ner_models.dependency_roles, T1b).'
+description: 'The en defaults include: every list field the 6.3.48 schema declares, set to its reference into
+  global@1.0.0 and en@7.0.0. Derived from the schema''s field table, never chosen by hand. A bundle includes it in one
+  line and may override any field. Fields with no list in those packs stay unset: determiners, list_introducers. The
+  parser''s dependency roles sit under the model declaration (ner_models.dependency_roles).'
 fields:
   vocabulary:
     corporate_legal_forms:

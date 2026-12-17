@@ -4,7 +4,7 @@ A bundle is one YAML file, an *instance* of the bundle schema. This guide covers
 6.3.48 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.48.yaml`, which
 carries the full documentation of every field.
 
-Start from the example, `examples/twowiki.v6.3.48.yaml`, and change it.
+Start from the example, `examples/twowiki.yaml`, and change it.
 
 ## The shape of an instance
 
@@ -52,7 +52,7 @@ Every field, its allowed values and its default are in the schema. Fields the sc
 Lint it against the schema it declares:
 
 ```bash
-python -m scripts.v63.conformance <instance>.yaml
+python -m scripts.compiler.conformance <instance>.yaml
 ```
 
 Then compile it (see [compilation.md](compilation.md)); the compiler runs its own checks and refuses with a message

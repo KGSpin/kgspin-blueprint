@@ -10,9 +10,9 @@ The same functions answer in an installed package and in a source checkout:
 
     >>> import kgspin_blueprint as bp
     >>> bp.schema_path("6.3.48")            # the bundle schema of a version
-    >>> bp.genre_path("sec_filing")         # references/genres/sec_filing.GENRE-v6.3.yaml
-    >>> bp.flow_path("fan_out_deep")        # references/flows/fan_out_deep.FLOW-v6.3.yaml
-    >>> bp.example_bundle("financial")    # examples/financial.v6.3.48.compiled.json
+    >>> bp.genre_path("sec_filing")         # references/genres/sec_filing.GENRE.yaml
+    >>> bp.flow_path("fan_out_deep")        # references/flows/fan_out_deep.FLOW.yaml
+    >>> bp.example_bundle("financial")    # examples/financial.compiled.json
     >>> bp.environment()                    # the environment variables a KGSpin consumer reads, set to these paths
 
 Every path returned is a real directory or file on disk (``pathlib.Path``), so it can be handed to the engine or put
@@ -24,7 +24,7 @@ from __future__ import annotations
 from importlib import resources
 from pathlib import Path
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 
 __all__ = [
     "__version__",
@@ -54,9 +54,8 @@ __all__ = [
 #: The bundle schema version of record: the version the example bundles declare and the README documents.
 SCHEMA_VERSION = "6.3.48"
 
-_GENRE_SUFFIX = ".GENRE-v6.3.yaml"
-_FLOW_SUFFIX = ".FLOW-v6.3.yaml"
-_EXAMPLE_SUFFIX = f".v{SCHEMA_VERSION}"
+_GENRE_SUFFIX = ".GENRE.yaml"
+_FLOW_SUFFIX = ".FLOW.yaml"
 
 
 class BlueprintDataError(FileNotFoundError):
@@ -161,7 +160,7 @@ def genres() -> list[str]:
 
 
 def genre_path(name: str) -> Path:
-    """The genre file of ``name`` (``references/genres/<name>.GENRE-v6.3.yaml``)."""
+    """The genre file of ``name`` (``references/genres/<name>.GENRE.yaml``)."""
     return _named(genres_dir(), name, _GENRE_SUFFIX, "genre")
 
 
@@ -171,7 +170,7 @@ def flows() -> list[str]:
 
 
 def flow_path(name: str) -> Path:
-    """The flow file of ``name`` (``references/flows/<name>.FLOW-v6.3.yaml``)."""
+    """The flow file of ``name`` (``references/flows/<name>.FLOW.yaml``)."""
     return _named(flows_dir(), name, _FLOW_SUFFIX, "flow")
 
 
@@ -187,13 +186,13 @@ def pipeline_path(name: str) -> Path:
 
 def examples() -> list[str]:
     """The example bundle names, e.g. ``twowiki``, ``twowiki-sr``, ``financial``."""
-    return _names(examples_dir(), f"{_EXAMPLE_SUFFIX}.yaml")
+    return _names(examples_dir(), ".yaml")
 
 
 def example_bundle(name: str, compiled: bool = True) -> Path:
-    """An example bundle: its compiled form the engine loads (``examples/<name>.v6.3.48.compiled.json``), or with
-    ``compiled=False`` the YAML instance it compiles from (``examples/<name>.v6.3.48.yaml``)."""
-    suffix = f"{_EXAMPLE_SUFFIX}.compiled.json" if compiled else f"{_EXAMPLE_SUFFIX}.yaml"
+    """An example bundle: its compiled form the engine loads (``examples/<name>.compiled.json``), or with
+    ``compiled=False`` the YAML instance it compiles from (``examples/<name>.yaml``)."""
+    suffix = ".compiled.json" if compiled else ".yaml"
     return _named(examples_dir(), name, suffix, "example bundle")
 
 
@@ -202,12 +201,12 @@ def environment() -> dict[str, str]:
 
     - ``KGSPIN_SCHEMA_ARCHIVE_DIR``: kgspin-core's schema-version gate (the schema archive);
     - ``KGSPIN_BLUEPRINT_ROOT``: the directory holding ``references/`` and ``examples/``;
-    - ``KGSPIN_V63_GENRES_DIR`` and ``KGSPIN_V63_FLOWS_DIR``: the genre and flow directories.
+    - ``KGSPIN_GENRES_DIR`` and ``KGSPIN_FLOWS_DIR``: the genre and flow directories.
 
     ``python -m kgspin_blueprint env`` prints them as shell ``export`` lines."""
     return {
         "KGSPIN_SCHEMA_ARCHIVE_DIR": str(schemas_dir()),
         "KGSPIN_BLUEPRINT_ROOT": str(root()),
-        "KGSPIN_V63_GENRES_DIR": str(genres_dir()),
-        "KGSPIN_V63_FLOWS_DIR": str(flows_dir()),
+        "KGSPIN_GENRES_DIR": str(genres_dir()),
+        "KGSPIN_FLOWS_DIR": str(flows_dir()),
     }

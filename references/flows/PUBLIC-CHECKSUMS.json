@@ -1,38 +1,30 @@
 {
  "artifact": "public-flow-checksums",
- "generator": "scripts/schema/public_flows.py",
+ "generator": "maintained by hand; no script in this repository regenerates it. A changed flow gets its new sha256 here in the same change; tests/test_declared_hashes.py checks every flow against it.",
  "files": {
-  "agentic_analyst.FLOW-v6.3.yaml": {
-   "sha256": "edc83cc9063fc3b5698385736e04537a0d13e21115179fad9e0f0ae84a6528c1",
-   "from_record_sha256": "c4dd8971ac041dd62657000da6962c1ca8212ce9bf899cd29f71f5a10209d876"
+  "agentic_analyst.FLOW.yaml": {
+   "sha256": "c29e8c617c3c629453a991f2cca5a0127efb75941e586a39628c2bfc10720a27"
   },
-  "agentic_flash.FLOW-v6.3.yaml": {
-   "sha256": "d6eff0b69514423a33e2963c0b1234eb0a80924f7e501ab51477809d01399d46",
-   "from_record_sha256": "8eee8d0e3dbb726e9318e36f901c7fe0b1a07a1e4ac35c2e377de701b3422744"
+  "agentic_flash.FLOW.yaml": {
+   "sha256": "fc557568a3d42ec436a609512fdcc292e0c6fb0ae9c5e5953bce8df3c70d03fa"
   },
-  "discovery_balanced.FLOW-v6.3.yaml": {
-   "sha256": "8953ec75871ecabe0c2fc39792c45cab681b9f687476703102b2ef57114b2631",
-   "from_record_sha256": "1306e9cd5d8af4c6ffa47b47eca10d485b5e91f270ff249f9fd8089166847f9e"
+  "discovery_balanced.FLOW.yaml": {
+   "sha256": "7173933a4a236f7cbb996c5faa5dbd671d5261a7802fc51bb9d7248dab63d954"
   },
-  "discovery_deep.FLOW-v6.3.yaml": {
-   "sha256": "d94ad8a25e20e05224dd0dbe97ba0ae8e8e9fb35083c5fe6f91ab106016d4bfa",
-   "from_record_sha256": "2b6ca42c4ee6f8ca8a2037a3a9d026418e6fe97c03a2bd30dbd60b5e8a0f4d70"
+  "discovery_deep.FLOW.yaml": {
+   "sha256": "09f2d88d5299066c465c2f998dcb1906e56b5806aae058773a99d95956f04736"
   },
-  "discovery_rapid.FLOW-v6.3.yaml": {
-   "sha256": "fe97f4877f26853763dab3d14a516cd1de3552a66707dcf86f46e9fe8cfab190",
-   "from_record_sha256": "3c1118aafb9c17371fd91335810ac2d1def91e26b6423b659cbbf12ba263f59f"
+  "discovery_rapid.FLOW.yaml": {
+   "sha256": "3122e20606d39e06cd520ce3066d492d21145a3d2434199e63cb68cf8760e15e"
   },
-  "fan_out_balanced.FLOW-v6.3.yaml": {
-   "sha256": "f04d920e7f3d614b66090be6e8966241a548538a55e18cd9b67955dc25a839a8",
-   "from_record_sha256": "151fa49b495ee5d3d691ec9575b6db01fc00a02ff174a58cdad2a49a00147c10"
+  "fan_out_balanced.FLOW.yaml": {
+   "sha256": "2bc9ae029fb1063bd6a85074400ca422082c40e0ddd9b8d5a3fb9975fd7d5cce"
   },
-  "fan_out_deep.FLOW-v6.3.yaml": {
-   "sha256": "db0324408821d4bf99a2d713c7cc66dbae27547e4ed5487b3db061e6dfcf4a5e",
-   "from_record_sha256": "7a3e86ec284aa6152f00ad251ca355e77204d39159ea6384b20e6c87dd13cb04"
+  "fan_out_deep.FLOW.yaml": {
+   "sha256": "dcc5606ec3573a7a9e655e2a6dab98238e830979a6938bd9d3d48c73a7808af1"
   },
-  "fan_out_rapid.FLOW-v6.3.yaml": {
-   "sha256": "b67bdd4b71ccab6266ab3e055cca3f8f56bc921a804393ee271ff5269f0363a5",
-   "from_record_sha256": "8a1140d427a8571973de8936d1dfa6a54cce8d04fb8629325dea5626bf9ea11d"
+  "fan_out_rapid.FLOW.yaml": {
+   "sha256": "07da72c90f8d6aea1df8e1f6cb1cdc5714758ff4093b363834ce44c2d1b5ca23"
   }
  }
 }

@@ -1,7 +1,6 @@
 version: 1.0.0
-description: 'global-linguistic 1.0.0 restated as typed named lists (FLEET-ADR-114; CTO I9): the blocks this pack contributes
-  to the pin list [''linguistic/global@1.0.0'', ''linguistic/en@7.0.0''], as the compiler emits them (no content change).
-  Source pack digest 297968e24dddc1f9; the source file is unchanged and stays a CANDIDATE, unratified.'
+description: 'The language-independent pack, version 1.0.0, as typed named lists: the lists it contributes to the pin
+  list [''linguistic/global@1.0.0'', ''linguistic/en@7.0.0''].'
 lists:
   corporate_legal_forms:
     type: legal_form

@@ -30,7 +30,7 @@ def _flow_checksums() -> dict:
 
 
 def test_every_shipped_flow_is_in_the_flow_checksums():
-    shipped = sorted(p.name for p in (ROOT / "references/flows").glob("*.FLOW-v6.3.yaml"))
+    shipped = sorted(p.name for p in (ROOT / "references/flows").glob("*.FLOW.yaml"))
     assert shipped and sorted(_flow_checksums()) == shipped
 
 
@@ -48,7 +48,7 @@ def test_every_grandfathered_genre_hash_matches_its_genre_file():
 
 #: the shipped compiled bundles whose sha256 `examples/README.md` states (the other hashes it states are of the
 #: benchmarked bundles, which are not shipped)
-README_STATED = ("twowiki.v6.3.48.compiled.json", "financial.v6.3.48.compiled.json")
+README_STATED = ("twowiki.compiled.json", "financial.compiled.json")
 
 
 @pytest.mark.parametrize("name", README_STATED)

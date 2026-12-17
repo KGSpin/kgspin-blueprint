@@ -1,15 +1,13 @@
 {
-  "_kind": "SOURCE DECLARATION — hand-authored. This is NOT the exported schema.",
+  "_kind": "SOURCE DECLARATION — hand-authored. This is NOT the JSON Schema itself.",
   "_export": "references/schemas/ea-sidecar-v1.json",
-  "_generator": "scripts/schema/export_ea_sidecar.py",
   "_note": [
-    "The exported artifact is a JSON Schema and is a GENERATED PATH: change this file",
-    "and re-run the generator. The generator derives every `required` array from the",
-    "`required: true` markers below, so a field table and its required list cannot drift",
-    "apart — which is the only reason a source and an export that look alike are not just",
-    "a copy of each other.",
+    "The JSON Schema named in `_export` is maintained by hand beside this file: a change to",
+    "one is made to both in the same pull request. Each `required` array there lists the fields",
+    "marked `required: true` below, and its `x-source.source_sha256` is this file's sha256,",
+    "which tests/test_ea_sidecar_schema.py checks.",
     "The filename says `.schema.json` because the plan that created it named this path; the content",
-    "is a declaration the generator expands into the schema."
+    "is a declaration of the fields, written for a reader."
   ],
 
   "schema_version": 1,
@@ -103,7 +101,7 @@
       "id": "OQ-1",
       "question": "Should the sidecar carry a CORPUS identity so counts from unlike corpora are not pooled?",
       "status": "OPEN — open for review in the sidecar design, for a data-science review. Unruled.",
-      "disposition": "Deliberately NOT modelled in v1. Guessing a corpus-identity shape before the ruling would put a field in the contract that the ruling then has to remove."
+      "disposition": "Deliberately NOT modelled in v1. Guessing a corpus-identity shape before it is decided would put a field in the contract that the decision then has to remove."
     },
     {
       "id": "OQ-2",

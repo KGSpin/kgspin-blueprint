@@ -2,12 +2,12 @@
 
 | File | What |
 |---|---|
-| `twowiki.v6.3.48.yaml` | The bundle instance, at schema 6.3.48. |
-| `twowiki.v6.3.48.compiled.json` | The compiled bundle the engine loads (sha256 `773125b12488c315f47121498b212856537e58f15b47b2f4a235c174bafeac7f`). This is the bundle the 2WikiMultiHopQA benchmark ran. |
-| `twowiki-sr.v6.3.48.yaml` | The same bundle with twelve self-reference words (see below). |
-| `twowiki-sr.v6.3.48.compiled.json` | Its compiled bundle, compiled from the YAML beside it with kgspin-core 0.3.0. |
-| `financial.v6.3.48.yaml` | The finance bundle instance, at schema 6.3.48 (see below). |
-| `financial.v6.3.48.compiled.json` | Its compiled bundle, compiled from the YAML beside it with kgspin-core 0.3.0. |
+| `twowiki.yaml` | The bundle instance, at schema 6.3.48. |
+| `twowiki.compiled.json` | The compiled bundle the engine loads, compiled from the YAML beside it with kgspin-core 0.3.3 (sha256 `2a945b5d4187791dbcf2545afc2e850a170dac6a41cea03b96eb9d94861443de`). It reads as the bundle the 2WikiMultiHopQA benchmark ran (see below). |
+| `twowiki-sr.yaml` | The same bundle with twelve self-reference words (see below). |
+| `twowiki-sr.compiled.json` | Its compiled bundle, compiled from the YAML beside it with kgspin-core 0.3.3. |
+| `financial.yaml` | The finance bundle instance, at schema 6.3.48 (see below). |
+| `financial.compiled.json` | Its compiled bundle, compiled from the YAML beside it with kgspin-core 0.3.3. |
 
 The instance declares 9 entity types under the parent labels of its NER model and 26 relationships, each with a
 definition, its subject and object types and its direction. It declares no anchors, cues or master data, and its
@@ -15,30 +15,32 @@ evidence weights are starting values (`lineage: bootstrap`). Two of its model la
 GPE is labelled "city or town" and NORP's nationality type "nationality". Its `relationship_defaults.seat_choice`
 block holds the schema's default seat-choice weights, as the benchmarked bundle does.
 
-**The two files are not a byte-for-byte pair.** The shipped instance reproduces the shipped bundle through a
-recompile, with these differences:
+A fresh compile of the instance is byte for byte the shipped compiled bundle. Against the bundle the benchmark ran
+(sha256 `773125b12488c315f47121498b212856537e58f15b47b2f4a235c174bafeac7f`) it differs in:
 
 - `compile_provenance.source_digest`, the digest of the instance text. The benchmarked bundle was compiled before
   internal derivation notes (`identity.provenance`) were removed from the instance for publication. No value the
   compile reads was changed.
-- `compile_provenance.engine`, which a compile against the installed kgspin-core adds: the engine's package, version
-  and commit.
+- `compile_provenance.engine`, which a compile against the installed kgspin-core adds: the engine's package and
+  version (and its commit when it was installed from a git URL).
+- `compile_provenance.list_fields.files`, the sha256 of each language-pack file the bundle includes: the packs'
+  descriptions were reworded after the run, and no list changed.
 - The compiled list records the engine writes beside each list (`<list>__origins`, `<list>__removed`). kgspin-core
-  0.3.0 writes them beside every list under the types and relationships; the engine that compiled the benchmarked
-  bundle wrote fewer.
+  0.3.3 writes them beside every list under the types and relationships; the engine that compiled the benchmarked
+  bundle wrote fewer. The engine drops these records when it loads a bundle, before anything reads it.
 
-Measured on 2026-12-02 with kgspin-core 0.3.0 (commit 9cfb1e5a) installed: those are the only differences (228
-parsed leaves: the digest, the engine record, and 226 list records).
+Measured with kgspin-core 0.3.3 installed: those are the only differences (300 parsed leaves: 6 in
+`compile_provenance` and 294 list records).
 
-To use the example, load `twowiki.v6.3.48.compiled.json` with kgspin-core, or compile the instance:
+To use the example, load `twowiki.compiled.json` with kgspin-core, or compile the instance:
 
 ```bash
-python -m scripts.v63.compile_v63 --instance examples/twowiki.v6.3.48.yaml --output /tmp/twowiki/bundle.json
+python -m scripts.compiler.compile --instance examples/twowiki.yaml --output /tmp/twowiki/bundle.json
 ```
 
 ## The self-reference variant: `twowiki-sr`
 
-`twowiki-sr.v6.3.48.yaml` is `twowiki.v6.3.48.yaml` with one addition: `protagonist.self_reference` declares twelve
+`twowiki-sr.yaml` is `twowiki.yaml` with one addition: `protagonist.self_reference` declares twelve
 words (`he`, `she`, `his`, `her`, `him`, `the film`, `the album`, `the song`, `the band`, `the series`, `the novel`,
 `the company`) that resolve, as a whole surface, to the passage's subject, so a sentence such as "She directed it"
 can join an edge to the person the passage is about. Nothing else differs. The words resolve only when the run is
@@ -47,19 +49,21 @@ without a subject has nothing for the words to resolve to, and they are left as 
 
 Its compiled bundle was compiled from this YAML through the default path; against the bundle the benchmark ran for
 this variant (sha256 `eec4d2becbb6837a97096ae062df1a12180dd68712884c76efcec028abe78fe5`) it differs only in
-`compile_provenance` (`source_digest`, `engine`) and the compiled list records, as described above for the first
-example.
+`compile_provenance` (`source_digest`, `engine`, the language-pack file digests) and the compiled list records, as
+described above for the first example.
 
 ## The finance example: `financial`
 
-`financial.v6.3.48.yaml` is the finance bundle, fitted on public SEC 10-K filings. It declares 4 entity types
+`financial.yaml` is the finance bundle, fitted on public SEC 10-K filings. It declares 4 entity types
 (`COMPANY` under ORG, `PERSON` and `CORPORATE_LEADER` under PERSON, `COMMERCIAL_OFFERING` under PRODUCT) and 6
 relationships (`holds_position_at`, `is_subsidiary_of`, `acquired`, `divested`, `offers`, `competes_with`), each with
 its definition and its subject and object types, and carries the anchors, cues and seat-choice settings it was run
-with. Its `protagonist.self_reference` words (`we`, `our`, `company`, `registrant` and four more) resolve to the filer,
+with. It declares the experimental sentence window off: `relationship_defaults.seat_choice.sentence_window` gives
+each producer (`anchor`, `cue_claim`, `model_proposal`) a width of 0, which is the behaviour before the window
+existed. The window has not been measured on real documents, and finance does not use it until it has. Its `protagonist.self_reference` words (`we`, `our`, `company`, `registrant` and four more) resolve to the filer,
 so a run resolves them only when it is given each filing's filer as its main entity.
 
-It expects documents of the `sec_filing` type (`references/genres/sec_filing.GENRE-v6.3.yaml`) and was run with the
+It expects documents of the `sec_filing` type (`references/genres/sec_filing.GENRE.yaml`) and was run with the
 four flows `discovery_rapid`, `discovery_deep`, `fan_out_rapid` and `fan_out_deep` from `references/flows/`.
 
 The example names in its definitions (`positive_examples`, `negative_examples`) are company, person and product names
@@ -67,18 +71,21 @@ as they appear in public 10-K filings.
 
 **The two files are not a byte-for-byte pair with the bundle that was run.** The shipped instance reproduces it only
 through a recompile. Against that bundle (sha256 `bda1e330e759bdec86cface7381ea956b51b5b3f208c409f2ed03473b5ff140b`),
-the shipped compiled bundle (sha256 `3b6cb52701442598546e254ab45f78438a156d808d2fb8a66fec4f3207b29c60`) differs in:
+the shipped compiled bundle (sha256 `94be966d1f5338f83848687003f9eb68af7bd2e74da1bc5464d1b3621fb369f7`) differs in:
 
-- `compile_provenance.source_digest` and `compile_provenance.engine`, as described above for the 2Wiki example;
+- `compile_provenance.source_digest`, `compile_provenance.engine` and the language-pack file digests in
+  `compile_provenance.list_fields.files`, as described above for the 2Wiki example;
 - the compiled list records (`<list>__origins`), 90 of them, as described above;
 - `relationships.acquired.contradictors[0].source`, an internal note on where the contradictor tokens came from,
-  removed from the instance with `identity.provenance`. The engine reads only a contradictor's `tokens`.
+  removed from the instance with `identity.provenance`. The engine reads only a contradictor's `tokens`;
+- `relationship_defaults.seat_choice.sentence_window`, added after the run with a width of 0 for each producer.
+  A width of 0 is the behaviour before the field: the extraction output is unchanged.
 
-No value the engine reads was changed. To use it, load `financial.v6.3.48.compiled.json` with kgspin-core, or
+No other value the engine reads was changed. To use it, load `financial.compiled.json` with kgspin-core, or
 compile the instance:
 
 ```bash
-python -m scripts.v63.compile_v63 --instance examples/financial.v6.3.48.yaml --output /tmp/financial/bundle.json
+python -m scripts.compiler.compile --instance examples/financial.yaml --output /tmp/financial/bundle.json
 ```
 
 ## Third-party values in the compiled examples

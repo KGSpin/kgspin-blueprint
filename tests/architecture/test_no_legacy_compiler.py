@@ -1,9 +1,9 @@
 """No caller of the retired `kgspin compile` CLI remains in blueprint.
 
 kgspin-core deletes the `kgspin compile` CLI and `ExtractionBundle` in a
-parallel change. Blueprint's `scripts/compile_bundle.py` was the fleet's only
-production caller (inventory of 2026-09-08) and is now deleted, so
-`scripts/v63/compile_v63.py` is the one compiler.
+parallel change. Blueprint's old compile wrapper was its only production caller
+and is gone, so
+`scripts/compiler/compile.py` is the one compiler.
 
 WHY A TEST AND NOT A COMMIT MESSAGE. A retirement that is only recorded in prose
 is re-introduced by the next person who needs a bundle compiled and finds the
@@ -120,8 +120,8 @@ def test_no_subprocess_call_names_the_retired_cli() -> None:
     assert not offenders, (
         "a subprocess call still invokes the retired `kgspin compile` CLI:\n  "
         + "\n  ".join(f"{k}: {v}" for k, v in sorted(offenders.items()))
-        + "\n\nkgspin-core deletes that subcommand. `scripts/v63/compile_v63.py` "
-          "is the one compiler; `scripts/land_compiled.py` lands what it emits."
+        + "\n\nkgspin-core deletes that subcommand. `scripts/compiler/compile.py` "
+          "is the one compiler."
     )
 
 
@@ -152,10 +152,10 @@ def test_MUST_FAIL_the_joined_string_shape_is_caught_too() -> None:
 
 def test_the_lint_does_not_fire_on_the_surviving_compiler() -> None:
     """The counter-case, and it matters as much as the planted failure: a lint
-    that also rejects `compile_v63` is one that gets switched off."""
+    that also rejects `compile` is one that gets switched off."""
     innocent = (
         "import subprocess\n"
-        "subprocess.run(['python', '-m', 'scripts.v63.compile_v63',\n"
+        "subprocess.run(['python', '-m', 'scripts.compiler.compile',\n"
         "                '--instance', 'x.yaml'])\n"
         "subprocess.run(['git', 'hash-object', 'bundle.json'])\n"
     )
@@ -333,7 +333,7 @@ def test_the_lint_does_not_fire_on_a_retirement_note() -> None:
     lint that gets deleted along with the explanation."""
     innocent = (
         '"""Module docstring: `compile_bundle.py` was retired in favour of\n'
-        '`compile_v63`; see the change notes."""\n'
+        '`compile`; see the change notes."""\n'
         "# RETIRED: propagation_contract.py read the wrapper's tier-1 set.\n"
         "def go():\n"
         '    """Was `compile_bundle.propagate_*`; now nothing."""\n'
@@ -344,13 +344,12 @@ def test_the_lint_does_not_fire_on_a_retirement_note() -> None:
 
 #
 #
-# `tests/test_quarantine_not_defeated.py` was deleted with the wrapper it
-# policed. Its invariant must NOT die with it, so it is restated here against
-# the surviving compiler.
+# The quarantine invariant the old wrapper's test policed is restated here
+# against the surviving compiler.
 #
 #
 # WHY THE SUCCESSOR IS A DIFFERENT SHAPE. The old test asserted the wrapper
-# produced what the bare CLI produced. `compile_v63` is not a wrapper and has no
+# produced what the bare CLI produced. `compile` is not a wrapper and has no
 # bare CLI to agree with, so there is nothing to compare against. What can be
 # asserted — and is stronger — is that the v6.3 compiler does not write a
 # quarantined field AT ALL. A field it never emits cannot be un-quarantined by

@@ -1,0 +1,22 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "XD3",
+ "entities": [
+  {
+   "name": "Tessaly Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Quintar Corporation",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Tessaly Corporation",
+   "predicate": "divested",
+   "object": "Quintar Corporation"
+  }
+ ],
+ "no_other_relationships": true
+}

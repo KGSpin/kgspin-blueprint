@@ -1,7 +1,7 @@
 """The evidence-family receipt names the roster the installed kgspin-core declares.
 
 `references/contracts/core-evidence-families.json` is a frozen copy of kgspin-core's public export
-(`docs/contracts/core-evidence-families.json`), taken by `python3 -m scripts.v63.receive_evidence_families`.
+(`docs/contracts/core-evidence-families.json`).
 The compile reads the copy, never core, so this test is the check that the copy still describes the engine
 installed beside it: the family names, the bootstrap set, the detector families, the renamed families and the
 relationship-evidence sources must equal what kgspin-core's authority modules declare.

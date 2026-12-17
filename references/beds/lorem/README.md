@@ -18,12 +18,12 @@ blueprint version, and run two checks:
 ## Layout
 
 ```
-bundle/lorem.v6.3.48.yaml            the lorem bundle instance, at schema 6.3.48
-bundle/lorem.v6.3.48.compiled.json   its compiled form, the bytes the tests load
-flow/lorem_deep.FLOW-v6.3.yaml       the flow every passage runs on: discovery_deep with graduation floor 0
-genre/lorem.GENRE-v6.3.yaml          the passages' document form (sec_filing's layout signals)
+bundle/lorem.yaml                    the lorem bundle instance, at schema 6.3.48
+bundle/lorem.compiled.json           its compiled form, the bytes the tests load
+flow/lorem_deep.FLOW.yaml            the flow every passage runs on: discovery_deep with graduation floor 0
+genre/lorem.GENRE.yaml               the passages' document form (sec_filing's layout signals)
 master-data.json                     the made-up master-data records the passages name (maintained by hand)
-manifest.json                        every field of the bundle -> the passages that exercise it (generated)
+manifest.json                        every field of the bundle -> the passages that exercise it
 passages/<id>/passage.txt            a passage: one to three made-up sentences
 passages/<id>/passage.json           the bundle fields it exercises, and its main entity if it has one
 passages/<id>/ideal.json             the graph it should produce
@@ -33,9 +33,9 @@ passages/<id>/ideal.json             the graph it should produce
 It describes `master-data.json` with kgspin-interface's snapshot model: one source per set the bundle names
 (`master/lorem/company`, `master/lorem/commercial_offering`), each holding one entity per distinct record id of its
 type (`entity_count`) and the `master_set_export_hash` of that set; `content_hash` is `sha256_hex` of the records;
-the id is `MasterSnapshot.seal`'s. `tests/test_lorem_bed.py` re-derives the pointer and holds the file to it, and
-holds every record to a passage that names it. Both files are kept by hand: no script in this repository writes
-them. The bundle names an offering master set (`master/lorem/commercial_offering`) that holds no records, and the
+the id is `MasterSnapshot.seal`'s. Both files are kept by hand: no script in this repository writes them. The
+compiler checks each pinned `master_data` URI against its pointer and records the pointer's sha256 in the compiled
+bundle (`compile_provenance.master_snapshots`). The bundle names an offering master set (`master/lorem/commercial_offering`) that holds no records, and the
 ALPHA and BETA records belong to no set in the pointer.
 
 ## Identifiers
@@ -67,14 +67,13 @@ facts stated; it is reported before and after a change and never fails a check b
 
 ## Changing the bed
 
-1. Add or edit a passage folder (all three files).
-2. `python -m scripts.beds.lorem_manifest build` rewrites `manifest.json`.
-3. If the bundle instance changed: `python -m scripts.v63.compile_v63 --instance bundle/lorem.v6.3.48.yaml --output
-   bundle/lorem.v6.3.48.compiled.json`.
-4. If `master-data.json` changed: rewrite the snapshot pointer under `references/masterdata/lorem/snapshots/` (the
-   one `tests/test_lorem_bed.py` derives; its id names the file), put its id in the bundle's `master_data` URIs, and
-   compile again.
-5. `pytest tests/test_lorem_bed.py` checks the bed is complete, current and reproducible.
+1. Add or edit a passage folder (all three files), and its entries in `manifest.json`.
+2. If the bundle instance changed, from the repository root: `kgspin-blueprint compile --instance
+   references/beds/lorem/bundle/lorem.yaml --output references/beds/lorem/bundle/lorem.compiled.json`.
+3. If `master-data.json` changed: rewrite the snapshot pointer under `references/masterdata/lorem/snapshots/` (its
+   id names the file), put its id in the bundle's `master_data` URIs, and compile again.
+4. `pytest tests/test_shipped_bundles.py` checks the bundle compiles and lints, and that a fresh compile is the
+   shipped compiled file.
 
 kgspin-core then bumps its pin (`tests/contract/blueprint.pin`) and re-records the affected baselines in one pull
 request.

@@ -60,7 +60,7 @@ def _forbidden_imports(path: Path) -> list[str]:
     """Every import of a forbidden root in this file, at any nesting depth.
 
     Walks the AST rather than grepping: a deferred import inside a function is
-    still a dependency. The retired `scripts/compile_bundle.py` had two of
+    still a dependency. The retired compile wrapper had two of
     exactly that shape — a function-local `from kgspin_core.compile...` for the
     quarantine roster and another for core's version — and a grep for a leading
     `import` at column zero would have found neither. The wrapper is gone; the

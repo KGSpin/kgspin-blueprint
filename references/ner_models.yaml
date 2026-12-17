@@ -48,7 +48,7 @@ parent_vocabulary:
     since: 6.3.29
     rule: no model label may map to it; every sub-type declares a non-NER typing mechanism (anchors, structured_fields,
       a relationship seat, agentic_only)
-    ruling: 'OTHER is a parent at the NER-model level; a type under it is typed only through anchors and
+    note: 'OTHER is a parent at the NER-model level; a type under it is typed only through anchors and
       other entity and relationship rules, or by an agentic flow alone'
 models:
 - name: en_core_web_sm
@@ -201,7 +201,7 @@ models:
     components.tok2vec.model.embed.include_static_vectors: true
   overrides_sha256: 2a5f9b06b0deff9789d3b50a4072348f243f520970c38b2aefd46bed5f4decf3
   overrides_why: the model's config.cfg stores include_static_vectors = "True" (a string) in the ner tok2vec
-    and the shared tok2vec; spaCy 3.8 refuses the string (measured 2026-10-21)
+    and the shared tok2vec; spaCy 3.8 refuses the string
   license: CC-BY-SA-3.0
   attribution_notice: 'en_ner_bc5cdr_md 0.5.4 (scispaCy model). Author: Allen Institute for Artificial
     Intelligence <ai2-info@allenai.org>, https://allenai.github.io/SciSpaCy/. Licensed under the Creative

@@ -2,10 +2,11 @@
 # REGISTERED GENRE NORMALIZERS — the names a genre's `ingest:` chain may pin.
 #
 #
-# WHAT THE VALIDATOR DOES WITH IT (`scripts/v63/normalizer_registry.py`): every
-# `ingest.normalizer` and every `ingest.plugins[]` entry on a genre must be a
-# pinned `name@MAJOR.MINOR.PATCH` listed below. `@UNREGISTERED` is accepted only
-# for an exact entry in `references/normalizers-grandfathered.yaml`.
+# THE RULE IT RECORDS: every `ingest.normalizer` and every `ingest.plugins[]`
+# entry on a genre is a pinned `name@MAJOR.MINOR.PATCH` listed below, and
+# `@UNREGISTERED` is used only for an exact entry in
+# `references/normalizers-grandfathered.yaml`. No command of this package checks
+# it; it is the registry a genre author reads.
 #
 #
 # ============================================================================

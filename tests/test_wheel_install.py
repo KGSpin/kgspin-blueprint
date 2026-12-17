@@ -7,8 +7,8 @@ KGSPIN_BLUEPRINT_WHEEL_TEST=1. Options, all environment variables:
 
     KGSPIN_BLUEPRINT_WHEEL        a wheel built already (the release workflow tests the wheel it uploads); default:
                                   build the sdist, and the wheel from it, from a clean copy of this tree
-    KGSPIN_BLUEPRINT_ENGINE       the engine requirements, one per line; default: kgspin-core and the two
-                                  packages it needs from their repositories at the release tags pyproject.toml names
+    KGSPIN_BLUEPRINT_ENGINE       the engine requirements, one per line; default: DEFAULT_ENGINE below, kgspin-core
+                                  from the package index (it brings the two packages it needs from there too)
     KGSPIN_BLUEPRINT_PIP_ARGS     extra installer arguments, e.g. an index for CPU-only torch
 
 The installer is uv when it is on PATH, pip otherwise.
@@ -32,9 +32,9 @@ REPO = Path(__file__).resolve().parents[1]
 EXAMPLES = ("twowiki", "twowiki-sr", "financial")
 #: where each repository directory sits in the wheel
 MAPPED = {"references": "kgspin_blueprint/references", "examples": "kgspin_blueprint/examples",
-          "scripts/v63": "kgspin_blueprint/scripts/v63", "scripts/masterdata": "kgspin_blueprint/scripts/masterdata",
+          "scripts/compiler": "kgspin_blueprint/scripts/compiler",
           "src/kgspin_blueprint": "kgspin_blueprint"}
-DEFAULT_ENGINE = ("kgspin-core==0.3.2",)
+DEFAULT_ENGINE = ("kgspin-core==0.3.3",)
 
 pytestmark = [
     pytest.mark.wheel,
@@ -144,7 +144,7 @@ def test_the_installed_compiler_matches_a_compile_from_this_checkout(installed, 
     work = installed["work"]
     root = Path(_run([str(installed["python"]), "-I", "-c", "import kgspin_blueprint as bp; print(bp.root())"],
                      cwd=work).strip())
-    instance = root / "examples" / f"{name}.v6.3.48.yaml"
+    instance = root / "examples" / f"{name}.yaml"
     assert instance.read_bytes() == (REPO / "examples" / instance.name).read_bytes()
 
     lint = _run([str(installed["cli"]), "lint", str(instance)], cwd=work)
@@ -154,7 +154,7 @@ def test_the_installed_compiler_matches_a_compile_from_this_checkout(installed, 
     _run([str(installed["cli"]), "compile", "--instance", str(instance), "--output", str(from_wheel)], cwd=work)
     # the same engine, the compiler and data of this checkout
     from_checkout = work / "from-checkout" / name / "bundle.json"
-    _run([str(installed["python"]), "-m", "scripts.v63.compile_v63", "--instance", f"examples/{instance.name}",
+    _run([str(installed["python"]), "-m", "scripts.compiler.compile", "--instance", f"examples/{instance.name}",
           "--output", str(from_checkout)], cwd=REPO)
     assert from_wheel.read_bytes() == from_checkout.read_bytes(), f"{name}: installed compile differs from checkout"
 
@@ -167,7 +167,7 @@ def test_the_installed_compiler_reproduces_the_shipped_example_but_the_engine_re
     compiled = installed["work"] / "from-wheel" / name / "bundle.json"
     if not compiled.is_file():
         pytest.skip("the compile test did not run first")
-    shipped = json.loads((REPO / "examples" / f"{name}.v6.3.48.compiled.json").read_text(encoding="utf-8"))
+    shipped = json.loads((REPO / "examples" / f"{name}.compiled.json").read_text(encoding="utf-8"))
     ours = json.loads(compiled.read_text(encoding="utf-8"))
     for doc in (shipped, ours):
         doc["compile_provenance"].pop("engine", None)

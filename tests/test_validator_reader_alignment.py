@@ -21,9 +21,9 @@ import yaml
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
-from scripts.v63 import adornments, anchor_birth, compile_v63  # noqa: E402
-from scripts.v63.conformance import ERROR, Conformance  # noqa: E402
-from tests._family_cells import with_floored_cells  # noqa: E402
+from scripts.compiler import adornments, anchor_birth, compile  # noqa: E402
+from scripts.compiler.conformance import ERROR, Conformance  # noqa: E402
+
 
 
 

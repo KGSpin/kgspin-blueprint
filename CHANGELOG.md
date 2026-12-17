@@ -3,7 +3,18 @@
 All notable changes to kgspin-blueprint are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [semantic versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.2] - 2026-12-17
+
+The entries below were written as each change landed, so a sha256 an entry gives is the file's value right after
+that change; a later entry may change the same file again. The files this release ships have these sha256:
+`references/schemas/v6.3.48.yaml` f2913ed8862ffca3d5351a93a0925b35755c74126d7639852faf2230b699ca31;
+`v6.3.48.surface.json` 59db24baa02cdb55639c1620d8562c1b74ffa829e806e92e31cf04f33d9a2218;
+`v6.3.48.entry-grammar.json` b680dc05930e702d7f61109862ef928ca5e50715ba7108c2eba8198af8a4034c.
+`references/schemas/PUBLIC-CHECKSUMS.json`, `references/flows/PUBLIC-CHECKSUMS.json` and
+`references/FILE-CHECKSUMS.json` list every shipped file's sha256.
+
+This release needs kgspin-core 0.3.3: the compiled examples name it, and the schema's seat-signal list includes
+`sentence_distance`, which kgspin-core 0.3.2 does not have.
 
 ### Added
 
@@ -14,15 +25,290 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 - `references/masterdata/lorem/snapshots/`: the master-data snapshot pointer the lorem bundle names.
 - `references/lexicon/wordnet-3.0/`: the WordNet 3.0 ordinary-word list, with its LICENSE and the sha256 of each
   file; the lorem check reads it by default.
-- `scripts/beds/lorem_manifest.py` builds or checks the bed's `manifest.json`; `tests/test_lorem_bed.py` checks
-  the bed is complete, current and reproducible.
+- The sentence window, declared in the 6.3.48 schema in place: `relationship_defaults.seat_choice.sentence_window`
+  (`anchor`, `cue_claim`, `model_proposal`: the sentences on each side of a hit whose candidates compete for its
+  seats) with a per-predicate override `relationships.<REL_NAME>.seat_choice.sentence_window` (`anchor`, `cue_claim`),
+  and the seat signal `sentence_distance` in the `seat_choice.weights` key domain, which prices it. Absent or 0 means
+  the behaviour before it. The window is EXPERIMENTAL: off by default and not yet measured on real documents; the
+  schema's field descriptions list its known limits. The finance example (`examples/financial.yaml`) declares it
+  off, a width of 0 for each producer in `relationship_defaults.seat_choice`, and its output is unchanged. The 2Wiki
+  examples do not declare it. The lorem bed sets it on three predicates (`acquired`, `divested`,
+  `is_subsidiary_of`) for its window passages. The schema files' sha256 change (`v6.3.48.surface.json` gains two
+  slots; the values this release ships are listed above); `v6.3.48.entry-grammar.json` names both in its
+  provenance. `PUBLIC-CHECKSUMS.json` and the archive pin record the
+  new hashes.
 
 ### Changed
 
-- `scripts/v63/bed_manifest.py`: an instance that declares `identity.kind: conformance_bed` at schema 6.3.46 or later
-  lists its anchor and precision blocks as typed leaves, and a cue token's `weight` under the slot
-  `.../cues/tokens/weight`. Every other instance, the three examples included, gets the same fields as before.
+- The `compile` and `dev` extras require `kgspin-core>=0.3.3,<0.4` (was `>=0.3.0,<0.4`): earlier engines do not
+  have the `sentence_distance` seat signal the 6.3.48 schema now lists.
+- `uv sync` installs kgspin-core 0.3.3, kgspin-errors 0.1.1 and kgspin-interface 0.59.1 at exact versions from PyPI
+  (`[tool.uv] override-dependencies`); before, it took kgspin-core 0.3.2 from its git tag, whose install record names
+  a commit, so a fresh compile did not match the shipped compiled files and `uv run pytest` failed. The release
+  workflow and `tests/test_wheel_install.py` test with kgspin-core 0.3.3.
+- `README.md`: the schema declares 261 fields (24 calibrated), not 259; the per-section table counts the two
+  `sentence_window` fields.
+- The four shipped bundles are compiled from their sources with kgspin-core 0.3.3, and a fresh compile of each is byte
+  for byte its shipped compiled file; the expected-failure marks on the twowiki and twowiki-sr byte-identity checks
+  are removed, with the test that described their differences. The three language packs'
+  (`references/common/linguistic/en@7.0.0.yaml`, `global@1.0.0.yaml`, `en-defaults@1.1.0.yaml`) descriptions are
+  reworded as plain descriptions; no list changed. New sha256: `en@7.0.0.yaml` `4a3d8bce…`, `global@1.0.0.yaml`
+  `e952b81d…`, `en-defaults@1.1.0.yaml` `7a3e0da4…`; `examples/twowiki.compiled.json` `2a945b5d…`,
+  `examples/twowiki-sr.compiled.json` `5e9724e4…`, `examples/financial.compiled.json` `94be966d…`
+  (`references/beds/lorem/bundle/lorem.compiled.json` is unchanged). Against the files they replace, the compiled
+  bundles differ only in `compile_provenance` and in the list records the engine drops at load
+  (`<list>__origins`, `<list>__removed`); no value the engine reads changed.
+- Two maps take their keys from a named list in the 6.3.48 schema, edited in place: a type written
+  `map <KEY> in key_lists.<list> -> <VALUE>` admits exactly the members of the schema's new `key_lists.<list>`, and
+  the linter (exit 1) and the compiler (exit 2) refuse any other key (`key.undeclared`). `seat_choice.weights`
+  (under `relationship_defaults.seat_choice` and `relationships.<REL_NAME>.seat_choice`) takes
+  `key_lists.seat_signals`, kgspin-core's seat signals; `ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.evidence_weights` takes
+  `key_lists.evidence_families`, kgspin-core's evidence families. A test compares each list with the installed
+  kgspin-core. An evidence-weight cell now lists the keys kgspin-core reads, one record or the other: a number
+  0-1, `{value, lineage?, normalization?, subtype_prior?}`, or `{table}` alone; any other key, or `table` beside
+  `value`, is refused. Every shipped bundle lints and compiles as before, to the same bytes. The sha256 change:
+  `v6.3.48.yaml` is now df7d3d6fe16a1c3eb82534d47a5c9c522d95e5b3dedf3f636594772dca4ea112;
+  `v6.3.48.entry-grammar.json` (which names it in its provenance) is now
+  c1a3df7644701d2ad3365ff7ce86df8bb7985feaee8385ea600430a5434c3031; `v6.3.48.surface.json` is unchanged.
+  `PUBLIC-CHECKSUMS.json` and the archive pin record them.
+- A record whose keys the schema's type lists is closed wherever it sits, and the compiler (exit 2) and the linter
+  (exit 1) refuse a key it does not list: a `map {a?, b}` field, each record of a `list of {a, b?} records`, and each
+  mapping value of a `map <KEY> -> ...` whose value side lists one record (for example the `{value}` cell of a
+  `seat_choice.weights` signal). Records the schema described only in words are now listed in its own notation, with
+  the keys the compiler and kgspin-core read: `relationships.<REL_NAME>.positive_examples` and `.negative_examples`
+  (`{subject, object, note?}`), `relationships.<REL_NAME>.contradictors` (`{tokens}`; the `source` key the text named
+  is read by nothing and is no longer declared), and `scenarios.questions` (`{text, multi_hop?}`);
+  `embedded_master_factors.by_genre` drops a version note from its type. Every shipped bundle lints and compiles as
+  before, to the same bytes. The sha256 change: `v6.3.48.yaml` is now
+  c7fded83ef9766e14dbf1875fdd0818d60ca4e5fa730e294e5fc4fbbab5e3b9f; `v6.3.48.entry-grammar.json` (which names it in
+  its provenance) is now 3f7a707390c07ea453e9b960771c04247af29fd85865d36f188f7c23e42dec84.
+- The 6.3.48 schema's `relationships.<REL_NAME>.relation_model` texts no longer describe the removed `glirel`
+  backend: `backend` lists `relex` only, and `model` and `revision` say that the default revision goes with the
+  default model only; another model must name its revision (or `revision: null`), and kgspin-core refuses the bundle
+  at load otherwise. No field was added and no other text changed. The schema files' sha256 change again:
+  `v6.3.48.yaml` is now 9f694bc5b704806a7583733c3632fcaba666df79d0e87ca420eff56fe8ade46c;
+  `v6.3.48.surface.json` is unchanged; `v6.3.48.entry-grammar.json` names the new hash in its provenance.
+  `PUBLIC-CHECKSUMS.json`, the archive pin and `references/FILE-CHECKSUMS.json` record the new hashes.
+- The schema files in `references/schemas/` and the flows in `references/flows/` are maintained in this
+  repository; changes are made here by pull request, and `PUBLIC-CHECKSUMS.json` in each folder keeps each file's
+  sha256 so a reader can verify the files. Only documentation and provenance text changed: comments, two
+  documentation strings of `v6.3.48.yaml` (the `surface_why` of
+  `evidence_family_defaults.sibling.applies_when.type_source` and the `description` of `entry_adornments`), the
+  provenance fields of `v6.3.48.surface.json`, `v6.3.48.entry-grammar.json` and its source declaration
+  (`schema-src/entry-grammar.schema.json`), and the first comment line of each flow. No field, type or default of
+  the schema changed, and every flow parses to the same content. The usage sidecar schema
+  (`references/schemas/ea-sidecar-v1.json`) names its source declaration and that file's sha256 under `x-source`.
+  The sha256 change again: `v6.3.48.yaml` is now
+  b9974cf8636914d7ced680a57ab80a10eeda714fa418b3effca24a91491ae09a;
+  `v6.3.48.surface.json` is now bf2cc1b3492da7b7799e832d3bcbc910fcbd56e855345fd32260090628d1d849;
+  `v6.3.48.entry-grammar.json` (which names both in its provenance) is now
+  fbc75cc76cbd58d5d56b212fd873d3fc15f6c5b72e03ed0097e9b4b26d981d89; `ea-sidecar-v1.json` is now
+  006bbd6b7e4413636f4f9405d503520b9f4391334efe348d7d15535b0acadf4f. The flows:
+  `agentic_analyst` c29e8c617c3c629453a991f2cca5a0127efb75941e586a39628c2bfc10720a27;
+  `agentic_flash` fc557568a3d42ec436a609512fdcc292e0c6fb0ae9c5e5953bce8df3c70d03fa;
+  `discovery_balanced` 7173933a4a236f7cbb996c5faa5dbd671d5261a7802fc51bb9d7248dab63d954;
+  `discovery_deep` 09f2d88d5299066c465c2f998dcb1906e56b5806aae058773a99d95956f04736;
+  `discovery_rapid` 3122e20606d39e06cd520ce3066d492d21145a3d2434199e63cb68cf8760e15e;
+  `fan_out_balanced` 2bc9ae029fb1063bd6a85074400ca422082c40e0ddd9b8d5a3fb9975fd7d5cce;
+  `fan_out_deep` dcc5606ec3573a7a9e655e2a6dab98238e830979a6938bd9d3d48c73a7808af1;
+  `fan_out_rapid` 07da72c90f8d6aea1df8e1f6cb1cdc5714758ff4093b363834ce44c2d1b5ca23.
+  `PUBLIC-CHECKSUMS.json` and the archive pin record the new hashes.
+- Comments in `v6.3.48.yaml` and in the `clinical_trial`, `news_article` and `sec_filing` genre files now name
+  only modules and checks in this repository; no value changed. The genre files' sha256: `clinical_trial`
+  1ee25065ec95b9c46e8852e523f551ad850caff42ea6251fafe2e65931ecd4e4; `news_article`
+  ad22bff54d08f6779f58dee9928108fd0bb4acb7b0d4c2665b636d636e6ba38c; `sec_filing`
+  53524902f32b8dfdba705695a7a81c7fb12a4b5971809e3efd513c6ab4eb958d. `normalizers-grandfathered.yaml` (each
+  row's `genre_sha256`) and `references/FILE-CHECKSUMS.json` record them.
+- `references/contracts/core-evidence-families.json` records the new sha256 of kgspin-core's evidence-family
+  file; family, detector and relationship-source names are unchanged.
+
+- The compiler and test names no longer carry the schema number. `scripts/v63/` is now `scripts/compiler/` (in the
+  wheel, `kgspin_blueprint.scripts.compiler`), and `scripts/v63/compile_v63.py` is now `scripts/compiler/compile.py`
+  (`python -m scripts.compiler.compile`; `kgspin-blueprint compile` is unchanged). `kgspin-blueprint env` prints
+  `KGSPIN_GENRES_DIR` and `KGSPIN_FLOWS_DIR` in place of `KGSPIN_V63_GENRES_DIR` and `KGSPIN_V63_FLOWS_DIR`. The
+  test fixture is `tests/fixtures/conformant-bundle.yaml`, and the test files are named for what they test. There
+  are no aliases for the old names. The schema files, the bundle files and the compiled output are unchanged.
+- The genre, flow and bundle files no longer carry the schema number in their names; only the schema files under
+  `references/schemas/` do. A genre is `references/genres/<name>.GENRE.yaml` (was `<name>.GENRE-v6.3.yaml`), a flow
+  is `references/flows/<name>.FLOW.yaml` (was `<name>.FLOW-v6.3.yaml`), and an example bundle is
+  `examples/<name>.yaml` with `examples/<name>.compiled.json` (was `<name>.v6.3.48.yaml` and
+  `<name>.v6.3.48.compiled.json`); the lorem bed's bundle, flow and genre follow the same pattern. Each file states
+  the schema it was written for in its own version field (`identity.genre_schema_version`,
+  `identity.pipeline_schema_version`, `identity.bundle_schema_version`). `genre_path`, `flow_path`,
+  `example_bundle` and the compiler find the new names; there are no aliases for the old ones. The file contents and
+  the compiled bundles are byte-for-byte unchanged, apart from two comments in the lorem bed's flow and genre that
+  name another file; the checksum files and the lorem manifest record the new names.
 - The uv overrides name kgspin-core 0.3.2, kgspin-errors 0.1.1 and kgspin-interface 0.59.1.
+- The header comments of `references/normalizers.yaml` and `references/normalizers-grandfathered.yaml`, and the
+  `_what` note of `references/contracts/core-evidence-families.json`, name the modules under `scripts/compiler/`;
+  `references/FILE-CHECKSUMS.json` records the three files' new sha256. No other field of those files changed.
+- A `master_data` reference must pin its snapshot by hash (`master/<domain>/<set>@sha256-<64 hex>`), and the
+  linter now refuses `@current` (and any other tag) exactly as the compiler does, with the same code and text,
+  `validator.master_data.version`. The compiler's own `compile.master_data.current_unset` refusal is gone.
+- A bundle that declares a version this package has no schema file for (for example 6.3.49 or 7.0.0) is refused
+  by the compiler (exit 2) and the linter (exit 1) with its own message, `compile.schema_version.unknown` /
+  `lint.schema_version.unknown`, naming the version and the versions available, instead of
+  `compile.key.undeclared`. A version below 6.3.48 keeps the `schema_version.older` refusal.
+- Text that described removed tools no longer does: comments and documentation strings of `v6.3.48.yaml` (the
+  amendment check, the migration tool, the retired-key module, the evidence-family generator, test files that are
+  not shipped, and `scripts/v63/` paths, now `scripts/compiler/`), the copies of those strings in
+  `v6.3.48.surface.json` and `v6.3.48.entry-grammar.json` (whose `provenance.readers` now name `scripts/compiler/`),
+  the `master_data` description (`@current` is refused), comments of the `clinical_trial`, `news_article` and
+  `sec_filing` genre files, the `ingest.note` of `arxiv_paper`, the header comments of `references/normalizers.yaml`
+  and `references/normalizers-grandfathered.yaml`, the `_what` and `_why_not_read_live` notes of
+  `references/contracts/core-evidence-families.json`, and the lorem bed manifest's `generator`. No field, type,
+  default or allowed value changed, and the four shipped bundles compile to the same bytes. The sha256 change:
+  `v6.3.48.yaml` is now d44ec3b47d793f1f43bb75d59004512cb1cc4c6923884ca1d3c5fba7fae7f247;
+  `v6.3.48.surface.json` is now 59db24baa02cdb55639c1620d8562c1b74ffa829e806e92e31cf04f33d9a2218;
+  `v6.3.48.entry-grammar.json` (which names both in its provenance) is now
+  968a48c92ef871695b76d9bc0178c7cf8ad7170a0543826e0d5ee00a536b8d99; the genre files `clinical_trial`
+  9f4e9e3f3e7faf541c531064490379d03064ec2d45876695af32c455dcc65803, `news_article`
+  a61fb653d57672f241bd7e76a9b97c13643edb396f17e757b4d65150ce40b906, `sec_filing`
+  65c3acf360e188b881f9905367e9cea669e4f627ac3e8e407ff0d57588d1a541 and `arxiv_paper`
+  310c8a2cda8ce82ba4bf3d8dcbccee60165308a7c76124e6c69b78f922bb3501. `PUBLIC-CHECKSUMS.json`, the archive pin,
+  `normalizers-grandfathered.yaml` (each row's `genre_sha256`) and `references/FILE-CHECKSUMS.json` record them.
+- Documentation text in the 6.3.48 schema, edited in place: the entry-adornment `grounding:` notes no longer cite
+  line numbers of an unpublished schema file, the `session` and `ported_leaves` examples use neutral session ids,
+  and the measurement notes of `relationship_floor_defaults` and `evidence_family_defaults` describe the filings they
+  were measured on instead of naming them. No field, type or value changed, and every shipped bundle compiles to the
+  same bytes. In `references/ner_models.yaml` the reserved parent's note is keyed `note:` (nothing reads it) and an
+  override reason drops a date. The sha256 change (`v6.3.48.yaml` changes again below, under Fixed):
+  `ea-sidecar-v1.json` is now a25302719ba2ca938ae5dbcc3e7893f149161061bbd95575c785d187424f46f6 (its source's wording changed, and it names
+  the source's new sha256); `references/ner_models.yaml` is now
+  1a3ea3dcf670b2ee7e3db77d8b3d76b935f9932397687460da8dbe558289e850. `PUBLIC-CHECKSUMS.json`, the archive pin and
+  `references/FILE-CHECKSUMS.json` record them.
+- A compile whose carry assertions fail (the compiled artifact would not hold what the bundle declares) is refused
+  like any other stage: exit 2, the failed assertions and a `REFUSING to compile` line, and nothing written. Before,
+  it wrote the artifact and exited 1. The assertions run before the file is written.
+- `lint` and `compile` read every YAML text with one loader, PyYAML's pure-Python safe loader, whatever way PyYAML
+  was built, and parse each distinct text they read once per process (the bundle, the schema and the language packs
+  the blueprint itself reads; kept by the sha256 of the exact text, so a changed text is parsed again; each reader
+  gets its own copy; a text that does not parse is parsed afresh each time). The packs kgspin-core's list layer reads
+  are parsed by kgspin-core. Any YAML syntax error, a byte that is not UTF-8 text and an unpaired surrogate escape
+  are refused by both commands (`lint` exit 1, `compile` exit 2, nothing written) with the parser's line and column;
+  a suggested quoting repair is printed only when the repaired text parses.
+- CI installs kgspin-core from a wheel built at the pinned commit rather than from the git URL, so the install
+  records no commit and a fresh compile matches the shipped compiled files; CI and the release tests install
+  CPU-only torch in kgspin-core's range (`>=2.11,<2.16`) first.
+
+### Removed
+
+- `lint --schema <file>` and `compile --require-engine <commit>`. The linter checked a bundle against the named schema
+  while the compile stages it runs used the schema the bundle declares, and only the compiler could require an
+  engine commit. Both commands now read the same inputs and take no option the other lacks: the schema is the version
+  the bundle declares, and the engine is the installed kgspin-core (or the checkout a `KGSPIN_BLUEPRINT_CORE_PINS`
+  pin file names), recorded in `compile_provenance.engine`.
+
+The package is now the compiler and the linter of a 6.3.48 bundle and nothing else. Tests check that every shipped
+bundle compiles and lints, that a fresh compile is the shipped compiled file (`tests/test_shipped_bundles.py`), and
+what the two commands refuse. Files this release changed are listed under `Changed`, each with its new sha256 where
+a checksum file records it; the four shipped bundles compile to their shipped compiled files byte for byte.
+
+- The migration tool (`scripts/compiler/migration.py`), the retired-key module (`deprecations.py`) and the
+  later-version check (`later_slots.py`). A retired key is refused as an undeclared key, at any depth, by the
+  compiler (`compile.check: ... key.undeclared`, exit 2) and the linter (`key.undeclared`, exit 1); the message no longer adds a hint naming its
+  replacement. The two slots the schema still declares but lists as retired in its `legacy_key_index:`
+  (`identity.linguistic_pack`, `identity.linguistic_packs`) are refused the same way, with the version that retired
+  them. The alias and key-value-template rules moved to `scripts/compiler/load_rules.py`.
+- The master-data tools (`scripts/masterdata/`). The compiler still checks a pinned `master_data` reference against
+  its snapshot pointer under `references/masterdata/` and records the pointer's sha256 in
+  `compile_provenance.master_snapshots`; a reference to `@current` is now refused (it was resolved through a
+  promotion record this package does not carry). The compiler options `--master-snapshot` and `--masterdata-root`
+  are gone.
+- The lorem bed's manifest builder (`scripts/beds/`), the bed-manifest, code-reads and phenomena-tag tools, and the
+  compiler's check that a bundle field has a bed-manifest entry.
+- The R&D emitter (`rd_emit.py`), the emitter registry (`emitters.py`), the legal-form and Faker title generators
+  (`legal_form_packs.py`, `faker_titles.py`), `patterns.py`, `aggregation.py`, `ingest.py`, `section_classes.py`,
+  `normalizer_registry.py`, and the command lines of `surface.py`, `ner_models.py` and the evidence-family receipt
+  (now `scripts/compiler/evidence_families.py`, which only reads the shipped receipt).
+- The compiler options `--arm-of`, `--emitter`, `--emitter-receipt` and `--rd-pack-block`, and the `compiled_at`,
+  arm, emitter and R&D records they wrote into `compile_provenance`.
+- The amendment check (`scripts/compiler/surface.py`) and the compiler option `--against`. It compared a bundle with
+  an earlier copy of itself (a `--against` file, or the committed copy at git `HEAD`) and refused moves of
+  non-tunable fields without a stamp; it was a development-workflow check, not a rule about a bundle. With it went the
+  `compile_instance` argument `amendment_predecessor` (`compile_instance` now takes the instance path only), the
+  compiler's refusal of a "wrong mechanism" against the committed copy, and the schema dictionary's reading of the
+  `surface`, `tuning_mode`, `bootstrap`, `surface_overrides`, `failure_modes` and `read_events` field annotations
+  (still in the schema file as documentation; no code reads them). The one rule about the bundle itself, the shape of
+  `identity.provenance.session`, is unchanged and now lives in the linter (`scripts/compiler/conformance.py`).
+- `scripts/compiler/pack_list.py` (nothing called it).
+- Every code branch for a bundle below schema 6.3.48. Both commands refuse such a bundle first, so none of them ran:
+  the version checks in the anchor-birth, zero-determiner, self-reference-case, model-label, co-member, cue-fold,
+  seeding-floor, NER-model, surface-policy, embedded-master, null-prior, relationship-collapse, cue-reach, list-vote
+  and hierarchy rules, in the bind, role and cue checks, and in the compiler's carry checks; the linter's checks that
+  ran only when the schema file declared a slot; the retired `co_member_invariant` handling; and the per-version
+  artifact formats (`artifact_format` is 4).
+- The linter's genre and language-pack checks (the package ships no genre or pack dictionary they could read) and
+  its registry enum check (no caller supplied a registry).
+- `jsonschema` is a development dependency only; the package no longer needs it.
+
+### Fixed
+
+- A bundle with a value of the wrong kind (a string or a number where the schema declares keys, a list where it
+  declares one value, a mapping where it declares a list) is refused cleanly by both commands, never with a Python
+  traceback: the linter's walk reports `shape.mismatch` at the first wrong node, naming the dotted path, what the
+  schema declares there and what the bundle holds (`lint` exit 1, `compile` exit 2, nothing written), and the later
+  checks do not run on a document that failed it. The kind of each field of a record the schema types
+  (`{value: float 0-1, lineage?: ...}`) is checked the same way, and so is each field of a record the schema shows
+  only by example (`ner_models.models`). Before, 52 such mutations of the shipped bundles crashed both commands, and
+  some (for example `vocabulary: x`, or a string in place of an entity type) compiled. A bundle that is not YAML is
+  refused (`will not load` / `compile.load`), and an exception no stage expected is refused with one
+  `internal.error` line naming the stage. A `protagonist.self_reference` entry written as a bare string now
+  compiles, as the entry grammar allows. A null where the schema declares keys (`relationships.<name>: null`, an
+  entity type written `COMPANY: null`) is refused the same way: to declare nothing, leave the key out.
+- A record or a map value the schema types is checked against its type, by one rule for every such slot: a record's
+  required keys (those written without `?`) must be present, and each field and each map value must fit its declared
+  type (a number in its range, a word in its enum, a URI where one is declared). Both commands refuse a value that
+  does not with `value.invalid`, naming the path and the declared type. For example an evidence-weight cell
+  `{lineage: measured}` (no `value`), `{}`, `{table: "not a uri"}`, a bare string, `{value: 2.0}` or
+  `{lineage: guess}`, and a seat-choice weight `role: -1` or `role: "high"`, all compiled before and are now
+  refused, as the engine refuses them when it reads the bundle.
+- Each value rule is the engine's: a record's required keys and each value's type, range and enum are what
+  kgspin-core's reader of that node requires, and a form that reader accepts is accepted. Where the 6.3.48 schema
+  text was stricter than the engine, its declaration is corrected: a `model_label_drop` row is a number or
+  `{value, lineage?}` (a weight at most 1, as every calibrated cell is; 0 or below casts no vote); a relationship's
+  `evidence_weights` cell may be a bare number and its lineage is optional; `null_prior.weight` and
+  `list_vote.min_margin` take an optional lineage, and `min_margin` a bare number; a `sentence_window` width may be
+  written `{value: n}`; a `contradictors` entry may be a bare string. Lineages are `bootstrap | universal_row |
+  measured` wherever the engine reads those three. A table reference is checked by the engine's own URI grammar. A
+  `model_label_drop` row above 1 compiled before and is now refused. A number is an integer or a float: the engine
+  turns a numeric string or a boolean into a number in a few places, and both commands still refuse those.
+- A null under an optional key is that key being absent, in both commands and in the compiled bundle: a key the
+  schema declares by name, an optional (`?`) record field, an entry of a map whose keys the author chooses and a
+  single-value entry of a `<WILDCARD>` slot (for example `relationships.<name>.formation: null`,
+  `relationship_defaults: null`, `model_label_drop.<LABEL>: null`). Such a bundle compiles to the same bytes as the
+  bundle without the key. A null where a value is required, where a mapping is required (`relationships.<name>`,
+  an entity type) or as a list element is refused. Before, several of these were refused although the engine reads
+  them.
+- An anchors, stoplist or other sugar-list entry whose `tokens` (or the entry itself) is not a string, a list of
+  strings or a `{ref}` map is refused; before, it compiled and the entry was dropped.
+- The 6.3.48 schema's sha256 is now f2913ed8862ffca3d5351a93a0925b35755c74126d7639852faf2230b699ca31 and `v6.3.48.entry-grammar.json` (which names it) is now
+  b680dc05930e702d7f61109862ef928ca5e50715ba7108c2eba8198af8a4034c; `PUBLIC-CHECKSUMS.json`, the archive pin and the entry grammar record them. Every shipped bundle
+  compiles to the same bytes.
+- The compiler and the linter refuse the same bundles. The compiler runs the linter's whole check first (every key,
+  every value type the schema states in a form the check reads, every document-level rule) and refuses (`compile.check`, exit 2) on any `ERROR` it finds,
+  quoting each finding as the linter prints it; before, it checked keys only, so a value of the wrong shape (for
+  example `positive_examples: ["x"]`, a bare string where a `{subject, object}` record belongs) compiled. The linter runs the
+  compiler's later stages without writing anything and reports what they refuse as an `ERROR` (exit 1); before, it
+  passed what core's list layer refuses (for example a malformed `ner_models.dependency_roles`,
+  `vocabulary.clause_punctuation`, `vocabulary.past_participle`, `vocabulary.relative_pronoun` or
+  `vocabulary.corporate_legal_forms` entry), a `confidence_floor` map the compiler refuses, and an omitted evidence
+  family. A `WARN` stays a warning in both.
+- The compiler refuses a key the schema does not declare at any depth of the bundle, not only at the top level
+  (`compile.check: ... key.undeclared`, exit 2, naming the full key path and the schema version). Before, such a key below the
+  top level (an unknown key under a relationship, under `relationship_defaults.seat_choice`, in an anchor entry, or a
+  removed key such as `equivalents`) compiled with exit 0 and was dropped or carried silently. The compiler and the
+  linter now run one check for this rule, so they name the same keys with the same text. Open maps are read from the schema: a `<WILDCARD>` slot, whose key must fit its key domain, and a
+  `map <KEY> -> <VALUE>` slot. A `map {a?, b?}` record is closed to the keys it lists, and an entry of an anchors,
+  keywords, stoplist, suppress, negation or self_reference list may carry `tokens`, `use` and the adornments the
+  schema's `entry_adornments` header lists for that list.
+- The linter reports a retired, renamed or killed key as an `ERROR` (`key.undeclared`), not
+  as a `LEGACY` note that did not fail the lint. A key starting with `_` is no longer skipped: it is an undeclared key
+  like any other. A wildcard key domain now requires a leading letter (`lower_snake` and uppercase names).
+- A `cues.threshold` of 0 is refused by the compiler and the linter, as a negative one already was: a sentence
+  carrying no cue sums to 0, so a threshold of 0 claimed every sentence. kgspin-core refuses it at load too.
+- A `cues.threshold` of nan, or above 100 (infinity included), is refused by the compiler and the linter, as
+  kgspin-core refuses it at load.
 
 ## [0.2.1] - 2026-12-14
 
@@ -170,6 +456,7 @@ and lint to the same bytes as in 0.2.0, and no language pack, flow, genre or pip
 First public release: the bundle schema 6.3.48 with its field documentation, the language packs, genres, flows and
 pipelines, the compiler and linter, and three example bundles.
 
+[0.2.2]: https://github.com/kgspin/kgspin-blueprint/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/kgspin/kgspin-blueprint/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/kgspin/kgspin-blueprint/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/kgspin/kgspin-blueprint/releases/tag/v0.1.0

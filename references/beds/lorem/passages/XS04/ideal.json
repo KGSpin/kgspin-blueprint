@@ -1,0 +1,28 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "XS04",
+ "entities": [
+  {
+   "name": "Corvane Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Talbrin Corporation",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Corvane Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Talbrin Corporation"
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Velmora Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Orvik Corporation"
+  }
+ ]
+}

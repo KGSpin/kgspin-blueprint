@@ -28,9 +28,9 @@ The package carries this repository's data in the repository's own layout and fi
 ```python
 import kgspin_blueprint as bp
 
-bp.example_bundle("financial")   # .../kgspin_blueprint/examples/financial.v6.3.48.compiled.json
-bp.genre_path("sec_filing")        # .../kgspin_blueprint/references/genres/sec_filing.GENRE-v6.3.yaml
-bp.flow_path("fan_out_deep")       # .../kgspin_blueprint/references/flows/fan_out_deep.FLOW-v6.3.yaml
+bp.example_bundle("financial")   # .../kgspin_blueprint/examples/financial.compiled.json
+bp.genre_path("sec_filing")        # .../kgspin_blueprint/references/genres/sec_filing.GENRE.yaml
+bp.flow_path("fan_out_deep")       # .../kgspin_blueprint/references/flows/fan_out_deep.FLOW.yaml
 bp.schema_path("6.3.48")           # .../kgspin_blueprint/references/schemas/v6.3.48.yaml
 bp.genres(), bp.flows(), bp.examples()
 ```
@@ -80,16 +80,15 @@ references/
                                        the morphology table) an ordinary-word lexicon is built from; its LICENSE
                                        and manifest.json (each file's sha256) beside it
 examples/
-  twowiki.v6.3.48.yaml                 an example bundle for the 2WikiMultiHopQA benchmark
-  twowiki.v6.3.48.compiled.json        its compiled form, as the engine loads it
-  twowiki-sr.v6.3.48.yaml              the same bundle with twelve self-reference words
-  twowiki-sr.v6.3.48.compiled.json     its compiled form
-  financial.v6.3.48.yaml               an example bundle for US annual reports (SEC 10-K filings)
-  financial.v6.3.48.compiled.json      its compiled form
+  twowiki.yaml                         an example bundle for the 2WikiMultiHopQA benchmark
+  twowiki.compiled.json                its compiled form, as the engine loads it
+  twowiki-sr.yaml                      the same bundle with twelve self-reference words
+  twowiki-sr.compiled.json             its compiled form
+  financial.yaml                       an example bundle for US annual reports (SEC 10-K filings)
+  financial.compiled.json              its compiled form
 schema-src/                            JSON Schemas for the sidecar and the entry grammar
-scripts/v63/, scripts/masterdata/      the compiler and the validators it runs
+scripts/compiler/                      the compiler and the linter
 src/kgspin_blueprint/                  the Python package: finds the data, and the kgspin-blueprint command
-scripts/beds/                          the lorem bed's manifest builder
 docs/                                  the authoring and compilation guides, and the known gaps
 tests/                                 the tests that run on this tree
 ```
@@ -101,12 +100,12 @@ Start with [docs/authoring-a-bundle.md](https://github.com/kgspin/kgspin-bluepri
 
 Three compiled examples ship in `examples/`, each beside the YAML it compiles from:
 
-- `twowiki.v6.3.48` is the bundle the 2WikiMultiHopQA benchmark ran: 9 entity types under the NER model's parent
+- `twowiki` is the bundle the 2WikiMultiHopQA benchmark ran: 9 entity types under the NER model's parent
   labels and 26 relationships, each with its definition, seat types and direction. It declares no anchors, cues or
   master data, so its edges come from the relation model.
-- `twowiki-sr.v6.3.48` is the same bundle plus twelve self-reference words (`he`, `she`, `the film`, ...) that resolve
+- `twowiki-sr` is the same bundle plus twelve self-reference words (`he`, `she`, `the film`, ...) that resolve
   to each passage's subject. They resolve only when the run is given each passage's title as its subject.
-- `financial.v6.3.48` is a finance bundle fitted on public SEC 10-K filings, for documents of the `sec_filing` type;
+- `financial` is a finance bundle fitted on public SEC 10-K filings, for documents of the `sec_filing` type;
   `examples/README.md` describes it, and the "Run it on a 10-K you download" section of the
   [demo](https://github.com/kgspin/kgspin-examples/tree/main/extract-demo) runs it on a filing.
 
@@ -116,13 +115,13 @@ compiled file relates to its YAML.
 ## The fields: who sets what
 
 A bundle is one YAML file; the schema, `references/schemas/v6.3.48.yaml`, documents every field it may declare. The
-schema declares 259 fields and marks each with who sets it:
+schema declares 261 fields and marks each with who sets it:
 
 | Mark in the schema | Fields | Who sets it | What it is |
 |---|---:|---|---|
 | `BOOTSTRAP_ONLY` | 118 | a person | Meaning: types, relationships, their definitions, seat types and direction, the bundle's identity |
 | `TUNABLE`, tuning mode `local` or `policy` | 60 | a person | Words and labels: cues, anchors, keywords, stoplists, negation, model labels, self-reference words |
-| `TUNABLE`, tuning mode `calibrated` | 22 | measurement | Numbers: evidence weights, confidence floors, thresholds, seat-choice weights, set against graded examples |
+| `TUNABLE`, tuning mode `calibrated` | 24 | measurement | Numbers: evidence weights, confidence floors, thresholds, seat-choice weights, set against graded examples |
 | `STRUCTURAL`, `DEPLOYMENT` | 19 | set once | Structure: the NER model, how relationships form, the packs a deployment reads |
 | `REFERENCE` | 36 | the language packs | Word lists a bundle includes rather than writes (`include: linguistic/en-defaults@1.1.0`) |
 | `AGENTIC` | 4 | a person, agentic flows only | Prompt text an LLM-backed flow reads |
@@ -132,8 +131,8 @@ schema declares 259 fields and marks each with who sets it:
 | `identity` | name, domain, description, and the schema version the file conforms to | 20 / 0 | 0 | 5 |
 | `include` | the language-pack files whose lists the bundle uses | 1 / 0 | 0 | 0 |
 | `ontology` | entity types under the NER model's parent labels: definition, anchors, keywords, stoplist, evidence weights | 8 / 12 | 4 | 1 |
-| `relationships` | each relationship: definition, subject and object types, direction, cues and anchors, floor, formation | 30 / 36 | 12 | 10 |
-| `relationship_defaults` | what every relationship inherits unless it says otherwise: the seat-choice rules and weights | 6 / 2 | 1 | 0 |
+| `relationships` | each relationship: definition, subject and object types, direction, cues and anchors, floor, formation | 30 / 36 | 13 | 10 |
+| `relationship_defaults` | what every relationship inherits unless it says otherwise: the seat-choice rules and weights | 6 / 2 | 2 | 0 |
 | `protagonist` | the passage's subject and the words that refer back to it | 2 / 2 | 0 | 0 |
 | `ner_models` | the NER model the bundle is written for, and how its labels map | 1 / 0 | 0 | 3 |
 | `relation_model` | the relation model's thresholds and labels per pair | 3 / 2 | 2 | 0 |
@@ -159,20 +158,30 @@ addresses a mode is not part of it.
 ## Checking a bundle
 
 ```bash
-python -m scripts.v63.conformance examples/twowiki.v6.3.48.yaml
-python -m scripts.v63.conformance examples/financial.v6.3.48.yaml
+python -m scripts.compiler.conformance examples/twowiki.yaml
+python -m scripts.compiler.conformance examples/financial.yaml
 ```
 
 Installed, the same linter is `kgspin-blueprint lint <bundle.yaml>`.
 
-The linter reads the schema version the bundle declares and reports every finding, one per line (`ERROR`, `LEGACY`,
-`WARN`, `DEFER`); it exits 1 when any is an error. It catches a key the schema does not declare (a misspelled field), a
-value of the wrong shape or outside its declared range, a retired key with what replaced it, and a header out of
-order.
+The linter reads the schema version the bundle declares and reports every finding, one per line (`ERROR`, `WARN`,
+`DEFER`); it exits 1 when any is an error. It catches a key the schema does not declare (a misspelled field), a
+value of the wrong shape or outside its declared range, and a header out of order.
 
-The compiler runs its own checks and refuses, naming the field, a retired or renamed key (for example `symmetric`,
-replaced by `direction`), a key the declared schema version does not have yet, a per-type map keyed by a type outside
-the relationship's seats, a model label without a declared parent, and an include it cannot resolve. It warns,
+The linter and the compiler run one check: the compiler runs the linter's check first and refuses the bundle
+(`compile.check`, exit 2) on any `ERROR` it finds, quoting each finding as the linter prints it, and the linter also
+runs the compiler's later stages without writing anything and reports what they refuse as an `ERROR` (exit 1). A
+bundle one of them refuses, the other refuses too; a `WARN` is a warning in both. A key the schema does not declare
+is an error at any depth (`key.undeclared`), naming the full key path and the schema version. A retired or renamed key (for example
+`symmetric`, replaced by `direction`) is refused the same way; the message says what replaced it. The keys an
+author names, such as entity types, relationship names and list names, are the ones the schema declares as open:
+a `<WILDCARD>` slot (the name must fit the slot's key domain) or a `map <KEY> -> <VALUE>` slot. A slot typed
+`map <KEY> in key_lists.<list> -> <VALUE>` takes only the members of that list in the schema's `key_lists:` (the seat
+signals of `seat_choice.weights`, the evidence families of `evidence_weights`).
+
+The compiler also refuses, naming the field, a key the declared schema version does not have yet, a per-type map
+keyed by a type outside the relationship's seats, a model label without a declared parent, and an include it cannot
+resolve. It warns,
 without refusing, when a type or relationship has nothing in the bundle that can evidence it and when every number is
 still a starting value.
 
@@ -185,10 +194,10 @@ still a starting value.
 
 ## Compiling a bundle
 
-The compiler is `scripts/v63/compile_v63.py`:
+The compiler is `scripts/compiler/compile.py`:
 
 ```bash
-python -m scripts.v63.compile_v63 --instance examples/twowiki.v6.3.48.yaml --output /tmp/twowiki/bundle.json
+python -m scripts.compiler.compile --instance examples/twowiki.yaml --output /tmp/twowiki/bundle.json
 ```
 
 Installed, the same compiler is `kgspin-blueprint compile --instance <bundle.yaml> --output <bundle.json>`, with the
@@ -196,9 +205,9 @@ same options. A compile from the installed package and one from a clone give the
 
 From schema 6.3.47 the compiler resolves a bundle's `include:` lists with kgspin-core's list layer. It uses
 the kgspin-core installed in your environment (the `compile` extra, or see "Develop and test") and records that engine's version, and
-its commit when the install recorded one, in the compiled bundle's `compile_provenance.engine`. With
-`--require-engine <commit>` the compile refuses unless that installed kgspin-core was installed from exactly that
-commit.
+its commit when the install recorded one, in the compiled bundle's `compile_provenance.engine`. `lint` and `compile`
+take the same inputs: the bundle, the schema version it declares and the engine above. Neither has an option to name
+another schema or engine.
 
 ## Walkthrough: change one word and see what it does
 
@@ -208,10 +217,10 @@ steps 3 to 5 in `extract-demo/` of a kgspin-examples checkout beside it, with `p
 of a kgspin-core checkout beside both (after `uv sync` in it: `../../kgspin-core/.venv/bin/python`), as that demo's
 README sets out. On the first run, add `--allow-model-download` to `extract`.
 
-1. **Remove a self-reference word.** In `examples/twowiki-sr.v6.3.48.yaml`, under `protagonist.self_reference`,
+1. **Remove a self-reference word.** In `examples/twowiki-sr.yaml`, under `protagonist.self_reference`,
    delete the line `- he` from `tokens`, so "He" no longer stands for the passage's subject (the demo's
    `edits/remove-he.diff`).
-   Check it: `python -m scripts.v63.conformance examples/twowiki-sr.v6.3.48.yaml` prints `0 error(s)`.
+   Check it: `python -m scripts.compiler.conformance examples/twowiki-sr.yaml` prints `0 error(s)`.
 
    Adding a `cues` block to a relationship is not enough on its own: the engine scores the block only on a
    relationship that also sets `formation.type_signature: true` or `formation.object_seat: typed_offerings_in_span`,
@@ -221,7 +230,7 @@ README sets out. On the first run, add `--allow-model-download` to `extract`.
 2. **Compile.**
 
    ```bash
-   python -m scripts.v63.compile_v63 --instance examples/twowiki-sr.v6.3.48.yaml --output out/bundle.json
+   python -m scripts.compiler.compile --instance examples/twowiki-sr.yaml --output out/bundle.json
    ```
 
    The summary shows the change (`self_reference 11 tokens`).
@@ -229,7 +238,7 @@ README sets out. On the first run, add `--allow-model-download` to `extract`.
 3. **Run** the demo with the shipped bundle and with yours:
 
    ```bash
-   python demo.py extract --bundle <blueprint>/examples/twowiki-sr.v6.3.48.compiled.json --out graph.json
+   python demo.py extract --bundle <blueprint>/examples/twowiki-sr.compiled.json --out graph.json
    python demo.py extract --bundle <blueprint>/out/bundle.json --out graph-edited.json
    ```
 
@@ -251,8 +260,15 @@ uv sync
 uv run pytest -q
 ```
 
-uv takes kgspin-core and the packages it needs from their repositories at release tags (`[tool.uv]` in
+uv installs kgspin-core 0.3.3 and the two packages it needs at exact versions from PyPI (`[tool.uv]` in
 `pyproject.toml`). With pip, `python -m pip install -e ".[dev]"`, then `python -m pytest -q tests`.
+
+The tests are the compiler's and the linter's: `tests/test_shipped_bundles.py` compiles and lints the four shipped
+bundles, and checks that a fresh compile of each is byte for byte its shipped compiled file; the other tests check
+what the two commands refuse. A compiled file
+records the installed kgspin-core's version, and its commit when it was installed from a git URL, so the
+byte-for-byte checks pass only with the engine the shipped files name (kgspin-core 0.3.3, installed with no commit
+record).
 
 `tests/test_wheel_install.py` builds the sdist and wheel, installs the wheel with the engine in a new virtual
 environment, and checks that the installed compiler compiles the three example bundles to the same bytes as the
@@ -266,8 +282,7 @@ texts are in [NOTICE](https://github.com/kgspin/kgspin-blueprint/blob/main/NOTIC
 
 ## How this project is built
 
-This project is built with AI-assisted development, using an agentic workflow template:
-https://github.com/apireno/agent-workflow-template.
+This project is built with AI-assisted development, using an agentic workflow.
 
 ## Contact
 

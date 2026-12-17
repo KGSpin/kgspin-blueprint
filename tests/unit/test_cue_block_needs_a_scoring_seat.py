@@ -15,10 +15,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from scripts.v63 import compile_v63, conformance, cue_reach  # noqa: E402
+from scripts.compiler import compile, conformance, cue_reach  # noqa: E402
 
-EXAMPLE = ROOT / "examples" / "twowiki-sr.v6.3.48.yaml"
-SHIPPED = ("twowiki.v6.3.48.yaml", "twowiki-sr.v6.3.48.yaml", "financial.v6.3.48.yaml")
+EXAMPLE = ROOT / "examples" / "twowiki-sr.yaml"
+SHIPPED = ("twowiki.yaml", "twowiki-sr.yaml", "financial.yaml")
 
 #: The walkthrough edit, verbatim: one `married` cue, weight 1.0, threshold 1.0, under `relationships.spouse_of`.
 MARRIED = "\n  spouse_of:\n    cues:\n      threshold: 1.0\n      tokens:\n      - token: married\n        weight: 1.0\n"
@@ -41,7 +41,7 @@ def test_MUST_FAIL_the_married_edit_is_a_linter_error(tmp_path, capsys):
 
 def test_MUST_FAIL_the_married_edit_is_refused_by_the_compiler_and_nothing_is_written(tmp_path, capsys):
     target = tmp_path / "out" / "bundle.json"
-    rc = compile_v63.main(["--instance", str(_married(tmp_path)), "--output", str(target)])
+    rc = compile.main(["--instance", str(_married(tmp_path)), "--output", str(target)])
     out = capsys.readouterr().out
     assert rc != 0
     assert "REFUSING to compile" in out and "cue_block_unread_by_any_flow" in out
@@ -65,14 +65,6 @@ def test_MUST_FAIL_a_switch_that_arms_no_scoring_seat_does_not_count(tmp_path, f
     doc = yaml.safe_load(_married(tmp_path, block).read_text(encoding="utf-8"))
     assert cue_reach.unscored_cue_blocks(doc) == [("spouse_of", ["married"])]
 
-
-def test_below_6_3_27_the_check_says_nothing(tmp_path):
-    """The check applies from 6.3.27; on an older document it reports nothing. The compiler and the linter refuse a
-    document below 6.3.48 before this check runs; the version branch stays for other callers of `cue_reach`."""
-    doc = yaml.safe_load(_married(tmp_path).read_text(encoding="utf-8"))
-    doc["identity"]["bundle_schema_version"] = "6.3.26"
-    assert cue_reach.unscored_cue_blocks(doc) == [("spouse_of", ["married"])]
-    assert cue_reach.messages(doc) == []
 
 
 @pytest.mark.parametrize("name", SHIPPED)

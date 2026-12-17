@@ -1,0 +1,8 @@
+{
+ "passage": "XS04",
+ "fields": [
+  "relationships.is_subsidiary_of.anchors",
+  "relationships.is_subsidiary_of.seat_choice.sentence_window",
+  "relationships.is_subsidiary_of.seat_choice.weights.sentence_distance.value"
+ ]
+}

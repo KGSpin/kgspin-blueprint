@@ -1,23 +1,23 @@
 {
  "artifact": "bed_scenario_manifest",
  "format": "kgspin-lorem-bed-manifest/1",
- "generator": "python -m scripts.beds.lorem_manifest build",
+ "generator": "none in this package; the file is maintained by hand",
  "bundle": {
   "name": "lorem",
   "domain_version": "6.3.48.0-test.1",
   "bundle_schema_version": "6.3.48",
-  "instance": "references/beds/lorem/bundle/lorem.v6.3.48.yaml",
-  "instance_sha256": "53ad75ba6f163345f9c7092af9b5f05c05ea5d58f9cd13504487083216e43e6c"
+  "instance": "references/beds/lorem/bundle/lorem.yaml",
+  "instance_sha256": "0b2e57a7566beb1ff5f6eb042868b15f95f5bc03bc12e29c15cd42eef8408a83"
  },
  "status_vocabulary": {
   "TAGGED": "At least one passage names the field in its passage.json `fields` list.",
   "PENDING": "No passage names the field. The bundle still compiles; kgspin-core's field-coverage check counts the field as having no passage."
  },
  "summary": {
-  "fields": 625,
-  "TAGGED": 190,
-  "PENDING": 435,
-  "passages": 41
+  "fields": 643,
+  "TAGGED": 201,
+  "PENDING": 442,
+  "passages": 57
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -1220,7 +1220,8 @@
    "slot": "relationships/<REL_NAME>/anchors",
    "status": "TAGGED",
    "passages": [
-    "FN01a"
+    "FN01a",
+    "XS04"
    ]
   },
   "relationships.is_subsidiary_of.negation": {
@@ -1393,6 +1394,40 @@
     "E104"
    ]
   },
+  "relationships.is_subsidiary_of.seat_choice.weights.position.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.role.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.type.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.cue.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.sentence_distance.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "TAGGED",
+   "passages": [
+    "XS04"
+   ]
+  },
+  "relationships.is_subsidiary_of.seat_choice.sentence_window": {
+   "slot": "relationships/<REL_NAME>/seat_choice/sentence_window",
+   "status": "TAGGED",
+   "passages": [
+    "XS04"
+   ]
+  },
   "relationships.acquired.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
    "status": "TAGGED",
@@ -1431,8 +1466,13 @@
   },
   "relationships.acquired.anchors": {
    "slot": "relationships/<REL_NAME>/anchors",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "XS01",
+    "XS03",
+    "XS05",
+    "XS06"
+   ]
   },
   "relationships.acquired.negation": {
    "slot": "relationships/<REL_NAME>/negation",
@@ -1626,6 +1666,46 @@
     "GN0175"
    ]
   },
+  "relationships.acquired.seat_choice.weights.position.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.role.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.type.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.cue.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.sentence_distance.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "TAGGED",
+   "passages": [
+    "XS01",
+    "XS03",
+    "XS05",
+    "XS06"
+   ]
+  },
+  "relationships.acquired.seat_choice.sentence_window": {
+   "slot": "relationships/<REL_NAME>/seat_choice/sentence_window",
+   "status": "TAGGED",
+   "passages": [
+    "XS01",
+    "XS03",
+    "XS05",
+    "XS06"
+   ]
+  },
   "relationships.divested.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
    "status": "PENDING",
@@ -1660,8 +1740,19 @@
   },
   "relationships.divested.anchors": {
    "slot": "relationships/<REL_NAME>/anchors",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "XC0",
+    "XC1",
+    "XC2",
+    "XC3",
+    "XD0",
+    "XD1",
+    "XD2",
+    "XD3",
+    "XDP",
+    "XS02"
+   ]
   },
   "relationships.divested.negation": {
    "slot": "relationships/<REL_NAME>/negation",
@@ -1836,6 +1927,58 @@
    "status": "TAGGED",
    "passages": [
     "E043"
+   ]
+  },
+  "relationships.divested.seat_choice.weights.position.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.role.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.type.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.cue.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.sentence_distance.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "TAGGED",
+   "passages": [
+    "XC0",
+    "XC1",
+    "XC2",
+    "XC3",
+    "XD0",
+    "XD1",
+    "XD2",
+    "XD3",
+    "XDP",
+    "XS02"
+   ]
+  },
+  "relationships.divested.seat_choice.sentence_window": {
+   "slot": "relationships/<REL_NAME>/seat_choice/sentence_window",
+   "status": "TAGGED",
+   "passages": [
+    "XC0",
+    "XC1",
+    "XC2",
+    "XC3",
+    "XD0",
+    "XD1",
+    "XD2",
+    "XD3",
+    "XDP",
+    "XS02"
    ]
   },
   "relationships.offers.subject_types": {
@@ -2135,13 +2278,17 @@
   },
   "relationships.competes_with.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "XS07"
+   ]
   },
   "relationships.competes_with.object_types": {
    "slot": "relationships/<REL_NAME>/object_types",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "XS07"
+   ]
   },
   "relationships.competes_with.excludes": {
    "slot": "relationships/<REL_NAME>/excludes",
@@ -2162,8 +2309,10 @@
   },
   "relationships.competes_with.anchors": {
    "slot": "relationships/<REL_NAME>/anchors",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "XS07"
+   ]
   },
   "relationships.competes_with.negation": {
    "slot": "relationships/<REL_NAME>/negation",

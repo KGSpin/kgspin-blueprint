@@ -1,0 +1,8 @@
+{
+ "passage": "XS05",
+ "fields": [
+  "relationships.acquired.anchors",
+  "relationships.acquired.seat_choice.sentence_window",
+  "relationships.acquired.seat_choice.weights.sentence_distance.value"
+ ]
+}

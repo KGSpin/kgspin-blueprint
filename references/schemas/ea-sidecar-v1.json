@@ -3,11 +3,10 @@
   "$id": "references/schemas/ea-sidecar-v1.json",
   "title": "EA-1 bundle-entry usage sidecar",
   "description": "Per-bundle-version usage counters for bundle ENTRIES, written by the EA-1 aggregator. Lives OUTSIDE the bundle and outside the bundle hash.",
-  "x-generated": {
-    "generator": "scripts/schema/export_ea_sidecar.py",
+  "x-source": {
     "source": "schema-src/ea-sidecar.schema.json",
-    "source_sha256": "5f44e6223f5f14f83938b9d2fff2d025d26c39a70d5c5e7971e5c0d1a05865bc",
-    "hand_edits": "None. This is a generated path; change the source and re-run the generator. There is no timestamp here on purpose — a timestamp would make the export impossible to regenerate byte-for-byte, which is how a hand edit is detected."
+    "source_sha256": "e48dd1ca2985d8b138cd201510ce2470cb0f7af9e64be12e802921f78a86df2e",
+    "maintained": "By hand, beside the source declaration; a change to either is made to both in the same pull request. source_sha256 is the source file's sha256, which tests/test_ea_sidecar_schema.py checks. There is no timestamp here on purpose."
   },
   "x-schema-version": 1,
   "x-authority": [
@@ -95,7 +94,7 @@
       "id": "OQ-1",
       "question": "Should the sidecar carry a CORPUS identity so counts from unlike corpora are not pooled?",
       "status": "OPEN — open for review in the sidecar design, for a data-science review. Unruled.",
-      "disposition": "Deliberately NOT modelled in v1. Guessing a corpus-identity shape before the ruling would put a field in the contract that the ruling then has to remove."
+      "disposition": "Deliberately NOT modelled in v1. Guessing a corpus-identity shape before it is decided would put a field in the contract that the decision then has to remove."
     },
     {
       "id": "OQ-2",

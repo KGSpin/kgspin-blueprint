@@ -1,9 +1,10 @@
-"""`--require-engine <sha>`: the compile checks the INSTALLED kgspin-core, whose install records the sha it was installed
-from (an install from a git URL writes it to the distribution's `direct_url.json`), and refuses any other. It never looks
-for a checkout on disk, so it works wherever kgspin-core is installed from its repository.
+"""Which kgspin-core the compile's list layer uses: the installed one by default, or the checkout a pin file names
+(`KGSPIN_BLUEPRINT_CORE_PINS`), refused when the pin cannot be honoured. `lint` and `compile` read the engine the same
+way; neither has an engine option (the compile's former `--require-engine` was removed so the two commands match).
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -12,7 +13,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from scripts.v63 import compile_v63 as C  # noqa: E402
+from scripts.compiler import compile as C  # noqa: E402
 
 ABSENT = "0" * 40
 
@@ -21,79 +22,51 @@ ABSENT = "0" * 40
 def no_pins(monkeypatch):
     monkeypatch.setattr(C, "PINS_FILE", None)
     monkeypatch.delenv(C.CORE_PINS_ENV, raising=False)
-    monkeypatch.setattr(C, "REQUIRE_ENGINE", None)
 
 
 INSTALLED = "a" * 40
 
 
-class _Dist:
-    """A stand-in installed distribution whose `direct_url.json` is the given text (None: the file is absent)."""
+def test_without_a_pin_file_the_installed_engine_is_used(no_pins, monkeypatch):
+    """With the variable unset or blank, no pin file is read, the import path is left as it is (the installed
+    kgspin-core is the one imported), and a compile stamps that installed engine into `compile_provenance.engine`."""
+    monkeypatch.setattr(C, "_pinned_core_src", lambda pins: pytest.fail(f"read a pin file: {pins}"))
+    monkeypatch.setenv(C.CORE_PINS_ENV, "  ")
+    before = list(sys.path)
+    assert C._import_engine() is None
+    assert sys.path == before
+    stamp = {"package": "kgspin-core", "version": "9.9.9", "commit": INSTALLED}
+    monkeypatch.setattr(C, "_engine_stamp", lambda: dict(stamp))
+    compiled = C.compile_instance(ROOT / "examples" / "twowiki.yaml")
+    assert compiled.artifact["compile_provenance"][C.ENGINE_KEY] == stamp
 
-    def __init__(self, direct_url):
-        self._text = direct_url
+
+class _Dist:
+    """A stand-in for an installed distribution: `version`, and the files its install recorded."""
+    def __init__(self, version, files):
+        self.version, self._files = version, files
 
     def read_text(self, name):
-        return self._text if name == "direct_url.json" else None
+        return self._files.get(name)
 
 
-def _installed(monkeypatch, direct_url):
+@pytest.mark.parametrize("files, commit", [
+    ({"direct_url.json": json.dumps({"url": "git+https://example.invalid/core.git",
+                                     "vcs_info": {"vcs": "git", "commit_id": INSTALLED}})}, INSTALLED),
+    ({"direct_url.json": json.dumps({"url": "file:///wheel.whl", "archive_info": {}})}, None),
+    ({}, None),
+], ids=["git-install", "archive-install", "no-direct-url"])
+def test_the_engine_stamp_reads_the_commit_from_direct_url_json(monkeypatch, files, commit):
+    """An install from a git URL records its commit in the distribution's `direct_url.json` (`vcs_info.commit_id`);
+    the stamp carries it, and carries no commit when the install recorded none."""
     from importlib import metadata
-    monkeypatch.setattr(metadata, "distribution", lambda name: _Dist(direct_url))
-
-
-def _git_install(sha):
-    return ('{"url": "https://github.com/kgspin/kgspin-core.git", '
-            '"vcs_info": {"vcs": "git", "requested_revision": "v0.3.0", "commit_id": "%s"}}' % sha)
-
-
-def test_a_required_engine_is_the_installed_one_when_its_install_recorded_that_commit(no_pins, monkeypatch):
-    """`--require-engine` reads the installed kgspin-core, not a checkout path, so it works for a public reader."""
-    _installed(monkeypatch, _git_install(INSTALLED))
-    monkeypatch.setattr(C, "REQUIRE_ENGINE", INSTALLED)
-    assert C._engine_src() is None
-    monkeypatch.setattr(C, "REQUIRE_ENGINE", INSTALLED.upper())
-    assert C._engine_src() is None
-
-
-def test_a_required_engine_takes_precedence_over_a_pin_file(no_pins, monkeypatch, tmp_path):
-    (tmp_path / "pins.yaml").write_text("[]\n", encoding="utf-8")
-    monkeypatch.setenv(C.CORE_PINS_ENV, str(tmp_path / "pins.yaml"))
-    monkeypatch.setattr(C, "_pinned_core_src", lambda pins_file: Path("/pinned/src"))
-    _installed(monkeypatch, _git_install(INSTALLED))
-    monkeypatch.setattr(C, "REQUIRE_ENGINE", INSTALLED)
-    assert C._engine_src() is None
-
-
-def test_MUST_FAIL_a_required_engine_at_another_commit_is_refused(no_pins, monkeypatch):
-    _installed(monkeypatch, _git_install(INSTALLED))
-    monkeypatch.setattr(C, "REQUIRE_ENGINE", ABSENT)
-    with pytest.raises(C.CompileError, match=r"installed kgspin-core is at aaaaaaaaaaaa, not 000000000000"):
-        C._engine_src()
-
-
-def test_MUST_FAIL_a_required_engine_with_an_install_that_recorded_no_commit_is_refused(no_pins, monkeypatch):
-    monkeypatch.setattr(C, "REQUIRE_ENGINE", INSTALLED)
-    for direct_url in (None, '{"url": "file:///src/kgspin-core", "dir_info": {"editable": true}}'):
-        _installed(monkeypatch, direct_url)
-        with pytest.raises(C.CompileError, match="records no commit"):
-            C._engine_src()
-
-
-def test_MUST_FAIL_a_required_engine_with_no_kgspin_core_installed_is_refused(no_pins, monkeypatch):
-    from importlib import metadata
-
-    def absent(name):
-        raise metadata.PackageNotFoundError(name)
-
-    monkeypatch.setattr(metadata, "distribution", absent)
-    monkeypatch.setattr(C, "REQUIRE_ENGINE", INSTALLED)
-    with pytest.raises(C.CompileError, match="records no commit"):
-        C._engine_src()
-
-
-def test_with_neither_option_the_installed_engine_is_used(no_pins):
-    assert C._engine_src() is None
+    import kgspin_core
+    monkeypatch.setattr(metadata, "distribution", lambda name: _Dist("1.2.3", files) if name == "kgspin-core"
+                        else pytest.fail(name))
+    stamp = C._engine_stamp()
+    assert stamp["package"] == "kgspin-core"
+    assert stamp["version"] == (getattr(kgspin_core, "__version__", None) or "1.2.3")
+    assert stamp.get("commit") == commit
 
 
 def test_the_pin_file_is_opted_into_by_its_environment_variable(no_pins, monkeypatch, tmp_path):

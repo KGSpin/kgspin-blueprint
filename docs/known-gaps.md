@@ -6,8 +6,8 @@ Checks the linter and the compiler do not make yet. Each is open for contributor
 
 **A relationship that names an entity type the bundle does not declare is accepted.**
 
-Change `relationships.directed_by.subject_types` in `examples/twowiki.v6.3.48.yaml` from `[WORK_OF_ART]` to
-`[MOVIE]`, a type the bundle does not declare. `python -m scripts.v63.conformance` reports no error, and the
+Change `relationships.directed_by.subject_types` in `examples/twowiki.yaml` from `[WORK_OF_ART]` to
+`[MOVIE]`, a type the bundle does not declare. `python -m scripts.compiler.conformance` reports no error, and the
 compiler's checks do not refuse it. The relationship can then never form, and nothing says so.
 
 What a fix looks like: the linter compares each relationship's `subject_types` and `object_types` with the types

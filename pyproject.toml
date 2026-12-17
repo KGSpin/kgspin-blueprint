@@ -33,20 +33,20 @@ dependencies = [
     "pyyaml>=6.0",
     # The written-form pattern blocks are compiled with `regex` for its Unicode classes (\p{Lu}).
     "regex>=2026.4.4",
-    # master-data snapshots are validated against their JSON Schema
-    "jsonschema>=4.0",
 ]
 
 [project.optional-dependencies]
 # From schema 6.3.47 the compiler resolves a bundle's include lists with kgspin-core's list layer, and it records
 # the installed engine in the compiled bundle. The engine is an extra, not a dependency, so the data installs without
 # it (and kgspin-core can read its schema archive from this package without a dependency cycle).
-compile = ["kgspin-core>=0.3.0,<0.4"]
+compile = ["kgspin-core>=0.3.3,<0.4"]
 dev = [
     "kgspin-blueprint[compile]",
     "pytest>=7.0",
     # tests/test_references_pipelines_parse.py parses references/pipelines/ with the interface's own loader.
     "kgspin-interface>=0.59.0",
+    # tests/test_ea_sidecar_schema.py validates against schema-src/ea-sidecar.schema.json.
+    "jsonschema>=4.0",
 ]
 
 [project.scripts]
@@ -62,18 +62,21 @@ Changelog = "https://github.com/kgspin/kgspin-blueprint/blob/main/CHANGELOG.md"
 [dependency-groups]
 dev = [
     "pytest>=7.0",
-    "kgspin-core>=0.3.0,<0.4",
+    "kgspin-core>=0.3.3,<0.4",
     "kgspin-interface>=0.59.0",
+    "jsonschema>=4.0",
 ]
 
 [tool.uv]
-# Until the KGSpin packages are on a package index, uv takes each from its public repository at a release tag.
-# kgspin-core's own pyproject points uv at sibling checkouts of kgspin-interface and kgspin-errors; a git install of
-# core has none, so the same release tags are named here. Overrides apply to uv only, never to the published metadata.
+# uv installs kgspin-core, and the two packages it needs, at these exact versions from PyPI, so `uv sync` installs the
+# engine release the shipped compiled files name rather than the newest 0.3 release. From PyPI, not from a git URL:
+# an install from a git URL records the commit, the compiler stamps it into every compiled bundle, and a fresh
+# compile would no longer be byte for byte the shipped files. Overrides apply to uv only, never to the published
+# metadata.
 override-dependencies = [
-    "kgspin-core @ git+https://github.com/kgspin/kgspin-core.git@v0.3.2",
-    "kgspin-errors @ git+https://github.com/kgspin/kgspin-errors.git@v0.1.1",
-    "kgspin-interface @ git+https://github.com/kgspin/kgspin-interface.git@v0.59.1",
+    "kgspin-core==0.3.3",
+    "kgspin-errors==0.1.1",
+    "kgspin-interface==0.59.1",
 ]
 
 [tool.hatch.version]
@@ -87,8 +90,7 @@ packages = ["src/kgspin_blueprint"]
 # (`<root>/references/...`) hold unchanged in an installed wheel. Mapped at build time: nothing is duplicated in git.
 "references" = "kgspin_blueprint/references"
 "examples" = "kgspin_blueprint/examples"
-"scripts/v63" = "kgspin_blueprint/scripts/v63"
-"scripts/masterdata" = "kgspin_blueprint/scripts/masterdata"
+"scripts/compiler" = "kgspin_blueprint/scripts/compiler"
 
 [tool.hatch.build.targets.sdist]
 # An allowlist, not "everything git does not ignore": files hidden only by a local exclude would otherwise ship in an
@@ -115,7 +117,7 @@ exclude = ["__pycache__", "*.pyc"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# `.` for the compiler as `scripts.v63`, `src` for the package in a checkout without an install
+# `.` for the compiler as `scripts.compiler`, `src` for the package in a checkout without an install
 pythonpath = [".", "src"]
 markers = [
     "wheel: builds the distributions and installs the wheel with the engine in a new virtual environment (slow; runs only with KGSPIN_BLUEPRINT_WHEEL_TEST=1)",

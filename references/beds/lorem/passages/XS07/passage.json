@@ -1,0 +1,8 @@
+{
+ "passage": "XS07",
+ "fields": [
+  "relationships.competes_with.anchors",
+  "relationships.competes_with.subject_types",
+  "relationships.competes_with.object_types"
+ ]
+}

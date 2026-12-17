@@ -6,8 +6,6 @@ into one of the five schema-2 extractor configs exposed by
 guardrail: if a YAML drifts off the schema-2 discriminated-union shape,
 it fails collection, not a partner's loader at runtime.
 
-Files under `references/pipelines/archive/` are legacy schema-1 YAMLs
-retained for provenance only and are intentionally excluded.
 """
 from __future__ import annotations
 

@@ -5,6 +5,7 @@ tests/test_wheel_install.py."""
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 import tomllib
@@ -31,13 +32,19 @@ def test_a_checkout_reads_the_repository_in_place() -> None:
 
 
 def test_the_version_is_the_project_version() -> None:
-    """The version is written once (`__version__`); the build reads it from there, and the changelog names it."""
+    """The version is written once (`__version__`); the build reads it from there. The changelog names a released
+    version; a development version is newer than every released one, its changes listed under "Unreleased" (the
+    release workflow refuses a tag whose version has no changelog entry)."""
     pyproject = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))
     assert "version" not in pyproject["project"] and pyproject["project"]["dynamic"] == ["version"]
     assert pyproject["tool"]["hatch"]["version"]["path"] == "src/kgspin_blueprint/__init__.py"
     changelog = (REPO / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert f"## [{bp.__version__}]" in changelog
-    assert f"[{bp.__version__}]: https://github.com/kgspin/kgspin-blueprint/compare/" in changelog
+    if f"## [{bp.__version__}]" in changelog:
+        assert f"[{bp.__version__}]: https://github.com/kgspin/kgspin-blueprint/compare/" in changelog
+    else:
+        released = [tuple(map(int, v.split("."))) for v in re.findall(r"^## \[(\d+\.\d+\.\d+)\]", changelog, re.M)]
+        assert "## [Unreleased]" in changelog and released
+        assert tuple(map(int, bp.__version__.split("."))) > max(released)
 
 
 def test_the_release_check_reads_the_version() -> None:
@@ -52,8 +59,8 @@ def test_the_release_check_reads_the_version() -> None:
 
 
 def test_every_shipped_file_is_reachable_by_name() -> None:
-    genres = sorted(p.name.removesuffix(".GENRE-v6.3.yaml") for p in (REPO / "references/genres").glob("*.GENRE-v6.3.yaml"))
-    flows = sorted(p.name.removesuffix(".FLOW-v6.3.yaml") for p in (REPO / "references/flows").glob("*.FLOW-v6.3.yaml"))
+    genres = sorted(p.name.removesuffix(".GENRE.yaml") for p in (REPO / "references/genres").glob("*.GENRE.yaml"))
+    flows = sorted(p.name.removesuffix(".FLOW.yaml") for p in (REPO / "references/flows").glob("*.FLOW.yaml"))
     assert bp.genres() == genres and len(genres) == 10
     assert bp.flows() == flows and len(flows) == 8
     assert bp.examples() == ["financial", "twowiki", "twowiki-sr"]
@@ -65,8 +72,8 @@ def test_every_shipped_file_is_reachable_by_name() -> None:
     for name in bp.pipelines():
         assert bp.pipeline_path(name).is_file()
     for name in bp.examples():
-        assert bp.example_bundle(name) == REPO / "examples" / f"{name}.v6.3.48.compiled.json"
-        assert bp.example_bundle(name, compiled=False) == REPO / "examples" / f"{name}.v6.3.48.yaml"
+        assert bp.example_bundle(name) == REPO / "examples" / f"{name}.compiled.json"
+        assert bp.example_bundle(name, compiled=False) == REPO / "examples" / f"{name}.yaml"
 
 
 def test_schema_archive() -> None:
@@ -98,8 +105,8 @@ def test_an_unknown_name_is_refused_with_what_exists(call, kind) -> None:
 
 def test_environment_points_at_real_directories() -> None:
     env = bp.environment()
-    assert set(env) == {"KGSPIN_SCHEMA_ARCHIVE_DIR", "KGSPIN_BLUEPRINT_ROOT", "KGSPIN_V63_GENRES_DIR",
-                        "KGSPIN_V63_FLOWS_DIR"}
+    assert set(env) == {"KGSPIN_SCHEMA_ARCHIVE_DIR", "KGSPIN_BLUEPRINT_ROOT", "KGSPIN_GENRES_DIR",
+                        "KGSPIN_FLOWS_DIR"}
     assert all(Path(v).is_dir() for v in env.values())
     assert env["KGSPIN_SCHEMA_ARCHIVE_DIR"] == str(bp.schemas_dir())
 
@@ -112,7 +119,7 @@ def test_cli_paths_env_version(capsys) -> None:
     assert f"schemas     {bp.schemas_dir()}" in out
     assert cli.main(["env"]) == 0
     out = capsys.readouterr().out
-    assert f"export KGSPIN_V63_GENRES_DIR={bp.genres_dir()}" in out
+    assert f"export KGSPIN_GENRES_DIR={bp.genres_dir()}" in out
     assert cli.main(["nonsense"]) == 2
     assert cli.main([]) == 2
 
@@ -139,8 +146,8 @@ def test_module_entry_point_runs() -> None:
 
 
 def test_the_compiler_imports_no_top_level_scripts_package_when_packaged() -> None:
-    """In an installed wheel the compiler is `kgspin_blueprint.scripts.v63`; a module that put the package directory
-    on sys.path and imported `scripts.v63` would install a top-level `scripts` package in the user's environment.
+    """In an installed wheel the compiler is `kgspin_blueprint.scripts.compiler`; a module that put the package directory
+    on sys.path and imported `scripts.compiler` would install a top-level `scripts` package in the user's environment.
     Every intra-compiler import is relative when the module is part of a package."""
     offenders = []
     for path in sorted((REPO / "scripts").rglob("*.py")):

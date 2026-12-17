@@ -2,18 +2,17 @@
   "artifact": "entry_grammar",
   "export_format": 1,
   "schema_version": "6.3.48",
-  "generator": "scripts/schema/export_entry_grammar.py",
   "provenance": {
-    "schema_sha256": "f0329576246bf35547ebdfd5fbc9f9f34f7bb4c55fa7d0039b9ce99f4613eedb",
-    "surface_export_sha256": "b8a091b5afe590ea0451c3535a728eb86dc0259fc8a314b4c36a7d694aa974e7",
+    "schema_sha256": "f2913ed8862ffca3d5351a93a0925b35755c74126d7639852faf2230b699ca31",
+    "surface_export_sha256": "59db24baa02cdb55639c1620d8562c1b74ffa829e806e92e31cf04f33d9a2218",
     "readers": {
-      "scripts/v63/adornments.py": "Documented in the field description.",
-      "scripts/v63/anchor_birth.py": "Documented in the field description.",
-      "scripts/v63/bind.py": "Documented in the field description.",
-      "scripts/v63/cues.py": "Documented in the field description.",
-      "scripts/v63/roles.py": "Documented in the field description.",
-      "scripts/v63/zero_determiner.py": "Documented in the field description.",
-      "scripts/v63/self_reference_case.py": "Documented in the field description."
+      "scripts/compiler/adornments.py": "Documented in the field description.",
+      "scripts/compiler/anchor_birth.py": "Documented in the field description.",
+      "scripts/compiler/bind.py": "Documented in the field description.",
+      "scripts/compiler/cues.py": "Documented in the field description.",
+      "scripts/compiler/roles.py": "Documented in the field description.",
+      "scripts/compiler/zero_determiner.py": "Documented in the field description.",
+      "scripts/compiler/self_reference_case.py": "Documented in the field description."
     }
   },
   "slots": [
@@ -22,7 +21,7 @@
       "tier": "type",
       "sugar": "anchors",
       "use": "assert",
-      "guidance": "Assert entries for this type (construct + adornments - see the spaCy-tier reference above). NEW IN 6.3.37 - an entry may declare `birth - true | false` (default false) and `birth_max_tokens - 1..6` (default 4). With birth on, the entry BIRTHS the adjacent capitalised run that no detector proposes, at most `birth_max_tokens` tokens long, typed by this type; the side is the entry's `position` (trailing, the run before the anchor; leading, the run after). REFUSED - `birth` with `position - adjacent`; `birth_max_tokens` without `birth - true` or outside 1..6; either on a relationship's anchors; either below 6.3.37 (`scripts/v63/anchor_birth.py`).",
+      "guidance": "Assert entries for this type (construct + adornments - see the spaCy-tier reference above). NEW IN 6.3.37 - an entry may declare `birth - true | false` (default false) and `birth_max_tokens - 1..6` (default 4). With birth on, the entry BIRTHS the adjacent capitalised run that no detector proposes, at most `birth_max_tokens` tokens long, typed by this type; the side is the entry's `position` (trailing, the run before the anchor; leading, the run after). REFUSED - `birth` with `position - adjacent`; `birth_max_tokens` without `birth - true` or outside 1..6; either on a relationship's anchors; either below 6.3.37 (`scripts/compiler/anchor_birth.py`).",
       "entry_construct": {
         "forms": [
           "literal",
@@ -302,7 +301,7 @@
       "tier": "type",
       "sugar": "stoplist",
       "use": "suppress",
-      "guidance": "Type-scoped suppression (see spaCy-tier reference). Effective set = parent ∪ type; vetoes OR idempotently; duplicate lint. With it true, a capitalised mid-sentence occurrence escapes the entry only when NO determiner precedes it, so \"the Apple\" is suppressed and \"Apple ships\" is not. It is REFUSED at validate and compile unless the same entry declares `case - positional` (the sieve refines the positional reading), on any list but a domain type's stoplist, and below 6.3.36 (`scripts/v63/zero_determiner.py`).",
+      "guidance": "Type-scoped suppression (see spaCy-tier reference). Effective set = parent ∪ type; vetoes OR idempotently; duplicate lint. With it true, a capitalised mid-sentence occurrence escapes the entry only when NO determiner precedes it, so \"the Apple\" is suppressed and \"Apple ships\" is not. It is REFUSED at validate and compile unless the same entry declares `case - positional` (the sieve refines the positional reading), on any list but a domain type's stoplist, and below 6.3.36 (`scripts/compiler/zero_determiner.py`).",
       "entry_construct": {
         "forms": [
           "literal",
@@ -979,7 +978,7 @@
           "weight"
         ],
         "bare_string_sugar": false,
-        "bare_string_refused_by": "blueprint scripts/v63/cues.py `_record` (a non-record is refused)",
+        "bare_string_refused_by": "blueprint scripts/compiler/cues.py `_record` (a non-record is refused)",
         "defaults_cite": "Documented in the field description."
       },
       "adornments": {},
@@ -997,7 +996,7 @@
           "value": "uri",
           "surface": "TUNABLE",
           "declared_since": null,
-          "guidance": "NEW IN 6.3.8. A pack list URI whose resolved surfaces are this record's cue, INSTEAD OF `token:`. Exactly one of the two per record. Resolved at compile by `scripts/v63/refs.py`, exactly as an anchor entry's `{tokens: {ref: ...}}` is, so the compiled artifact carries surfaces and no consumer ever resolves a URI. `stem:` is not legal beside it: a pack list is a closed set of literal surfaces and stemming a mark is not a thing.",
+          "guidance": "NEW IN 6.3.8. A pack list URI whose resolved surfaces are this record's cue, INSTEAD OF `token:`. Exactly one of the two per record. Resolved at compile by `scripts/compiler/refs.py`, exactly as an anchor entry's `{tokens: {ref: ...}}` is, so the compiled artifact carries surfaces and no consumer ever resolves a URI. `stem:` is not legal beside it: a pack list is a closed set of literal surfaces and stemming a mark is not a thing.",
           "required": false,
           "default": null,
           "default_basis": "no_default"

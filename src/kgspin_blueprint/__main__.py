@@ -4,8 +4,8 @@
     kgspin-blueprint env                         the same as shell `export` lines (eval "$(kgspin-blueprint env)")
     kgspin-blueprint compile --instance <bundle.yaml> --output <bundle.json> [...]
                                                  compile a bundle (the compiler's own options; `compile --help`)
-    kgspin-blueprint lint <bundle.yaml> [--schema <schema.yaml>]
-                                                 lint a bundle against the schema version it declares
+    kgspin-blueprint lint <bundle.yaml>          lint a bundle against the schema version it declares (the schema
+                                                 compile reads; no option names another)
     kgspin-blueprint version                     the package version
 """
 
@@ -20,14 +20,14 @@ import kgspin_blueprint as bp
 
 
 def _tool(name: str) -> ModuleType:
-    """The compiler's module ``name`` (``compile_v63``, ``conformance``): ``kgspin_blueprint.scripts.v63.<name>`` in
-    an installed package, ``scripts.v63.<name>`` from the checkout root in a source checkout."""
+    """The compiler's module ``name`` (``compile``, ``conformance``): ``kgspin_blueprint.scripts.compiler.<name>`` in
+    an installed package, ``scripts.compiler.<name>`` from the checkout root in a source checkout."""
     root = bp.root()
     if root == bp._package_dir():
-        return importlib.import_module(f"kgspin_blueprint.scripts.v63.{name}")
+        return importlib.import_module(f"kgspin_blueprint.scripts.compiler.{name}")
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
-    return importlib.import_module(f"scripts.v63.{name}")
+    return importlib.import_module(f"scripts.compiler.{name}")
 
 
 def _paths() -> dict[str, str]:
@@ -60,7 +60,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"export {key}={shlex.quote(value)}")
         return 0
     if cmd == "compile":
-        return _tool("compile_v63").main(rest)
+        return _tool("compile").main(rest)
     if cmd == "lint":
         return _tool("conformance").main(rest)
     print(f"kgspin-blueprint: unknown command {cmd!r}\n\n{__doc__.strip()}", file=sys.stderr)
