@@ -23,20 +23,18 @@ jobs:
 
       - name: Install (CPU-only PyTorch)
         env:
-          # THE ENGINE PIN, the one place CI names it: the kgspin-core commit on its main branch this blueprint's
-          # compiler and tests are checked against (kgspin-core 0.3.3 before its release reached PyPI). The release
-          # workflow installs kgspin-core 0.3.3 from PyPI instead (release.yml).
-          KGSPIN_CORE_SHA: 59ba65dcb2bc77540456097c19443aee1f9ff058
+          # THE ENGINE PIN, the one place CI names it: the kgspin-core release this blueprint's compiler and tests are
+          # checked against, from PyPI, the same requirement the release workflow tests with (release.yml). Installed
+          # from the package index, not from a git URL: an install from a git URL records the commit, the compiler then
+          # stamps it into every compiled bundle, and a fresh compile would no longer be byte for byte the shipped
+          # compiled files.
+          KGSPIN_CORE_REQUIREMENT: kgspin-core==0.3.3
         run: |
           python -m pip install --upgrade pip
           # The tests load no model; CPU-only torch keeps the engine's install small. Same range as kgspin-core
           # declares, installed first so the engine install keeps this CPU build.
           python -m pip install "torch>=2.11,<2.16" --index-url https://download.pytorch.org/whl/cpu
-          # The engine is built into a wheel at the pinned commit and installed from that file, not from the git URL:
-          # an install from a git URL records the commit, the compiler then stamps it into every compiled bundle,
-          # and a fresh compile would no longer be byte for byte the shipped compiled files.
-          python -m pip wheel --no-deps "kgspin-core @ git+https://github.com/kgspin/kgspin-core@${KGSPIN_CORE_SHA}" -w "$RUNNER_TEMP/engine-wheel"
-          python -m pip install "$RUNNER_TEMP"/engine-wheel/kgspin_core-*.whl
+          python -m pip install "$KGSPIN_CORE_REQUIREMENT"
           python -m pip install -e ".[dev]"
 
       - name: Tests
