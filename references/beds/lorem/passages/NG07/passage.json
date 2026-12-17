@@ -1,0 +1,8 @@
+{
+ "passage": "NG07",
+ "fields": [
+  "relationships.divested.anchors",
+  "relationships.divested.negation"
+ ],
+ "note": "Known gap: the negated anchor stands after both mentions (a relative clause), so no anchor stands between them and the relationship-negation rule at admission does not judge the pair. The edge is admitted (anchor and model proposal) and the ideal graph scores it as a miss."
+}

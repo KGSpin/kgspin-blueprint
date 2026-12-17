@@ -1,0 +1,23 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "NG01",
+ "entities": [
+  {
+   "name": "Tessaly Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Quintar Corporation",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [],
+ "absent_relationships": [
+  {
+   "subject": "Tessaly Corporation",
+   "predicate": "acquired",
+   "object": "Quintar Corporation"
+  }
+ ],
+ "no_other_relationships": true
+}
