@@ -1,0 +1,16 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "CL03",
+ "entities": [
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": true
+}

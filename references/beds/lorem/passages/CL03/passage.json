@@ -1,0 +1,7 @@
+{
+ "passage": "CL03",
+ "fields": [
+  "relationships.divested.anchors"
+ ],
+ "note": "Known limit, recorded as a miss: the noun anchor writes no agent, so its nominal reading adds no company, and the seat signals license the company before the noun by its position; the model's proposal Pellam Corporation -divested-> Orvik Corporation is admitted. The engine cannot tell a reaction verb (\"welcomed\") from a support verb (\"completed\", CL07), whose subject is the agent."
+}

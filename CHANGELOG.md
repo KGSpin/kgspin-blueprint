@@ -7,6 +7,21 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Added
 
+- Sixteen lorem passages, each with its ideal graph, tagged in `manifest.json`.
+  - A legal designation written after a name and a comma (`references/beds/lorem/passages/DT02` to `DT05`): three
+    controls where "Federal Savings Corporation" is the bank's designation, not an entity of its own: before ", as
+    trustee" (DT02), directly before the verb the whole name governs (DT03), and at the sentence's end (DT04). A
+    possessor written there ("Larkspan Corporation's board") is its own entity (DT05).
+  - A passive subject written after "<Name>, " (SP01), where no relationship may be formed at confidence 0.
+  - The clause licence at a noun anchor (`CL02` to `CL12`). An outer clause's subject (CL02) and a "by" that does
+    not introduce the noun's agent (CL04) license no company. An agent phrase (CL05) and a possessor (CL06) license
+    their company. A support verb before the noun licenses its subject (CL07, CL08). CL03, CL05, CL08 and CL09 to
+    CL12 record known limits in their notes, scored as misses: a reaction verb's subject is licensed like a support
+    verb's (CL03); "no" before the anchor is not in the bundle's negation list (CL09); a negated later verb (CL10)
+    and an abandoned proposal (CL11) do not negate the anchor; and a "by" phrase is read as the noun's agent
+    whichever noun it attaches to (CL12).
+  - DT01's, CL01's and SP01's notes describe them as regression passages. `references/FILE-CHECKSUMS.json` lists the
+    new files and the new hashes of `manifest.json` and the changed notes.
 - Seven lorem passages for relationship negation (`references/beds/lorem/passages/NG01` to `NG07`), each with its ideal
   graph, tagged in `manifest.json`: a negated `acquired` anchor (NG01) and a negated `competes_with` anchor with the
   two-word cue `no longer` (NG02), where no relationship holds; a `not` outside the declared window of three tokens

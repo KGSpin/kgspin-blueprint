@@ -1,0 +1,26 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "CL08",
+ "entities": [
+  {
+   "name": "Brassvane Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Brassvane Corporation",
+   "predicate": "divested",
+   "object": "Orvik Corporation"
+  }
+ ],
+ "no_other_relationships": true
+}

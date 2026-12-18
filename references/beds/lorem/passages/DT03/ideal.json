@@ -1,0 +1,28 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "DT03",
+ "entities": [
+  {
+   "name": "Brassvane Bank, Federal Savings Corporation",
+   "type": "COMPANY",
+   "also": [
+    "Brassvane Bank"
+   ]
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Brassvane Bank, Federal Savings Corporation",
+   "predicate": "divested",
+   "object": "Orvik Corporation"
+  }
+ ],
+ "absent_entities": [
+  "Federal Savings Corporation"
+ ],
+ "no_other_relationships": true
+}

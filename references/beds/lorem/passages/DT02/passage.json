@@ -1,0 +1,7 @@
+{
+ "passage": "DT02",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors"
+ ],
+ "note": "Control: a full name with a legal form written after \"<Name>, \" as that name's designation (the parse reads it as the name's apposition) is not an entity of its own; the designation-tail veto refuses it."
+}

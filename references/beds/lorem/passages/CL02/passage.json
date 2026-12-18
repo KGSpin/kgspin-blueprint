@@ -1,0 +1,7 @@
+{
+ "passage": "CL02",
+ "fields": [
+  "relationships.divested.anchors"
+ ],
+ "note": "Control: the subject of an outer clause (\"<A> said\") is not licensed as the agent of the inner verb; only the inner subject is. Known limit, outside the licence: the relation model also proposes Brassvane Corporation -is_subsidiary_of-> Pellam Corporation and it is admitted; the ideal graph scores it as an extra relationship."
+}

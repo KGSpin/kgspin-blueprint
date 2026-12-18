@@ -1,0 +1,7 @@
+{
+ "passage": "CL05",
+ "fields": [
+  "relationships.divested.anchors"
+ ],
+ "note": "The noun anchor's agent phrase (\"by <X>\") licenses that company. Two known limits, scored as misses: the seat signals also license the outer clause's subject by its position before the noun (as in CL03), so the model's proposal Pellam Corporation -divested-> Orvik Corporation is admitted; and the anchor's seat choice forms Pellam Corporation -divested-> Brassvane Corporation, because it ignores the noun reading the licence uses."
+}

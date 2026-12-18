@@ -1,0 +1,8 @@
+{
+ "passage": "SP01",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors",
+  "relationships.divested.anchors"
+ ],
+ "note": "A full name written after \"<Name>, \" as the passive subject of a new clause is its own entity. Regression: Brassvane Corporation, whose own object mass is below 0, no longer rides its coordination group into the object seat, so no relationship is formed with it at confidence 0."
+}

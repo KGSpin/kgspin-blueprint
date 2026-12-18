@@ -1,0 +1,8 @@
+{
+ "passage": "DT03",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors",
+  "relationships.divested.anchors"
+ ],
+ "note": "Near miss: the designation stands directly before a verb, but the verb's subject is the whole name and the parse reads the designation as its apposition; the veto still refuses it."
+}

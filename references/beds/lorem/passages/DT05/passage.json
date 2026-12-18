@@ -1,0 +1,7 @@
+{
+ "passage": "DT05",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors"
+ ],
+ "note": "A full name written after \"<Name>, \" as the possessor of the next noun is not that name's designation (the parse labels it a possessor, not an apposition): it is its own entity."
+}

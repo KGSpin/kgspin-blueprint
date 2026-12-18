@@ -17,7 +17,7 @@
   "fields": 643,
   "TAGGED": 210,
   "PENDING": 433,
-  "passages": 86
+  "passages": 102
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -120,7 +120,12 @@
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/anchors",
    "status": "TAGGED",
    "passages": [
-    "DT01"
+    "DT01",
+    "DT02",
+    "DT03",
+    "DT04",
+    "DT05",
+    "SP01"
    ]
   },
   "ontology.effective_lists.COMPANY.keywords": {
@@ -1774,6 +1779,18 @@
    "status": "TAGGED",
    "passages": [
     "CL01",
+    "CL02",
+    "CL03",
+    "CL04",
+    "CL05",
+    "CL06",
+    "CL07",
+    "CL08",
+    "CL09",
+    "CL10",
+    "CL11",
+    "CL12",
+    "DT03",
     "NG04",
     "NG05",
     "NG07",
@@ -1784,6 +1801,7 @@
     "NG12",
     "NG13",
     "NG14",
+    "SP01",
     "XC0",
     "XC1",
     "XC2",

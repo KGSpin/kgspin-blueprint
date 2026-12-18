@@ -1,0 +1,7 @@
+{
+ "passage": "CL11",
+ "fields": [
+  "relationships.divested.anchors"
+ ],
+ "note": "Known limit, recorded as a miss: before the noun anchor read its \"by\" phrase as the divesting company, the anchor licensed no company and the model's proposal was refused; it is now licensed and admitted. \"proposed\" and \"was abandoned\" say the divestiture did not happen; neither is a negation cue, and the engine reads no such modality."
+}

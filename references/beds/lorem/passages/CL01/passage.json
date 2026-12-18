@@ -3,5 +3,5 @@
  "fields": [
   "relationships.divested.anchors"
  ],
- "note": "Known limit: once a third company is admitted as the subject of the sentence's main clause, the model's proposal of the divesting company named in the opening phrase is refused as unlicensed; the ideal graph scores the missing relationship."
+ "note": "Regression: the noun anchor \"divestiture of\" licenses the company its agent phrase (\"by <X>\") names, so the model's true proposal is kept though a third company is the subject of the main clause and outweighs the divesting company at the verb \"has not divested\"."
 }

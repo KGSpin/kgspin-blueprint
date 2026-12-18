@@ -1,0 +1,7 @@
+{
+ "passage": "CL09",
+ "fields": [
+  "relationships.divested.anchors"
+ ],
+ "note": "Known limit, recorded as a miss: before the noun anchor read its \"by\" phrase as the divesting company, the anchor licensed no company and the model's proposal was refused; it is now licensed and admitted. \"No\" written before the anchor is a negation cue to a careful reader, but the lorem bundle's relationships.divested.negation list has no entry \"no\", so the hit is not negated."
+}

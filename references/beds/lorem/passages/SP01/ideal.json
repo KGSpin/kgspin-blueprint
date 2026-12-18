@@ -1,0 +1,26 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "SP01",
+ "entities": [
+  {
+   "name": "Brassvane Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Larkspan Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Pellam Corporation",
+   "predicate": "divested",
+   "object": "Larkspan Corporation"
+  }
+ ],
+ "no_other_relationships": true
+}
