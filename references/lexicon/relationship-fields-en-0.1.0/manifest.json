@@ -3,12 +3,12 @@
   "experimental": true,
   "files": {
     "fields.yaml": {
-      "bytes": 8962,
-      "sha256": "c90302fc5084105d7908e137bb6925b55624be7c6e187026c6cec797354f0f92"
+      "bytes": 9354,
+      "sha256": "0f1122154fc743b8632ba73b2af26cd0d7232c151c386a92afdc1c0afae7e4f3"
     }
   },
   "language": "en",
   "name": "relationship-fields-en",
-  "pin": "relationship-fields-en-0.1.0@sha256:c90302fc5084105d7908e137bb6925b55624be7c6e187026c6cec797354f0f92",
+  "pin": "relationship-fields-en-0.1.0@sha256:0f1122154fc743b8632ba73b2af26cd0d7232c151c386a92afdc1c0afae7e4f3",
   "version": "0.1.0"
 }

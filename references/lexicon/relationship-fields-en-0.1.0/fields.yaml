@@ -241,8 +241,12 @@ agentic_prompt:
   instruction: Return only JSON of `answer_shape` for the relationship and sentence below, following `rules`.
   field_guide:
     when: 'a date or range the sentence ties to this relationship; value {"on": D} or {"start": D, "end": D} (either
-      end may be missing), each D written YYYY, YYYY-MM or YYYY-MM-DD at the precision the sentence gives'
-    tense: past, present or future, relative to when the document was written; value one of those three words
+      end may be missing); write the precision the sentence writes: a year alone as YYYY, a month and year as
+      YYYY-MM, a full date as YYYY-MM-DD, never finer or coarser'
+    tense: 'the state of the relationship at the document''s date: past, present or future. A past verb form alone
+      gives no tense ("joined", "acquired": leave tense out); past only when the sentence says the relationship no
+      longer holds ("formerly", "no longer") or its own date is before the document''s date; value one of those
+      three words' 
     version: a version, generation or release written beside the product's name; value as written
     amount: 'a money amount tied to this relationship; value {"value": decimal text, "currency": three-letter code,
       "approximate": true when the sentence hedges}'
@@ -254,6 +258,7 @@ agentic_prompt:
       raw: <the exact words of the sentence>
   rules:
   - fill a field only when this sentence states it for this relationship
-  - copy `raw` exactly from the sentence; leave a field out when it is not stated
+  - copy `raw` exactly from the sentence, only the few words that write the value, never the whole sentence; leave
+    a field out when it is not stated
   - when two values of one field could belong to this relationship, leave the field out
   - never add a value from outside the sentence
