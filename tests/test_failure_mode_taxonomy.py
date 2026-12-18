@@ -12,7 +12,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TAXONOMY = ROOT / "references" / "common" / "failure-mode-taxonomy-v3.yaml"
-CITING = (ROOT / "references" / "schemas" / "v6.3.48.yaml", ROOT / "references" / "schemas" / "v6.3.48.surface.json")
+CITING = (ROOT / "references" / "schemas" / "v6.3.49.yaml", ROOT / "references" / "schemas" / "v6.3.49.surface.json")
 #: a failure code: direction, stage, name (`FN-MEN-MISSED`)
 CODE = re.compile(r"\bF[NP]-[A-Z]{3}-[A-Z]+\b")
 REQUIRED = {"id", "stage", "direction", "definition", "not"}

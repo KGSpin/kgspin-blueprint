@@ -1,12 +1,12 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 4,
-  "bundle_schema_version": "6.3.48",
+  "bundle_schema_version": "6.3.49",
   "identity": {
-    "bundle_schema_version": "6.3.48",
+    "bundle_schema_version": "6.3.49",
     "name": "lorem",
     "domain": "lorem",
-    "domain_version": "6.3.48.0-test.1",
+    "domain_version": "6.3.49.0-test.1",
     "description": "For engine testing, not for use. A made-up domain: every engine-read field is present, with types and predicates named for the mechanism they exercise rather than for a domain."
   },
   "ontology": {
@@ -4551,6 +4551,29 @@
         "surface_policy": "core",
         "model_label": "offering",
         "master_data": "master/lorem/commercial_offering@sha256-bb8840565fa302f279a54395e45620cfd6810a47d5914d0fafac3b2be466494a",
+        "master_growth": {
+          "mode": "snap_only",
+          "match": {
+            "threshold": 0.85,
+            "maker_must_agree": true
+          }
+        },
+        "master_growth_by_genre": {
+          "news_article": {
+            "mode": "grow",
+            "match": {
+              "threshold": 0.9,
+              "ranking": "blend",
+              "blend_weight": 0.25,
+              "maker_must_agree": true
+            },
+            "admission": {
+              "min_documents": 2,
+              "min_genres": 1,
+              "min_same_maker_documents": 0
+            }
+          }
+        },
         "anchors__origins": [
           {
             "source": "inline",
@@ -5127,6 +5150,17 @@
         },
         "sentence_window": {
           "anchor": 1
+        }
+      },
+      "fields": {
+        "when": {
+          "experimental": true
+        },
+        "tense": {
+          "experimental": true
+        },
+        "amount": {
+          "experimental": true
         }
       },
       "anchors__origins": [
@@ -6139,6 +6173,14 @@
           "anchor": 3
         }
       },
+      "fields": {
+        "when": {
+          "experimental": true
+        },
+        "amount": {
+          "experimental": true
+        }
+      },
       "anchors__origins": [
         {
           "source": "inline",
@@ -6318,6 +6360,17 @@
         }
       },
       "model_label": "holds position at",
+      "fields": {
+        "when": {
+          "experimental": true
+        },
+        "tense": {
+          "experimental": true
+        },
+        "title": {
+          "experimental": true
+        }
+      },
       "anchors__origins": [
         {
           "source": "inline",
@@ -6714,6 +6767,14 @@
       },
       "model_label": "offers",
       "embedded_master": "subj",
+      "fields": {
+        "tense": {
+          "experimental": true
+        },
+        "version": {
+          "experimental": true
+        }
+      },
       "anchors__origins": [],
       "anchors__removed": [],
       "subject_types__origins": [
@@ -7568,6 +7629,15 @@
       "lineage": "bootstrap"
     }
   },
+  "mentions_record": {
+    "enabled": true,
+    "labels": [
+      "DATE",
+      "MONEY",
+      "PERCENT",
+      "TIME"
+    ]
+  },
   "entry_effects": {
     "version": "v1",
     "kinds": [
@@ -7630,8 +7700,29 @@
       }
     ]
   },
+  "experimental_fields": [
+    "mentions_record",
+    "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth",
+    "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth_by_genre",
+    "relationships.acquired.fields.amount",
+    "relationships.acquired.fields.tense",
+    "relationships.acquired.fields.when",
+    "relationships.acquired.seat_choice.sentence_window",
+    "relationships.acquired.seat_choice.weights.sentence_distance",
+    "relationships.divested.fields.amount",
+    "relationships.divested.fields.when",
+    "relationships.divested.seat_choice.sentence_window",
+    "relationships.divested.seat_choice.weights.sentence_distance",
+    "relationships.holds_position_at.fields.tense",
+    "relationships.holds_position_at.fields.title",
+    "relationships.holds_position_at.fields.when",
+    "relationships.is_subsidiary_of.seat_choice.sentence_window",
+    "relationships.is_subsidiary_of.seat_choice.weights.sentence_distance",
+    "relationships.offers.fields.tense",
+    "relationships.offers.fields.version"
+  ],
   "compile_provenance": {
-    "source_digest": "0b2e57a7566beb1f",
+    "source_digest": "53219262b4b5634d",
     "master_snapshots": [
       {
         "type": "COMMERCIAL_OFFERING",

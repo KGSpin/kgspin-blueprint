@@ -4,19 +4,19 @@
  "generator": "none in this package; the file is maintained by hand",
  "bundle": {
   "name": "lorem",
-  "domain_version": "6.3.48.0-test.1",
-  "bundle_schema_version": "6.3.48",
+  "domain_version": "6.3.49.0-test.1",
+  "bundle_schema_version": "6.3.49",
   "instance": "references/beds/lorem/bundle/lorem.yaml",
-  "instance_sha256": "0b2e57a7566beb1ff5f6eb042868b15f95f5bc03bc12e29c15cd42eef8408a83"
+  "instance_sha256": "53219262b4b5634d4a9f0772dceda5fcfa8e92a2753f08d1866489304a924e9c"
  },
  "status_vocabulary": {
   "TAGGED": "At least one passage names the field in its passage.json `fields` list.",
   "PENDING": "No passage names the field. The bundle still compiles; kgspin-core's field-coverage check counts the field as having no passage."
  },
  "summary": {
-  "fields": 643,
+  "fields": 666,
   "TAGGED": 210,
-  "PENDING": 433,
+  "PENDING": 456,
   "passages": 102
  },
  "fields": {
@@ -3783,6 +3783,121 @@
    "passages": [],
    "absent_in_instance": true,
    "absent_reads_as": "filled by the compiler: {\"lineage\": \"bootstrap\", \"value\": 0.4}"
+  },
+  "mentions_record.enabled": {
+   "slot": "mentions_record/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "mentions_record.labels": {
+   "slot": "mentions_record/labels",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth.mode": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/mode",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth.match.threshold": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/threshold",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth.match.maker_must_agree": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/maker_must_agree",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth_by_genre.news_article.mode": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/mode",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth_by_genre.news_article.match.threshold": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/threshold",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth_by_genre.news_article.match.ranking": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/ranking",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth_by_genre.news_article.match.blend_weight": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/blend_weight",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth_by_genre.news_article.match.maker_must_agree": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/maker_must_agree",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth_by_genre.news_article.admission.min_documents": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission/min_documents",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth_by_genre.news_article.admission.min_genres": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission/min_genres",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth_by_genre.news_article.admission.min_same_maker_documents": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission/min_same_maker_documents",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.fields.amount": {
+   "slot": "relationships/<REL_NAME>/fields/amount",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.fields.tense": {
+   "slot": "relationships/<REL_NAME>/fields/tense",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.fields.when": {
+   "slot": "relationships/<REL_NAME>/fields/when",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.fields.amount": {
+   "slot": "relationships/<REL_NAME>/fields/amount",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.fields.when": {
+   "slot": "relationships/<REL_NAME>/fields/when",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.holds_position_at.fields.tense": {
+   "slot": "relationships/<REL_NAME>/fields/tense",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.holds_position_at.fields.title": {
+   "slot": "relationships/<REL_NAME>/fields/title",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.holds_position_at.fields.when": {
+   "slot": "relationships/<REL_NAME>/fields/when",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.offers.fields.tense": {
+   "slot": "relationships/<REL_NAME>/fields/tense",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.offers.fields.version": {
+   "slot": "relationships/<REL_NAME>/fields/version",
+   "status": "PENDING",
+   "passages": []
   }
  }
 }

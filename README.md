@@ -31,7 +31,7 @@ import kgspin_blueprint as bp
 bp.example_bundle("financial")   # .../kgspin_blueprint/examples/financial.compiled.json
 bp.genre_path("sec_filing")        # .../kgspin_blueprint/references/genres/sec_filing.GENRE.yaml
 bp.flow_path("fan_out_deep")       # .../kgspin_blueprint/references/flows/fan_out_deep.FLOW.yaml
-bp.schema_path("6.3.48")           # .../kgspin_blueprint/references/schemas/v6.3.48.yaml
+bp.schema_path("6.3.49")           # .../kgspin_blueprint/references/schemas/v6.3.49.yaml
 bp.genres(), bp.flows(), bp.examples()
 ```
 
@@ -60,9 +60,9 @@ produces from the YAML deterministically: the same instance and packs always com
 
 ```
 references/
-  schemas/v6.3.48.yaml                 the bundle schema: every field, its type, default and documentation
-  schemas/v6.3.48.surface.json         the same schema as a flat list of fields
-  schemas/v6.3.48.entry-grammar.json   the grammar of list entries and references
+  schemas/v6.3.49.yaml                 the bundle schema: every field, its type, default and documentation
+  schemas/v6.3.49.surface.json         the same schema as a flat list of fields, and the experimental ones
+  schemas/v6.3.49.entry-grammar.json   the grammar of list entries and references
   schemas/ea-sidecar-v1.json           the schema of the per-run usage sidecar
   common/linguistic/                   the language packs a bundle includes (global@1.0.0, en@7.0.0, en-defaults@1.1.0)
   common/failure-mode-taxonomy-v3.yaml the failure codes the schema's `failure_modes` cite (definitions only)
@@ -94,7 +94,7 @@ tests/                                 the tests that run on this tree
 ```
 
 Start with [docs/authoring-a-bundle.md](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/authoring-a-bundle.md). The field reference is the schema itself,
-[references/schemas/v6.3.48.yaml](https://github.com/kgspin/kgspin-blueprint/blob/main/references/schemas/v6.3.48.yaml): every field carries its documentation there.
+[references/schemas/v6.3.49.yaml](https://github.com/kgspin/kgspin-blueprint/blob/main/references/schemas/v6.3.49.yaml): every field carries its documentation there.
 
 ## The example bundles
 
@@ -114,14 +114,14 @@ compiled file relates to its YAML.
 
 ## The fields: who sets what
 
-A bundle is one YAML file; the schema, `references/schemas/v6.3.48.yaml`, documents every field it may declare. The
-schema declares 261 fields and marks each with who sets it:
+A bundle is one YAML file; the schema, `references/schemas/v6.3.49.yaml`, documents every field it may declare. The
+schema declares 293 fields and marks each with who sets it:
 
 | Mark in the schema | Fields | Who sets it | What it is |
 |---|---:|---|---|
-| `BOOTSTRAP_ONLY` | 118 | a person | Meaning: types, relationships, their definitions, seat types and direction, the bundle's identity |
+| `BOOTSTRAP_ONLY` | 140 | a person | Meaning: types, relationships, their definitions, seat types and direction, the bundle's identity |
 | `TUNABLE`, tuning mode `local` or `policy` | 60 | a person | Words and labels: cues, anchors, keywords, stoplists, negation, model labels, self-reference words |
-| `TUNABLE`, tuning mode `calibrated` | 24 | measurement | Numbers: evidence weights, confidence floors, thresholds, seat-choice weights, set against graded examples |
+| `TUNABLE`, tuning mode `calibrated` | 34 | measurement | Numbers: evidence weights, confidence floors, thresholds, seat-choice weights, set against graded examples; master growth's thresholds and counts, set against a growth readout |
 | `STRUCTURAL`, `DEPLOYMENT` | 19 | set once | Structure: the NER model, how relationships form, the packs a deployment reads |
 | `REFERENCE` | 36 | the language packs | Word lists a bundle includes rather than writes (`include: linguistic/en-defaults@1.1.0`) |
 | `AGENTIC` | 4 | a person, agentic flows only | Prompt text an LLM-backed flow reads |
@@ -130,8 +130,8 @@ schema declares 261 fields and marks each with who sets it:
 |---|---|---:|---:|---:|
 | `identity` | name, domain, description, and the schema version the file conforms to | 20 / 0 | 0 | 5 |
 | `include` | the language-pack files whose lists the bundle uses | 1 / 0 | 0 | 0 |
-| `ontology` | entity types under the NER model's parent labels: definition, anchors, keywords, stoplist, evidence weights | 8 / 12 | 4 | 1 |
-| `relationships` | each relationship: definition, subject and object types, direction, cues and anchors, floor, formation | 30 / 36 | 13 | 10 |
+| `ontology` | entity types under the NER model's parent labels: definition, anchors, keywords, stoplist, evidence weights, master growth (experimental) | 21 / 12 | 14 | 1 |
+| `relationships` | each relationship: definition, subject and object types, direction, cues and anchors, floor, formation, relationship fields (experimental) | 36 / 36 | 13 | 10 |
 | `relationship_defaults` | what every relationship inherits unless it says otherwise: the seat-choice rules and weights | 6 / 2 | 2 | 0 |
 | `protagonist` | the passage's subject and the words that refer back to it | 2 / 2 | 0 | 0 |
 | `ner_models` | the NER model the bundle is written for, and how its labels map | 1 / 0 | 0 | 3 |
@@ -140,9 +140,13 @@ schema declares 261 fields and marks each with who sets it:
 | `identity_resolution` | how a mention is tied to a known entity | 4 / 4 | 2 | 0 |
 | `list_vote` | how list members vote on a type | 0 / 1 | 1 | 0 |
 | `sections` | per-section toggles of the pipeline | 4 / 0 | 0 | 0 |
+| `mentions_record` | the mentions record switch and the detector labels it keeps (experimental) | 3 / 0 | 0 | 0 |
 | `compound_formation`, `embedded_master_factors`, `scenarios`, `gliner_label_mode`, `gliner_label_aliases` | finer controls of formation, master data, scenarios and the label set | 13 / 1 | 0 | 0 |
 
-The `linguistic_packs` section holds the 36 pack lists, and `agentic` holds 3 of the 4 prompt fields. A starting
+The `linguistic_packs` section holds the 36 pack lists, and `agentic` holds 3 of the 4 prompt fields. 35 fields and
+keys are experimental: the fields 6.3.49 adds, the sentence window and its `sentence_distance` weight (see
+[docs/authoring-a-bundle.md](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/authoring-a-bundle.md#experimental-fields)): the schema marks them, a bundle uses them or
+leaves them out, and they may change in a later schema version. A starting
 bundle carries its numbers at their declared starting values (`lineage: bootstrap`), and the compile says so.
 
 ## Failure codes

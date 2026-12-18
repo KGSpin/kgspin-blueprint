@@ -37,6 +37,18 @@ jobs:
           python -m pip install "$KGSPIN_CORE_REQUIREMENT"
           python -m pip install -e ".[dev]"
 
+      - name: Install the experimental interface (experimental branch only)
+        # Schema 6.3.49's growth settings are checked against kgspin-interface's own reader, which is on the
+        # interface's experimental branch only. Pinned by full commit; the interface is not stamped into compiled
+        # bundles, so the compiled files do not change. With KGSPIN_REQUIRE_INTERFACE_GROWTH set, the agreement test
+        # fails rather than skips when the reader is missing.
+        if: github.ref_name == 'experimental' || github.base_ref == 'experimental'
+        env:
+          KGSPIN_INTERFACE_EXPERIMENTAL: 39bd29e9a1ec7b4d8bfa02e4f02e984938f26746
+        run: |
+          python -m pip install --no-deps "kgspin-interface @ git+https://github.com/KGSpin/kgspin-interface.git@$KGSPIN_INTERFACE_EXPERIMENTAL"
+          echo "KGSPIN_REQUIRE_INTERFACE_GROWTH=1" >> "$GITHUB_ENV"
+
       - name: Tests
         # -v names each test in the log; a test that runs longer than 5 minutes prints every thread's stack.
         run: python -m pytest -v -o faulthandler_timeout=300 tests

@@ -8,15 +8,15 @@
 # The passages are made-up text, each with a hand-written ideal graph. Every list value is declared inline, so no
 # pack release can change what this bundle sets.
 identity:
-  bundle_schema_version: 6.3.48
+  bundle_schema_version: 6.3.49
   name: lorem
   domain: lorem
-  domain_version: 6.3.48.0-test.1
+  domain_version: 6.3.49.0-test.1
   description: 'For engine testing, not for use. A made-up domain: every engine-read field is present, with types and
     predicates named for the mechanism they exercise rather than for a domain.'
   provenance:
     authored_by: KGSpin Team
-    bootstrap_edit: 'The lorem test bundle at schema 6.3.48: no include and no reference; every list field carries its
+    bootstrap_edit: 'The lorem test bundle at schema 6.3.49: no include and no reference; every list field carries its
       values inline, so a pack release cannot move what the engine-contract tests read.'
   kind: conformance_bed
 ontology:
@@ -4277,6 +4277,23 @@ ontology:
       - Ordinance
       match: whole_surface
     COMMERCIAL_OFFERING:
+      master_growth:
+        mode: snap_only
+        match:
+          threshold: 0.85
+          maker_must_agree: true
+      master_growth_by_genre:
+        news_article:
+          mode: grow
+          match:
+            threshold: 0.9
+            ranking: blend
+            blend_weight: 0.25
+            maker_must_agree: true
+          admission:
+            min_documents: 2
+            min_genres: 1
+            min_same_maker_documents: 0
       definition: A named product or service offered commercially by a company, including hardware, software
         applications, operating systems, drugs, medical devices, and financial services.
       anchors:
@@ -4511,6 +4528,10 @@ ontology:
       surface_policy: core
 relationships:
   holds_position_at:
+    fields:
+      when: true
+      tense: true
+      title: true
     definition: When a Corporate_Leader holds a specific executive, officer, or board member position
       at a Company.
     subject_types:
@@ -4719,6 +4740,10 @@ relationships:
     direction: directed
     reading_order_first_seat: subject
   acquired:
+    fields:
+      when: true
+      tense: true
+      amount: true
     definition: When a Company gains ownership or control of another Company through an acquisition.
     subject_types:
     - COMPANY
@@ -4825,6 +4850,9 @@ relationships:
     direction: directed
     reading_order_first_seat: subject
   divested:
+    fields:
+      when: true
+      amount: true
     definition: When a Company sells off or spins off another Company or a significant business unit.
     subject_types:
     - COMPANY
@@ -4924,6 +4952,9 @@ relationships:
     direction: directed
     reading_order_first_seat: subject
   offers:
+    fields:
+      version: true
+      tense: true
     definition: When a Company provides, sells, markets, or develops a commercial product or service.
     subject_types:
     - COMPANY
@@ -5553,6 +5584,13 @@ identity_resolution:
     weight:
       value: 0.5
       lineage: bootstrap
+mentions_record:
+  enabled: true
+  labels:
+  - DATE
+  - MONEY
+  - PERCENT
+  - TIME
 ner_models:
   merge: vote
   models:

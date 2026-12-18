@@ -1,7 +1,7 @@
 # Authoring a bundle
 
 A bundle is one YAML file, an *instance* of the bundle schema. This guide covers the shape of an instance at schema
-6.3.48 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.48.yaml`, which
+6.3.49 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.49.yaml`, which
 carries the full documentation of every field.
 
 Start from the example, `examples/twowiki.yaml`, and change it.
@@ -12,10 +12,10 @@ Start from the example, `examples/twowiki.yaml`, and change it.
 include:
 - include: linguistic/en-defaults@1.1.0     # the word lists the bundle reads, by reference to a language pack
 identity:
-  bundle_schema_version: 6.3.48             # the schema the file conforms to
+  bundle_schema_version: 6.3.49             # the schema the file conforms to
   name: <bundle name>
   domain: <domain>
-  domain_version: 6.3.48
+  domain_version: 1.0.0
   description: <what the bundle extracts, in a sentence or two>
 ontology:                                   # entity types, by NER parent label, then your own types
   PERSON:
@@ -39,6 +39,59 @@ protagonist: {...}
 - **`ner_models`** declares the model and its labels. The compiler refuses a kept label without a declared parent.
 
 Every field, its allowed values and its default are in the schema. Fields the schema marks deprecated are refused.
+
+## Experimental fields
+
+The schema marks a field experimental on the field's own definition, with one key beside its documentation:
+
+```yaml
+    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.49.yaml
+      experimental: true
+      value: boolean
+```
+
+A slot is experimental when it, or a slot above it, carries the marker. A map slot whose keys come from a key domain
+may carry `experimental: [key, ...]` instead, which marks only those keys (`seat_choice.weights` marks
+`sentence_distance` this way). An experimental field is optional like any
+other: a bundle uses it or leaves it out, and a bundle that leaves it out compiles as if it did not exist. It may
+change or be removed in a later schema version, and it graduates by losing its marker. There is one schema file:
+experimental fields sit beside the stable ones, because a new field can change how existing ones behave. A bundle
+carries no experimental flag of its own; a key `experimental` where the schema declares none is refused
+(`key.experimental`), and a key the schema reads from a key domain (a type or a predicate name) gets that domain's
+message.
+
+The compiled bundle lists the experimental fields a bundle writes, as dotted paths, under `experimental_fields`
+(absent when it writes none), and each compiled relationship field carries the marker, `{experimental: true}`, so
+the engine can stamp it on the values it writes. `references/schemas/v6.3.49.surface.json` lists every experimental
+field under `experimental`. At 6.3.49 they are:
+
+- **The sentence window**, `seat_choice.sentence_window` (in `relationship_defaults` and per relationship), and the
+  `sentence_distance` weight that prices it, a key of `seat_choice.weights`. Off by default and not yet measured on
+  real documents; the schema text lists its known limits.
+
+- **Relationship fields**, `relationships.<REL_NAME>.fields`: one boolean per field a relationship of that predicate
+  may carry: `when` (a date or a date range), `tense` (past, present or future), `version` (a version or generation
+  stated beside the name), `amount` (a money amount), `title` (a position title, as written). Each field has its own
+  marker, so each graduates alone. A field is filled only when the sentence states it, and no field decides whether an
+  edge exists. The value shapes are kgspin-interface's relationship-field shapes.
+- **The mentions record**, `mentions_record: {enabled, labels}`: off when absent. When on, flows that already run the
+  spaCy model write a record beside the extract of each labelled span the detector found (kept labels only), and
+  of the verb of each sentence that carries a relationship. It is raw material, never graph data.
+- **Master growth**, `ontology.<SPACY_TYPE>.<TYPE>.master_growth` and `master_growth_by_genre`: what the master
+  binder does with a name of that type the curated ladder left unbound. `mode` is `grow`, `snap_only` or `off`
+  (absent = `off`); `match` holds `threshold`, `ranking` (`core`, `source` or `blend`), `blend_weight` (under `blend`
+  only) and `maker_must_agree`; `admission` (under `grow` only) holds `min_documents`, `min_genres` and
+  `min_same_maker_documents`. A genre record replaces the base record for documents of that genre. Refused on a type
+  under a parent `key_lists.master_growth_refused_parents` names (`PERSON`). `mode`, `ranking` and
+  `maker_must_agree` are set by a person; the threshold, the blend weight and the three counts are calibrated values,
+  read at ingest and measured by a growth readout (names bound and masters added), not by an extraction sweep.
+
+  The names and value rules are those of the growth settings file (`kgspin-growth-settings/1`) that kgspin-interface
+  reads. The compiled bundle carries both keys verbatim in `ontology.effective_lists.<TYPE>`, so the settings file of
+  a compiled bundle is, for each type that declares either key, `{"format": "kgspin-growth-settings/1", "types":
+  {<TYPE>: {"master_growth": ..., "master_growth_by_genre": ...}}}` (`scripts/compiler/master_growth.py`,
+  `settings_file`). kgspin-interface's `growth_settings_types` and `resolve_master_growth` read that file; decimals
+  become integer parts per million there (`0.85` is 850000).
 
 ## Rules worth knowing before you start
 

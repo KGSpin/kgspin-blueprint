@@ -7,7 +7,7 @@ running-text matcher can supply a position, so the field's legal values are `sen
 SCOPED, on purpose. The adornment table (`scripts/compiler/adornments.py`) has one `_CASE` vocabulary, shared by
 anchors, keywords, stoplist, suppress and negation, where `positional` stays legal (the zero-determiner sieve REQUIRES
 it on a type stoplist). So the narrowing lives here and applies to the `self_reference` sugar only. `Conformance` and
-`compile` both call `problems()`; the entry grammar (`references/schemas/v6.3.48.entry-grammar.json`) lists the same
+`compile` both call `problems()`; the entry grammar (`references/schemas/v6.3.49.entry-grammar.json`) lists the same
 values.
 """
 from __future__ import annotations

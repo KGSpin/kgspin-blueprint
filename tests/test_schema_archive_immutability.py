@@ -37,13 +37,11 @@ ARCHIVE_DIR = REPO_ROOT / "references" / "schemas"
 #: second — and the entry below is how that move is made explicit rather than
 #: implied.
 FROZEN_ARCHIVES: dict[str, str] = {
-    # The one schema this package ships, and the first public schema of record. This release re-issued 6.3.48 with
-    # documentation text changed (and the relation-model texts no longer describe the removed `glirel` backend) and
-    # one optional field added (`seat_choice.sentence_window`, with the `sentence_distance` seat signal that prices it;
-    # absent means the behaviour before it), so its hash differs from the file shipped in 0.2.0; from this release on
-    # its files are never edited. These files are the schema of record; PUBLIC-CHECKSUMS.json records the
-    # same value, so a reader can verify the file.
-    "v6.3.48.yaml": "f2913ed8862ffca3d5351a93a0925b35755c74126d7639852faf2230b699ca31",
+    # The one schema this package ships. 6.3.49 adds the experimental fields to 6.3.48, the first public schema of
+    # record (f2913ed8862ffca3d5351a93a0925b35755c74126d7639852faf2230b699ca31), whose files are no longer shipped and
+    # remain in the repository's history. A published version's files are never edited; a change is a new version.
+    # PUBLIC-CHECKSUMS.json records the same value, so a reader can verify the file.
+    "v6.3.49.yaml": "a01ae742015b0d05548f07c642de2875a80653c780257c17f751e36853b6eb1c",
 }
 
 #: Artifacts in the archive that are NOT bundle-authoring schemas. They are

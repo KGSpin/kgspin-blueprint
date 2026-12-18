@@ -1,13 +1,13 @@
 {
   "artifact": "kgspin-domain-bundle-surface",
   "export_format": 5,
-  "schema_version": "6.3.48",
+  "schema_version": "6.3.49",
   "surface_contract": "v1",
-  "source": "references/schemas/v6.3.48.yaml",
+  "source": "references/schemas/v6.3.49.yaml",
   "purpose": "WHO may change each slot of the domain-bundle schema. the judge and the editor refuse an amendment on any other surface. Read this rather than re-deriving the tunable set re-deriving it is what this artifact exists to stop.",
   "surfaces": {
     "TUNABLE": {
-      "count": 84,
+      "count": 94,
       "slots": [
         "gliner_label_aliases",
         "identity_resolution",
@@ -26,6 +26,16 @@
         "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/model_label_drop",
         "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/model_label_drop/<LABEL>",
         "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/keywords",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/admission/min_documents",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/admission/min_genres",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/admission/min_same_maker_documents",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/blend_weight",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/threshold",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission/min_documents",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission/min_genres",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission/min_same_maker_documents",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/blend_weight",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/threshold",
         "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/model_label",
         "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negation",
         "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
@@ -96,7 +106,7 @@
       ]
     },
     "BOOTSTRAP_ONLY": {
-      "count": 118,
+      "count": 140,
       "slots": [
         "compound_formation",
         "compound_formation/enabled",
@@ -134,10 +144,26 @@
         "identity_resolution/null_prior_by_genre/<GENRE_ID>/arm",
         "identity_resolution/null_prior_by_genre/<GENRE_ID>/weight_source",
         "include",
+        "mentions_record",
+        "mentions_record/enabled",
+        "mentions_record/labels",
         "ner_models/dependency_roles",
         "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>",
         "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/agentic_only",
         "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/definition",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/admission",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/maker_must_agree",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/ranking",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/mode",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/maker_must_agree",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/ranking",
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/mode",
         "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negative_examples",
         "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/positive_examples",
         "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/span_completion",
@@ -160,6 +186,12 @@
         "relationships/<REL_NAME>/embedded_master",
         "relationships/<REL_NAME>/embedded_master_by_genre",
         "relationships/<REL_NAME>/excludes",
+        "relationships/<REL_NAME>/fields",
+        "relationships/<REL_NAME>/fields/amount",
+        "relationships/<REL_NAME>/fields/tense",
+        "relationships/<REL_NAME>/fields/title",
+        "relationships/<REL_NAME>/fields/version",
+        "relationships/<REL_NAME>/fields/when",
         "relationships/<REL_NAME>/formation/co_member_pairs",
         "relationships/<REL_NAME>/formation/enumeration",
         "relationships/<REL_NAME>/formation/object_typing_by_role",
@@ -297,6 +329,47 @@
         "linguistic_packs/vocabulary/word_order"
       ]
     }
+  },
+  "experimental": {
+    "marker": "experimental: true on a slot of the schema, and a slot under a marked slot is experimental too; on a map slot, experimental: [key, ...] marks those keys of its key domain (listed as <slot>/<key>)",
+    "count": 35,
+    "slots": [
+      "mentions_record",
+      "mentions_record/enabled",
+      "mentions_record/labels",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/admission",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/admission/min_documents",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/admission/min_genres",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/admission/min_same_maker_documents",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/blend_weight",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/maker_must_agree",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/ranking",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/threshold",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/mode",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission/min_documents",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission/min_genres",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission/min_same_maker_documents",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/blend_weight",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/maker_must_agree",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/ranking",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/threshold",
+      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/mode",
+      "relationship_defaults/seat_choice/sentence_window",
+      "relationship_defaults/seat_choice/weights/sentence_distance",
+      "relationships/<REL_NAME>/fields/amount",
+      "relationships/<REL_NAME>/fields/tense",
+      "relationships/<REL_NAME>/fields/title",
+      "relationships/<REL_NAME>/fields/version",
+      "relationships/<REL_NAME>/fields/when",
+      "relationships/<REL_NAME>/seat_choice/sentence_window",
+      "relationships/<REL_NAME>/seat_choice/weights/sentence_distance"
+    ]
   },
   "amendable_surface": "TUNABLE",
   "authorisation_stamp": "identity.provenance.bootstrap_edit",
@@ -1064,6 +1137,24 @@
         }
       }
     },
+    "mentions_record": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Whether to keep the record, and which detector labels it keeps, is a decision about what a run writes, set once for the bundle.",
+      "overrides": {},
+      "experimental": true
+    },
+    "mentions_record/enabled": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The switch; set once for the bundle.",
+      "overrides": {},
+      "experimental": true
+    },
+    "mentions_record/labels": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Which detector labels are kept; set once for the bundle.",
+      "overrides": {},
+      "experimental": true
+    },
     "ner_models": {
       "surface": "DEPLOYMENT",
       "why": "The models are INSTALLED, not tuned: each record pins a registry artifact an operator provisions (references/ner_models.yaml, the references/normalizers.yaml precedent). Changing a pin is a bundle version bump and an extraction change (the re-extract detector prices it).",
@@ -1257,6 +1348,164 @@
       "surface": "DEPLOYMENT",
       "why": "A URI naming a master SNAPSHOT. the RECORDS still arrive at run time (`ctx.services[\"master_data\"]`). FROM 6.3.32 the compile also RECORDS the snapshot it resolved in `compile_provenance.master_snapshots`. BELOW 6.3.31, MEASURED: absent from `bundle.json`. The schema forbids seeding records from yaml.",
       "overrides": {}
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Whether and how names of this type grow the master set is decided from a growth readout. Growth runs at ingest, after extraction, so no extraction sweep moves it: `mode`, `ranking` and `maker_must_agree` are set by a person, and the threshold, the blend weight and the admission counts are calibrated values measured by a growth readout.",
+      "overrides": {},
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/admission": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "When a new master is added; set from a growth readout.",
+      "overrides": {},
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/admission/min_documents": {
+      "surface": "TUNABLE",
+      "why": "An admission count set from a growth readout. Measured by a growth readout, not by an extraction sweep.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "A calibrated value, measured by a growth readout (names bound and masters added, checked against a sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.",
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/admission/min_genres": {
+      "surface": "TUNABLE",
+      "why": "An admission count set from a growth readout. Measured by a growth readout, not by an extraction sweep.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "A calibrated value, measured by a growth readout (names bound and masters added, checked against a sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.",
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/admission/min_same_maker_documents": {
+      "surface": "TUNABLE",
+      "why": "An admission count set from a growth readout. Measured by a growth readout, not by an extraction sweep.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "A calibrated value, measured by a growth readout (names bound and masters added, checked against a sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.",
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "How close a variant must be to bind; set from a growth readout.",
+      "overrides": {},
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/blend_weight": {
+      "surface": "TUNABLE",
+      "why": "The source score's share of a blended score; set with the ranking. Measured by a growth readout, not by an extraction sweep.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "A calibrated value, measured by a growth readout (names bound and masters added, checked against a sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.",
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/maker_must_agree": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Whether a candidate's makers must share one with the name's; set from a growth readout.",
+      "overrides": {},
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/ranking": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Which score the threshold compares; set with the threshold.",
+      "overrides": {},
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/threshold": {
+      "surface": "TUNABLE",
+      "why": "A score threshold set from a growth readout, per type and genre. Measured by a growth readout, not by an extraction sweep.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "A calibrated value, measured by a growth readout (names bound and masters added, checked against a sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.",
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/mode": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "What growth does for this type is a decision taken from a growth readout, not a sweep of extraction.",
+      "overrides": {},
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The same decision per genre of record: a genre whose documents name products loosely can grow differently from one whose documents name them carefully.",
+      "overrides": {},
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "One genre's growth record.",
+      "overrides": {},
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "When a new master is added; set from a growth readout.",
+      "overrides": {},
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission/min_documents": {
+      "surface": "TUNABLE",
+      "why": "An admission count set from a growth readout. Measured by a growth readout, not by an extraction sweep.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "A calibrated value, measured by a growth readout (names bound and masters added, checked against a sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.",
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission/min_genres": {
+      "surface": "TUNABLE",
+      "why": "An admission count set from a growth readout. Measured by a growth readout, not by an extraction sweep.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "A calibrated value, measured by a growth readout (names bound and masters added, checked against a sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.",
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission/min_same_maker_documents": {
+      "surface": "TUNABLE",
+      "why": "An admission count set from a growth readout. Measured by a growth readout, not by an extraction sweep.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "A calibrated value, measured by a growth readout (names bound and masters added, checked against a sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.",
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "How close a variant must be to bind; set from a growth readout.",
+      "overrides": {},
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/blend_weight": {
+      "surface": "TUNABLE",
+      "why": "The source score's share of a blended score; set with the ranking. Measured by a growth readout, not by an extraction sweep.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "A calibrated value, measured by a growth readout (names bound and masters added, checked against a sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.",
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/maker_must_agree": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Whether a candidate's makers must share one with the name's; set from a growth readout.",
+      "overrides": {},
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/ranking": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Which score the threshold compares; set with the threshold.",
+      "overrides": {},
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/threshold": {
+      "surface": "TUNABLE",
+      "why": "A score threshold set from a growth readout, per type and genre. Measured by a growth readout, not by an extraction sweep.",
+      "overrides": {},
+      "tuning_mode": "calibrated",
+      "tuning_mode_why": "A calibrated value, measured by a growth readout (names bound and masters added, checked against a sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.",
+      "experimental": true
+    },
+    "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/mode": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "What growth does for this type is a decision taken from a growth readout, not a sweep of extraction.",
+      "overrides": {},
+      "experimental": true
     },
     "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/model_label": {
       "surface": "TUNABLE",
@@ -1596,7 +1845,8 @@
         "lower": [
           "FN-PRD-UNBOUND"
         ]
-      }
+      },
+      "experimental": true
     },
     "relationship_defaults/seat_choice/weights": {
       "surface": "TUNABLE",
@@ -1611,7 +1861,10 @@
         "lower": [
           "FP-ARG-ATTACHMENT"
         ]
-      }
+      },
+      "experimental": [
+        "sentence_distance"
+      ]
     },
     "relationships": {
       "surface": "TUNABLE",
@@ -1945,6 +2198,41 @@
       "surface": "AGENTIC",
       "why": "Ratified enum flags. MEASURED: the three mentions are the capability declaration in capabilities/vocabularies.py:6,15,119.",
       "overrides": {}
+    },
+    "relationships/<REL_NAME>/fields": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Which values a sentence may state about a relationship of this predicate is part of the predicate's meaning, declared at bootstrap; no sweep moves it.",
+      "overrides": {}
+    },
+    "relationships/<REL_NAME>/fields/amount": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Part of the predicate's meaning: whether its relationships carry a price. Declared at bootstrap.",
+      "overrides": {},
+      "experimental": true
+    },
+    "relationships/<REL_NAME>/fields/tense": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Part of the predicate's meaning: whether its relationships can be past, present or future.",
+      "overrides": {},
+      "experimental": true
+    },
+    "relationships/<REL_NAME>/fields/title": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Part of the predicate's meaning: whether its relationships name a position. Declared at bootstrap.",
+      "overrides": {},
+      "experimental": true
+    },
+    "relationships/<REL_NAME>/fields/version": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Part of the predicate's meaning: whether its object can be named in versions. Declared at bootstrap.",
+      "overrides": {},
+      "experimental": true
+    },
+    "relationships/<REL_NAME>/fields/when": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Part of the predicate's meaning: whether its relationships can be dated. Declared at bootstrap.",
+      "overrides": {},
+      "experimental": true
     },
     "relationships/<REL_NAME>/formation": {
       "surface": "TUNABLE",
@@ -2457,7 +2745,8 @@
         "lower": [
           "FN-PRD-UNBOUND"
         ]
-      }
+      },
+      "experimental": true
     },
     "relationships/<REL_NAME>/seat_choice/weights": {
       "surface": "TUNABLE",
@@ -2472,7 +2761,10 @@
         "lower": [
           "FP-ARG-ATTACHMENT"
         ]
-      }
+      },
+      "experimental": [
+        "sentence_distance"
+      ]
     },
     "relationships/<REL_NAME>/seat_prior_seeding_floor": {
       "surface": "TUNABLE",
@@ -3005,10 +3297,10 @@
     }
   ],
   "stats": {
-    "slots": 225,
+    "slots": 257,
     "retired": 18,
-    "slots_tunable": 84,
-    "slots_bootstrap_only": 118,
+    "slots_tunable": 94,
+    "slots_bootstrap_only": 140,
     "slots_agentic": 4,
     "slots_deployment": 6,
     "slots_structural": 13,
@@ -3113,7 +3405,7 @@
     "bootstrap_stamp": "identity.provenance.bootstrap_edit",
     "modes": {
       "calibrated": {
-        "count": 24,
+        "count": 34,
         "slots": [
           "identity_resolution/null_prior/weight",
           "identity_resolution/null_prior_by_genre/<GENRE_ID>/weight",
@@ -3122,6 +3414,16 @@
           "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
           "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/model_label_drop",
           "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/model_label_drop/<LABEL>",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/admission/min_documents",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/admission/min_genres",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/admission/min_same_maker_documents",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/blend_weight",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/threshold",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission/min_documents",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission/min_genres",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/admission/min_same_maker_documents",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/blend_weight",
+          "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth_by_genre/<GENRE_ID>/match/threshold",
           "relation_model/entity_threshold",
           "relation_model/relation_threshold",
           "relationship_defaults/seat_choice/sentence_window",

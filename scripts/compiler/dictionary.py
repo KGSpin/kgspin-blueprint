@@ -69,13 +69,18 @@ from . import loader
 # `tuning_mode` / `tuning_mode_why` joined in v6.3.23: BY WHICH
 # MECHANISM a TUNABLE slot moves (calibrated | policy | local), beside `surface:`, which says WHO.
 # Metadata about the field exactly as `surface:` is, so reserved for the same reason.
+#
+# `experimental` joined in v6.3.49: `experimental: true` marks a slot (and every slot under it) experimental, and on a
+# map slot with a key domain `experimental: [key, ...]` marks those keys of the domain only. Metadata about the
+# field, so reserved; and reserved whatever its body (`ALWAYS_META` below), so no schema can declare a field
+# named `experimental` and no instance can write one (a bundle carries no experimental flag of its own).
 RESERVED = frozenset(
     {"description", "value", "example", "example_key", "issued_only", "authored", "status",
      "surface", "surface_why", "surface_overrides", "bootstrap", "declared_since",
      "read_site", "read_events", "schema_default", "tuning_mode", "tuning_mode_why",
      "failure_modes",
      "entry_type", "read_by", "map_keys", "provenance_keys",
-     "map_entry_type"}
+     "map_entry_type", "experimental"}
 )
 
 # Dictionary header keys — file-level, not part of the instance skeleton.
@@ -155,6 +160,11 @@ class Node:
     children: dict[str, "Node"] = field(default_factory=dict)
     #: The value the SCHEMA fixes for every predicate. Non-empty = no instance may write this slot (a gate error).
     schema_default: str = ""
+    #: The slot's own `experimental: true` marker (schema v6.3.49). A slot under a marked slot is experimental too
+    #: (`experimental_paths`); this flag is the slot's own marker only.
+    experimental: bool = False
+    #: The keys of a map slot's key domain that its `experimental: [key, ...]` marker names (schema v6.3.49).
+    experimental_keys: tuple[str, ...] = ()
     # Populated on the root only: the quoting defects the loader had to repair.
     repairs: list = field(default_factory=list)
     # Populated on the root only: the dictionary's `legacy_key_index:` header,
@@ -292,6 +302,8 @@ def _build(name: str, path: tuple[str, ...], raw: object) -> Node:
         example_key=_text(raw.get("example_key")),
         issued_only=bool(raw.get("issued_only")),
         schema_default=_text(raw.get("schema_default")),
+        experimental=_marker(path, raw) is True,
+        experimental_keys=_marker_keys(path, raw),
     )
     # A RESERVED name whose body is a MAPPING is a FIELD DECLARATION, not
     # metadata: metadata is always a scalar (`status: rc`, `value: float 0-1`,
@@ -320,7 +332,7 @@ def _build(name: str, path: tuple[str, ...], raw: object) -> Node:
     # defaults live in `relationship_floor_defaults:` because they vary per
     # predicate too — so this is fixed with a planted test rather than found by
     # the next author to try one.
-    ALWAYS_META = ("example", "bootstrap", "surface_overrides", "failure_modes")
+    ALWAYS_META = ("example", "bootstrap", "surface_overrides", "failure_modes", "experimental")
     for key, child in raw.items():
         if key in RESERVED and (key in ALWAYS_META or not isinstance(child, dict)):
             continue
@@ -328,6 +340,75 @@ def _build(name: str, path: tuple[str, ...], raw: object) -> Node:
     if node.children and not node.value and not node.issued_only:
         node.kind = "group"
     return node
+
+
+#: The slot key that marks a field experimental (schema v6.3.49): `true` for the slot, or a list of keys for those
+#: keys of a map slot's key domain.
+EXPERIMENTAL = "experimental"
+
+
+def _marker(path: tuple[str, ...], raw: dict) -> bool | tuple[str, ...]:
+    """A slot's own experimental marker: `true`, a non-empty list of key names on a map slot (one whose `value` is a
+    `map`), or absent (False). Any other value is a defect of the schema file."""
+    if EXPERIMENTAL not in raw:
+        return False
+    value = raw[EXPERIMENTAL]
+    if value is True:
+        return True
+    is_map = str(raw.get("value", "")).startswith("map")
+    if is_map and isinstance(value, list) and value and all(isinstance(k, str) and k for k in value):
+        return tuple(value)
+    raise ValueError(f"schema slot `{'.'.join(path)}` carries `{EXPERIMENTAL}: {value!r}`; the marker is `true`, or "
+                     "on a map slot a list of the key names it marks")
+
+
+def _marker_keys(path: tuple[str, ...], raw: dict) -> tuple[str, ...]:
+    marker = _marker(path, raw)
+    return marker if isinstance(marker, tuple) else ()
+
+
+def experimental_paths(root: Node) -> list[str]:
+    """Every experimental field of the schema, as `/`-joined schema paths (the surface export's slot names), sorted: a
+    slot that carries `experimental: true`, every slot under one, and `<slot>/<key>` for each key a map slot's
+    marker names."""
+    out: list[str] = []
+
+    def walk(node: Node, inherited: bool) -> None:
+        marked = inherited or node.experimental
+        if marked and node.path:
+            out.append("/".join(node.path))
+        out.extend("/".join(node.path + (key,)) for key in node.experimental_keys)
+        for child in node.children.values():
+            walk(child, marked)
+
+    walk(root, False)
+    return sorted(out)
+
+
+def experimental_in_use(doc: object, root: Node) -> list[str]:
+    """The experimental fields `doc` writes, as dotted paths with the document's own keys, sorted: on each branch the
+    highest slot that carries the marker (a marked slot's interior is not listed again), and each marked key a map
+    slot's value writes. A key resolves as the walk
+    of the conformance gate resolves it: a child the node declares by name, else the node's `<WILDCARD>` child."""
+    out: list[str] = []
+
+    def walk(node: object, spec: Node, path: tuple[str, ...]) -> None:
+        if not isinstance(node, dict):
+            return
+        for raw_key, value in node.items():
+            key = str(raw_key)
+            child = spec.child_for(key)
+            if child is None:
+                continue
+            if child.experimental:
+                out.append(".".join(path + (key,)))
+                continue
+            if child.experimental_keys and isinstance(value, dict):
+                out.extend(".".join(path + (key, str(k))) for k in value if str(k) in child.experimental_keys)
+            walk(value, child, path + (key,))
+
+    walk(doc, root, ())
+    return sorted(out)
 
 
 def _text(value: object) -> str:

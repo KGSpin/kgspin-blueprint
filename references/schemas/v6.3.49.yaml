@@ -1,5 +1,5 @@
 # ============================================================================
-# DOMAIN BUNDLE SCHEMA v6.3.48
+# DOMAIN BUNDLE SCHEMA v6.3.49
 #
 # The data dictionary of the domain-bundle schema: every field a bundle may
 # declare, its type, its legal values, who may change it, and what it does.
@@ -8,7 +8,7 @@
 # verify the file.
 # ============================================================================
 artifact: domain_bundle
-schema_version: "6.3.48"
+schema_version: "6.3.49"
 status: rc
 
 # ---------------------------------------------------------------------------
@@ -63,10 +63,49 @@ surface_contract: v1
 #
 #
 # DOCUMENTATION, like `surface:`: no command of this package reads
-# `tuning_mode:`. The version's `v6.3.48.surface.json` beside this file lists
+# `tuning_mode:`. The version's `v6.3.49.surface.json` beside this file lists
 # the mode per slot.
 # ---------------------------------------------------------------------------
 tuning_mode_contract: v1
+
+# ---------------------------------------------------------------------------
+# EXPERIMENTAL FIELDS — NEW IN 6.3.49.
+#
+# A slot of this dictionary may carry `experimental: true`, beside `surface:`.
+# It is metadata about the field, as `surface:` and `description:` are, so the
+# walker never reads it as a child and no instance writes it.
+#
+# THE RULE. A slot is experimental when it, or a slot above it, carries
+# `experimental: true`. A map slot whose keys come from a key domain may
+# instead carry `experimental: [key, ...]`: then only those keys of the domain
+# are experimental (`<slot>.<key>`), and the slot and its other keys are not.
+# An experimental field is optional like any other: a bundle uses it or does not, and a bundle that does not use one compiles as if
+# the field did not exist. An experimental field may change or be removed in a
+# later schema version. It graduates by losing its marker in a new schema
+# version; nothing else about the field changes.
+#
+# ONE SCHEMA, NO BUNDLE FLAG. Experimental fields live in this file beside the
+# stable ones, because a new field can change how existing ones behave, in
+# tuning above all. A bundle carries no experimental flag of its own: a key
+# `experimental` where the schema declares none is refused by name, at validate
+# and at compile (`key.experimental`). (A key the schema reads from a key
+# domain, such as a predicate or a type name, is checked against its domain
+# first and refused with that domain's message.)
+#
+# WHAT THE COMPILER DOES WITH THE MARKER. The compiled bundle lists, under the
+# top-level key `experimental_fields`, the dotted path of every experimental
+# slot the instance writes: the highest marked slot on each branch, with the
+# instance's own keys (`relationships.acquired.fields.when`). The key is absent
+# when the instance writes none. Where an experimental field compiles to an
+# entry of its own (each relationship field, `relationships.<REL>.fields.<FIELD>`)
+# that entry carries `experimental`, copied from this marker, so the engine can
+# stamp it on what it emits. `v6.3.49.surface.json` beside this file lists every
+# experimental slot under its `experimental` key and on each slot's record.
+#
+# The marker's value is `true`, or on a map slot a non-empty list of key names.
+# Any other value is a defect of this file, and the file is refused when it is
+# loaded.
+# ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------
 # BIND CONTRACT — the CLOSED kind vocabularies for `anchors[].bind`. NEW IN
@@ -1523,6 +1562,287 @@ ontology:
         value: list of field-binding records
         example:
           - {genre: clinical_trial, field: "interventions[].name"}
+      # ---- MASTER GROWTH (NEW IN 6.3.49, EXPERIMENTAL) ----
+      master_growth:
+        experimental: true
+        surface: BOOTSTRAP_ONLY
+        declared_since: "6.3.49"
+        read_site: "core:pending — the master binder's growth step (one call per document, after the curated ladder)"
+        surface_why: >-
+          Whether and how names of this type grow the master set is decided from a growth readout. Growth runs at
+          ingest, after extraction, so no extraction sweep moves it: `mode`, `ranking` and `maker_must_agree` are set
+          by a person, and the threshold, the blend weight and the admission counts are calibrated values measured by
+          a growth readout.
+        description: >-
+          NEW IN 6.3.49. EXPERIMENTAL. Master growth for this type: what the binder does, after the curated ladder,
+          with a name of this type that the ladder left unbound. `{mode, match, admission}`, with the keys, names and
+          value rules of one record of the growth settings file (format `kgspin-growth-settings/1`) and of
+          kgspin-interface's `MasterGrowthSettings`. ABSENT = `off`. The values every type shares (the grown
+          authority, the match margin, the short-name rule, the hold rule, the candidate ceiling) are fixed in
+          kgspin-interface and are not bundle fields; a record that writes one is refused as an undeclared key.
+          REFUSED at validate and compile (`scripts/compiler/master_growth.py`): `match` missing under `grow` or
+          `snap_only` or written under `off` (`validator.master_growth.match`); `admission` missing under `grow` or
+          written under any other mode (`.admission`); a required key missing (`.missing`); `blend_weight` written
+          without `ranking: blend` or missing with it (`.blend_weight`); a decimal that is not a number in [0, 1]
+          with at most six decimal places (`.decimal`); a count that is not an integer at its minimum (`.integer`);
+          the block on a type under a parent `key_lists.master_growth_refused_parents` lists (`.parent`). Compiled
+          verbatim into `ontology.effective_lists.<TYPE>.master_growth`.
+        mode:
+          surface: BOOTSTRAP_ONLY
+          declared_since: "6.3.49"
+          read_site: "core:pending — the master binder's growth step"
+          surface_why: "What growth does for this type is a decision taken from a growth readout, not a sweep of extraction."
+          description: >-
+            NEW IN 6.3.49. EXPERIMENTAL. `grow` - bind a name the curated ladder left unbound to an existing master when it
+            matches, and add a new master when the admission tests pass; `snap_only` - bind to what exists, never add;
+            `off` - no growth step. REQUIRED in every record. A record with `mode: off` writes neither `match` nor
+            `admission`.
+          value: enum grow | snap_only | off
+          example: snap_only
+        match:
+          surface: BOOTSTRAP_ONLY
+          declared_since: "6.3.49"
+          read_site: "core:pending — the master binder's growth step"
+          surface_why: "How close a variant must be to bind; set from a growth readout."
+          description: >-
+            NEW IN 6.3.49. EXPERIMENTAL. How close a name must be to an existing master to bind to it. REQUIRED when
+            `mode` is `grow` or `snap_only`, and refused under `off`.
+          threshold:
+            surface: TUNABLE
+            tuning_mode: calibrated
+            tuning_mode_why: >-
+              A calibrated value, measured by a growth readout (names bound and masters added, checked against a
+              sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.
+            declared_since: "6.3.49"
+            read_site: "ingest: the master binder's growth step (core:pending)"
+            surface_why: "A score threshold set from a growth readout, per type and genre. Measured by a growth readout, not by an extraction sweep."
+            description: >-
+              NEW IN 6.3.49. EXPERIMENTAL. How close a variant must score to bind to an existing master: a number in
+              [0, 1] with at most six decimal places (it becomes integer parts per million when read). REQUIRED in `match`.
+              It compares the score `ranking` selects, so a value set for one ranking does not carry to another.
+            value: float 0-1
+            example: 0.85
+          ranking:
+            surface: BOOTSTRAP_ONLY
+            declared_since: "6.3.49"
+            read_site: "core:pending — the master binder's growth step"
+            surface_why: "Which score the threshold compares; set with the threshold."
+            description: >-
+              NEW IN 6.3.49. EXPERIMENTAL. Which score the threshold and the fixed margin compare: `core` - the engine's own
+              name score; `source` - the candidate source's own score; `blend` - the two blended by `blend_weight`. ABSENT
+              = `core`.
+            value: enum core | source | blend
+            example: core
+          blend_weight:
+            surface: TUNABLE
+            tuning_mode: calibrated
+            tuning_mode_why: >-
+              A calibrated value, measured by a growth readout (names bound and masters added, checked against a
+              sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.
+            declared_since: "6.3.49"
+            read_site: "ingest: the master binder's growth step (core:pending)"
+            surface_why: "The source score's share of a blended score; set with the ranking. Measured by a growth readout, not by an extraction sweep."
+            description: >-
+              NEW IN 6.3.49. EXPERIMENTAL. The source score's share of the blended score: a number in [0, 1] with at most
+              six decimal places. Written exactly when `ranking` is `blend`, and refused otherwise.
+            value: float 0-1
+            example: 0.5
+          maker_must_agree:
+            surface: BOOTSTRAP_ONLY
+            declared_since: "6.3.49"
+            read_site: "core:pending — the master binder's growth step"
+            surface_why: "Whether a candidate's makers must share one with the name's; set from a growth readout."
+            description: >-
+              NEW IN 6.3.49. EXPERIMENTAL. `true` - a candidate whose known makers share none with this name's makers is not
+              eligible. REQUIRED in `match`.
+            value: boolean
+            example: true
+        admission:
+          surface: BOOTSTRAP_ONLY
+          declared_since: "6.3.49"
+          read_site: "core:pending — the master binder's growth step"
+          surface_why: "When a new master is added; set from a growth readout."
+          description: >-
+            NEW IN 6.3.49. EXPERIMENTAL. When `grow` adds a new master: every test must pass, each counting the document
+            being bound. REQUIRED when `mode` is `grow`, and refused under any other mode. All three keys are required.
+          min_documents:
+            surface: TUNABLE
+            tuning_mode: calibrated
+            tuning_mode_why: >-
+              A calibrated value, measured by a growth readout (names bound and masters added, checked against a
+              sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.
+            declared_since: "6.3.49"
+            read_site: "ingest: the master binder's growth step (core:pending)"
+            surface_why: "An admission count set from a growth readout. Measured by a growth readout, not by an extraction sweep."
+            description: >-
+              NEW IN 6.3.49. EXPERIMENTAL. The documents that must name it, this one included: an integer >= 1.
+            value: integer >= 1
+            example: 2
+          min_genres:
+            surface: TUNABLE
+            tuning_mode: calibrated
+            tuning_mode_why: >-
+              A calibrated value, measured by a growth readout (names bound and masters added, checked against a
+              sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.
+            declared_since: "6.3.49"
+            read_site: "ingest: the master binder's growth step (core:pending)"
+            surface_why: "An admission count set from a growth readout. Measured by a growth readout, not by an extraction sweep."
+            description: >-
+              NEW IN 6.3.49. EXPERIMENTAL. The distinct genres among those documents, this one's included: an integer >= 1.
+            value: integer >= 1
+            example: 1
+          min_same_maker_documents:
+            surface: TUNABLE
+            tuning_mode: calibrated
+            tuning_mode_why: >-
+              A calibrated value, measured by a growth readout (names bound and masters added, checked against a
+              sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.
+            declared_since: "6.3.49"
+            read_site: "ingest: the master binder's growth step (core:pending)"
+            surface_why: "An admission count set from a growth readout. Measured by a growth readout, not by an extraction sweep."
+            description: >-
+              NEW IN 6.3.49. EXPERIMENTAL. The documents where it had the same maker, this one included: an integer >= 0;
+              `0` turns the test off.
+            value: integer >= 0
+            example: 0
+      master_growth_by_genre:
+        experimental: true
+        surface: BOOTSTRAP_ONLY
+        declared_since: "6.3.49"
+        read_site: "core:pending — the master binder's growth step"
+        surface_why: >-
+          The same decision per genre of record: a genre whose documents name products loosely can grow differently
+          from one whose documents name them carefully.
+        description: >-
+          NEW IN 6.3.49. EXPERIMENTAL. Per-genre override of `master_growth`, keyed by a genre id of record
+          (`references/genres/*.GENRE.yaml` `identity.name`). Each value is a whole record with the same rules, and it
+          REPLACES the base record for a document of that genre (no key-by-key merge). A key that is not a genre id of
+          record is refused (`validator.master_growth.genre_unknown`). Compiled verbatim into
+          `ontology.effective_lists.<TYPE>.master_growth_by_genre`.
+        <GENRE_ID>:
+          surface: BOOTSTRAP_ONLY
+          declared_since: "6.3.49"
+          read_site: "core:pending — the master binder's growth step"
+          surface_why: "One genre's growth record."
+          description: One genre's growth record, with the rules of `master_growth`.
+          mode:
+            surface: BOOTSTRAP_ONLY
+            declared_since: "6.3.49"
+            read_site: "core:pending — the master binder's growth step"
+            surface_why: "What growth does for this type is a decision taken from a growth readout, not a sweep of extraction."
+            description: >-
+              NEW IN 6.3.49. EXPERIMENTAL. `grow` - bind a name the curated ladder left unbound to an existing master when it
+              matches, and add a new master when the admission tests pass; `snap_only` - bind to what exists, never add;
+              `off` - no growth step. REQUIRED in every record. A record with `mode: off` writes neither `match` nor
+              `admission`.
+            value: enum grow | snap_only | off
+            example: snap_only
+          match:
+            surface: BOOTSTRAP_ONLY
+            declared_since: "6.3.49"
+            read_site: "core:pending — the master binder's growth step"
+            surface_why: "How close a variant must be to bind; set from a growth readout."
+            description: >-
+              NEW IN 6.3.49. EXPERIMENTAL. How close a name must be to an existing master to bind to it. REQUIRED when
+              `mode` is `grow` or `snap_only`, and refused under `off`.
+            threshold:
+              surface: TUNABLE
+              tuning_mode: calibrated
+              tuning_mode_why: >-
+                A calibrated value, measured by a growth readout (names bound and masters added, checked against a
+                sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.
+              declared_since: "6.3.49"
+              read_site: "ingest: the master binder's growth step (core:pending)"
+              surface_why: "A score threshold set from a growth readout, per type and genre. Measured by a growth readout, not by an extraction sweep."
+              description: >-
+                NEW IN 6.3.49. EXPERIMENTAL. How close a variant must score to bind to an existing master: a number in
+                [0, 1] with at most six decimal places (it becomes integer parts per million when read). REQUIRED in `match`.
+                It compares the score `ranking` selects, so a value set for one ranking does not carry to another.
+              value: float 0-1
+              example: 0.85
+            ranking:
+              surface: BOOTSTRAP_ONLY
+              declared_since: "6.3.49"
+              read_site: "core:pending — the master binder's growth step"
+              surface_why: "Which score the threshold compares; set with the threshold."
+              description: >-
+                NEW IN 6.3.49. EXPERIMENTAL. Which score the threshold and the fixed margin compare: `core` - the engine's own
+                name score; `source` - the candidate source's own score; `blend` - the two blended by `blend_weight`. ABSENT
+                = `core`.
+              value: enum core | source | blend
+              example: core
+            blend_weight:
+              surface: TUNABLE
+              tuning_mode: calibrated
+              tuning_mode_why: >-
+                A calibrated value, measured by a growth readout (names bound and masters added, checked against a
+                sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.
+              declared_since: "6.3.49"
+              read_site: "ingest: the master binder's growth step (core:pending)"
+              surface_why: "The source score's share of a blended score; set with the ranking. Measured by a growth readout, not by an extraction sweep."
+              description: >-
+                NEW IN 6.3.49. EXPERIMENTAL. The source score's share of the blended score: a number in [0, 1] with at most
+                six decimal places. Written exactly when `ranking` is `blend`, and refused otherwise.
+              value: float 0-1
+              example: 0.5
+            maker_must_agree:
+              surface: BOOTSTRAP_ONLY
+              declared_since: "6.3.49"
+              read_site: "core:pending — the master binder's growth step"
+              surface_why: "Whether a candidate's makers must share one with the name's; set from a growth readout."
+              description: >-
+                NEW IN 6.3.49. EXPERIMENTAL. `true` - a candidate whose known makers share none with this name's makers is not
+                eligible. REQUIRED in `match`.
+              value: boolean
+              example: true
+          admission:
+            surface: BOOTSTRAP_ONLY
+            declared_since: "6.3.49"
+            read_site: "core:pending — the master binder's growth step"
+            surface_why: "When a new master is added; set from a growth readout."
+            description: >-
+              NEW IN 6.3.49. EXPERIMENTAL. When `grow` adds a new master: every test must pass, each counting the document
+              being bound. REQUIRED when `mode` is `grow`, and refused under any other mode. All three keys are required.
+            min_documents:
+              surface: TUNABLE
+              tuning_mode: calibrated
+              tuning_mode_why: >-
+                A calibrated value, measured by a growth readout (names bound and masters added, checked against a
+                sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.
+              declared_since: "6.3.49"
+              read_site: "ingest: the master binder's growth step (core:pending)"
+              surface_why: "An admission count set from a growth readout. Measured by a growth readout, not by an extraction sweep."
+              description: >-
+                NEW IN 6.3.49. EXPERIMENTAL. The documents that must name it, this one included: an integer >= 1.
+              value: integer >= 1
+              example: 2
+            min_genres:
+              surface: TUNABLE
+              tuning_mode: calibrated
+              tuning_mode_why: >-
+                A calibrated value, measured by a growth readout (names bound and masters added, checked against a
+                sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.
+              declared_since: "6.3.49"
+              read_site: "ingest: the master binder's growth step (core:pending)"
+              surface_why: "An admission count set from a growth readout. Measured by a growth readout, not by an extraction sweep."
+              description: >-
+                NEW IN 6.3.49. EXPERIMENTAL. The distinct genres among those documents, this one's included: an integer >= 1.
+              value: integer >= 1
+              example: 1
+            min_same_maker_documents:
+              surface: TUNABLE
+              tuning_mode: calibrated
+              tuning_mode_why: >-
+                A calibrated value, measured by a growth readout (names bound and masters added, checked against a
+                sample read by a person), not by an extraction sweep: growth runs at ingest, after extraction.
+              declared_since: "6.3.49"
+              read_site: "ingest: the master binder's growth step (core:pending)"
+              surface_why: "An admission count set from a growth readout. Measured by a growth readout, not by an extraction sweep."
+              description: >-
+                NEW IN 6.3.49. EXPERIMENTAL. The documents where it had the same maker, this one included: an integer >= 0;
+                `0` turns the test off.
+              value: integer >= 0
+              example: 0
 
   suppress:
     surface: TUNABLE
@@ -1677,6 +1997,94 @@ relationships:
         description: The seat whose entity is the parent.
         value: enum subject | object
         example: subject
+    # ---- RELATIONSHIP FIELDS (NEW IN 6.3.49, EXPERIMENTAL) ----
+    fields:
+      surface: BOOTSTRAP_ONLY
+      declared_since: "6.3.49"
+      read_site: "core:pending — the agentic flow's field fill and the writer's field entries"
+      surface_why: >-
+        Which values a sentence may state about a relationship of this predicate is part of the predicate's
+        meaning, declared at bootstrap; no sweep moves it.
+      description: >-
+        NEW IN 6.3.49. The relationship fields this predicate may carry: a value a sentence states about one
+        relationship of this predicate (when it held, its tense, a version, a money amount, a position title). One
+        key per field, each `true` (the predicate may carry the field) or `false` (it may not, as when the key is
+        left out; the key is still an experimental field the bundle writes, and `experimental_fields` lists it).
+        ABSENT = the predicate carries no field. EACH FIELD IS EXPERIMENTAL (its own marker, so each
+        graduates alone). Rules every producer keeps: a field is filled only when the sentence states it, from the
+        document's own words, never from outside knowledge; a field the sentence does not state has no entry (no
+        null, no `unknown`); its raw text lies inside the relationship's own sentence; no field decides whether an
+        edge exists, and no field is read to keep, drop or score one. A producer that fills a field this block does
+        not declare for the predicate drops it. COMPILED into `relationships.<REL>.fields`: one entry per field set
+        `true`, `{experimental: <the field's marker>}`, in the order the fields are declared here; a field set
+        `false` is not compiled. The field entry a producer writes, and each field's value shape, are the
+        relationship-field shapes of kgspin-interface (`{field, value, raw, span, status, by, experimental}`; schema
+        name `kgspin.rel_fields.v0-experimental`); this block names which fields a predicate may carry, and nothing
+        about how they are filled.
+      when:
+        experimental: true
+        surface: BOOTSTRAP_ONLY
+        declared_since: "6.3.49"
+        read_site: "core:pending — the agentic flow's field fill"
+        surface_why: "Part of the predicate's meaning: whether its relationships can be dated. Declared at bootstrap."
+        description: >-
+          NEW IN 6.3.49. EXPERIMENTAL. A date or a date range the sentence ties to this relationship ("from March
+          2019 until May 2021" -> start 2019-03, end 2021-05; "on 4 June 2020" -> 2020-06-04). Value shape `{on}` or
+          `{start, end}`, each `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. A date is a value, never an entity. A relative or
+          year-less date is kept as its raw text, unparsed, and never resolved. Two dates for one relationship in one
+          sentence are two entries. A date that names a version ("the spring 2022 release") is a `version`, not a
+          `when`.
+        value: boolean
+        example: true
+      tense:
+        experimental: true
+        surface: BOOTSTRAP_ONLY
+        declared_since: "6.3.49"
+        read_site: "core:pending — the agentic flow's field fill"
+        surface_why: "Part of the predicate's meaning: whether its relationships can be past, present or future."
+        description: >-
+          NEW IN 6.3.49. EXPERIMENTAL. Whether the sentence states the relationship as past, present or future,
+          relative to when the document was written ("was formerly a director of" -> past; "will acquire" ->
+          future). Value `past`, `present` or `future`. Where only a date shows the tense, the label needs the
+          document's own date, and without one the field is left out. Tense never decides whether an edge exists.
+        value: boolean
+        example: true
+      version:
+        experimental: true
+        surface: BOOTSTRAP_ONLY
+        declared_since: "6.3.49"
+        read_site: "core:pending — the agentic flow's field fill"
+        surface_why: "Part of the predicate's meaning: whether its object can be named in versions. Declared at bootstrap."
+        description: >-
+          NEW IN 6.3.49. EXPERIMENTAL. A version, generation or release stated beside the name on this relationship
+          ("the third generation Velo Board" -> "third generation"), text as written. The version rides on the
+          relationship, never on the entity. A number that is part of the name ("Model 10") is never cut into a name
+          and a version.
+        value: boolean
+        example: true
+      amount:
+        experimental: true
+        surface: BOOTSTRAP_ONLY
+        declared_since: "6.3.49"
+        read_site: "core:pending — the agentic flow's field fill"
+        surface_why: "Part of the predicate's meaning: whether its relationships carry a price. Declared at bootstrap."
+        description: >-
+          NEW IN 6.3.49. EXPERIMENTAL. A money amount the sentence ties to this relationship ("for $42.5 million" ->
+          42500000 USD). Value shape `{value, currency, approximate?}`: the value as decimal text, never a float, and
+          a three-letter currency code.
+        value: boolean
+        example: true
+      title:
+        experimental: true
+        surface: BOOTSTRAP_ONLY
+        declared_since: "6.3.49"
+        read_site: "core:pending — the agentic flow's field fill"
+        surface_why: "Part of the predicate's meaning: whether its relationships name a position. Declared at bootstrap."
+        description: >-
+          NEW IN 6.3.49. EXPERIMENTAL. The position title as written ("served as chief financial officer of" ->
+          "chief financial officer"). Text from the document; there is no closed list of titles.
+        value: boolean
+        example: true
     # READING-ORDER FIRST SEAT
     reading_order_first_seat:
       surface: BOOTSTRAP_ONLY
@@ -2321,6 +2729,7 @@ relationships:
       value: "map {weights?, anchor_complement_seat?, anchor_attachment_seat?, anchor_possessor_seat?, list_member_seat?, possessive_seat?, lone_candidate_keeps_type?, passive_voice?, sentence_window?}"
       example: {weights: {role: {value: 1.0}, type: {value: 0.4}}, possessive_seat: none}
       weights:
+        experimental: [sentence_distance]
         surface: TUNABLE
         failure_modes:
           raise: [FN-PRD-UNBOUND]
@@ -2403,6 +2812,7 @@ relationships:
         value: enum swaps_seats | keeps_seats
         example: keeps_seats
       sentence_window:
+        experimental: true
         surface: TUNABLE
         failure_modes:
           raise: [FP-ARG-ATTACHMENT]
@@ -3439,6 +3849,10 @@ key_lists:
   # `references/contracts/core-evidence-families.json` records.
   evidence_families: [agentic, anchor, capitalization, embedded_master, gliner, keyword, master_data,
                       model_label_drop, role, seat_prior, sibling, spacy, type_signature]
+  # NEW IN 6.3.49: the parents whose types may not declare `master_growth` or `master_growth_by_genre`
+  # (`scripts/compiler/master_growth.py`, `validator.master_growth.parent`). No person names are grown into master
+  # data.
+  master_growth_refused_parents: [PERSON]
 
 # ---------------------------------------------------------------------------
 # COMPOSITION CONTRACT — how tunable parameters COMPOSE at core's read sites.
@@ -3636,7 +4050,7 @@ entry_adornments:
   version: v1
   surface: STRUCTURAL
   declared_since: "6.3.42"
-  description: "NEW IN 6.3.42. The DESCRIPTION of each entry ADORNMENT, per sugar: the parameters an entry of an anchors / keywords / stoplist / suppress / negation / self_reference list may carry. Text only, drawn from the grammar comments of the spaCy-tier reference (`ontology.<SPACY_TYPE>`, \"THE ENTRY CONSTRUCT\" / \"LEGAL ADORNMENTS BY SUGAR\"), the 6.3.36 / 6.3.37 headers and the readers' own behaviour (each `grounding` cites it). No instance writes this block; compile reads none of it; the legal VALUES stay `scripts/compiler/adornments.SUGARS`'. `v6.3.48.entry-grammar.json` carries each description as the adornment's `guidance`. An adornment whose behaviour no v6.3 reader grounds says so and lists `grounding: none`."
+  description: "NEW IN 6.3.42. The DESCRIPTION of each entry ADORNMENT, per sugar: the parameters an entry of an anchors / keywords / stoplist / suppress / negation / self_reference list may carry. Text only, drawn from the grammar comments of the spaCy-tier reference (`ontology.<SPACY_TYPE>`, \"THE ENTRY CONSTRUCT\" / \"LEGAL ADORNMENTS BY SUGAR\"), the 6.3.36 / 6.3.37 headers and the readers' own behaviour (each `grounding` cites it). No instance writes this block; compile reads none of it; the legal VALUES stay `scripts/compiler/adornments.SUGARS`'. `v6.3.49.entry-grammar.json` carries each description as the adornment's `guidance`. An adornment whose behaviour no v6.3 reader grounds says so and lists `grounding: none`."
   sugars:
     anchors:
       position:
@@ -3778,9 +4192,10 @@ entry_adornments:
 #
 # ---------------------------------------------------------------------------
 compiled_shape:
-  version: v10
+  version: v11
   surface: STRUCTURAL
   declared_since: "6.3.15"
+  _amended_6_3_49: "v10 -> v11 IN A NEW VERSION: the rows `relationships.<REL>.fields`, `mentions_record` and `experimental_fields` join, each `core_status: pending`. `master_growth` and `master_growth_by_genre` need no row of their own: they ride in `ontology.effective_lists.<TYPE>`, and that row's meaning now names them. Every other row is unchanged."
   _amended_6_3_44: "v9 -> v10 IN A NEW VERSION: the row `relationships.<REL>.hierarchy` joins, `core_status: pending`. Every other row is unchanged. The rows `linguistic_pack`, `identity.linguistic_pack`, `linguistic_pack.attributes`, `linguistic_packs`, `identity.linguistic_packs`, `compile_provenance.pack_digests` and `linguistic_packs.sources` are not part of this table: a 6.3.48 artifact carries no included pack and no pack pin, and core refuses an artifact that does."
   _amended_6_3_42: "v8 -> v9 IN A NEW VERSION: the row `list_vote` joins, `core_status: Every other row is unchanged."
   _amended_6_3_33: "v7 -> v8 IN A NEW VERSION: the row `identity_resolution.null_prior` joins, `core_status: Every other row is unchanged."
@@ -3798,7 +4213,7 @@ compiled_shape:
       sources: ["ontology.<SPACY_TYPE>.<DOMAIN_TYPE>", "ontology.<SPACY_TYPE>"]
       projector: "scripts/compiler/compile.py::compile_instance"
       projector_anchor: "\"effective_lists\": effective_lists,"
-      meaning: "each type's lists (anchors, keywords, stoplist, negation) with the parent tier's entries flowed down and every pack ref resolved; span_completion, confidence_floor, definition, (6.3.24) surface_policy, (6.3.25) model_label and (6.3.31) master_data carried"
+      meaning: "each type's lists (anchors, keywords, stoplist, negation) with the parent tier's entries flowed down and every pack ref resolved; span_completion, confidence_floor, definition, (6.3.24) surface_policy, (6.3.25) model_label, (6.3.31) master_data and (6.3.49) master_growth and master_growth_by_genre carried"
     - compiled_key: "ontology.children_by_parent"
       yaml_path: "ontology.<SPACY_TYPE>"
       sources: ["ontology.<SPACY_TYPE>"]
@@ -3951,6 +4366,39 @@ compiled_shape:
         1): carried verbatim when the instance declares it, else FILLED at the dictionary's bootstrap `{value: 0.4,
         lineage: bootstrap}`, for every instance at 6.3.42 or above; absent below 6.3.42. Consumer: core's sibling
         vote (the unit's margin guard).
+    - compiled_key: "relationships.<REL>.fields"
+      yaml_path: "relationships.<REL_NAME>.fields"
+      sources: ["relationships.<REL_NAME>.fields"]
+      projector: "scripts/compiler/compile.py::compile_instance"
+      projector_anchor: "relationships[name][rel_fields_mod.SLOT] = rel_fields_mod.compiled(spec[rel_fields_mod.SLOT], schema)"
+      declared_since: "6.3.49"
+      core_status: pending
+      meaning: >-
+        the relationship fields the predicate may carry: one entry per field the instance sets `true`, in the order
+        the schema declares the fields, each `{experimental: <the field's schema marker>}`; present only when the
+        instance writes the block. Consumer: core's agentic field fill and its writer, which stamp `experimental` on
+        each field entry they emit.
+    - compiled_key: mentions_record
+      yaml_path: mentions_record
+      sources: [mentions_record]
+      projector: scripts/compiler/compile.py::compile_instance
+      projector_anchor: "**({MENTIONS_RECORD_SLOT: doc[MENTIONS_RECORD_SLOT]}"
+      declared_since: "6.3.49"
+      core_status: pending
+      meaning: >-
+        the mentions record switch and its kept labels `{enabled, labels}`, carried verbatim when the instance
+        declares it; absent = off. Consumer: core's mentions record writer, in flows that run the spaCy model.
+    - compiled_key: experimental_fields
+      yaml_path: null
+      sources: []
+      projector: scripts/compiler/compile.py::compile_instance
+      projector_anchor: "**({EXPERIMENTAL_FIELDS_SLOT: experimental_fields} if experimental_fields else {}),"
+      declared_since: "6.3.49"
+      core_status: pending
+      meaning: >-
+        compiler metadata: the sorted dotted paths of the experimental slots the instance writes (the highest marked
+        slot on each branch, with the instance's keys), derived from the schema's `experimental: true` markers;
+        absent when the instance writes none.
 protagonist:
   surface: TUNABLE
   tuning_mode: policy
@@ -4359,6 +4807,7 @@ relationship_defaults:
     value: "map {weights?, anchor_complement_seat?, anchor_attachment_seat?, anchor_possessor_seat?, list_member_seat?, possessive_seat?, lone_candidate_keeps_type?, sentence_window?}"
     example: {weights: {role: {value: 1.0}, type: {value: 0.4}}, possessive_seat: none}
     weights:
+      experimental: [sentence_distance]
       surface: TUNABLE
       failure_modes:
         raise: [FN-PRD-UNBOUND]
@@ -4433,6 +4882,7 @@ relationship_defaults:
       value: boolean
       example: true
     sentence_window:
+      experimental: true
       surface: TUNABLE
       failure_modes:
         raise: [FP-ARG-ATTACHMENT]
@@ -4623,6 +5073,46 @@ relation_model:
       3 per anchor predicate. REFUSED at load: an integer below 1 or a non-integer.
     value: integer >= 1 or null (a plain value or a cell {value, lineage})
     example: {value: 1, lineage: bootstrap}
+
+mentions_record:
+  experimental: true
+  surface: BOOTSTRAP_ONLY
+  declared_since: "6.3.49"
+  read_site: "core:pending — the mentions record writer, in flows that already run the spaCy model"
+  surface_why: >-
+    Whether to keep the record, and which detector labels it keeps, is a decision about what a run writes, set once
+    for the bundle.
+  description: >-
+    NEW IN 6.3.49. EXPERIMENTAL. The mentions record: a record written beside the extract, with its own schema name
+    (`kgspin.mentions.v0-experimental`), that lists each labelled span the detector found in the document (used by a
+    relationship or not) and the verb of each sentence that carries a relationship, with its auxiliaries and the
+    detector's morphology. It is raw material for later steps, never graph data: nothing in it is an entity, a date
+    in it is a span, and no step reads it to keep, drop or score an edge. Written only by flows that already run the
+    spaCy model; no parse step is added to any flow. ABSENT = off. `{enabled, labels}`. REFUSED at validate and
+    compile (`scripts/compiler/mentions_record.py`): `enabled: true` with no `labels` (`validator.mentions_record.labels`);
+    a label written twice (`.repeated`); a label that none of the bundle's declared NER models emits (its `labels`
+    in `references/ner_models.yaml`) (`.label_unknown`). Compiled verbatim into the top-level `mentions_record`.
+  enabled:
+    surface: BOOTSTRAP_ONLY
+    declared_since: "6.3.49"
+    read_site: "core:pending — the mentions record writer"
+    surface_why: "The switch; set once for the bundle."
+    description: >-
+      NEW IN 6.3.49. EXPERIMENTAL. `true` - flows that run the spaCy model write the mentions record; `false` - they
+      do not. ABSENT = `false`.
+    value: boolean
+    example: true
+  labels:
+    surface: BOOTSTRAP_ONLY
+    declared_since: "6.3.49"
+    read_site: "core:pending — the mentions record writer"
+    surface_why: "Which detector labels are kept; set once for the bundle."
+    description: >-
+      NEW IN 6.3.49. EXPERIMENTAL. The detector labels the record keeps, each a label one of the bundle's declared NER
+      models emits. A span with any other label is left out. Leaving out bare numbers (`CARDINAL`), which fill
+      tables, is the largest saving. REQUIRED, non-empty, when `enabled` is `true`.
+    value: list of strings
+    example: [DATE, MONEY, ORG, PERCENT, PERSON, PRODUCT, QUANTITY, TIME]
 
 scenarios:
   surface: BOOTSTRAP_ONLY

@@ -45,7 +45,7 @@ layer, the evidence-family roster, the relationship floors, the carry assertions
 those stages itself (`stage_refusals`), so no instance passes one command and fails the other.
 
 NO PACK IS INCLUDED. From schema 6.3.47 kgspin-core's list layer resolves the lists a bundle includes, and this
-compiler refuses a bundle below 6.3.48, so it reads no language pack and the compiled bundle carries none. No field
+compiler refuses a bundle below 6.3.49, so it reads no language pack and the compiled bundle carries none. No field
 in the artifact names a filesystem path.
 """
 
@@ -78,6 +78,10 @@ from . import self_reference_case as self_reference_case_mod
 from . import anchor_birth as anchor_birth_mod
 from . import master_ref as master_ref_mod
 from . import null_prior as null_prior_mod
+from . import master_growth as master_growth_mod
+from . import mentions_record as mentions_record_mod
+from . import rel_fields as rel_fields_mod
+from . import dictionary
 from . import direction as direction_mod
 from . import subtype_prior as subtype_prior_mod
 from . import per_type_maps as per_type_maps_mod
@@ -431,6 +435,15 @@ LIST_VOTE_SLOT = list_vote_mod.SLOT
 #: (`scripts/compiler/null_prior.py::carried`). compiled_shape v8 row `identity_resolution.null_prior`, pending.
 REL_V6335_BLOCKS = (rel_mass_mod.SLOT,)
 REL_V6345_BLOCKS = ("seat_choice", "contradictors")
+#: SCHEMA v6.3.49 (EXPERIMENTAL) — the type's master growth settings and their per-genre overrides, carried verbatim
+#: into `ontology.effective_lists.<TYPE>`, only when declared (`scripts/compiler/master_growth.py`).
+TYPE_V6349_GROWTH = master_growth_mod.SLOTS
+#: SCHEMA v6.3.49 (EXPERIMENTAL) — the mentions record switch and its kept labels, a top-level block carried
+#: verbatim, only when declared (`scripts/compiler/mentions_record.py`).
+MENTIONS_RECORD_SLOT = mentions_record_mod.SLOT
+#: SCHEMA v6.3.49 — the compiled listing of the experimental slots an instance writes (`dictionary.experimental_in_use`),
+#: present only when it writes one, so a bundle that uses no experimental field compiles as before.
+EXPERIMENTAL_FIELDS_SLOT = "experimental_fields"
 RELATIONSHIP_DEFAULTS_SLOT = "relationship_defaults"
 #: SCHEMA v6.3.48 (amended in place, additive and optional) — the relation model's declaration (backend, model,
 #: revision set once; entity_threshold, relation_threshold, labels_per_pair tunable), carried VERBATIM, every leaf as
@@ -465,7 +478,7 @@ class CompileError(ValueError):
 
 
 def _refuse_older_schema(doc: dict) -> None:
-    """compile.schema_version.older / .invalid / .unknown: a bundle below 6.3.48, with no valid version, or with a
+    """compile.schema_version.older / .invalid / .unknown: a bundle below 6.3.49, with no valid version, or with a
     version this package has no schema file for, is refused first."""
     refused = schema_floor.problem(doc)
     if refused:
@@ -725,6 +738,16 @@ def _refuse_bad_null_prior(doc: dict) -> None:
         raise CompileError(
             f"this instance carries {len(problems)} refused schema-v6.3.33 null-prior declaration(s) "
             f"({null_prior_mod.RULING}):\n  " + "\n  ".join(problems))
+
+
+def _refuse_bad_v6349(doc: dict) -> None:
+    """Schema v6.3.49's master growth settings and mentions record switch (both experimental), refused at compile
+    exactly as at validate (one reader each: `scripts/compiler/master_growth.py`, `scripts/compiler/mentions_record.py`)."""
+    for module in (master_growth_mod, mentions_record_mod):
+        problems = module.problems(doc)
+        if problems:
+            raise CompileError(f"this instance carries {len(problems)} refused declaration(s) ({module.RULING}):\n  "
+                               + "\n  ".join(problems))
 
 
 def _refuse_bad_ner_models(doc: dict) -> dict | None:
@@ -1227,7 +1250,7 @@ def compile_instance(instance_path: str | Path) -> CompileResult:
     hash; it is checked against its snapshot pointer under `references/masterdata/` and stamped into
     `compile_provenance.master_snapshots`.
 
-    NO PACK. Every bundle this package compiles is at schema 6.3.48 or newer, where core's list layer resolves the
+    NO PACK. Every bundle this package compiles is at schema 6.3.49 or newer, where core's list layer resolves the
     lists a bundle includes, so the compile reads no language pack and the compiled bundle carries none."""
     with conformance.stage("load", CompileError):
         text = ""
@@ -1298,6 +1321,8 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
         raise CompileError(str(exc)) from exc
     # Same position, same argument, for the v6.3.33 null-hypothesis prior.
     _refuse_bad_null_prior(doc)
+    # Same position, same argument, for the v6.3.49 master growth settings and mentions record switch.
+    _refuse_bad_v6349(doc)
     # Same position, same argument, for every per-type map on a relation: a cell keyed by a type
     # outside its seat set must not reach compiled bytes.
     _refuse_per_type_maps_outside_seats(doc)
@@ -1426,6 +1451,10 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
             for slot in TYPE_V6331_MASTER:
                 if slot in spec:
                     effective_lists[name][slot] = spec[slot]
+            # SCHEMA v6.3.49 — the type's master growth settings, beside its master declaration.
+            for slot in TYPE_V6349_GROWTH:
+                if slot in spec:
+                    effective_lists[name][slot] = spec[slot]
         children_by_parent[parent] = children
 
     # ---- the `role` evidence family (schema v6.3.6) ------------------------
@@ -1505,6 +1534,8 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
     result.warnings.extend(cue_fold_mod.notes(doc))
     result.warnings.extend(rel_mass_mod.superseded(doc))
 
+    # The schema the instance declares, for what the compile copies from it (the experimental markers, v6.3.49).
+    schema = dictionary.load(schema_floor.archive_for(_declared_version(doc)))
     relationships = {}
     for name, spec in sorted((doc.get("relationships") or {}).items()):
         compiled_direction, compiled_symmetric = direction_mod.compiled(spec)
@@ -1592,6 +1623,10 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
         for slot in REL_V6345_BLOCKS:
             if slot in spec:
                 relationships[name][slot] = spec[slot]
+        # SCHEMA v6.3.49 — the relationship fields, one entry per field set `true`, each carrying the field's
+        # experimental marker copied from the schema (`scripts/compiler/rel_fields.py`).
+        if rel_fields_mod.SLOT in spec:
+            relationships[name][rel_fields_mod.SLOT] = rel_fields_mod.compiled(spec[rel_fields_mod.SLOT], schema)
 
     # ---- EMPTY CONTENT (the v0 case) --------------------------------------
     #
@@ -1727,6 +1762,7 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
     identity_resolution = null_prior_mod.carried(doc, identity_resolution)
     list_vote = list_vote_mod.compiled(doc)
     entry_effects = _entry_effects(_declared_version(doc))
+    experimental_fields = dictionary.experimental_in_use(doc, schema)
     result.artifact = {
         "artifact": "compiled_domain_bundle",
         "artifact_format": ARTIFACT_FORMAT,
@@ -1787,7 +1823,12 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
         # SCHEMA v6.3.48 — the relation model's declaration, verbatim, only when declared (see RELATION_MODEL_SLOT).
         **({RELATION_MODEL_SLOT: doc[RELATION_MODEL_SLOT]}
            if RELATION_MODEL_SLOT in doc else {}),
+        # SCHEMA v6.3.49 — the mentions record switch, verbatim, only when declared (see MENTIONS_RECORD_SLOT).
+        **({MENTIONS_RECORD_SLOT: doc[MENTIONS_RECORD_SLOT]}
+           if MENTIONS_RECORD_SLOT in doc else {}),
         **({"entry_effects": entry_effects} if entry_effects is not None else {}),
+        # SCHEMA v6.3.49 — the experimental slots the instance writes, only when it writes one.
+        **({EXPERIMENTAL_FIELDS_SLOT: experimental_fields} if experimental_fields else {}),
         "compile_provenance": {
             # THE INSTANCE bytes, and only those, so that this digest chains
             # to a real git object a reader can verify
@@ -1976,6 +2017,33 @@ def _list_vote_carry_problems(artifact: dict, source: dict) -> list[str]:
     if got != want:
         return [f"{LIST_VOTE_SLOT} is {got!r} in the artifact; the instance and the dictionary's bootstrap make {want!r}"]
     return []
+
+
+def _v6349_carry_problems(artifact: dict, source: dict) -> list[str]:
+    """Schema v6.3.49 (experimental): each type's growth keys and the mentions record verbatim or not at all (both
+    ways), each predicate's `fields` as `rel_fields.compiled` makes it, and `experimental_fields` as the schema's
+    markers make it."""
+    schema = dictionary.load(schema_floor.archive_for(_declared_version(source)))
+    problems: list[str] = []
+    lists = (artifact.get("ontology") or {}).get("effective_lists") or {}
+    declared = {name: spec for _, name, spec in master_growth_mod.declared(source)}
+    for name, block in lists.items():
+        for slot in TYPE_V6349_GROWTH:
+            if (declared.get(name) or {}).get(slot) != block.get(slot):
+                problems.append(f"ontology.effective_lists.{name}.{slot} differs from the instance's declaration")
+    if source.get(MENTIONS_RECORD_SLOT) != artifact.get(MENTIONS_RECORD_SLOT):
+        problems.append(f"{MENTIONS_RECORD_SLOT} drifted between the instance and the artifact")
+    for rel, spec in (source.get("relationships") or {}).items():
+        compiled = (artifact.get("relationships") or {}).get(rel) or {}
+        want = rel_fields_mod.compiled(spec[rel_fields_mod.SLOT], schema) if rel_fields_mod.SLOT in spec else None
+        if compiled.get(rel_fields_mod.SLOT) != want:
+            problems.append(f"relationships.{rel}.{rel_fields_mod.SLOT} is {compiled.get(rel_fields_mod.SLOT)!r} in the "
+                            f"artifact; the instance and the schema make {want!r}")
+    want = dictionary.experimental_in_use(source, schema) or None
+    if artifact.get(EXPERIMENTAL_FIELDS_SLOT) != want:
+        problems.append(f"{EXPERIMENTAL_FIELDS_SLOT} is {artifact.get(EXPERIMENTAL_FIELDS_SLOT)!r} in the artifact; "
+                        f"the schema's markers make {want!r}")
+    return problems
 
 
 def _rel_mass_carry_problems(artifact: dict, source: dict) -> list[str]:
@@ -2221,6 +2289,7 @@ def _assert_carried(artifact: dict, source: dict) -> list[str]:
     problems.extend(_section_carry_problems(artifact, source))
     problems.extend(_seat_choice_carry_problems(artifact, source))
     problems.extend(_rel_mass_carry_problems(artifact, source))
+    problems.extend(_v6349_carry_problems(artifact, source))
     # THE `bind` BLOCK (schema v6.3.6), asserted on the artifact AS WRITTEN.
     #
     # It rides through `_resolve_list` as an ordinary adornment, which is exactly

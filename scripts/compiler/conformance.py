@@ -54,6 +54,8 @@ from . import self_reference_case as self_reference_case_mod
 from . import anchor_birth as anchor_birth_mod
 from . import master_ref as master_ref_mod
 from . import null_prior as null_prior_mod
+from . import master_growth as master_growth_mod
+from . import mentions_record as mentions_record_mod
 from . import direction as direction_mod
 from . import hierarchy as hierarchy_mod
 from . import subtype_prior as subtype_prior_mod
@@ -66,6 +68,9 @@ ERROR, WARN, DEFER = "error", "warn", "defer"
 
 #: The code every undeclared-key finding and compile refusal carries (`Conformance._undeclared`).
 UNDECLARED = "key.undeclared"
+#: A key `experimental` an instance writes where the schema declares none (schema v6.3.49): the schema marks a field
+#: experimental on its own definition, and a bundle carries no experimental flag of its own.
+EXPERIMENTAL_IN_BUNDLE = "key.experimental"
 
 #: The code a value of the wrong structural kind carries (`Conformance._shape`): a string or a number where the
 #: schema declares keys, a list where it declares one value, a mapping where it declares a list.
@@ -416,6 +421,8 @@ class Conformance:
         out.extend(self._anchor_birth(result.data, name))
         out.extend(self._master_ref(result.data, name))
         out.extend(self._null_prior(result.data, name))
+        out.extend(self._master_growth(result.data, name))
+        out.extend(self._mentions_record(result.data, name))
         out.extend(self._direction(result.data, name))
         out.extend(self._hierarchy(result.data, name))
         out.extend(self._subtype_prior(result.data, name))
@@ -773,6 +780,13 @@ class Conformance:
         depends on the hint: it is always an ERROR."""
         dotted = where.split("/", 1)[1].replace("/", ".") if "/" in where else where
         version = self.root.schema_version or self.dict_path.name
+        if where.rsplit("/", 1)[-1] == dictionary.EXPERIMENTAL and not hint:
+            # THE BUNDLE FLAG, refused by name where the schema declares no key `experimental`: whether a field is
+            # experimental is a fact of the schema (the marker on the field's definition), never something a bundle
+            # states. A key the schema reads from a key domain carries that domain's hint and gets its message.
+            return Finding(ERROR, where, f"{EXPERIMENTAL_IN_BUNDLE}: `{dotted}`: a bundle carries no experimental "
+                           f"flag; schema {version} marks a field experimental on the field's own definition, and a "
+                           "bundle uses that field or leaves it out")
         message = f"{UNDECLARED}: `{dotted}` is not declared in schema {version}"
         return Finding(ERROR, where, f"{message} — {hint}" if hint else message)
 
@@ -995,6 +1009,21 @@ class Conformance:
             return []
         return [Finding(ERROR, f"{name}/{null_prior_mod.CONTAINER}.{null_prior_mod.SLOT}", problem)
                 for problem in null_prior_mod.problems(data)]
+
+    def _master_growth(self, data: dict, name: str) -> list[Finding]:
+        """Schema v6.3.49's master growth settings (experimental); `scripts/compiler/master_growth.py` states the
+        refusals once for both gates."""
+        if not isinstance(data, dict):
+            return []
+        return [Finding(ERROR, f"{name}/ontology", problem) for problem in master_growth_mod.problems(data)]
+
+    def _mentions_record(self, data: dict, name: str) -> list[Finding]:
+        """Schema v6.3.49's mentions record switch (experimental); `scripts/compiler/mentions_record.py` states the
+        refusals once for both gates."""
+        if not isinstance(data, dict):
+            return []
+        return [Finding(ERROR, f"{name}/{mentions_record_mod.SLOT}", problem)
+                for problem in mentions_record_mod.problems(data)]
 
     def _per_type_maps(self, data: dict, name: str) -> list[Finding]:
         """Every per-type map on a relation keyed only by the relation's declared seat types.

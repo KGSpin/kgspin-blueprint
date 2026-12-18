@@ -1,7 +1,7 @@
 include:
 - include: linguistic/en-defaults@1.1.0
 identity:
-  bundle_schema_version: 6.3.48
+  bundle_schema_version: 6.3.49
   name: financial
   domain: financial
   domain_version: 6.3.48

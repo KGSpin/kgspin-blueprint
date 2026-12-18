@@ -5,6 +5,53 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ## [Unreleased]
 
+### Experimental
+
+- Schema 6.3.49 (`references/schemas/v6.3.49.yaml`, with its surface export and entry grammar; 6.3.48's files are
+  no longer shipped, and the compiler and the linter refuse a 6.3.48 bundle as older). One general way to mark a
+  field experimental: a slot of the schema carries `experimental: true`, and every slot under it is experimental; a
+  map slot whose keys come from a key domain may carry `experimental: [key, ...]` instead, which marks only those
+  keys. An experimental field is optional; a bundle uses it or leaves it out, and it may change or be removed in a
+  later schema version. A bundle carries no experimental flag of its own: a key `experimental` where the schema
+  declares none is refused by name at lint and compile (`key.experimental`); a key the schema reads from a key domain
+  keeps that domain's message. The compiled bundle lists the experimental fields it writes under
+  `experimental_fields` (absent when none), and `v6.3.49.surface.json` lists every experimental field under
+  `experimental` and on each field's record. The schema loader refuses any other marker value.
+- The sentence window is marked with it: `seat_choice.sentence_window` (in `relationship_defaults` and per
+  relationship) and the `sentence_distance` key of `seat_choice.weights`, which the schema text already called
+  experimental.
+- Relationship fields, `relationships.<REL_NAME>.fields`: one boolean per field a relationship of that predicate may
+  carry (`when`, `tense`, `version`, `amount`, `title`), each marked experimental on its own. Compiled into
+  `relationships.<REL>.fields` as one entry per field set `true`, `{experimental: true}`, the marker copied from the
+  schema so the engine can stamp it on what it writes. An undeclared field is refused like any undeclared key.
+- The mentions record switch, `mentions_record: {enabled, labels}`, experimental and off when absent. A kept label
+  must be one the bundle's declared NER models emit. Compiled verbatim into the top-level `mentions_record`.
+- Master growth settings per entity type, `ontology.<SPACY_TYPE>.<TYPE>.master_growth` and
+  `master_growth_by_genre`, experimental and `off` when absent: `mode` (`grow`, `snap_only`, `off`), `match`
+  (`threshold`, `ranking` `core` | `source` | `blend`, `blend_weight`, `maker_must_agree`) and `admission`
+  (`min_documents`, `min_genres`, `min_same_maker_documents`), with the names and value rules of the growth settings
+  file kgspin-interface reads; a genre record replaces the base record. `mode`, `ranking` and `maker_must_agree` are
+  set by a person; the threshold, the blend weight and the three admission counts are calibrated values, read at
+  ingest and measured by a growth readout, not by an extraction sweep. Refused at lint and compile
+  (`scripts/compiler/master_growth.py`): a block a mode does not take or lacks, a missing required key, a blend weight
+  without `blend` or the reverse, a decimal outside [0, 1] or with more than six places, a count below its minimum, a
+  genre that is not of record, and a type under a parent `key_lists.master_growth_refused_parents` names (`PERSON`).
+  Compiled verbatim into `ontology.effective_lists.<TYPE>`; `master_growth.settings_file` turns a compiled bundle into
+  that settings file, and a test checks it against kgspin-interface's reader. CI on the experimental branch installs
+  kgspin-interface's experimental commit 39bd29e9a1ec7b4d8bfa02e4f02e984938f26746 for that test and makes it fail,
+  not skip, when the reader is missing.
+- The example bundles move to 6.3.49 by their version line. Their compiled files differ from 6.3.48's in
+  `bundle_schema_version`, `identity.bundle_schema_version` and `compile_provenance.source_digest` (the digest of the
+  instance text), and `financial` also gains `experimental_fields: [relationship_defaults.seat_choice.sentence_window]`
+  (it declares a sentence window of width 0); nothing else moved. The lorem bundle (domain version 6.3.49.0-test.1)
+  declares relationship fields on `holds_position_at`, `acquired`, `divested` and `offers`, growth on
+  `COMMERCIAL_OFFERING` (made-up values) and a mentions record; `manifest.json` lists the new fields as `PENDING`. No
+  lorem passage is added: what the engine writes for these fields is not built yet. The compiled shape table is v11
+  (`relationships.<REL>.fields`, `mentions_record`, `experimental_fields`, all `core_status: pending`).
+- `docs/authoring-a-bundle.md` gains "Experimental fields"; `references/schemas/README.md`, `README.md`,
+  `examples/README.md` and `references/beds/lorem/README.md` name 6.3.49. `references/FILE-CHECKSUMS.json`,
+  `references/schemas/PUBLIC-CHECKSUMS.json` and the stated hashes of the compiled examples are the new files'.
+
 ### Added
 
 - Sixteen lorem passages, each with its ideal graph, tagged in `manifest.json`.
@@ -20,8 +67,8 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
     verb's (CL03); "no" before the anchor is not in the bundle's negation list (CL09); a negated later verb (CL10)
     and an abandoned proposal (CL11) do not negate the anchor; and a "by" phrase is read as the noun's agent
     whichever noun it attaches to (CL12).
-  - DT01's, CL01's and SP01's notes describe them as regression passages. `references/FILE-CHECKSUMS.json` lists the
-    new files and the new hashes of `manifest.json` and the changed notes.
+  - DT01's and CL01's notes now describe them as regression passages, and the new SP01's note describes it as one.
+    `references/FILE-CHECKSUMS.json` lists the new files and the new hashes of `manifest.json` and the changed notes.
 - Seven lorem passages for relationship negation (`references/beds/lorem/passages/NG01` to `NG07`), each with its ideal
   graph, tagged in `manifest.json`: a negated `acquired` anchor (NG01) and a negated `competes_with` anchor with the
   two-word cue `no longer` (NG02), where no relationship holds; a `not` outside the declared window of three tokens

@@ -1,9 +1,9 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 4,
-  "bundle_schema_version": "6.3.48",
+  "bundle_schema_version": "6.3.49",
   "identity": {
-    "bundle_schema_version": "6.3.48",
+    "bundle_schema_version": "6.3.49",
     "name": "financial",
     "domain": "financial",
     "domain_version": "6.3.48",
@@ -7508,8 +7508,11 @@
       }
     ]
   },
+  "experimental_fields": [
+    "relationship_defaults.seat_choice.sentence_window"
+  ],
   "compile_provenance": {
-    "source_digest": "c7244a0f3682c15d",
+    "source_digest": "f8a38307c94afab2",
     "list_fields": {
       "files": {
         "linguistic/en-defaults@1.1.0": {
