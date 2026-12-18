@@ -1,0 +1,26 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "TM08",
+ "entities": [
+  {
+   "name": "Series 7 Pro® Tablet",
+   "type": "COMMERCIAL_OFFERING"
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Series 7 Pro® Tablet"
+  }
+ ],
+ "absent_entities": [
+  "Pro® Tablet",
+  "® Tablet"
+ ],
+ "no_other_relationships": true
+}

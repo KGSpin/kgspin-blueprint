@@ -1,0 +1,27 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "TM02",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Velloran Ipsum® Index",
+   "type": "COMMERCIAL_OFFERING"
+  },
+  {
+   "name": "Dirve 500® Index",
+   "type": "COMMERCIAL_OFFERING"
+  },
+  {
+   "name": "Tamsin® Fitness",
+   "type": "COMMERCIAL_OFFERING"
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [
+  "® Index"
+ ],
+ "no_other_relationships": true
+}

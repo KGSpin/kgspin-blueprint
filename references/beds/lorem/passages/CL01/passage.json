@@ -1,0 +1,7 @@
+{
+ "passage": "CL01",
+ "fields": [
+  "relationships.divested.anchors"
+ ],
+ "note": "Known limit: once a third company is admitted as the subject of the sentence's main clause, the model's proposal of the divesting company named in the opening phrase is refused as unlicensed; the ideal graph scores the missing relationship."
+}

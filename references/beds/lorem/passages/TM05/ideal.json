@@ -1,0 +1,20 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "TM05",
+ "entities": [
+  {
+   "name": "Dirve 2000® Index",
+   "type": "COMMERCIAL_OFFERING"
+  },
+  {
+   "name": "Velloran Ipsum® Index",
+   "type": "COMMERCIAL_OFFERING"
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [
+  "2000® Index",
+  "® Index"
+ ],
+ "no_other_relationships": true
+}

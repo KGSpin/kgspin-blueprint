@@ -1,0 +1,7 @@
+{
+ "passage": "OT02",
+ "fields": [
+  "evidence_weights.COMPANY.gliner.value",
+  "evidence_weights.COMPANY.spacy.value"
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "passage": "OT04",
+ "fields": [
+  "ontology.effective_lists.COMPANY.confidence_floor"
+ ],
+ "note": "Known limit: the name is written once and the same word once as the ordinary word; the lowercase occurrence makes the capitalised one read as the ordinary word too, so no entity is admitted and the ideal graph scores the lender as a miss."
+}

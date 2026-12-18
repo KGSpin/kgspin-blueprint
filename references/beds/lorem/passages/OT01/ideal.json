@@ -1,0 +1,21 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "OT01",
+ "entities": [
+  {
+   "name": "Tamsin Dolor",
+   "type": "CORPORATE_LEADER"
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Tamsin Dolor",
+   "predicate": "holds_position_at",
+   "object": "Orvik Corporation"
+  }
+ ]
+}

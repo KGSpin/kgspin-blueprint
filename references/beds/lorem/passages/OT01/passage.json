@@ -1,0 +1,7 @@
+{
+ "passage": "OT01",
+ "fields": [
+  "relationships.holds_position_at.anchors",
+  "relationships.holds_position_at.subject_types"
+ ]
+}

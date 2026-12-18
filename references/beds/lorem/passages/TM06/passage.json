@@ -1,0 +1,7 @@
+{
+ "passage": "TM06",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.anchors"
+ ],
+ "note": "Known limit: no detector proposes the head of this name next to the sign, so the name loses its first word, which opens the sentence or the table row; the ideal graph scores it as a miss."
+}

@@ -15,9 +15,9 @@
  },
  "summary": {
   "fields": 643,
-  "TAGGED": 203,
-  "PENDING": 440,
-  "passages": 64
+  "TAGGED": 210,
+  "PENDING": 433,
+  "passages": 86
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -62,8 +62,10 @@
   },
   "evidence_weights.COMPANY.gliner.value": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "OT02"
+   ]
   },
   "evidence_weights.COMPANY.keyword.value": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
@@ -89,8 +91,10 @@
   },
   "evidence_weights.COMPANY.spacy.value": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "OT02"
+   ]
   },
   "evidence_weights.COMPANY.spacy.normalization": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
@@ -114,8 +118,10 @@
   },
   "ontology.effective_lists.COMPANY.anchors": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/anchors",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "DT01"
+   ]
   },
   "ontology.effective_lists.COMPANY.keywords": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/keywords",
@@ -143,8 +149,10 @@
   },
   "ontology.effective_lists.COMPANY.confidence_floor": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/confidence_floor",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "OT04"
+   ]
   },
   "ontology.effective_lists.COMPANY.surface_policy": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/surface_policy",
@@ -330,8 +338,10 @@
   },
   "ontology.effective_lists.PERSON.confidence_floor": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/confidence_floor",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "OT03"
+   ]
   },
   "ontology.effective_lists.PERSON.surface_policy": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/surface_policy",
@@ -460,8 +470,10 @@
   },
   "ontology.effective_lists.CORPORATE_LEADER.confidence_floor": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/confidence_floor",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "OT03"
+   ]
   },
   "ontology.effective_lists.CORPORATE_LEADER.surface_policy": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/surface_policy",
@@ -572,7 +584,16 @@
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/anchors",
    "status": "TAGGED",
    "passages": [
-    "E3115"
+    "E3115",
+    "TM01",
+    "TM02",
+    "TM03",
+    "TM04",
+    "TM05",
+    "TM06",
+    "TM07",
+    "TM08",
+    "TM09"
    ]
   },
   "ontology.effective_lists.COMMERCIAL_OFFERING.keywords": {
@@ -971,7 +992,8 @@
    "slot": "relationships/<REL_NAME>/subject_types",
    "status": "TAGGED",
    "passages": [
-    "E001"
+    "E001",
+    "OT01"
    ]
   },
   "relationships.holds_position_at.object_types": {
@@ -1007,8 +1029,10 @@
   },
   "relationships.holds_position_at.anchors": {
    "slot": "relationships/<REL_NAME>/anchors",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "OT01"
+   ]
   },
   "relationships.holds_position_at.negation": {
    "slot": "relationships/<REL_NAME>/negation",
@@ -1749,9 +1773,17 @@
    "slot": "relationships/<REL_NAME>/anchors",
    "status": "TAGGED",
    "passages": [
+    "CL01",
     "NG04",
     "NG05",
     "NG07",
+    "NG08",
+    "NG09",
+    "NG10",
+    "NG11",
+    "NG12",
+    "NG13",
+    "NG14",
     "XC0",
     "XC1",
     "XC2",
@@ -1771,7 +1803,14 @@
     "E043",
     "NG04",
     "NG05",
-    "NG07"
+    "NG07",
+    "NG08",
+    "NG09",
+    "NG10",
+    "NG11",
+    "NG12",
+    "NG13",
+    "NG14"
    ]
   },
   "relationships.divested.reading_order_first_seat": {

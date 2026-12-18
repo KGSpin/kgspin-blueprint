@@ -1,0 +1,8 @@
+{
+ "passage": "OT03",
+ "fields": [
+  "ontology.effective_lists.PERSON.confidence_floor",
+  "ontology.effective_lists.CORPORATE_LEADER.confidence_floor"
+ ],
+ "note": "The name is written twice. Its two occurrences meet on one candidate, which takes one type verdict from the votes on both."
+}

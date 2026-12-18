@@ -15,8 +15,32 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
   un-negated pair holds; E043's words without the negation (NG05); and a negated anchor in a relative clause after
   both names (NG07), where no relationship holds; its `passage.json` carries a `note` naming the known engine gap
   (the edge is admitted). `passage.json` may carry an optional `note` (the bed README says so). `relationships.acquired.negation` and
-  `relationships.competes_with.negation` are now tagged. `references/FILE-CHECKSUMS.json` lists the new files and the
+  `relationships.competes_with.negation` are now tagged. DT01 and CL01 record two possible engine defects as misses (a full name read as another name's
+  designation tail; a true model relationship refused once a third company is admitted). OT03's text no longer calls
+  its name "named once"; NG09 and NG10 drop claims their passages cannot carry. `references/FILE-CHECKSUMS.json` lists the new files and the
   new `manifest.json` sha256.
+- Seven lorem passages for a negated relationship anchor written after both names: an un-negated anchor after both
+  names, where the relationship holds (NG08); a negated anchor whose object is another name, which governs that later
+  pair only, so the relationship before it holds (NG09); a negated anchor after another name, which does not reach
+  back past it (NG10); a negated anchor in a relative clause whose object is the clause's gap, with another name later
+  in the sentence, where no relationship holds (NG11); and a negated anchor whose object is a pronoun ("sold to a buyer
+  that has not divested it"), where the relationship holds (NG12); a clause break between the later name and the
+  negated anchor, where the relationship holds (NG13); and an adverb after the negated verb, a known limit (NG14). NG07's `note` now says the negated anchor governs
+  the pair; its ideal graph is unchanged.
+- Nine lorem passages for a trademark sign glued to the word before it: TM01, where a detector can propose the sign
+  alone and no name may start at it ("® Index"); TM02, where names that end with a sign or carry one inside stay as
+  written; TM03, where a possessive owner ("Larkspan Corporation's") is a name of its own and not the head of the
+  index; TM04, where the first word of a sentence ("Today") is not taken into the name; TM05, a table row whose name
+  stays whole; TM06 and TM07, a table row and a sentence opening on a name, recorded as known limits; TM08, a number
+  inside a name; and TM09, quoted and bracketed names. All are tagged at
+  `ontology.effective_lists.COMMERCIAL_OFFERING.anchors`.
+- Four lorem passages for one name, one type per document: a leader's name written four times, one occurrence with
+  the role and company (OT01); one name written four times with no cue (OT02); a leader's name written twice (OT03);
+  and a lender's one-word name written once more as the ordinary word (OT04). Each ideal graph is the human reading of
+  its passage. `relationships.holds_position_at.anchors`, `evidence_weights.COMPANY.gliner.value`,
+  `evidence_weights.COMPANY.spacy.value`, `ontology.effective_lists.PERSON.confidence_floor`,
+  `ontology.effective_lists.CORPORATE_LEADER.confidence_floor` and `ontology.effective_lists.COMPANY.confidence_floor`
+  are now tagged. `references/FILE-CHECKSUMS.json` lists the new files and the new `manifest.json` sha256.
 
 ## [0.2.2] - 2026-12-17
 

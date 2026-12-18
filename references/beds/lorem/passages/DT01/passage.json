@@ -1,0 +1,7 @@
+{
+ "passage": "DT01",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors"
+ ],
+ "note": "Known limit: a full name with its legal form written directly after another name and a comma is read as that name's designation tail and vetoed, even where it is the subject of a new clause; the ideal graph scores the missing entity."
+}

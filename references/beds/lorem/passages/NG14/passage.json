@@ -1,0 +1,8 @@
+{
+ "passage": "NG14",
+ "fields": [
+  "relationships.divested.anchors",
+  "relationships.divested.negation"
+ ],
+ "note": "Known limit: a word written after the negated anchor (here an adverb) reads as the anchor's written object, so the anchor does not reach back to the pair and the relationship is admitted; the ideal graph scores it as a miss."
+}
