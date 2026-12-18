@@ -1,0 +1,7 @@
+{
+ "passage": "RF13",
+ "fields": [
+  "relationships.offers.fields.version"
+ ],
+ "note": "Relationship fields, control: the number is part of the product's name, not a version; a number alone is never cut off as a version."
+}

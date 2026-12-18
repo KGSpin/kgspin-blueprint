@@ -1,0 +1,8 @@
+{
+ "passage": "RF07",
+ "fields": [
+  "relationships.holds_position_at.fields.tense",
+  "relationships.holds_position_at.fields.title"
+ ],
+ "note": "Relationship fields, an ended role with no date: \"previously\" marks the role past; it is kept as a relationship and carries the title as written. No date is stated, so none is written."
+}

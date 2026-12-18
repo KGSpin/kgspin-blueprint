@@ -15,9 +15,9 @@
  },
  "summary": {
   "fields": 666,
-  "TAGGED": 210,
-  "PENDING": 456,
-  "passages": 102
+  "TAGGED": 222,
+  "PENDING": 444,
+  "passages": 137
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -1639,6 +1639,7 @@
    "slot": "relationships/<REL_NAME>/seats/subject/dominance_ratio",
    "status": "TAGGED",
    "passages": [
+    "CL13",
     "GN0175"
    ]
   },
@@ -3786,13 +3787,17 @@
   },
   "mentions_record.enabled": {
    "slot": "mentions_record/enabled",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "MR01"
+   ]
   },
   "mentions_record.labels": {
    "slot": "mentions_record/labels",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "MR01"
+   ]
   },
   "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth.mode": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/mode",
@@ -3851,53 +3856,118 @@
   },
   "relationships.acquired.fields.amount": {
    "slot": "relationships/<REL_NAME>/fields/amount",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "RF01",
+    "RF03",
+    "RF09",
+    "RF22",
+    "RF23",
+    "RF32"
+   ]
   },
   "relationships.acquired.fields.tense": {
    "slot": "relationships/<REL_NAME>/fields/tense",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "RF01",
+    "RF04",
+    "RF05",
+    "RF21",
+    "RF22",
+    "RF30",
+    "RF31"
+   ]
   },
   "relationships.acquired.fields.when": {
    "slot": "relationships/<REL_NAME>/fields/when",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "RF01",
+    "RF03",
+    "RF04",
+    "RF05",
+    "RF06",
+    "RF17",
+    "RF18",
+    "RF21",
+    "RF25",
+    "RF30",
+    "RF31"
+   ]
   },
   "relationships.divested.fields.amount": {
    "slot": "relationships/<REL_NAME>/fields/amount",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "RF10"
+   ]
   },
   "relationships.divested.fields.when": {
    "slot": "relationships/<REL_NAME>/fields/when",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "RF10",
+    "RF20"
+   ]
   },
   "relationships.holds_position_at.fields.tense": {
    "slot": "relationships/<REL_NAME>/fields/tense",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "RF02",
+    "RF07",
+    "RF08",
+    "RF15",
+    "RF16",
+    "RF19",
+    "RF24",
+    "RF28",
+    "RF29"
+   ]
   },
   "relationships.holds_position_at.fields.title": {
    "slot": "relationships/<REL_NAME>/fields/title",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "RF02",
+    "RF07",
+    "RF08",
+    "RF15",
+    "RF16",
+    "RF24",
+    "RF28",
+    "RF29",
+    "RF33"
+   ]
   },
   "relationships.holds_position_at.fields.when": {
    "slot": "relationships/<REL_NAME>/fields/when",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "RF02",
+    "RF08",
+    "RF19"
+   ]
   },
   "relationships.offers.fields.tense": {
    "slot": "relationships/<REL_NAME>/fields/tense",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "RF11",
+    "RF26",
+    "RF27"
+   ]
   },
   "relationships.offers.fields.version": {
    "slot": "relationships/<REL_NAME>/fields/version",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "RF11",
+    "RF12",
+    "RF13",
+    "RF14"
+   ]
   }
  }
 }

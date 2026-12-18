@@ -1,0 +1,8 @@
+{
+ "passage": "RF19",
+ "fields": [
+  "relationships.holds_position_at.fields.tense",
+  "relationships.holds_position_at.fields.when"
+ ],
+ "note": "Relationship fields, the present perfect: \"has served ... since 2019\" may describe a role that still holds or one that just ended, so no tense is written; the open range starts in 2019."
+}

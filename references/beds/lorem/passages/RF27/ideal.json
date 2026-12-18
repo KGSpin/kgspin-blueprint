@@ -1,0 +1,42 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "RF27",
+ "entities": [
+  {
+   "name": "Corvane Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Quellor Suite",
+   "type": "COMMERCIAL_OFFERING"
+  },
+  {
+   "name": "Sarnet Suite",
+   "type": "COMMERCIAL_OFFERING"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Corvane Corporation",
+   "predicate": "offers",
+   "object": "Quellor Suite",
+   "fields": [
+    {
+     "field": "tense",
+     "value": "past"
+    }
+   ]
+  },
+  {
+   "subject": "Corvane Corporation",
+   "predicate": "offers",
+   "object": "Sarnet Suite",
+   "fields": [
+    {
+     "field": "tense",
+     "value": "present"
+    }
+   ]
+  }
+ ]
+}

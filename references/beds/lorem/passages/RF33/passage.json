@@ -1,0 +1,7 @@
+{
+ "passage": "RF33",
+ "fields": [
+  "relationships.holds_position_at.fields.title"
+ ],
+ "note": "Relationship fields: a title written directly before the person's name, with no verb between the two names, is the role's title."
+}

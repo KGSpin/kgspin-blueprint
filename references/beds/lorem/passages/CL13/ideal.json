@@ -1,0 +1,40 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "CL13",
+ "entities": [
+  {
+   "name": "Talbrin Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Orvel Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Kesh Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Talbrin Corporation",
+   "predicate": "acquired",
+   "object": "Pellam Corporation"
+  },
+  {
+   "subject": "Orvel Corporation",
+   "predicate": "acquired",
+   "object": "Pellam Corporation"
+  },
+  {
+   "subject": "Kesh Corporation",
+   "predicate": "acquired",
+   "object": "Pellam Corporation"
+  }
+ ],
+ "no_other_relationships": true
+}

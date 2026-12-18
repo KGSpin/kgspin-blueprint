@@ -1,0 +1,8 @@
+{
+ "passage": "RF30",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields: a dated acquisition with no document date carries its date and no tense; the past verb form alone writes none."
+}

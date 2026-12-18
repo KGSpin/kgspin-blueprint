@@ -1,0 +1,9 @@
+{
+ "passage": "RF01",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, positive: a full date before the clause and a money amount with a scale word. Every value is read from the stating sentence; the past verb form alone writes no tense."
+}

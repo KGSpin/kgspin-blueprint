@@ -1,0 +1,9 @@
+{
+ "passage": "RF08",
+ "fields": [
+  "relationships.holds_position_at.fields.when",
+  "relationships.holds_position_at.fields.title",
+  "relationships.holds_position_at.fields.tense"
+ ],
+ "note": "Relationship fields, no document date: the role is stated without a verb of its own, so only a date could give its tense, and the passage has no document date; no tense is written (never guessed). The open range starts in 2019."
+}

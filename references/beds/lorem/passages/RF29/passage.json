@@ -1,0 +1,8 @@
+{
+ "passage": "RF29",
+ "fields": [
+  "relationships.holds_position_at.fields.tense",
+  "relationships.holds_position_at.fields.title"
+ ],
+ "note": "Relationship fields, known miss: a past marker in the relationship's own clause (\"formerly\") marks the role past, and the past verb form alone would not. The lorem bundle's negation list for holds_position_at also holds \"formerly\", so the edge is dropped before any field is read; the ideal keeps the careful reading."
+}

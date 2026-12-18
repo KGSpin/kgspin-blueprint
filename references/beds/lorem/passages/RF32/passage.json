@@ -1,0 +1,7 @@
+{
+ "passage": "RF32",
+ "fields": [
+  "relationships.acquired.fields.amount"
+ ],
+ "note": "Relationship fields, near miss: the amount describes the company acquired (\"with ... in assets\"), not the price, so the acquisition carries no amount."
+}

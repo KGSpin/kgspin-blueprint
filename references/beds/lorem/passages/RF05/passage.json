@@ -1,0 +1,8 @@
+{
+ "passage": "RF05",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, near miss: the year belongs to the relative clause (\"was founded in 1998\"), not to the acquisition, so the acquisition carries no date and, with no document date, no tense."
+}

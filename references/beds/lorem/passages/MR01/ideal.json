@@ -1,0 +1,26 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "MR01",
+ "entities": [
+  {
+   "name": "Talbrin Corporation",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [],
+ "mentions": [
+  {
+   "label": "MONEY",
+   "text": "$5 million"
+  },
+  {
+   "label": "DATE",
+   "text": "March 3, 2022"
+  },
+  {
+   "label": "PERCENT",
+   "text": "4 percent"
+  }
+ ],
+ "no_other_relationships": true
+}

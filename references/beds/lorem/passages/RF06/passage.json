@@ -1,0 +1,7 @@
+{
+ "passage": "RF06",
+ "fields": [
+  "relationships.acquired.fields.when"
+ ],
+ "note": "Relationship fields, one relationship stated in two sentences with different dates: a careful reading gives two dated statements of one relationship, so its roll-up holds both years. Known limit, scored as a miss: the deterministic engine keeps one stating sentence per relationship (the first), so only 2018 is read."
+}

@@ -25,8 +25,14 @@ genre/lorem.GENRE.yaml               the passages' document form (sec_filing's l
 master-data.json                     the made-up master-data records the passages name (maintained by hand)
 manifest.json                        every field of the bundle -> the passages that exercise it
 passages/<id>/passage.txt            a passage: one to three made-up sentences
-passages/<id>/passage.json           the bundle fields it exercises, its main entity if it has one, and an
-                                     optional `note` (a known gap the passage records)
+passages/<id>/passage.json           the bundle fields it exercises, its main entity if it has one, an
+                                     optional `note` (a known gap the passage records), and an optional
+                                     `bundle_variant` (EXPERIMENTAL: the variant bundle it runs on)
+bundle/variants/<name>.yaml          EXPERIMENTAL: an overlay on lorem.yaml for a setting the shared bundle leaves
+                                     off, holding only the keys that differ (mentions-record: mentions_record.enabled).
+                                     kgspin-core's lorem runner merges it onto lorem.yaml (maps merge key by key; any
+                                     other value, a list included, replaces) and compiles the result with this
+                                     repository's compiler into its work folder; no compiled variant is committed
 passages/<id>/ideal.json             the graph it should produce
 ```
 
@@ -62,6 +68,8 @@ ALPHA and BETA records belong to no set in the pointer.
 | `absent_entities` | no admitted entity with this name |
 | `absent_relationships` | no such relationship |
 | `no_other_relationships` | `true`: one fact, the graph holds no relationship beyond `relationships` |
+| `relationships[].fields` | EXPERIMENTAL. Each entry is one fact: the edge carries this field entry (`field` and `value`, or `status: unparsed` and `raw`); with the list, one more fact: the edge carries no other field entry |
+| `mentions` | EXPERIMENTAL. Each entry is one fact: the mentions record holds a mention with this `label` and `text` |
 
 Names compare without case, spacing, a leading "the", or the marks ™ ® © ℠. The score is facts satisfied out of
 facts stated; it is reported before and after a change and never fails a check by itself.
@@ -83,5 +91,7 @@ request.
 
 The passages are made-up text, one to three sentences each. Each names the bundle fields it exercises
 (`passage.json`) and has an ideal graph written by hand for the engine-contract tests; some are negative controls,
-whose ideal graph states that no relationship is found. The bundle is a made-up domain for engine
+whose ideal graph states that no relationship is found. The relationship-field passages (RF01 to RF33) and the mentions-record passage (MR01) state no document
+date unless their `passage.json` gives one (`document_date`, RF02 and RF31), so a tense they expect is one the
+sentence itself states or, with a document date, one its dates give. A past verb form alone gives none. The bundle is a made-up domain for engine
 testing; its identity block marks it as a test bundle.

@@ -1,0 +1,37 @@
+{
+ "format": "kgspin-lorem-ideal/1",
+ "passage": "RF01",
+ "entities": [
+  {
+   "name": "Talbrin Corporation",
+   "type": "COMPANY"
+  },
+  {
+   "name": "Orvel Corporation",
+   "type": "COMPANY"
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Talbrin Corporation",
+   "predicate": "acquired",
+   "object": "Orvel Corporation",
+   "fields": [
+    {
+     "field": "when",
+     "value": {
+      "on": "2021-09-01"
+     }
+    },
+    {
+     "field": "amount",
+     "value": {
+      "value": "88300000",
+      "currency": "USD",
+      "approximate": false
+     }
+    }
+   ]
+  }
+ ]
+}

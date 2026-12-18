@@ -1,0 +1,7 @@
+{
+ "passage": "RF23",
+ "fields": [
+  "relationships.acquired.fields.amount"
+ ],
+ "note": "Relationship fields, near miss: the amount describes the acquired company (an apposition on the object), not the acquisition, so the acquisition carries no amount."
+}

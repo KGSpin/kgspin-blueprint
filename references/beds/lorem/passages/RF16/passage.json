@@ -1,0 +1,8 @@
+{
+ "passage": "RF16",
+ "fields": [
+  "relationships.holds_position_at.fields.tense",
+  "relationships.holds_position_at.fields.title"
+ ],
+ "note": "Relationship fields, two roles in one sentence: the one in the relative clause keeps its own title and, stated only in the past verb form, no tense; the current one is present with its own title."
+}

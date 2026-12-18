@@ -5585,7 +5585,7 @@ identity_resolution:
       value: 0.5
       lineage: bootstrap
 mentions_record:
-  enabled: true
+  enabled: false
   labels:
   - DATE
   - MONEY

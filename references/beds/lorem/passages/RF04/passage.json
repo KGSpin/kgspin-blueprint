@@ -1,0 +1,8 @@
+{
+ "passage": "RF04",
+ "fields": [
+  "relationships.acquired.fields.tense",
+  "relationships.acquired.fields.when"
+ ],
+ "note": "Relationship fields, positive: a statement about the future (the auxiliary \"will\") and a month-precision date."
+}

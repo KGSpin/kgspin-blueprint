@@ -1,0 +1,8 @@
+{
+ "passage": "RF10",
+ "fields": [
+  "relationships.divested.fields.when",
+  "relationships.divested.fields.amount"
+ ],
+ "note": "Relationship fields, positive and control: a currency code before the amount and a year; the bundle declares no tense for divested, so no tense is written although the sentence states one."
+}

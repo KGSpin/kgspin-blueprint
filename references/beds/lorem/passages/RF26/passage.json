@@ -1,0 +1,7 @@
+{
+ "passage": "RF26",
+ "fields": [
+  "relationships.offers.fields.tense"
+ ],
+ "note": "Relationship fields: an offer that has ended is kept and marked past (\"no longer\" is a past marker)."
+}

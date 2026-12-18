@@ -229,7 +229,11 @@ def test_the_lorem_bundle_lists_the_experimental_slots_it_writes():
     assert compiled["experimental_fields"] == sorted(
         ["mentions_record", "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth",
          "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth_by_genre"] + rel + seat)
-    assert compiled["mentions_record"] == {"enabled": True, "labels": ["DATE", "MONEY", "PERCENT", "TIME"]}
+    # the shared lorem bundle leaves the record off; the bed's variant bundle/variants/mentions-record switches it on
+    assert compiled["mentions_record"] == {"enabled": False, "labels": ["DATE", "MONEY", "PERCENT", "TIME"]}
+    import yaml
+    overlay = yaml.safe_load((LOREM_COMPILED.parent / "variants" / "mentions-record.yaml").read_text())
+    assert overlay == {"mentions_record": {"enabled": True}}
 
 
 #: What each example writes of the experimental fields: the finance bundle declares a sentence window (all widths 0).

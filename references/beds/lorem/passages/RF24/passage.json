@@ -1,0 +1,8 @@
+{
+ "passage": "RF24",
+ "fields": [
+  "relationships.holds_position_at.fields.title",
+  "relationships.holds_position_at.fields.tense"
+ ],
+ "note": "Relationship fields: the title belongs to the role at the first company, stated in an apposition on the person; the role at the company the person joined carries no title and no tense (\"joined\" begins a role that holds)."
+}

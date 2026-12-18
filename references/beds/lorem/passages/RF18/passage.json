@@ -1,0 +1,7 @@
+{
+ "passage": "RF18",
+ "fields": [
+  "relationships.acquired.fields.when"
+ ],
+ "note": "Relationship fields, two acquisitions with their own dates in one sentence. Known limit, scored as misses: the parse hangs both dates on the one verb, so nothing ties a date to its own object; with two distinct dates attached to each edge, neither edge is given a date (a wrong date is worse than none)."
+}

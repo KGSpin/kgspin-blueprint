@@ -1,0 +1,7 @@
+{
+ "passage": "RF12",
+ "fields": [
+  "relationships.offers.fields.version"
+ ],
+ "note": "Relationship fields, positive: a version number written directly after the product name."
+}

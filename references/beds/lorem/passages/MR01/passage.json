@@ -1,0 +1,9 @@
+{
+ "passage": "MR01",
+ "fields": [
+  "mentions_record.enabled",
+  "mentions_record.labels"
+ ],
+ "bundle_variant": "mentions-record",
+ "note": "The mentions record: the shared lorem bundle leaves it off; this passage runs on the variant bundle/variants/mentions-record, which switches it on and keeps DATE, MONEY, PERCENT and TIME. The sentence states no relationship, yet its date, amount and percentage are kept as labelled mentions (spans, never entities)."
+}

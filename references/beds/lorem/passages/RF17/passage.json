@@ -1,0 +1,7 @@
+{
+ "passage": "RF17",
+ "fields": [
+  "relationships.acquired.fields.when"
+ ],
+ "note": "Relationship fields, a relative date: kept as written with status unparsed, never resolved to a calendar value."
+}

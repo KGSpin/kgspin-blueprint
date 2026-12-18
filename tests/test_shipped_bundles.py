@@ -1,13 +1,17 @@
 """Every shipped bundle compiles and lints, and a fresh compile is byte for byte the shipped compiled file.
 
-The four shipped bundle sources and their compiled files:
+The shipped bundle sources and their compiled files:
 
   examples/twowiki.yaml                         examples/twowiki.compiled.json
   examples/financial.yaml                       examples/financial.compiled.json
   examples/twowiki-sr.yaml                      examples/twowiki-sr.compiled.json
   references/beds/lorem/bundle/lorem.yaml       references/beds/lorem/bundle/lorem.compiled.json
 
-All four are held to the same rule: the raw bytes of a fresh compile must equal the shipped
+(EXPERIMENTAL lorem variants, references/beds/lorem/bundle/variants/<name>.yaml, are overlays: only the keys that
+differ from lorem.yaml. kgspin-core's lorem runner merges and compiles them into its work folder; no compiled variant
+is shipped.)
+
+All are held to the same rule: the raw bytes of a fresh compile must equal the shipped
 compiled file, with nothing normalised or ignored. When they differ, the failure reports both
 sha256 values and lengths and the first differing JSON leaves (or the first differing byte),
 rather than letting pytest diff two multi-megabyte operands.
@@ -31,6 +35,11 @@ BUNDLES = {
     "financial": ("examples/financial.yaml", "examples/financial.compiled.json"),
     "twowiki-sr": ("examples/twowiki-sr.yaml", "examples/twowiki-sr.compiled.json"),
     "lorem": ("references/beds/lorem/bundle/lorem.yaml", "references/beds/lorem/bundle/lorem.compiled.json"),
+}
+
+#: EXPERIMENTAL lorem variants: name -> the leaves its overlay sets (it may set no other)
+LOREM_VARIANTS = {
+    "mentions-record": {("mentions_record", "enabled")},
 }
 
 _MAX_PATHS = 40
@@ -133,3 +142,26 @@ def test_a_fresh_compile_is_the_shipped_compiled_file(name, compiled):
     if fresh != shipped:
         pytest.fail(f"a fresh compile of {name} differs from {BUNDLES[name][1]}\n"
                     + _describe_difference(shipped, fresh), pytrace=False)
+
+
+def _yaml_leaves(node, path=()):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            yield from _yaml_leaves(value, path + (str(key),))
+    elif isinstance(node, list):
+        for i, value in enumerate(node):
+            yield from _yaml_leaves(value, path + (str(i),))
+    else:
+        yield path, node
+
+
+@pytest.mark.parametrize("variant", sorted(LOREM_VARIANTS))
+def test_a_lorem_variant_overlay_sets_only_what_it_says(variant):
+    import yaml
+    base = dict(_yaml_leaves(yaml.safe_load((REPO / "references/beds/lorem/bundle/lorem.yaml").read_text())))
+    overlay = dict(_yaml_leaves(yaml.safe_load(
+        (REPO / f"references/beds/lorem/bundle/variants/{variant}.yaml").read_text()) or {}))
+    assert set(overlay) == LOREM_VARIANTS[variant], (
+        f"variant {variant} sets {sorted(overlay)}; it may set only {sorted(LOREM_VARIANTS[variant])}")
+    assert all(path in base for path in overlay), "an overlay leaf must replace a key lorem.yaml writes"
+    assert not list((REPO / "references/beds/lorem/bundle/variants").glob("*.json")), "no compiled variant is shipped"

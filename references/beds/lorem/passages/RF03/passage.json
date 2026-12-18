@@ -1,0 +1,8 @@
+{
+ "passage": "RF03",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount"
+ ],
+ "note": "Relationship fields, positive: a date at year precision only (nothing is filled in) and an approximate amount (\"about\")."
+}

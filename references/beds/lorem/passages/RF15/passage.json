@@ -1,0 +1,8 @@
+{
+ "passage": "RF15",
+ "fields": [
+  "relationships.holds_position_at.fields.title",
+  "relationships.holds_position_at.fields.tense"
+ ],
+ "note": "Relationship fields, near miss: \"chairman\" is the person the leader reports to, in a relative clause; the role at the company is director, and it is present."
+}

@@ -1,0 +1,9 @@
+{
+ "passage": "RF31",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.tense"
+ ],
+ "document_date": "2021-06-30",
+ "note": "Relationship fields: the same sentence with a document date after the acquisition: past, from the date against the document date."
+}

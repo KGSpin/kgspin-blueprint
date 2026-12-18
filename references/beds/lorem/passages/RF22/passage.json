@@ -1,0 +1,8 @@
+{
+ "passage": "RF22",
+ "fields": [
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, near miss: the amount describes the acquirer (a phrase on the subject's own noun), not the acquisition, so the acquisition carries no amount."
+}

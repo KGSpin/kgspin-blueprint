@@ -1,0 +1,8 @@
+{
+ "passage": "RF11",
+ "fields": [
+  "relationships.offers.fields.version",
+  "relationships.offers.fields.tense"
+ ],
+ "note": "Relationship fields, positive: a generation written in the product's name is the offer's version; the offer is present."
+}

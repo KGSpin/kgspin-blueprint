@@ -1,0 +1,10 @@
+{
+ "passage": "RF02",
+ "fields": [
+  "relationships.holds_position_at.fields.when",
+  "relationships.holds_position_at.fields.tense",
+  "relationships.holds_position_at.fields.title"
+ ],
+ "document_date": "2024-01-15",
+ "note": "Relationship fields, positive: an ended role is kept and marked past, from its range ending before the document date; a range at month precision gives start and end; the title is written in the relationship's own phrase."
+}

@@ -1,0 +1,7 @@
+{
+ "passage": "CL13",
+ "fields": [
+  "relationships.acquired.seats.subject.dominance_ratio"
+ ],
+ "note": "A list on the subject side: each of the three listed companies acquired the fourth, so each member keeps its own edge; the per-seat dominance test must not drop a member that the list puts on the subject seat."
+}

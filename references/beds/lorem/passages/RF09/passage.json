@@ -1,0 +1,7 @@
+{
+ "passage": "RF09",
+ "fields": [
+  "relationships.acquired.fields.amount"
+ ],
+ "note": "Relationship fields, near miss: the amount is the acquired company's revenue, stated in a relative clause, not the price of the acquisition; the acquisition carries no amount."
+}

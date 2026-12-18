@@ -1,0 +1,7 @@
+{
+ "passage": "RF20",
+ "fields": [
+  "relationships.divested.fields.when"
+ ],
+ "note": "Relationship fields, control on the declaration: the sentence is in the future, but the bundle declares no tense for divested, so only the date is written."
+}

@@ -7630,7 +7630,7 @@
     }
   },
   "mentions_record": {
-    "enabled": true,
+    "enabled": false,
     "labels": [
       "DATE",
       "MONEY",
@@ -7722,7 +7722,7 @@
     "relationships.offers.fields.version"
   ],
   "compile_provenance": {
-    "source_digest": "53219262b4b5634d",
+    "source_digest": "b7ef8bdbc4c9b303",
     "master_snapshots": [
       {
         "type": "COMMERCIAL_OFFERING",

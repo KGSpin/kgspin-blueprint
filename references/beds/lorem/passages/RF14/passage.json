@@ -1,0 +1,7 @@
+{
+ "passage": "RF14",
+ "fields": [
+  "relationships.offers.fields.version"
+ ],
+ "note": "Relationship fields, near miss: \"version 2\" is the manual's, written away from the product name; the offer carries no version."
+}

@@ -1,0 +1,7 @@
+{
+ "passage": "RF27",
+ "fields": [
+  "relationships.offers.fields.tense"
+ ],
+ "note": "Relationship fields: \"previously\" marks only its own conjunct: the first offer is past, the second present."
+}
