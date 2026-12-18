@@ -1,16 +1,22 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "E1616",
  "entities": [
   {
    "name": "SpinCo",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "E1616"
+   ]
   },
   {
    "name": "Norvane Labs, Inc.",
    "type": "COMPANY",
    "also": [
     "Norvane Labs"
+   ],
+   "passages": [
+    "E1616"
    ]
   }
  ],
@@ -18,7 +24,10 @@
   {
    "subject": "Norvane Labs, Inc.",
    "predicate": "competes_with",
-   "object": "SpinCo"
+   "object": "SpinCo",
+   "passages": [
+    "E1616"
+   ]
   }
  ]
 }

@@ -1,26 +1,38 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "L27a",
  "entities": [
   {
    "name": "SpinCo",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "L27a"
+   ]
   },
   {
    "name": "Quenby Ipsum Corp",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "L27a"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "Quenby Ipsum Corp",
    "predicate": "is_subsidiary_of",
-   "object": "SpinCo"
+   "object": "SpinCo",
+   "passages": [
+    "L27a"
+   ]
   },
   {
    "subject": "Quenby Ipsum Corp",
    "predicate": "bound_subsidiary",
-   "object": "SpinCo"
+   "object": "SpinCo",
+   "passages": [
+    "L27a"
+   ]
   }
  ]
 }

@@ -1,12 +1,19 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "GS2080",
  "entities": [
   {
    "name": "Quintar Consortium",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "GS2080"
+   ]
   }
  ],
  "relationships": [],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "GS2080"
+  ]
+ }
 }

@@ -1,23 +1,36 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "XS03",
  "entities": [
   {
    "name": "Tessaly Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "XS03"
+   ]
   },
   {
    "name": "Quintar Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "XS03"
+   ]
   }
  ],
  "absent_relationships": [
   {
    "subject": "Tessaly Corporation",
    "predicate": "acquired",
-   "object": "Quintar Corporation"
+   "object": "Quintar Corporation",
+   "passages": [
+    "XS03"
+   ]
   }
  ],
  "relationships": [],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "XS03"
+  ]
+ }
 }

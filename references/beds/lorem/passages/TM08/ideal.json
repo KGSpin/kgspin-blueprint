@@ -1,26 +1,49 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "TM08",
  "entities": [
   {
    "name": "Series 7 Pro® Tablet",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "TM08"
+   ]
   },
   {
    "name": "Orvik Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "TM08"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "Orvik Corporation",
    "predicate": "offers",
-   "object": "Series 7 Pro® Tablet"
+   "object": "Series 7 Pro® Tablet",
+   "passages": [
+    "TM08"
+   ]
   }
  ],
  "absent_entities": [
-  "Pro® Tablet",
-  "® Tablet"
+  {
+   "name": "Pro® Tablet",
+   "passages": [
+    "TM08"
+   ]
+  },
+  {
+   "name": "® Tablet",
+   "passages": [
+    "TM08"
+   ]
+  }
  ],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "TM08"
+  ]
+ }
 }

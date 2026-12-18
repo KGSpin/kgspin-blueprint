@@ -1,12 +1,19 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "E144",
  "entities": [
   {
    "name": "Vashti Meridian",
-   "type": "BETA"
+   "type": "BETA",
+   "passages": [
+    "E144"
+   ]
   }
  ],
  "relationships": [],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "E144"
+  ]
+ }
 }

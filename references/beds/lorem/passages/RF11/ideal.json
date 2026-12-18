@@ -1,16 +1,22 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "RF11",
  "entities": [
   {
    "name": "Corvane Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "RF11"
+   ]
   },
   {
    "name": "Quellor Suite",
    "type": "COMMERCIAL_OFFERING",
    "also": [
     "4th Gen Quellor Suite"
+   ],
+   "passages": [
+    "RF11"
    ]
   }
  ],
@@ -19,6 +25,9 @@
    "subject": "Corvane Corporation",
    "predicate": "offers",
    "object": "Quellor Suite",
+   "passages": [
+    "RF11"
+   ],
    "fields": [
     {
      "field": "version",

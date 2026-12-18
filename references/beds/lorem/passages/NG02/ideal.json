@@ -1,14 +1,20 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "NG02",
  "entities": [
   {
    "name": "Tessaly Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "NG02"
+   ]
   },
   {
    "name": "Quintar Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "NG02"
+   ]
   }
  ],
  "relationships": [],
@@ -16,13 +22,23 @@
   {
    "subject": "Tessaly Corporation",
    "predicate": "competes_with",
-   "object": "Quintar Corporation"
+   "object": "Quintar Corporation",
+   "passages": [
+    "NG02"
+   ]
   },
   {
    "subject": "Quintar Corporation",
    "predicate": "competes_with",
-   "object": "Tessaly Corporation"
+   "object": "Tessaly Corporation",
+   "passages": [
+    "NG02"
+   ]
   }
  ],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "NG02"
+  ]
+ }
 }

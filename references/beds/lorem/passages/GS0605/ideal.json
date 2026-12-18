@@ -1,30 +1,45 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "GS0605",
  "entities": [
   {
    "name": "Corvane Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "GS0605"
+   ]
   },
   {
    "name": "Sarnet Suite",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "GS0605"
+   ]
   },
   {
    "name": "Nimbrel Scanner",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "GS0605"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "Corvane Corporation",
    "predicate": "offers",
-   "object": "Sarnet Suite"
+   "object": "Sarnet Suite",
+   "passages": [
+    "GS0605"
+   ]
   },
   {
    "subject": "Corvane Corporation",
    "predicate": "offers",
-   "object": "Nimbrel Scanner"
+   "object": "Nimbrel Scanner",
+   "passages": [
+    "GS0605"
+   ]
   }
  ]
 }

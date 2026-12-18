@@ -4,5 +4,6 @@
   "relationships.divested.anchors",
   "relationships.divested.seat_choice.sentence_window",
   "relationships.divested.seat_choice.weights.sentence_distance.value"
- ]
+ ],
+ "note": "The unit goes to Orvik in the first sentence and is named Quintar in the next, so Tessaly divested Quintar and Orvik acquired Quintar. Known limit, scored as a miss: the acquisition is stated only through the divestiture's recipient and the unit named a sentence later, and no producer forms Orvik -acquired-> Quintar."
 }

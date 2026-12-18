@@ -1,12 +1,19 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "OT02",
  "entities": [
   {
    "name": "Velloran Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "OT02"
+   ]
   }
  ],
  "relationships": [],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "OT02"
+  ]
+ }
 }

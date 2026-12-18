@@ -1,12 +1,19 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "E1564",
  "entities": [
   {
    "name": "Lumio",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "E1564"
+   ]
   }
  ],
  "relationships": [],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "E1564"
+  ]
+ }
 }

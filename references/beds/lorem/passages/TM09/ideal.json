@@ -1,25 +1,53 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "TM09",
  "entities": [
   {
    "name": "Orvik Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "TM09"
+   ]
   },
   {
    "name": "Larkspan Dirve® Index",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "TM09"
+   ]
   },
   {
    "name": "Kelvar Dolor® Index",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "TM09"
+   ]
   }
  ],
  "relationships": [],
  "absent_entities": [
-  "Dirve® Index",
-  "Dolor® Index",
-  "® Index"
+  {
+   "name": "Dirve® Index",
+   "passages": [
+    "TM09"
+   ]
+  },
+  {
+   "name": "Dolor® Index",
+   "passages": [
+    "TM09"
+   ]
+  },
+  {
+   "name": "® Index",
+   "passages": [
+    "TM09"
+   ]
+  }
  ],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "TM09"
+  ]
+ }
 }

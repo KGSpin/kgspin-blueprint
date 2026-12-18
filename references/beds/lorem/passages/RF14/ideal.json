@@ -1,14 +1,20 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "RF14",
  "entities": [
   {
    "name": "Corvane Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "RF14"
+   ]
   },
   {
    "name": "Quellor Suite",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "RF14"
+   ]
   }
  ],
  "relationships": [
@@ -16,6 +22,9 @@
    "subject": "Corvane Corporation",
    "predicate": "offers",
    "object": "Quellor Suite",
+   "passages": [
+    "RF14"
+   ],
    "fields": [
     {
      "field": "tense",

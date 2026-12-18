@@ -1,38 +1,68 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "L31a",
  "entities": [
   {
    "name": "Wren Oyelaran",
-   "type": "CORPORATE_LEADER"
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "L31a"
+   ]
   },
   {
    "name": "SpinCo",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "L31a"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "Wren Oyelaran",
    "predicate": "holds_position_at",
-   "object": "SpinCo"
+   "object": "SpinCo",
+   "passages": [
+    "L31a"
+   ]
   }
  ],
  "absent_entities": [
-  "CRO",
-  "CFO",
-  "employees"
+  {
+   "name": "CRO",
+   "passages": [
+    "L31a"
+   ]
+  },
+  {
+   "name": "CFO",
+   "passages": [
+    "L31a"
+   ]
+  },
+  {
+   "name": "employees",
+   "passages": [
+    "L31a"
+   ]
+  }
  ],
  "absent_relationships": [
   {
    "subject": "CRO",
    "predicate": "holds_position_at",
-   "object": "SpinCo"
+   "object": "SpinCo",
+   "passages": [
+    "L31a"
+   ]
   },
   {
    "subject": "employees",
    "predicate": "holds_position_at",
-   "object": "SpinCo"
+   "object": "SpinCo",
+   "passages": [
+    "L31a"
+   ]
   }
  ]
 }

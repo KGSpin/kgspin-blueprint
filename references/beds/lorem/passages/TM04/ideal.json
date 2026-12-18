@@ -1,24 +1,47 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "TM04",
  "entities": [
   {
    "name": "Orvik Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "TM04"
+   ]
   },
   {
    "name": "Kelvar® Index",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "TM04"
+   ]
   },
   {
    "name": "Dirve 2000® Index",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "TM04"
+   ]
   }
  ],
  "relationships": [],
  "absent_entities": [
-  "Today Dirve 2000® Index",
-  "® Index"
+  {
+   "name": "Today Dirve 2000® Index",
+   "passages": [
+    "TM04"
+   ]
+  },
+  {
+   "name": "® Index",
+   "passages": [
+    "TM04"
+   ]
+  }
  ],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "TM04"
+  ]
+ }
 }

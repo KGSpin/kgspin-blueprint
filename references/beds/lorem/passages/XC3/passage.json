@@ -4,5 +4,6 @@
   "relationships.divested.anchors",
   "relationships.divested.seat_choice.sentence_window",
   "relationships.divested.seat_choice.weights.sentence_distance.value"
- ]
+ ],
+ "note": "As XC2 with a sentence between: Tessaly divested Quintar and Orvik acquired Quintar. Known limit, scored as a miss: \"bought\" is not an anchor of acquired in the lorem bundle and the unit is named a sentence later, so no producer forms Orvik -acquired-> Quintar."
 }

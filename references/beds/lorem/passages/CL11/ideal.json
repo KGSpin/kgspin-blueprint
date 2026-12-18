@@ -1,14 +1,20 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "CL11",
  "entities": [
   {
    "name": "Orvik Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "CL11"
+   ]
   },
   {
    "name": "Brassvane Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "CL11"
+   ]
   }
  ],
  "relationships": [],
@@ -16,8 +22,15 @@
   {
    "subject": "Brassvane Corporation",
    "predicate": "divested",
-   "object": "Orvik Corporation"
+   "object": "Orvik Corporation",
+   "passages": [
+    "CL11"
+   ]
   }
  ],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "CL11"
+  ]
+ }
 }

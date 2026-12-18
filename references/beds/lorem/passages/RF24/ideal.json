@@ -1,18 +1,27 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "RF24",
  "entities": [
   {
    "name": "Dana Quillon",
-   "type": "CORPORATE_LEADER"
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "RF24"
+   ]
   },
   {
    "name": "Talbrin Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "RF24"
+   ]
   },
   {
    "name": "Brassvane Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "RF24"
+   ]
   }
  ],
  "relationships": [
@@ -20,6 +29,9 @@
    "subject": "Dana Quillon",
    "predicate": "holds_position_at",
    "object": "Talbrin Corporation",
+   "passages": [
+    "RF24"
+   ],
    "fields": [
     {
      "field": "title",
@@ -31,6 +43,9 @@
    "subject": "Dana Quillon",
    "predicate": "holds_position_at",
    "object": "Brassvane Corporation",
+   "passages": [
+    "RF24"
+   ],
    "fields": []
   }
  ]

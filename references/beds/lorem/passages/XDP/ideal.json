@@ -1,23 +1,36 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "XDP",
  "entities": [
   {
    "name": "Tessaly Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "XDP"
+   ]
   },
   {
    "name": "Quintar Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "XDP"
+   ]
   }
  ],
  "absent_relationships": [
   {
    "subject": "Tessaly Corporation",
    "predicate": "divested",
-   "object": "Quintar Corporation"
+   "object": "Quintar Corporation",
+   "passages": [
+    "XDP"
+   ]
   }
  ],
  "relationships": [],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "XDP"
+  ]
+ }
 }

@@ -59,20 +59,31 @@ ALPHA and BETA records belong to no set in the pointer.
 
 ## The ideal graph
 
-`ideal.json` (format `kgspin-lorem-ideal/1`) states what the passage should produce, as facts:
+`ideal.json` (format `kgspin-lorem-ideal/2`) states what the passage should produce, as facts. Every item names
+the passages it is read from (`passages`, a non-empty list of passage ids, each a passage of the item's graded unit).
+A passage is extracted and graded alone, so its graded unit is that one passage and every item names it; a
+resolution read across several passages would name them all. An item with no passage is refused, by kgspin-core's
+reader and by `tests/test_lorem_bed_gold.py`.
 
 | key | each entry is one fact |
 |---|---|
 | `entities` | an admitted entity with this `name` and `type` (`also` lists other accepted spellings) |
 | `relationships` | an admitted relationship `subject` -`predicate`-> `object` |
-| `absent_entities` | no admitted entity with this name |
+| `absent_entities` | no admitted entity with this `name` |
 | `absent_relationships` | no such relationship |
-| `no_other_relationships` | `true`: one fact, the graph holds no relationship beyond `relationships` |
+| `no_other_relationships` | an object holding only `passages`: one fact, the graph holds no relationship beyond `relationships` |
 | `relationships[].fields` | EXPERIMENTAL. Each entry is one fact: the edge carries this field entry (`field` and `value`, or `status: unparsed` and `raw`); with the list, one more fact: the edge carries no other field entry |
 | `mentions` | EXPERIMENTAL. Each entry is one fact: the mentions record holds a mention with this `label` and `text` |
 
 Names compare without case, spacing, a leading "the", or the marks ™ ® © ℠. The score is facts satisfied out of
 facts stated; it is reported before and after a change and never fails a check by itself.
+
+**A repeat agrees.** Within one graded unit a relationship is stated once. Where it is stated more than once (to
+show preponderance, or because the repeat is the mechanism a passage tests), every statement carries the same values
+(date, tense, version, amount, title): a careful reader then reads one value per field, whichever statement is read.
+In the ideal graph, rows of one relationship carry the same `fields`, a relationship carries at most one value per
+field, and no relationship is both stated and stated absent; `tests/test_lorem_bed_gold.py` fails otherwise.
+Passages graded apart may state one relationship with different values (each is its own document).
 
 ## Changing the bed
 

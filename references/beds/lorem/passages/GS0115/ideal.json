@@ -1,12 +1,19 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "GS0115",
  "entities": [
   {
    "name": "Ysolde Marie Velt-Arland",
-   "type": "PERSON"
+   "type": "PERSON",
+   "passages": [
+    "GS0115"
+   ]
   }
  ],
  "relationships": [],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "GS0115"
+  ]
+ }
 }

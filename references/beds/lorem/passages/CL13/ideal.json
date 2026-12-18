@@ -1,40 +1,65 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "CL13",
  "entities": [
   {
    "name": "Talbrin Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "CL13"
+   ]
   },
   {
    "name": "Orvel Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "CL13"
+   ]
   },
   {
    "name": "Kesh Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "CL13"
+   ]
   },
   {
    "name": "Pellam Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "CL13"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "Talbrin Corporation",
    "predicate": "acquired",
-   "object": "Pellam Corporation"
+   "object": "Pellam Corporation",
+   "passages": [
+    "CL13"
+   ]
   },
   {
    "subject": "Orvel Corporation",
    "predicate": "acquired",
-   "object": "Pellam Corporation"
+   "object": "Pellam Corporation",
+   "passages": [
+    "CL13"
+   ]
   },
   {
    "subject": "Kesh Corporation",
    "predicate": "acquired",
-   "object": "Pellam Corporation"
+   "object": "Pellam Corporation",
+   "passages": [
+    "CL13"
+   ]
   }
  ],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "CL13"
+  ]
+ }
 }

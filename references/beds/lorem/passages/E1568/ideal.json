@@ -1,32 +1,47 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "E1568",
  "entities": [
   {
    "name": "Talbrin Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "E1568"
+   ]
   },
   {
    "name": "Orvel Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "E1568"
+   ]
   },
   {
    "name": "Kesh Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "E1568"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "Talbrin Corporation",
    "predicate": "acquired",
-   "object": "Orvel Corporation"
+   "object": "Orvel Corporation",
+   "passages": [
+    "E1568"
+   ]
   }
  ],
  "absent_relationships": [
   {
    "subject": "Talbrin Corporation",
    "predicate": "acquired",
-   "object": "Kesh Corporation"
+   "object": "Kesh Corporation",
+   "passages": [
+    "E1568"
+   ]
   }
  ]
 }

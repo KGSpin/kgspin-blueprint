@@ -1,21 +1,30 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "E1567",
  "entities": [
   {
    "name": "Talbrin Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "E1567"
+   ]
   },
   {
    "name": "Ruvo",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "E1567"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "Talbrin Corporation",
    "predicate": "offers",
-   "object": "Ruvo"
+   "object": "Ruvo",
+   "passages": [
+    "E1567"
+   ]
   }
  ]
 }

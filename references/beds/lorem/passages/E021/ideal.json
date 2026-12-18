@@ -1,21 +1,30 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "E021",
  "entities": [
   {
    "name": "Tessaly Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "E021"
+   ]
   },
   {
    "name": "Quintar Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "E021"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "Tessaly Corporation",
    "predicate": "is_subsidiary_of",
-   "object": "Quintar Corporation"
+   "object": "Quintar Corporation",
+   "passages": [
+    "E021"
+   ]
   }
  ]
 }

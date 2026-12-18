@@ -1,5 +1,5 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "DT02",
  "entities": [
   {
@@ -7,12 +7,24 @@
    "type": "COMPANY",
    "also": [
     "Brassvane Bank"
+   ],
+   "passages": [
+    "DT02"
    ]
   }
  ],
  "relationships": [],
  "absent_entities": [
-  "Federal Savings Corporation"
+  {
+   "name": "Federal Savings Corporation",
+   "passages": [
+    "DT02"
+   ]
+  }
  ],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "DT02"
+  ]
+ }
 }

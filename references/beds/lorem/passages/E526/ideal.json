@@ -1,21 +1,30 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "E526",
  "entities": [
   {
    "name": "Quorrel Meridian",
-   "type": "ALPHA"
+   "type": "ALPHA",
+   "passages": [
+    "E526"
+   ]
   },
   {
    "name": "Vashti Meridian",
-   "type": "BETA"
+   "type": "BETA",
+   "passages": [
+    "E526"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "Quorrel Meridian",
    "predicate": "overlap_floor_low",
-   "object": "Vashti Meridian"
+   "object": "Vashti Meridian",
+   "passages": [
+    "E526"
+   ]
   }
  ]
 }

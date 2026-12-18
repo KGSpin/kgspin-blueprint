@@ -1,21 +1,30 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "OT03",
  "entities": [
   {
    "name": "Ilsa Varrow",
-   "type": "CORPORATE_LEADER"
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "OT03"
+   ]
   },
   {
    "name": "Orvik Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "OT03"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "Ilsa Varrow",
    "predicate": "holds_position_at",
-   "object": "Orvik Corporation"
+   "object": "Orvik Corporation",
+   "passages": [
+    "OT03"
+   ]
   }
  ]
 }

@@ -1,28 +1,40 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "XS04",
  "entities": [
   {
    "name": "Corvane Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "XS04"
+   ]
   },
   {
    "name": "Talbrin Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "XS04"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "Corvane Corporation",
    "predicate": "is_subsidiary_of",
-   "object": "Talbrin Corporation"
+   "object": "Talbrin Corporation",
+   "passages": [
+    "XS04"
+   ]
   }
  ],
  "absent_relationships": [
   {
    "subject": "Velmora Corporation",
    "predicate": "is_subsidiary_of",
-   "object": "Orvik Corporation"
+   "object": "Orvik Corporation",
+   "passages": [
+    "XS04"
+   ]
   }
  ]
 }

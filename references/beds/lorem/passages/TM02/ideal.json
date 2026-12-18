@@ -1,27 +1,48 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "TM02",
  "entities": [
   {
    "name": "Orvik Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "TM02"
+   ]
   },
   {
    "name": "Velloran Ipsum® Index",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "TM02"
+   ]
   },
   {
    "name": "Dirve 500® Index",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "TM02"
+   ]
   },
   {
    "name": "Tamsin® Fitness",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "TM02"
+   ]
   }
  ],
  "relationships": [],
  "absent_entities": [
-  "® Index"
+  {
+   "name": "® Index",
+   "passages": [
+    "TM02"
+   ]
+  }
  ],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "TM02"
+  ]
+ }
 }

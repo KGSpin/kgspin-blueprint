@@ -1,12 +1,19 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "GS2081",
  "entities": [
   {
    "name": "Kettermark Group",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "GS2081"
+   ]
   }
  ],
  "relationships": [],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "GS2081"
+  ]
+ }
 }

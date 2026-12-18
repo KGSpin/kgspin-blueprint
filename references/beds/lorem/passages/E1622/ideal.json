@@ -1,21 +1,30 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "E1622",
  "entities": [
   {
    "name": "SpinCo",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "E1622"
+   ]
   },
   {
    "name": "Arvex Co",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "E1622"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "SpinCo",
    "predicate": "competes_with",
-   "object": "Arvex Co"
+   "object": "Arvex Co",
+   "passages": [
+    "E1622"
+   ]
   }
  ]
 }

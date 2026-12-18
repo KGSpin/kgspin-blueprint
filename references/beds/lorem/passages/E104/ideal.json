@@ -1,14 +1,20 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "E104",
  "entities": [
   {
    "name": "Velmora Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "E104"
+   ]
   },
   {
    "name": "Nimbrel Scanner",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "E104"
+   ]
   }
  ],
  "relationships": [],
@@ -16,8 +22,15 @@
   {
    "subject": "Nimbrel Scanner",
    "predicate": "is_subsidiary_of",
-   "object": "Velmora Corporation"
+   "object": "Velmora Corporation",
+   "passages": [
+    "E104"
+   ]
   }
  ],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "E104"
+  ]
+ }
 }

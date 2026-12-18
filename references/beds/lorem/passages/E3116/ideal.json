@@ -1,15 +1,27 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "E3116",
  "entities": [
   {
    "name": "Ilsa Varrow",
-   "type": "PERSON"
+   "type": "PERSON",
+   "passages": [
+    "E3116"
+   ]
   }
  ],
  "relationships": [],
  "absent_entities": [
-  "senior vice president"
+  {
+   "name": "senior vice president",
+   "passages": [
+    "E3116"
+   ]
+  }
  ],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "E3116"
+  ]
+ }
 }

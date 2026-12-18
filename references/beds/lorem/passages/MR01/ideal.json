@@ -1,26 +1,42 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "MR01",
  "entities": [
   {
    "name": "Talbrin Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "MR01"
+   ]
   }
  ],
  "relationships": [],
  "mentions": [
   {
    "label": "MONEY",
-   "text": "$5 million"
+   "text": "$5 million",
+   "passages": [
+    "MR01"
+   ]
   },
   {
    "label": "DATE",
-   "text": "March 3, 2022"
+   "text": "March 3, 2022",
+   "passages": [
+    "MR01"
+   ]
   },
   {
    "label": "PERCENT",
-   "text": "4 percent"
+   "text": "4 percent",
+   "passages": [
+    "MR01"
+   ]
   }
  ],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "MR01"
+  ]
+ }
 }

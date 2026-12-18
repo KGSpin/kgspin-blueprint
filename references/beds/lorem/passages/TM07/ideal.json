@@ -1,16 +1,33 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "TM07",
  "entities": [
   {
    "name": "Dirve 2000® Index",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "TM07"
+   ]
   }
  ],
  "relationships": [],
  "absent_entities": [
-  "2000® Index",
-  "® Index"
+  {
+   "name": "2000® Index",
+   "passages": [
+    "TM07"
+   ]
+  },
+  {
+   "name": "® Index",
+   "passages": [
+    "TM07"
+   ]
+  }
  ],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "TM07"
+  ]
+ }
 }

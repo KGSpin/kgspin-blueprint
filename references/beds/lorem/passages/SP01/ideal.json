@@ -1,26 +1,42 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "SP01",
  "entities": [
   {
    "name": "Brassvane Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "SP01"
+   ]
   },
   {
    "name": "Larkspan Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "SP01"
+   ]
   },
   {
    "name": "Pellam Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "SP01"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "Pellam Corporation",
    "predicate": "divested",
-   "object": "Larkspan Corporation"
+   "object": "Larkspan Corporation",
+   "passages": [
+    "SP01"
+   ]
   }
  ],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "SP01"
+  ]
+ }
 }

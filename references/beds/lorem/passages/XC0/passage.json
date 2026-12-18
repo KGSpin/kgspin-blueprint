@@ -4,5 +4,6 @@
   "relationships.divested.anchors",
   "relationships.divested.seat_choice.sentence_window",
   "relationships.divested.seat_choice.weights.sentence_distance.value"
- ]
+ ],
+ "note": "Cross-sentence control in one sentence: Tessaly divests its unit Quintar to Orvik, so Tessaly divested Quintar and Orvik, the buyer the sentence names, acquired Quintar. Orvik is the recipient, not a divested company."
 }

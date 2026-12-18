@@ -1,26 +1,38 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "GS0184",
  "entities": [
   {
    "name": "SpinCo",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "GS0184"
+   ]
   },
   {
    "name": "Vera Lisk",
-   "type": "PERSON"
+   "type": "PERSON",
+   "passages": [
+    "GS0184"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "Vera Lisk",
    "predicate": "advises",
-   "object": "SpinCo"
+   "object": "SpinCo",
+   "passages": [
+    "GS0184"
+   ]
   },
   {
    "subject": "SpinCo",
    "predicate": "bound_person",
-   "object": "Vera Lisk"
+   "object": "Vera Lisk",
+   "passages": [
+    "GS0184"
+   ]
   }
  ]
 }

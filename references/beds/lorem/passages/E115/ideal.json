@@ -1,26 +1,38 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "E115",
  "entities": [
   {
    "name": "Corvane Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "E115"
+   ]
   },
   {
    "name": "Tove Arland",
-   "type": "CORPORATE_LEADER"
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "E115"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "Tove Arland",
    "predicate": "holds_position_at",
-   "object": "Corvane Corporation"
+   "object": "Corvane Corporation",
+   "passages": [
+    "E115"
+   ]
   },
   {
    "subject": "Corvane Corporation",
    "predicate": "bound_leader",
-   "object": "Tove Arland"
+   "object": "Tove Arland",
+   "passages": [
+    "E115"
+   ]
   }
  ]
 }

@@ -7,6 +7,24 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Experimental
 
+- The lorem ideal graphs move to format `kgspin-lorem-ideal/2`: every gold item names the passages it is read from
+  (`passages`). `absent_entities` rows become objects (`name`, `passages`), and `no_other_relationships` becomes an
+  object holding only `passages`; nothing else in the rows changed. A passage is graded alone, so each item names its
+  own passage. A relationship stated more than once in one graded unit now states the same values every time:
+  `tests/test_lorem_bed_gold.py` checks both rules on every ideal graph: an item with no passage or a passage outside
+  the unit, more than one row for one relationship (a relationship the text states several times has one gold row;
+  one relationship is decided as kgspin-core's scorer decides it, with its name normalisation and the `also`
+  spellings), two values of one field, and a relationship both stated and stated absent. RF06 is rewritten to follow
+  it: its two sentences stated one acquisition with two dates (2018 and 2021); they now state it with one date,
+  worded with two tokens of `acquired`'s anchor list ("acquired", then "completed the acquisition of"), and its ideal
+  expects 2018 once. kgspin-core's lorem reader reads format 2 only.
+- XC0 to XC3 state that Orvik Corporation receives the unit Quintar Corporation (XC0 and XC1: Tessaly divests it to
+  Orvik; XC2 and XC3: Orvik bought it), so their ideal graphs add `Orvik Corporation -acquired-> Quintar Corporation`
+  beside `no_other_relationships`, which had counted that true edge as wrong. In XC1 to XC3 it is a known limit,
+  scored as a miss and recorded in their notes: the buyer is linked to Quintar only through "the unit", named a
+  sentence later, and "bought" is not an anchor of `acquired` in the lorem bundle. `references/FILE-CHECKSUMS.json`
+  lists the new hashes of every `ideal.json`, of RF06's `passage.txt` and `passage.json`, and of XC0 to XC3's
+  `passage.json`.
 - Schema 6.3.49 (`references/schemas/v6.3.49.yaml`, with its surface export and entry grammar; 6.3.48's files are
   no longer shipped, and the compiler and the linter refuse a 6.3.48 bundle as older). One general way to mark a
   field experimental: a slot of the schema carries `experimental: true`, and every slot under it is experimental; a

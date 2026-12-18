@@ -1,30 +1,45 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "E468",
  "entities": [
   {
    "name": "Thulno Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "E468"
+   ]
   },
   {
    "name": "Traerna Solution",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "E468"
+   ]
   },
   {
    "name": "Thenten Solution",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "E468"
+   ]
   }
  ],
  "relationships": [
   {
    "subject": "Thulno Corporation",
    "predicate": "offers",
-   "object": "Traerna Solution"
+   "object": "Traerna Solution",
+   "passages": [
+    "E468"
+   ]
   },
   {
    "subject": "Traerna Solution",
    "predicate": "derives_from",
-   "object": "Thenten Solution"
+   "object": "Thenten Solution",
+   "passages": [
+    "E468"
+   ]
   }
  ]
 }

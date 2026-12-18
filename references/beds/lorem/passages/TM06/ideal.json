@@ -1,20 +1,40 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "TM06",
  "entities": [
   {
    "name": "Dirve 2000® Index",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "TM06"
+   ]
   },
   {
    "name": "Velloran Ipsum® Index",
-   "type": "COMMERCIAL_OFFERING"
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "TM06"
+   ]
   }
  ],
  "relationships": [],
  "absent_entities": [
-  "2000® Index",
-  "® Index"
+  {
+   "name": "2000® Index",
+   "passages": [
+    "TM06"
+   ]
+  },
+  {
+   "name": "® Index",
+   "passages": [
+    "TM06"
+   ]
+  }
  ],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "TM06"
+  ]
+ }
 }

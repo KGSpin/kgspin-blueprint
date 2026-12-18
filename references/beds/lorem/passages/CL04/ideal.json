@@ -1,20 +1,33 @@
 {
- "format": "kgspin-lorem-ideal/1",
+ "format": "kgspin-lorem-ideal/2",
  "passage": "CL04",
  "entities": [
   {
    "name": "Orvik Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "CL04"
+   ]
   },
   {
    "name": "Brassvane Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "CL04"
+   ]
   },
   {
    "name": "Pellam Corporation",
-   "type": "COMPANY"
+   "type": "COMPANY",
+   "passages": [
+    "CL04"
+   ]
   }
  ],
  "relationships": [],
- "no_other_relationships": true
+ "no_other_relationships": {
+  "passages": [
+   "CL04"
+  ]
+ }
 }
