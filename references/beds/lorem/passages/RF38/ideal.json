@@ -1,0 +1,46 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "RF38",
+ "entities": [
+  {
+   "name": "Quellor Inc.",
+   "type": "COMPANY",
+   "passages": [
+    "RF38"
+   ]
+  },
+  {
+   "name": "Brontix Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "RF38"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Quellor Inc.",
+   "predicate": "acquired",
+   "object": "Brontix Corporation",
+   "passages": [
+    "RF38"
+   ],
+   "fields": [
+    {
+     "field": "when",
+     "value": {
+      "on": "2025-09"
+     }
+    },
+    {
+     "field": "amount",
+     "value": {
+      "value": "30000000",
+      "currency": "USD",
+      "approximate": false
+     }
+    }
+   ]
+  }
+ ]
+}

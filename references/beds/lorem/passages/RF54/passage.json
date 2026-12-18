@@ -1,0 +1,9 @@
+{
+ "passage": "RF54",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, near miss for the price nouns: $40 million and 2019 are another deal's price and date; the price of this acquisition is not stated. Nothing says who bought Kesh Corporation."
+}

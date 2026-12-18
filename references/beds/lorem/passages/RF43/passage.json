@@ -1,0 +1,9 @@
+{
+ "passage": "RF43",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, a reduced relative clause: \"acquired by Talbrin Corporation in 2019\" modifies the object and is the clause that states the acquisition; its year is the acquisition's."
+}

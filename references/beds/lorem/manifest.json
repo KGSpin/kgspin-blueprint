@@ -17,7 +17,7 @@
   "fields": 666,
   "TAGGED": 222,
   "PENDING": 444,
-  "passages": 137
+  "passages": 169
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -3863,7 +3863,35 @@
     "RF09",
     "RF22",
     "RF23",
-    "RF32"
+    "RF32",
+    "RF34",
+    "RF36",
+    "RF37",
+    "RF38",
+    "RF39",
+    "RF40",
+    "RF41",
+    "RF42",
+    "RF45",
+    "RF46",
+    "RF48",
+    "RF43",
+    "RF49",
+    "RF50",
+    "RF51",
+    "RF52",
+    "RF53",
+    "RF54",
+    "RF55",
+    "RF56",
+    "RF57",
+    "RF58",
+    "RF59",
+    "RF60",
+    "RF61",
+    "RF63",
+    "RF64",
+    "RF65"
    ]
   },
   "relationships.acquired.fields.tense": {
@@ -3876,7 +3904,35 @@
     "RF21",
     "RF22",
     "RF30",
-    "RF31"
+    "RF31",
+    "RF34",
+    "RF36",
+    "RF37",
+    "RF38",
+    "RF39",
+    "RF40",
+    "RF41",
+    "RF42",
+    "RF45",
+    "RF46",
+    "RF48",
+    "RF43",
+    "RF49",
+    "RF50",
+    "RF51",
+    "RF52",
+    "RF53",
+    "RF54",
+    "RF55",
+    "RF56",
+    "RF57",
+    "RF58",
+    "RF59",
+    "RF60",
+    "RF61",
+    "RF63",
+    "RF64",
+    "RF65"
    ]
   },
   "relationships.acquired.fields.when": {
@@ -3893,14 +3949,44 @@
     "RF21",
     "RF25",
     "RF30",
-    "RF31"
+    "RF31",
+    "RF34",
+    "RF36",
+    "RF37",
+    "RF38",
+    "RF39",
+    "RF40",
+    "RF41",
+    "RF42",
+    "RF45",
+    "RF46",
+    "RF48",
+    "RF43",
+    "RF49",
+    "RF50",
+    "RF51",
+    "RF52",
+    "RF53",
+    "RF54",
+    "RF55",
+    "RF56",
+    "RF57",
+    "RF58",
+    "RF59",
+    "RF60",
+    "RF61",
+    "RF63",
+    "RF64",
+    "RF65"
    ]
   },
   "relationships.divested.fields.amount": {
    "slot": "relationships/<REL_NAME>/fields/amount",
    "status": "TAGGED",
    "passages": [
-    "RF10"
+    "RF10",
+    "RF35",
+    "RF47"
    ]
   },
   "relationships.divested.fields.when": {
@@ -3908,7 +3994,9 @@
    "status": "TAGGED",
    "passages": [
     "RF10",
-    "RF20"
+    "RF20",
+    "RF35",
+    "RF47"
    ]
   },
   "relationships.holds_position_at.fields.tense": {
@@ -3956,7 +4044,9 @@
    "passages": [
     "RF11",
     "RF26",
-    "RF27"
+    "RF27",
+    "RF44",
+    "RF62"
    ]
   },
   "relationships.offers.fields.version": {

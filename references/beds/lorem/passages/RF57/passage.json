@@ -1,0 +1,9 @@
+{
+ "passage": "RF57",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, near miss for a participle naming a member (\"including\"): $90 million is the price of all the units, not of Orvel Corporation, so its acquisition carries no amount; the year of the whole acquisition is its own."
+}

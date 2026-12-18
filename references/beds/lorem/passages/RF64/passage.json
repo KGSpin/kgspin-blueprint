@@ -1,0 +1,9 @@
+{
+ "passage": "RF64",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, near miss for a participle naming a member: the member's own phrase dates its acquisition 2018; 2019 dates the units as a group and is not read beside it."
+}

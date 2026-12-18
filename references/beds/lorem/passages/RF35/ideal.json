@@ -1,0 +1,46 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "RF35",
+ "entities": [
+  {
+   "name": "Brassvane Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "RF35"
+   ]
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "RF35"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Brassvane Corporation",
+   "predicate": "divested",
+   "object": "Orvik Corporation",
+   "passages": [
+    "RF35"
+   ],
+   "fields": [
+    {
+     "field": "when",
+     "value": {
+      "on": "2023-06"
+     }
+    },
+    {
+     "field": "amount",
+     "value": {
+      "value": "21000000",
+      "currency": "EUR",
+      "approximate": false
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "RF61",
+ "entities": [
+  {
+   "name": "Talbrin Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "RF61"
+   ]
+  },
+  {
+   "name": "Orvel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "RF61"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Talbrin Corporation",
+   "predicate": "acquired",
+   "object": "Orvel Corporation",
+   "passages": [
+    "RF61"
+   ],
+   "fields": []
+  }
+ ]
+}

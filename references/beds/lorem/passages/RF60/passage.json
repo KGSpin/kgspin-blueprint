@@ -1,0 +1,9 @@
+{
+ "passage": "RF60",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, near miss for a participle naming a member: \"from 2015 to 2019\" is the span over which the units were acquired; Orvel Corporation was acquired at one time within it, which the sentence does not give, so its acquisition carries no date."
+}

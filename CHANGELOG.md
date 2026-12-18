@@ -7,6 +7,29 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Experimental
 
+- `references/lexicon/relationship-fields-en-0.2.0`: the relationship-field data adds eight lists. `price_nouns`
+  (consideration, price, deal; not proceeds, which a seller receives) and `price_links` (of): the nouns an amount may
+  stand under when they hang from a relationship preposition, and the preposition that links such a noun to its
+  amount ("for total consideration of EUR 12.5 million", "in a $40 million deal"). `amount_limits` ("less than", "up
+  to", ...), `amount_limits_after` ("or more", "or less", ...) and `amount_rates` ("per", "a share", ...): an amount
+  written as a bound or a rate is not the relationship's. `payment_verbs` (pay, paid, ...): a governing verb whose
+  object is a price ("paid $40 million for X"). `membership_participles` (including, comprising): a participle that
+  names a member of what the verb above it is about. `alternative_conjunctions` (or, nor): verbs joined by one offer
+  alternatives, so they give no tense, and two dates joined by one give no date. Every other list is unchanged. 0.1.0 is kept as it was; kgspin-core's readers now require the new lists.
+- The lorem bed adds RF34 to RF65 (relationship fields): sentences longer than 300 characters whose values and object
+  stand after the 300th character, one whose 300th character is a space (RF34, RF35); a line break inside a sentence,
+  between the anchor and the object (RF36) and after both names (RF37, a known limit); a legal form ending in a period
+  before a parenthesis (RF38, a known limit); participles in a modifier role: "excluding" as a near miss (RF39) with a
+  control (RF40), "including" with a control (RF41, RF42), a reduced relative clause (RF43), "as and if declared by"
+  off the path (RF44), and near misses where "following", "regarding" or "acquiring" belongs to another event (RF49 to
+  RF53); price nouns ("total consideration", "purchase price", "deal") and an impairment charge that is not a price
+  (RF45 to RF48); near misses for the amount: another deal's price, a bound and a rate (RF54 to RF56), and a bound
+  written after the amount (RF61); a member named through "including" that takes no amount, range or open range from
+  its group (RF57 to RF60) and one whose year the parser hangs on the group (RF63, a known limit); and a past and a
+  present verb sharing one object, read present (RF62); a member dated in its own phrase (RF64); and two dates
+  offered as alternatives (RF65).
+  `manifest.json` tags them at the fields they exercise, and `references/FILE-CHECKSUMS.json` lists the new files and
+  the new hash of `manifest.json`.
 - The lorem ideal graphs move to format `kgspin-lorem-ideal/2`: every gold item names the passages it is read from
   (`passages`). `absent_entities` rows become objects (`name`, `passages`), and `no_other_relationships` becomes an
   object holding only `passages`; nothing else in the rows changed. A passage is graded alone, so each item names its

@@ -1,0 +1,9 @@
+{
+ "passage": "RF49",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, near miss for a participle that modifies (\"following\"): 2020 is the year of the expansion; the sentence gives no date for the acquisition."
+}

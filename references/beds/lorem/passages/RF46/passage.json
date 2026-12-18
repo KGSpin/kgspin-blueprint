@@ -1,0 +1,9 @@
+{
+ "passage": "RF46",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, a price noun: the amount is written under \"purchase price\", hanging from \"for\"."
+}

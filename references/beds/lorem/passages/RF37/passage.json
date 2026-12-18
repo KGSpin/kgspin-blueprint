@@ -1,0 +1,9 @@
+{
+ "passage": "RF37",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, a line break inside a sentence after both names. Known limit, scored as misses: a line break ends a layout sentence, the edge is formed in the first line alone, and the date and the amount on the next line are not read."
+}

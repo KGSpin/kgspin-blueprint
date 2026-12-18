@@ -1,0 +1,7 @@
+{
+ "passage": "RF62",
+ "fields": [
+  "relationships.offers.fields.tense"
+ ],
+ "note": "Relationship fields, conjoined verbs sharing one object: \"offered and still offers\" says the offer held and holds, so it is present. Verbs joined as alternatives (\"is, was or will be\") or with a future (\"offered, and will offer again\") give no tense."
+}

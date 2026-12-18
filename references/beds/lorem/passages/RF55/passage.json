@@ -1,0 +1,9 @@
+{
+ "passage": "RF55",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, near miss: \"less than $40 million\" is a bound, not the price."
+}

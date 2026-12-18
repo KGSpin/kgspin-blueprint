@@ -1,0 +1,372 @@
+name: relationship-fields-en
+version: 0.2.0
+language: en
+experimental: true
+description: 'EXPERIMENTAL. The English data the deterministic relationship-field readers read (schema 6.3.49
+  relationships.<REL>.fields: when, tense, amount, version; title reads the bundle''s own office_titles list). Lists
+  and patterns only: every rule that uses them is in kgspin-core. A pattern placeholder in braces names another list
+  of this file ({month}, {number}, {date}, ...) and is replaced by that list''s alternation. Patterns are read with
+  the `regex` module, case-insensitive.'
+lists:
+  months:
+    type: map
+    of: number
+    meaning: A month name or its written abbreviation, and its number. An abbreviation may be followed by a period.
+    entries:
+      january: 1
+      jan: 1
+      february: 2
+      feb: 2
+      march: 3
+      mar: 3
+      april: 4
+      apr: 4
+      may: 5
+      june: 6
+      jun: 6
+      july: 7
+      jul: 7
+      august: 8
+      aug: 8
+      september: 9
+      sept: 9
+      sep: 9
+      october: 10
+      oct: 10
+      november: 11
+      nov: 11
+      december: 12
+      dec: 12
+  date_forms:
+    type: pattern
+    meaning: A date written in full or to the month, with named groups year, month (a name of `months`), month_number
+      and day. The first form that matches at a position wins; forms are tried in this order.
+    entries:
+    - key: month_day_year
+      pattern: (?P<month>{month})\.?\s+(?P<day>\d{1,2})(?:st|nd|rd|th)?,?\s+(?P<year>\d{4})
+    - key: day_month_year
+      pattern: (?P<day>\d{1,2})(?:st|nd|rd|th)?\s+(?P<month>{month})\.?,?\s+(?P<year>\d{4})
+    - key: iso_date
+      pattern: (?P<year>\d{4})-(?P<month_number>\d{2})-(?P<day>\d{2})
+    - key: month_year
+      pattern: (?P<month>{month})\.?,?\s+(?P<year>\d{4})
+  year_form:
+    type: pattern
+    meaning: A year on its own. Read as a date only directly after a word of `year_leads`, or inside a range form.
+    entries:
+    - key: year
+      pattern: (?P<year>\d{4})
+  year_leads:
+    type: words
+    meaning: The words a year written on its own follows when it is a date ("in 2020", "since 2019").
+    entries:
+    - in
+    - during
+    - since
+    - until
+    - till
+    - from
+    - through
+    - by
+    - before
+    - after
+    - between
+    - and
+    - to
+  range_forms:
+    type: pattern
+    meaning: A range of two dates or an open range. {start}, {end} and {on} each stand for one date (a form of
+      `date_forms` or `year_form`). Tried before single dates; the first form that matches at a position wins.
+    entries:
+    - key: from_until
+      pattern: from\s+{start}\s+(?:until|till|to|through)\s+{end}
+    - key: between_and
+      pattern: between\s+{start}\s+and\s+{end}
+    - key: dash
+      pattern: '{start}\s*(?:-|–|—)\s*{end}'
+    - key: since
+      pattern: (?:since|starting|beginning)\s+(?:in\s+|on\s+)?{start}
+    - key: until
+      pattern: (?:until|till)\s+{end}
+  unparsed_date_forms:
+    type: pattern
+    meaning: A time the sentence states that has no calendar value of its own (relative, or a month with no year).
+      Kept as written with status unparsed, never resolved.
+    entries:
+    - key: relative_year
+      pattern: (?:earlier|later)\s+this\s+(?:year|quarter|month)|(?:last|next|this)\s+(?:year|quarter|month)
+    - key: month_without_year
+      pattern: (?<=\b(?:in|during|since|until)\s+)(?P<month>{month})\b(?!\.?,?\s*\d)
+  currency_symbols:
+    type: map
+    of: words
+    meaning: A currency symbol written before an amount, and the three-letter code it is read as.
+    entries:
+      $: USD
+      €: EUR
+      £: GBP
+      ¥: JPY
+  currency_codes:
+    type: words
+    meaning: Three-letter currency codes written beside an amount (upper case as written).
+    entries:
+    - USD
+    - EUR
+    - GBP
+    - JPY
+    - CHF
+    - CAD
+    - AUD
+    - CNY
+  currency_words:
+    type: map
+    of: words
+    meaning: A currency name written after an amount, and its code.
+    entries:
+      dollars: USD
+      euros: EUR
+      yen: JPY
+  magnitudes:
+    type: map
+    of: number
+    meaning: A scale word written after a number, and its power of ten.
+    entries:
+      thousand: 3
+      million: 6
+      billion: 9
+      trillion: 12
+  number_form:
+    type: pattern
+    meaning: A number as written in an amount. {separator} stands for any `thousands_separators` entry.
+    entries:
+    - key: number
+      pattern: \d{1,3}(?:{separator}\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?
+  thousands_separators:
+    type: words
+    meaning: A character written between groups of three digits in a number; removed before the number is read.
+    entries:
+    - ','
+  money_forms:
+    type: pattern
+    meaning: A money amount with its currency, with named groups number, magnitude and one of symbol, code, word.
+    entries:
+    - key: symbol_first
+      pattern: (?P<symbol>{symbol})\s?(?P<number>{number})(?:\s+(?P<magnitude>{magnitude})\b)?
+    - key: code_first
+      pattern: (?P<code>{code})\s?(?P<number>{number})(?:\s+(?P<magnitude>{magnitude})\b)?
+    - key: code_last
+      pattern: (?P<number>{number})(?:\s+(?P<magnitude>{magnitude}))?\s+(?P<code>{code})\b
+    - key: word_last
+      pattern: (?P<number>{number})(?:\s+(?P<magnitude>{magnitude}))?\s+(?P<word>{word})\b
+  approximate_markers:
+    type: words
+    meaning: A word written directly before an amount that says the amount is not exact.
+    entries:
+    - about
+    - approximately
+    - around
+    - roughly
+    - nearly
+    - almost
+    - circa
+    - some
+  relationship_prepositions:
+    type: words
+    meaning: A preposition that introduces the price or the date of the relationship itself ("for $5 million", "in
+      2019"). A value reached through any other preposition ("with $3 billion in assets") is not the relationship's.
+    entries:
+    - for
+    - at
+    - in
+    - 'on'
+    - during
+    - by
+  price_nouns:
+    type: words
+    meaning: A noun that names the relationship's own price, written between a relationship preposition and the
+      amount ("for total consideration of EUR 12.5 million", "for a purchase price of $40 million", "in a $40 million
+      deal"). An amount's attachment may pass such a noun only when the noun hangs from one of
+      `relationship_prepositions`; any other noun between the amount and the relationship ("an impairment charge of
+      $8.9 million") keeps the amount off it. "proceeds" is not one, as the net proceeds a seller receives are not the
+      buyer's price.
+    entries:
+    - consideration
+    - price
+    - deal
+  price_links:
+    type: words
+    meaning: A preposition that links a price noun to its amount ("a purchase price of $40 million"). An amount's
+      walk passes a price noun only when it reaches the noun directly (inside the noun's phrase, "a $40 million
+      deal") or through one of these; through any other word ("a price above $40 million", "a price twice the $40
+      million paid by another buyer") the amount is not the price.
+    entries:
+    - of
+  amount_limits:
+    type: words
+    meaning: A word or phrase written directly before an amount that makes it a bound, not a value ("less than $40
+      million", "up to $40 million"). A bounded amount is never written.
+    entries:
+    - less than
+    - more than
+    - fewer than
+    - greater than
+    - no more than
+    - no less than
+    - not more than
+    - not less than
+    - above
+    - below
+    - over
+    - under
+    - up to
+    - at least
+    - at most
+    - in excess of
+    - exceeding
+    - not exceeding
+  amount_limits_after:
+    type: words
+    meaning: A word or phrase written directly after an amount that makes it a bound, not a value ("$40 million or
+      more", "$40 million or less", "$40 million at most"). A bounded amount is never written.
+    entries:
+    - or more
+    - or less
+    - or greater
+    - or fewer
+    - or higher
+    - or lower
+    - or above
+    - or below
+    - or over
+    - or under
+    - and above
+    - and over
+    - and up
+    - and below
+    - and under
+    - at least
+    - at most
+    - at the least
+    - at the most
+    - at a minimum
+    - at a maximum
+  payment_verbs:
+    type: words
+    meaning: A verb whose own object is a price paid ("X paid $40 million for Y"). An amount that is the direct
+      object of the governing verb is the relationship's price only when that verb is one of these, written in any
+      of its forms; an amount the parse hangs directly on any other verb ("acquired Y for a price twice the $40
+      million paid by another buyer") is not.
+    entries:
+    - pay
+    - pays
+    - paid
+    - paying
+  alternative_conjunctions:
+    type: words
+    meaning: A conjunction that offers alternatives rather than joining facts that all hold ("is, was or will be a
+      shareholder of X", "in 2019 or 2020"). Conjoined verbs joined by one of these state no time of the
+      relationship, and a date joined to another date by one is not the relationship's date.
+    entries:
+    - or
+    - nor
+  amount_rates:
+    type: words
+    meaning: A word or phrase written directly after an amount, or hanging from the price noun it stands under, that
+      makes it a rate, not the whole amount ("$12 per share", "$12 a share", "a price per share of $40"). A rate is
+      never written.
+    entries:
+    - per
+    - each
+    - apiece
+    - a share
+    - a unit
+  membership_participles:
+    type: words
+    meaning: A participle in a modifier role that names a member of what the governing verb is about ("several
+      units, including X", "a group comprising X"). When its own object is an endpoint of the relationship, it is not
+      the governing verb; the nearest verb above it is. Every other participle in a modifier role ("excluding",
+      "following", "regarding", "acquiring") stays where the parse puts it, so a value beyond it is not read.
+    entries:
+    - including
+    - comprising
+  future_auxiliaries:
+    type: words
+    meaning: An auxiliary of the governing verb that puts the statement in the future.
+    entries:
+    - will
+    - shall
+    - "'ll"
+  perfect_auxiliaries:
+    type: words
+    meaning: An auxiliary that makes the perfect. In the present ("has acquired", "has served") the statement may be
+      over or still hold, so the morphology does not decide the tense.
+    entries:
+    - have
+    - has
+    - "'ve"
+  past_markers:
+    type: words
+    meaning: A word or phrase in the relationship's own clause that says it no longer holds ("the former director",
+      "no longer offers"). Read only where it attaches to the relationship, so only within its own conjunct.
+    entries:
+    - no longer
+    - former
+    - formerly
+    - previously
+    - ex
+  tense_morphology:
+    type: map
+    of: map
+    meaning: The parser's morphology feature that carries the finite verb's tense (one key, spaCy's Tense), and its
+      values by tense.
+    entries:
+      Tense:
+        past:
+        - Past
+        present:
+        - Pres
+  finite_morphology:
+    type: map
+    of: words
+    meaning: The parser's morphology that marks a finite verb (spaCy's VerbForm feature).
+    entries:
+      VerbForm:
+      - Fin
+  version_forms:
+    type: pattern
+    meaning: A version, generation or release written beside a product name. A named group value is the value; with
+      none, the whole match is. A number alone is never a version (it may be the name).
+    entries:
+    - key: generation
+      pattern: \d+(?:st|nd|rd|th)\s+gen(?:eration)?\b
+    - key: generation_number
+      pattern: gen(?:eration)?\s+(?P<value>\d+)\b
+    - key: version_number
+      pattern: (?:version|release|v\.?)\s?(?P<value>\d+(?:\.\d+)*)\b
+agentic_prompt:
+  meaning: The request text an agentic producer is sent for one stating sentence (kgspin-core
+    relationship_fields.agentic). The request JSON follows the instruction.
+  instruction: Return only JSON of `answer_shape` for the relationship and sentence below, following `rules`.
+  field_guide:
+    when: 'a date or range the sentence ties to this relationship; value {"on": D} or {"start": D, "end": D} (either
+      end may be missing); write the precision the sentence writes: a year alone as YYYY, a month and year as
+      YYYY-MM, a full date as YYYY-MM-DD, never finer or coarser'
+    tense: 'the state of the relationship at the document''s date: past, present or future. A past verb form alone
+      gives no tense ("joined", "acquired": leave tense out); past only when the sentence says the relationship no
+      longer holds ("formerly", "no longer") or its own date is before the document''s date; value one of those
+      three words' 
+    version: a version, generation or release written beside the product's name; value as written
+    amount: 'a money amount tied to this relationship; value {"value": decimal text, "currency": three-letter code,
+      "approximate": true when the sentence hedges}'
+    title: the position title as written; value as written
+  answer_shape:
+    fields:
+    - field: <one declared field>
+      value: <its value>
+      raw: <the exact words of the sentence>
+  rules:
+  - fill a field only when this sentence states it for this relationship
+  - copy `raw` exactly from the sentence, only the few words that write the value, never the whole sentence; leave
+    a field out when it is not stated
+  - when two values of one field could belong to this relationship, leave the field out
+  - never add a value from outside the sentence

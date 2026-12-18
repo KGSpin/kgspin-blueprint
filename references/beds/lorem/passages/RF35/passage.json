@@ -1,0 +1,8 @@
+{
+ "passage": "RF35",
+ "fields": [
+  "relationships.divested.fields.when",
+  "relationships.divested.fields.amount"
+ ],
+ "note": "Relationship fields, a sentence longer than 300 characters whose 300th character is a space, so the evidence quote cut there ends in a space. The sentence is still found and read whole: the object, the month and the amount after the cut are read."
+}

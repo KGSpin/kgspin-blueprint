@@ -1,0 +1,14 @@
+{
+  "about": "EXPERIMENTAL. The English lists and patterns kgspin-core's deterministic relationship-field readers read (schema 6.3.49 relationships.<REL>.fields), and the agentic producer's request text. Handed to a run as --relationship-fields-data; written by hand, no upstream source.",
+  "experimental": true,
+  "files": {
+    "fields.yaml": {
+      "bytes": 13361,
+      "sha256": "f105c481e4501353c5ec0429fd4b686a8ce8e7af3f91452ebb61b08a1b015ac9"
+    }
+  },
+  "language": "en",
+  "name": "relationship-fields-en",
+  "pin": "relationship-fields-en-0.2.0@sha256:f105c481e4501353c5ec0429fd4b686a8ce8e7af3f91452ebb61b08a1b015ac9",
+  "version": "0.2.0"
+}

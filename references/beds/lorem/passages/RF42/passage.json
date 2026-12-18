@@ -1,0 +1,9 @@
+{
+ "passage": "RF42",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, control for RF41: the year belongs to the relative clause (\"was founded in 2019\"), not to the acquisition, so the acquisition carries no date."
+}

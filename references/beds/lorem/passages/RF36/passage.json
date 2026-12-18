@@ -1,0 +1,9 @@
+{
+ "passage": "RF36",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, a sentence with a line break inside it, between the anchor and the object. A line break ends a layout sentence, so the edge is formed across two layout sentences; its fields are read from the stretch that formation covers, line break included."
+}

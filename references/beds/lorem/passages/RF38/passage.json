@@ -1,0 +1,9 @@
+{
+ "passage": "RF38",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, known limit, scored as misses: a legal form ending in a period followed by a parenthesis. The layout cuts the sentence after \"Inc.\", so the date stands in another layout sentence than the anchor and the object, and the edge is not formed."
+}

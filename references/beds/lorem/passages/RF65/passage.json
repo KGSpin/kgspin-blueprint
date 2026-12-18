@@ -1,0 +1,9 @@
+{
+ "passage": "RF65",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, near miss: \"2019 or 2020\" offers two dates as alternatives; the sentence does not say which, so the acquisition carries no date."
+}

@@ -1,0 +1,9 @@
+{
+ "passage": "RF48",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, near miss for the price nouns: the amount is an impairment charge, not the price of the acquisition; \"charge\" is not a price noun, so the acquisition carries no amount."
+}

@@ -1,0 +1,8 @@
+{
+ "passage": "RF47",
+ "fields": [
+  "relationships.divested.fields.when",
+  "relationships.divested.fields.amount"
+ ],
+ "note": "Relationship fields, a price noun: the amount qualifies \"deal\", which hangs from \"in\"; it is the divestiture's price."
+}

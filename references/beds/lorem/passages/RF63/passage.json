@@ -1,0 +1,9 @@
+{
+ "passage": "RF63",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, a participle naming a member, the year written before the group: the units, Orvel Corporation among them, were acquired in 2019. Known limit, scored as a miss: the parser reads \"2019 several units\" as one phrase, so the year hangs on the group noun, as \"announced in 2018 several acquisitions\" does, where the year is the announcement's; the two cannot be told apart from the parse, so a value on the group noun is not read and the acquisition gets no date."
+}

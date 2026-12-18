@@ -1,0 +1,9 @@
+{
+ "passage": "RF40",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, control for RF39: the excluding phrase is off the path between the two names; the year is read as before."
+}

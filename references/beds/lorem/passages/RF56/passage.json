@@ -1,0 +1,9 @@
+{
+ "passage": "RF56",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, near miss: \"$12 per share\" is a rate, not the acquisition's amount."
+}
