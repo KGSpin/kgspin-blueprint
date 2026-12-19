@@ -13,9 +13,9 @@ Two rules, each general:
   statement carries the same values. In the ideal graph that is: one row per relationship, whatever the number of
   statements in the text; that row carries at most one value per field; and no relationship is both stated and
   stated absent. "One relationship" is decided as the scorer decides it (kgspin-core's
-  `kgspin_core.contract.score.norm_name`, and an entity row's `also` spellings).
+  `kgspin_core.wiring_check.score.norm_name`, and an entity row's `also` spellings).
 
-kgspin-core's lorem reader (`kgspin_core.contract.bed`) refuses an item with no passage too; the repeat rule is
+kgspin-core's lorem reader (`kgspin_core.wiring_check.bed`) refuses an item with no passage too; the repeat rule is
 checked here, where the passages are written.
 """
 
@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 import pytest
-from kgspin_core.contract.score import norm_name
+from kgspin_core.wiring_check.score import norm_name
 
 ROOT = Path(__file__).resolve().parents[1]
 PASSAGES = ROOT / "references/beds/lorem/passages"

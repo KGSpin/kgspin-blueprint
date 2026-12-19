@@ -7,6 +7,13 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Changed
 
+- kgspin-core's engine-contract tests are now its wiring check (`kgspin_core.wiring_check`, `tests/wiring_check/`):
+  the lorem bed README and the bed-gold test name the new module and paths. The bed-gold test imports
+  `kgspin_core.wiring_check.score`, so it needs a kgspin-core release that has the wiring check.
+- CI on the experimental branch installs kgspin-core and kgspin-interface from their experimental branches at
+  pinned commits (kgspin-interface 62bf42f6263c8f46913d9cb32618a6dc061b3afc), kgspin-core from a local checkout so
+  the install records no commit; the pins return to PyPI releases when this work is released. The release workflow
+  still tests with kgspin-core 0.3.3 from PyPI.
 - The uv overrides no longer name kgspin-errors, which is retired; this package never imported it. The architecture
   test now refuses an import of it in production code.
 
@@ -84,7 +91,7 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
   genre that is not of record, and a type under a parent `key_lists.master_growth_refused_parents` names (`PERSON`).
   Compiled verbatim into `ontology.effective_lists.<TYPE>`; `master_growth.settings_file` turns a compiled bundle into
   that settings file, and a test checks it against kgspin-interface's reader. CI on the experimental branch installs
-  kgspin-interface's experimental commit 39bd29e9a1ec7b4d8bfa02e4f02e984938f26746 for that test and makes it fail,
+  kgspin-interface's experimental commit 62bf42f6263c8f46913d9cb32618a6dc061b3afc for that test and makes it fail,
   not skip, when the reader is missing.
 - The example bundles move to 6.3.49 by their version line. Their compiled files differ from 6.3.48's in
   `bundle_schema_version`, `identity.bundle_schema_version` and `compile_provenance.source_digest` (the digest of the
