@@ -1139,15 +1139,19 @@ class Conformance:
 def lint(instance_path: str | Path, schema: str | Path) -> list[Finding]:
     """Every finding `lint` reports for `instance_path` against `schema`: the walk (`Conformance.check_instance`) and,
     when it finds no ERROR, each refusal of the compile's later stages (`compile.stage_refusals`, run without
-    writing), as an ERROR. `compile` refuses exactly when this holds an ERROR."""
+    writing), as an ERROR; then a WARN for each declared section that reaches no run (`compile.DROPPED_SECTIONS`).
+    `compile` refuses exactly when this holds an ERROR."""
+    from . import compile as compile_mod
+    name = Path(instance_path).name
     with stage("check"):
         findings = Conformance(schema).check_instance(instance_path)
     if not any(f.level == ERROR for f in findings):
-        from . import compile as compile_mod
-        name = Path(instance_path).name
         with stage("compile stages"):
             refusals = compile_mod.stage_refusals(instance_path)
         findings.extend(Finding(ERROR, name, message) for message in refusals)
+    doc = loader.load_repaired(instance_path).data  # the parse `check_instance` read; a load failure is its ERROR
+    findings.extend(Finding(WARN, name, message)
+                    for message in compile_mod.dropped_section_warnings(doc if isinstance(doc, dict) else {}))
     return findings
 
 

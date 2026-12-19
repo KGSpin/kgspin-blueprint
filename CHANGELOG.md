@@ -42,6 +42,15 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
   `ontology.effective_lists.CORPORATE_LEADER.confidence_floor` and `ontology.effective_lists.COMPANY.confidence_floor`
   are now tagged. `references/FILE-CHECKSUMS.json` lists the new files and the new `manifest.json` sha256.
 
+### Fixed
+
+- **A key written twice in one mapping is refused.** PyYAML keeps the last of two equal keys and drops the first, so a
+  bundle with a relationship written twice used to lint with 0 errors and compile with one relationship fewer. When
+  blueprint's compiler and linter read a bundle file they now refuse it, and `lint` reports `will not load — line L
+  col C: key '…' appears twice in one mapping (first at line …)`. A YAML merge key (`<<:`) is unaffected.
+- **A declared `agentic` section is reported.** The section is accepted by the schema and not carried into the compiled
+  bundle; `lint` now prints a WARN for it and `compile` prints the same warning, instead of saying nothing.
+
 ## [0.2.2] - 2026-12-17
 
 The entries below were written as each change landed, so a sha256 an entry gives is the file's value right after

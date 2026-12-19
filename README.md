@@ -54,7 +54,9 @@ given `kgspin-blueprint paths`' `root`: it holds `references/` and `examples/` a
 A bundle declares what to extract from a corpus: the entity types and their parents in the NER model's label set,
 the relationships between them, the evidence the engine weighs, and the word lists it reads. It is plain YAML, so a
 change is reviewed like any other change. The engine reads the compiled form, `bundle.json`, which the compiler
-produces from the YAML deterministically: the same instance and packs always compile to the same bytes.
+produces from the YAML deterministically: the same instance and packs, compiled with the same kgspin-core release
+installed from PyPI, always give the same bytes. The compiler records the installed engine's version (and its commit,
+when it was installed from git) in the bundle, so another engine install gives other bytes.
 
 ## What is in this repository
 
@@ -124,7 +126,7 @@ schema declares 261 fields and marks each with who sets it:
 | `TUNABLE`, tuning mode `calibrated` | 24 | measurement | Numbers: evidence weights, confidence floors, thresholds, seat-choice weights, set against graded examples |
 | `STRUCTURAL`, `DEPLOYMENT` | 19 | set once | Structure: the NER model, how relationships form, the packs a deployment reads |
 | `REFERENCE` | 36 | the language packs | Word lists a bundle includes rather than writes (`include: linguistic/en-defaults@1.1.0`) |
-| `AGENTIC` | 4 | a person, agentic flows only | Prompt text an LLM-backed flow reads |
+| `AGENTIC` | 4 | a person, agentic flows only | Prompt text for the LLM-backed flows; not carried into the compiled bundle yet (see the known gaps) |
 
 | Section | What it declares | Meaning / words (people) | Calibrated | Set once |
 |---|---|---:|---:|---:|
@@ -191,6 +193,9 @@ still a starting value.
   accepted by both the linter and the compiler's checks.
 - [Borrowed cue](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/known-gaps.md#borrowed-cue): a cue under a relationship it does not mean (for example `married` under
   `directed_by`) is accepted; nothing compares a cue's words with its relationship.
+- [Prompt text is not carried](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/known-gaps.md#prompt-text-is-not-carried): the `agentic` section
+  (`pre_prompt`, `post_prompt`) is accepted and not written into the compiled bundle, so the LLM-backed flows never
+  read it; `lint` and `compile` warn when a bundle declares it.
 
 ## Compiling a bundle
 

@@ -41,9 +41,31 @@ MAX_REPAIRS = 40
 
 class SafeLoader(yaml.SafeLoader):
     """PyYAML's pure-Python safe loader, the one loader every reader here uses (never libyaml: what parses must not
-    depend on how PyYAML was built), refusing one thing it would let through: a string holding an unpaired surrogate
-    escape (`"\\ud83d"`). That is no character, cannot be written as UTF-8, and is refused where it stands, with the
-    line and column of the scalar."""
+    depend on how PyYAML was built), refusing two things it would let through, each where it stands, with its line and
+    column:
+
+      * a key written twice in one mapping (PyYAML keeps the last and drops the first without a word);
+      * a string holding an unpaired surrogate escape (`"\\ud83d"`), which is no character and cannot be written as
+        UTF-8."""
+
+    def construct_mapping(self, node, deep=False):
+        if isinstance(node, yaml.MappingNode):
+            first: dict = {}
+            for key_node, _ in node.value:
+                if key_node.tag == "tag:yaml.org,2002:merge":
+                    continue
+                key = self.construct_object(key_node, deep=True)
+                try:
+                    seen = first.setdefault(key, key_node.start_mark)
+                except TypeError:
+                    continue  # an unhashable key: the base constructor refuses it with its own message
+                if seen is not key_node.start_mark:
+                    raise yaml.constructor.ConstructorError(
+                        "while constructing a mapping", node.start_mark,
+                        f"key {key!r} appears twice in one mapping (first at line {seen.line + 1} col "
+                        f"{seen.column + 1}); the second would silently replace the first",
+                        key_node.start_mark)
+        return super().construct_mapping(node, deep=deep)
 
     def construct_scalar(self, node):
         value = super().construct_scalar(node)

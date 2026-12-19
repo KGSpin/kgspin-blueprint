@@ -446,6 +446,15 @@ NOT_CARRIED_SECTIONS: dict[str, str] = {
                "run never opens an included file",
     "agentic": "not carried, a known gap (recorded in the dictionary's `agentic` node): core's fallback applies",
 }
+#: The sections above whose content reaches no run at all (not resolved into another key of the artifact). A bundle
+#: that declares one is told so, by `lint` (a WARN) and by `compile` (`dropped_section_warnings`), never silently.
+DROPPED_SECTIONS = ("agentic",)
+
+
+def dropped_section_warnings(source: dict) -> list[str]:
+    """One warning per DROPPED_SECTIONS section `source` declares with any content."""
+    return [f"top-level section `{k}` is declared and does not reach the compiled bundle ({NOT_CARRIED_SECTIONS[k]})"
+            for k in DROPPED_SECTIONS if (source or {}).get(k)]
 
 #: The v6.3.2 TYPE-LESS veto list, at `ontology.suppress` in the
 #: instance and at `ontology.suppress` in the artifact. It is a sugar, so its
@@ -2572,6 +2581,8 @@ def main(argv: list[str] | None = None) -> int:
 def _report(args, result: CompileResult, artifact: dict, source: dict) -> int:
     """What a compile run prints after writing its output."""
     print(f"wrote {args.output}")
+    for warning in dropped_section_warnings(source):
+        print(f"  WARN {warning}")
     print(f"  source_digest {artifact['compile_provenance']['source_digest']}")
     _prov = artifact["compile_provenance"]
     print("  pack receipt  " + (f"{_prov['pack_receipt']} sha256 {_prov['pack_receipt_sha256']} (recorded)"

@@ -25,3 +25,14 @@ declared shape, and nothing compares a cue's words with the relationship it sits
 What a fix looks like: at least a warning when a cue word appears in another relationship's `definition` or
 `model_label` and in none of its own. A full check of meaning is not a linter's job; a hint that a cue looks
 borrowed from another relationship is.
+
+## Prompt text is not carried
+
+**The `agentic` section is accepted, then left out of the compiled bundle.**
+
+Add `agentic: {pre_prompt: "Never extract the narrator as a person."}` to `examples/twowiki.yaml`. The linter
+reports no error and the compile succeeds, but `bundle.json` has no `agentic` key, so the LLM-backed flows run with
+the engine's own fallback (empty guardrail text). `lint` and `compile` print a warning for it.
+
+What a fix looks like: the compiler carries the section into the compiled bundle under the key the engine reads, and
+the warning goes away.
