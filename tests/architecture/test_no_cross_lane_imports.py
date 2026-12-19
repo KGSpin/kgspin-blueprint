@@ -35,11 +35,10 @@ import pytest
 REPO = Path(__file__).resolve().parents[2]
 
 #: This repo's own packages and its DECLARED dependencies — the `kgspin_*` roots
-#: production code may import. `kgspin_errors` is in `pyproject.toml`'s
-#: `dependencies`; `kgspin_interface` publishes the Bundle model, the schema
+#: production code may import. `kgspin_interface` publishes the Bundle model, the schema
 #: archive helpers and `SCHEMA_V2`, which this repo's compile pre-gate reads.
 OWN_OR_DECLARED = frozenset({
-    "kgspin_blueprint", "kgspin_errors", "kgspin_interface",
+    "kgspin_blueprint", "kgspin_interface",
 })
 
 
@@ -87,7 +86,7 @@ def test_the_forbidden_set_actually_forbids_and_actually_permits() -> None:
     pass while checking nothing."""
     assert _is_other_lane("kgspin_core.flow.native_bundle")
     assert _is_other_lane("kgspin_someother")
-    assert not _is_other_lane("kgspin_errors")
+    assert _is_other_lane("kgspin_errors")   # retired: no longer a declared dependency
     assert not _is_other_lane("kgspin_interface.schema")
     assert not _is_other_lane("yaml")
     assert not _is_other_lane("kgspinney")   # prefix, not package root

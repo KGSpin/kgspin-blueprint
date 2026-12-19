@@ -5,6 +5,11 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The uv overrides no longer name kgspin-errors, which is retired; this package never imported it. The architecture
+  test now refuses an import of it in production code.
+
 ### Experimental
 
 - `references/lexicon/relationship-fields-en-0.2.0`: the relationship-field data adds eight lists. `price_nouns`
