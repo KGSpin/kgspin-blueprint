@@ -287,7 +287,8 @@ texts are in [NOTICE](https://github.com/kgspin/kgspin-blueprint/blob/main/NOTIC
 
 ## How this project is built
 
-This project is built with AI-assisted development, using an agentic workflow.
+This project is built with AI-assisted development, using an
+[agentic workflow template](https://github.com/apireno/agent-workflow-template).
 
 ## Contact
 
