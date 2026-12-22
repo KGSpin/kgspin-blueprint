@@ -26,5 +26,15 @@
     "GS0189"
    ]
   }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Orrin Arland",
+   "predicate": "advises",
+   "object": "Orvik Corporation",
+   "passages": [
+    "GS0189"
+   ]
+  }
  ]
 }

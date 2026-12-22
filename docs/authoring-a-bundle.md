@@ -1,7 +1,7 @@
 # Authoring a bundle
 
 A bundle is one YAML file, an *instance* of the bundle schema. This guide covers the shape of an instance at schema
-6.3.49 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.49.yaml`, which
+6.3.50 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.50.yaml`, which
 carries the full documentation of every field.
 
 Start from the example, `examples/twowiki.yaml`, and change it.
@@ -12,7 +12,7 @@ Start from the example, `examples/twowiki.yaml`, and change it.
 include:
 - include: linguistic/en-defaults@1.1.0     # the word lists the bundle reads, by reference to a language pack
 identity:
-  bundle_schema_version: 6.3.49             # the schema the file conforms to
+  bundle_schema_version: 6.3.50             # the schema the file conforms to
   name: <bundle name>
   domain: <domain>
   domain_version: 1.0.0
@@ -45,7 +45,7 @@ Every field, its allowed values and its default are in the schema. Fields the sc
 The schema marks a field experimental on the field's own definition, with one key beside its documentation:
 
 ```yaml
-    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.49.yaml
+    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.50.yaml
       experimental: true
       value: boolean
 ```
@@ -62,8 +62,8 @@ message.
 
 The compiled bundle lists the experimental fields a bundle writes, as dotted paths, under `experimental_fields`
 (absent when it writes none), and each compiled relationship field carries the marker, `{experimental: true}`, so
-the engine can stamp it on the values it writes. `references/schemas/v6.3.49.surface.json` lists every experimental
-field under `experimental`. At 6.3.49 they are:
+the engine can stamp it on the values it writes. `references/schemas/v6.3.50.surface.json` lists every experimental
+field under `experimental`. At 6.3.50 they are (all added in 6.3.49):
 
 - **The sentence window**, `seat_choice.sentence_window` (in `relationship_defaults` and per relationship), and the
   `sentence_distance` weight that prices it, a key of `seat_choice.weights`. Off by default and not yet measured on
@@ -99,6 +99,16 @@ field under `experimental`. At 6.3.49 they are:
   ("company", "manufacturer"), never the name of one instance ("Apple Inc.", a ticker or a registry id).
 - **Lowercase self-reference tokens.** `self_reference` entries are written in lowercase ASCII ("the company").
 - **No environment interpolation.** What the YAML says is what the engine reads.
+- **An armed possessive marker declares the possessor's seat.** `formation.possessive_is_rel_marker: true` makes a
+  possessive or attributive construction ("X's Y", "X Y") a fixed point of the relationship, and it needs
+  `formation.possessor_seat`, beside it: `subject` (X -> Y) or `object` (Y -> X). The compiler, the linter and the
+  engine refuse the marker without it. Declaring the seat arms nothing else: a relationship with no `seat_choice` block
+  keeps its seating, and the construction seats its members directly. Where a `seat_choice` block arms the weighted
+  seat choice, the same field gives the verb frame's `possessive` signal its seat; set
+  `seat_choice.weights.possessive` to `{value: 0.0}` to keep that signal silent. Who may be the possessor: the
+  `formation.subject_coreference` type list when there is one (it must be a subset of the types of the seat the
+  possessor takes); otherwise any subject-seat type on the subject seat, and only the declared main entity on the
+  object seat. A marker under which no type may possess is refused.
 
 ## Checking an instance
 

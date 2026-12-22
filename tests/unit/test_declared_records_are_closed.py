@@ -65,7 +65,7 @@ ACCEPTED = {
 
 
 def _text(dotted: str) -> str:
-    return f"{conformance.UNDECLARED}: `{dotted}` is not declared in schema 6.3.49"
+    return f"{conformance.UNDECLARED}: `{dotted}` is not declared in schema 6.3.50"
 
 
 @pytest.mark.parametrize("case", sorted(REFUSED))

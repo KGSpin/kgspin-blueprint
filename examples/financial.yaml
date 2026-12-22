@@ -1,7 +1,7 @@
 include:
 - include: linguistic/en-defaults@1.1.0
 identity:
-  bundle_schema_version: 6.3.49
+  bundle_schema_version: 6.3.50
   name: financial
   domain: financial
   domain_version: 6.3.48
@@ -444,7 +444,6 @@ relationships:
       anchor_attachment_seat: object
       anchor_complement_seat: subject
       anchor_possessor_seat: object
-      possessive_seat: none
   is_subsidiary_of:
     definition: 'When the text states that one legal entity is or was owned or controlled by another Company,
       its parent, including ownership that is agreed and pending: whether the ownership is current, past
@@ -521,6 +520,7 @@ relationships:
       model_proposal: 0.5
     formation:
       possessor_parent: true
+      possessor_seat: object
       structural_token_endpoint: true
     positive_examples:
     - subject: Ares Operating Group
@@ -549,7 +549,6 @@ relationships:
       anchor_attachment_seat: object
       anchor_complement_seat: subject
       anchor_possessor_seat: object
-      possessive_seat: object
   acquired:
     definition: 'When a Company obtains ownership or control of another Company or business through a
       purchase, merger or other transaction. The relation holds whether the transaction is announced,
@@ -633,7 +632,6 @@ relationships:
       anchor_attachment_seat: object
       anchor_complement_seat: none
       anchor_possessor_seat: subject
-      possessive_seat: none
     contradictors:
     - tokens:
       - assets
@@ -724,7 +722,6 @@ relationships:
     seat_choice:
       anchor_attachment_seat: object
       anchor_possessor_seat: subject
-      possessive_seat: none
   offers:
     definition: 'When a Company makes, sells, markets or develops a named product, service, brand, platform,
       model or program, including one in development or not yet released, one it offered in the past,
@@ -773,6 +770,7 @@ relationships:
         - \bet\s+al\b\.?
     formation:
       possessive_is_rel_marker: true
+      possessor_seat: subject
       object_seat: typed_offerings_in_span
       type_signature: true
       structural_token_endpoint: true
@@ -844,10 +842,11 @@ relationships:
       anchor_attachment_seat: subject
       anchor_complement_seat: object
       anchor_possessor_seat: subject
-      possessive_seat: none
       weights:
         co_member:
           value: -0.5
+        possessive:
+          value: 0.0
   competes_with:
     definition: When the text states that two Companies are or were rivals or competitors, or compares
       the Companies, or their offerings, as alternatives in the same market. A list of named competitors,
@@ -951,7 +950,6 @@ relationships:
       anchor_attachment_seat: either
       anchor_complement_seat: either
       anchor_possessor_seat: either
-      possessive_seat: none
       weights:
         co_member:
           value: 0.5

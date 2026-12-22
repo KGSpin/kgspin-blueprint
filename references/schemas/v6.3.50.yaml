@@ -1,5 +1,5 @@
 # ============================================================================
-# DOMAIN BUNDLE SCHEMA v6.3.49
+# DOMAIN BUNDLE SCHEMA v6.3.50
 #
 # The data dictionary of the domain-bundle schema: every field a bundle may
 # declare, its type, its legal values, who may change it, and what it does.
@@ -8,7 +8,7 @@
 # verify the file.
 # ============================================================================
 artifact: domain_bundle
-schema_version: "6.3.49"
+schema_version: "6.3.50"
 status: rc
 
 # ---------------------------------------------------------------------------
@@ -63,11 +63,31 @@ surface_contract: v1
 #
 #
 # DOCUMENTATION, like `surface:`: no command of this package reads
-# `tuning_mode:`. The version's `v6.3.49.surface.json` beside this file lists
+# `tuning_mode:`. The version's `v6.3.50.surface.json` beside this file lists
 # the mode per slot.
 # ---------------------------------------------------------------------------
 tuning_mode_contract: v1
 
+# ---------------------------------------------------------------------------
+# CHANGED IN 6.3.50 — THE POSSESSOR'S SEAT.
+#
+# NEW `relationships.<REL>.formation.possessor_seat` (subject | object), beside
+# the possessive marker it completes, is read by every possessive the engine
+# reads: the verb frame's `possessive` signal and the possessive/attributive
+# fixed point. `object` reverses the edge; absent, the possessive says nothing.
+# Declaring it arms nothing else: the weighted seat choice stays the
+# `seat_choice` block's. It is REQUIRED where
+# `formation.possessive_is_rel_marker` is true, which no longer needs
+# `subject_coreference`: the compile and kgspin-core's load refuse the marker
+# without a seat (6.3.49's compile warned). REMOVED: `seat_choice.possessive_seat`
+# (on `relationship_defaults` and on a relationship), which 6.3.45-6.3.49 read
+# for the verb frame's signal only; the compile and kgspin-core's load refuse it
+# as retired. A `subject_coreference` type list limits the POSSESSOR, so it must
+# be a subset of the types of the seat the possessor takes (6.3.49: of the
+# subject types), and an armed marker whose possessor set is empty is refused.
+# The possessive's gate runs before its votes: a formation it refuses casts no
+# vote and makes no claim. No other field changed.
+#
 # ---------------------------------------------------------------------------
 # EXPERIMENTAL FIELDS — NEW IN 6.3.49.
 #
@@ -99,7 +119,7 @@ tuning_mode_contract: v1
 # when the instance writes none. Where an experimental field compiles to an
 # entry of its own (each relationship field, `relationships.<REL>.fields.<FIELD>`)
 # that entry carries `experimental`, copied from this marker, so the engine can
-# stamp it on what it emits. `v6.3.49.surface.json` beside this file lists every
+# stamp it on what it emits. `v6.3.50.surface.json` beside this file lists every
 # experimental slot under its `experimental` key and on each slot's record.
 #
 # The marker's value is `true`, or on a map slot a non-empty list of key names.
@@ -2726,8 +2746,8 @@ relationships:
       read_site: "core:pending execution/_seat_choice.py seat_spec)"
       surface_why: "The weighted seat choice: every candidate in a hit's stretch competes for both seats by weighted seat signals. Its weights are swept; its seat declarations are the predicate's meaning."
       description: "NEW IN 6.3.45. This predicate's override of `relationship_defaults.seat_choice`, merged key by key (the override wins; `weights` merge signal by signal). Neither `relationship_defaults.seat_choice` nor any predicate's `seat_choice` declared = the choice is not armed and every site keeps its rule. Per-seat dominance is read from `relationships.<REL_NAME>.seats.<SEAT>.dominance_ratio`. REFUSED at load (core seat_spec): a key `floor` or `margin` and `self_reference_seat`."
-      value: "map {weights?, anchor_complement_seat?, anchor_attachment_seat?, anchor_possessor_seat?, list_member_seat?, possessive_seat?, lone_candidate_keeps_type?, passive_voice?, sentence_window?}"
-      example: {weights: {role: {value: 1.0}, type: {value: 0.4}}, possessive_seat: none}
+      value: "map {weights?, anchor_complement_seat?, anchor_attachment_seat?, anchor_possessor_seat?, list_member_seat?, lone_candidate_keeps_type?, passive_voice?, sentence_window?}"
+      example: {weights: {role: {value: 1.0}, type: {value: 0.4}}}
       weights:
         experimental: [sentence_distance]
         surface: TUNABLE
@@ -2786,15 +2806,6 @@ relationships:
         description: "NEW IN 6.3.45. The seat a list member's `list_member` vote speaks for: subject | object | either | none. Absent = object."
         value: enum subject | object | either | none
         example: object
-      possessive_seat:
-        surface: BOOTSTRAP_ONLY
-        declared_since: "6.3.45"
-        read_site: "Documented in the field description."
-        surface_why: >-
-          The predicate's meaning: which seat a possessor fills. Set once, not swept.
-        description: "NEW IN 6.3.45. The seat the `possessive` flag votes for: subject | object | none. Absent or none = the flag casts nothing."
-        value: enum subject | object | none
-        example: none
       lone_candidate_keeps_type:
         surface: BOOTSTRAP_ONLY
         declared_since: "6.3.45"
@@ -3078,7 +3089,7 @@ relationships:
           enable: [FN-REF-UNBOUND, FN-PRD-UNBOUND]
         read_site: "relationships.<REL>.formation"
         surface_why: "BOOTSTRAP_ONLY since 6.3.43: the slot is a setting, not a lever: which referent a self-reference in this predicate's subject seat resolves to (the protagonist, a type set, or none); once set right, new data should not change it. Its `failure_modes` stay as descriptive data. Until 6.3.42 it was TUNABLE, on this reasoning, whose engine read is unchanged: Read inside the formation block at flow/native_bundle.py:421/:436."
-        description: "Which referent the subject seat resolves to and, with `possessive_is_rel_marker` set true, which POSSESSORS seat a THIRD-PARTY possessive / attributive (`X's Y`, `X Y`). `protagonist` binds a self-reference to the declared main entity (`We offer...` in a registrant's own filing). `disabled` arms nothing. NEW IN 6.3.11 - A TYPE NAME OR A LIST OF TYPE NAMES from either ontology tier. A domain type (`CORPORATE_LEADER`) is used as written; a spaCy parent (`PERSON`) means ALL of its children, through `ontology.children_by_parent`; a list may mix the two. It does everything `protagonist` does and also seats a possessor typeable in the RESOLVED set. A name that is both a parent and one of its own children resolves as the parent. The resolved set must be a subset of this predicate's `subject_types`, and the compile REFUSES anything else (as it refuses an empty `subject_types`) and any name the ontology does not declare. The compiled artifact carries the resolved, sorted list of domain types never a parent. (`any_company`, 6.3.10's word, is removed - write the type. `any`, declared through 6.3.9, was never in core's vocabulary.)"
+        description: "Which referent the subject seat resolves to and, with `possessive_is_rel_marker` set true, which POSSESSORS seat a THIRD-PARTY possessive / attributive (`X's Y`, `X Y`), on whichever seat `formation.possessor_seat` gives the possessor (6.3.50; to 6.3.49 the subject seat only). `protagonist` binds a self-reference to the declared main entity (`We offer...` in a registrant's own filing). `disabled` arms nothing. NEW IN 6.3.11 - A TYPE NAME OR A LIST OF TYPE NAMES from either ontology tier. A domain type (`CORPORATE_LEADER`) is used as written; a spaCy parent (`PERSON`) means ALL of its children, through `ontology.children_by_parent`; a list may mix the two. It does everything `protagonist` does and also seats a possessor typeable in the RESOLVED set. A name that is both a parent and one of its own children resolves as the parent. The resolved set limits the POSSESSOR, so it must be a subset of the types of the seat the possessor takes: this predicate's `object_types` where `formation.possessor_seat` is object, else its `subject_types` (6.3.50; to 6.3.49 always the `subject_types`). The compile and kgspin-core's load REFUSE anything else (as they refuse an empty seat) and the compile refuses any name the ontology does not declare. The compiled artifact carries the resolved, sorted list of domain types never a parent. (`any_company`, 6.3.10's word, is removed - write the type. `any`, declared through 6.3.9, was never in core's vocabulary.)"
         value: enum protagonist | disabled OR string with a DOMAIN_TYPE or SPACY_TYPE name OR list of DOMAIN_TYPE or SPACY_TYPE names
         example: protagonist
       object_typing_by_role:
@@ -3120,12 +3131,20 @@ relationships:
         read_site: "relationships.<REL>.formation"
         surface_why: >-
           Not a magnitude and not a switch over one rule: it re-reads a POSSESSIVE
-          in the subject seat as marking the RELATIONSHIP rather than as marking
-          an entity, which changes what the subject seat contains. Authored with a
-          stamp, never swept.
-        description: "NEW IN 6.3.7. DEFAULT false. When true, a possessive on the resolved self-reference marks THE RELATIONSHIP and not an entity: in \"The Company's line of wireless headphones includes AirPods\", `The Company's` is the subject of `offers` and the possessive is the marker, rather than `The Company's line` being a candidate entity. Meaningful only alongside `subject_coreference: protagonist` or a type set (6.3.11; `any_company` in 6.3.10), which is what resolves the self-reference in the first place; true without it is a possessive on nothing in particular, and the compile WARNS rather than refusing, because the two edits are legitimately orderable."
+          as marking the RELATIONSHIP rather than as marking an entity, which
+          changes what the seats contain. Authored with a stamp, never swept.
+        description: "NEW IN 6.3.7; CHANGED IN 6.3.50. DEFAULT false. When true, a possessive or attributive construction (`X's Y`, `X Y`) is a FIXED POINT of this relationship and the possessive marks THE RELATIONSHIP, not an entity: the possessor takes the seat `formation.possessor_seat` declares, the possessed the other one, and the edge is admitted only where both settle in their seats (the possessed on evidence independent of the edge). That gate runs BEFORE the construction casts anything, on the evidence present then, and again at admission on the final verdicts: a formation it refuses casts no type vote and makes no claim, and a member only refused constructions bore is withdrawn. In \"The Company's line of wireless headphones includes AirPods\", `The Company's` marks the relationship rather than `The Company's line` being a candidate entity. REQUIRES `formation.possessor_seat` (subject or object): the compile and kgspin-core's load REFUSE true without it (to 6.3.49 the compile warned). With a `seat_choice` block the construction votes through the weighted seat choice; with none it seats its members directly. `subject_coreference` is not required: a type list there limits who may be the possessor, on either seat (a subset of the possessor seat's types); with no list the possessor is any subject-seat type on the subject seat, and the resolved self-reference only on the object seat."
         value: boolean
         example: true
+      possessor_seat:
+        surface: BOOTSTRAP_ONLY
+        declared_since: "6.3.50"
+        read_site: "relationships.<REL>.formation"
+        surface_why: >-
+          The predicate's meaning: which seat a possessor fills. Set once, not swept.
+        description: "NEW IN 6.3.50. The seat a POSSESSOR takes in this relationship: subject | object. Read by every possessive the engine reads: the possessive/attributive fixed point (`X's Y`, `X Y`) that `possessive_is_rel_marker` arms, at discovery, at seating and at the admission gate, and the verb frame's `possessive` seat signal of the weighted seat choice. `subject`: the possessor is the subject (`X's Y` forms X -> Y). `object`: the possessor is the object and the edge is reversed (`X's unit Y` forms Y -> X). Absent: the possessive takes no seat, the `possessive` signal casts nothing and no fixed point forms. Declaring it ARMS NOTHING ELSE: it does not arm the weighted seat choice, which only a `seat_choice` block does. REQUIRED where `possessive_is_rel_marker` is true: the compile and kgspin-core's load REFUSE the marker without it, and refuse any value outside the two. WHO MAY BE THE POSSESSOR, on either seat: the `subject_coreference` type list when the predicate declares one (a subset of the types of the seat the possessor takes: the `object_types` where this field is object); with no list, the subject seat's types where the possessor is the subject, and the resolved self-reference only (the declared main entity) where it is the object. An armed marker whose possessor set is empty is REFUSED by the compile and kgspin-core's load. Replaces `seat_choice.possessive_seat` (6.3.45-6.3.49), which the compile and kgspin-core's load refuse as retired."
+        value: enum subject | object
+        example: subject
       object_seat:
         surface: STRUCTURAL
         failure_modes:
@@ -4804,8 +4823,8 @@ relationship_defaults:
     read_site: "core:pending execution/_seat_choice.py seat_spec)"
     surface_why: "The weighted seat choice: every candidate in a hit's stretch competes for both seats by weighted seat signals. Its weights are swept; its seat declarations are the predicate's meaning."
     description: "NEW IN 6.3.45. The weighted seat choice's defaults for EVERY predicate; a predicate's `relationships.<REL_NAME>.seat_choice` overrides it key by key. Neither `relationship_defaults.seat_choice` nor any predicate's `seat_choice` declared = the choice is not armed and every site keeps its rule. Per-seat dominance is read from `relationships.<REL_NAME>.seats.<SEAT>.dominance_ratio`. REFUSED at load (core seat_spec): a key `floor` or `margin` and `self_reference_seat`."
-    value: "map {weights?, anchor_complement_seat?, anchor_attachment_seat?, anchor_possessor_seat?, list_member_seat?, possessive_seat?, lone_candidate_keeps_type?, sentence_window?}"
-    example: {weights: {role: {value: 1.0}, type: {value: 0.4}}, possessive_seat: none}
+    value: "map {weights?, anchor_complement_seat?, anchor_attachment_seat?, anchor_possessor_seat?, list_member_seat?, lone_candidate_keeps_type?, sentence_window?}"
+    example: {weights: {role: {value: 1.0}, type: {value: 0.4}}}
     weights:
       experimental: [sentence_distance]
       surface: TUNABLE
@@ -4864,15 +4883,6 @@ relationship_defaults:
       description: "NEW IN 6.3.45. The seat a list member's `list_member` vote speaks for: subject | object | either | none. Absent = object."
       value: enum subject | object | either | none
       example: object
-    possessive_seat:
-      surface: BOOTSTRAP_ONLY
-      declared_since: "6.3.45"
-      read_site: "Documented in the field description."
-      surface_why: >-
-        The predicate's meaning: which seat a possessor fills. Set once, not swept.
-      description: "NEW IN 6.3.45. The seat the `possessive` flag votes for: subject | object | none. Absent or none = the flag casts nothing."
-      value: enum subject | object | none
-      example: none
     lone_candidate_keeps_type:
       surface: BOOTSTRAP_ONLY
       declared_since: "6.3.45"

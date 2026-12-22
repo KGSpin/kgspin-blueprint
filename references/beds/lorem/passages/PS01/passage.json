@@ -1,0 +1,9 @@
+{
+ "passage": "PS01",
+ "fields": [
+  "relationships.offers.formation.possessive_is_rel_marker",
+  "relationships.offers.formation.possessor_seat",
+  "relationships.offers.formation.subject_coreference"
+ ],
+ "note": "The possessive fixed point on the subject seat: offers declares formation.possessor_seat subject, so the possessor Larkspan Corporation takes the subject seat and the possessed Quenby Suite the object seat (Larkspan Corporation offers Quenby Suite). offers declares no seat_choice block, so the construction seats its members directly."
+}

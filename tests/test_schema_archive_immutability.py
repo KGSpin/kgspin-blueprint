@@ -37,11 +37,13 @@ ARCHIVE_DIR = REPO_ROOT / "references" / "schemas"
 #: second — and the entry below is how that move is made explicit rather than
 #: implied.
 FROZEN_ARCHIVES: dict[str, str] = {
-    # The one schema this package ships. 6.3.49 adds the experimental fields to 6.3.48, the first public schema of
-    # record (f2913ed8862ffca3d5351a93a0925b35755c74126d7639852faf2230b699ca31), whose files are no longer shipped and
-    # remain in the repository's history. A published version's files are never edited; a change is a new version.
-    # PUBLIC-CHECKSUMS.json records the same value, so a reader can verify the file.
-    "v6.3.49.yaml": "a01ae742015b0d05548f07c642de2875a80653c780257c17f751e36853b6eb1c",
+    # The one schema this package ships. 6.3.50 moves the possessor's seat to `formation.possessor_seat` (it was
+    # `seat_choice.possessive_seat`) and changes the refusals of `formation.possessive_is_rel_marker`, from 6.3.49
+    # (a01ae742015b0d05548f07c642de2875a80653c780257c17f751e36853b6eb1c), which added the experimental fields to 6.3.48,
+    # the first public schema of record (f2913ed8862ffca3d5351a93a0925b35755c74126d7639852faf2230b699ca31). Neither is
+    # shipped; both remain in the repository's history. A published version's files are never edited; a change is a new
+    # version. PUBLIC-CHECKSUMS.json records the same value, so a reader can verify the file.
+    "v6.3.50.yaml": "521af21dcf451ab0e1e1fe2013c5ae326b65a7b3b1da7fecc5788e775abc0a0b",
 }
 
 #: Artifacts in the archive that are NOT bundle-authoring schemas. They are

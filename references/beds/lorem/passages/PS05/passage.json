@@ -1,0 +1,7 @@
+{
+ "passage": "PS05",
+ "fields": [
+  "relationships.offers.formation.possessive_is_rel_marker"
+ ],
+ "note": "A refused possessive leaves nothing, its birth included: offers' armed marker reads \"Orvik Corporation's Chairman Dana Quillon\" as a possessive and bears the possessed \"Chairman Dana Quillon\"; the gate refuses it (not a COMMERCIAL_OFFERING on its own evidence), so the birth is withdrawn and no other producer seats it. The titled duplicate is absent, and the person and their holds_position_at edge stay. Witnessed on lorem_deep (a discovery flow). On fan_out_deep the fixed point forms no construction on this passage, so the fan-out withdrawal is witnessed only by the engine's synthetic tests."
+}

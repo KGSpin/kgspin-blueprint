@@ -444,10 +444,10 @@ def formation_warnings(doc: dict) -> list[Problem]:
     """The v6.3.7 formation findings that are warnings rather than refusals.
 
     `possessive_is_rel_marker: true` with no resolving `subject_coreference`
-    (`protagonist`, or from v6.3.10 `any_company`) is the one. The two edits are legitimately orderable — a round may declare
-    the marker before it declares what resolves the self-reference — and a
-    refusal would make the order mandatory without anyone having ruled that it
-    should be. The warning says what the setting currently does.
+    (`protagonist`, or from v6.3.10 `any_company`) is the one, and from v6.3.50 only where no
+    `formation.possessor_seat` is declared: a declared seat (subject or object) is the marker's whole requirement
+    and needs no list, and a marker with no seat is refused (`possessor_seat_problems`), so the warning then rides
+    beside that error.
     """
     out: list[Problem] = []
     for rel, spec in sorted(((doc.get("relationships") or {}) or {}).items()):
@@ -458,6 +458,8 @@ def formation_warnings(doc: dict) -> list[Problem]:
             continue
         if formation.get(POSSESSIVE) is not True:
             continue
+        if possessor_seat(doc, rel) in ("subject", "object"):
+            continue            # the declared possessor seat arms the possessive fixed point
         if formation.get(SUBJECT_COREFERENCE) in RESOLVING_REFERENTS:
             continue
         if names_types(formation.get(SUBJECT_COREFERENCE)):
@@ -471,6 +473,79 @@ def formation_warnings(doc: dict) -> list[Problem]:
             "possessive marks the relationship on the RESOLVED self-reference, "
             "and nothing here resolves one — so the setting currently does "
             "nothing."))
+    return out
+
+
+#: the seats `formation.possessor_seat` may name
+POSSESSOR_SEATS = ("subject", "object")
+
+
+def possessor_seat(doc: dict, rel: str) -> object:
+    """The declared `formation.possessor_seat` of `rel`, beside its possessive marker; None when it declares none."""
+    spec = ((doc.get("relationships") or {}) or {}).get(rel) or {}
+    formation = (spec.get("formation") or {}) if isinstance(spec, dict) else {}
+    return formation.get("possessor_seat") if isinstance(formation, dict) else None
+
+
+def possessor_seat_problems(doc: dict) -> list[Problem]:
+    """The possessor's seat, `formation.possessor_seat`, refused where it cannot be read. kgspin-core refuses the same
+    at load:
+
+    * `seat_choice.possessive_seat` (on `relationship_defaults` or a relationship) is retired: the seat sits beside
+      the marker, and declaring it arms no weighted seat choice;
+    * a value outside `subject | object`, whether or not the marker is armed;
+    * `possessive_is_rel_marker: true` with no seat: the marker says a possessor takes a seat, and nothing says which;
+    * an armed marker whose POSSESSOR SET is empty (the `subject_coreference` list, else the seat's types): no type
+      could possess."""
+    out: list[Problem] = []
+    blocks = [("relationship_defaults.seat_choice",
+               ((doc.get("relationship_defaults") or {}) or {}).get("seat_choice"))]
+    blocks += [(f"relationships.{rel}.seat_choice", spec.get("seat_choice"))
+               for rel, spec in sorted(((doc.get("relationships") or {}) or {}).items()) if isinstance(spec, dict)]
+    for where, blk in blocks:
+        if isinstance(blk, dict) and "possessive_seat" in blk:
+            out.append(Problem(
+                ERROR,
+                f"{where}.possessive_seat is retired (6.3.50): the seat a possessor takes is "
+                "relationships.<REL>.formation.possessor_seat (subject or object), beside the possessive marker, "
+                "and declaring it arms no weighted seat choice. Move it there, or remove it."))
+    for rel, spec in sorted(((doc.get("relationships") or {}) or {}).items()):
+        if not isinstance(spec, dict):
+            continue
+        formation = spec.get("formation")
+        if not isinstance(formation, dict):
+            continue
+        seat = possessor_seat(doc, rel)
+        if seat is not None and seat not in POSSESSOR_SEATS:
+            out.append(Problem(
+                ERROR,
+                f"relationships.{rel}.formation.possessor_seat is {seat!r}, not a legal value (the legal values: "
+                f"{', '.join(POSSESSOR_SEATS)}). Leave it unset where the possessive says nothing."))
+            continue
+        if formation.get(POSSESSIVE) is not True:
+            continue
+        if seat in POSSESSOR_SEATS:
+            seat_key = f"{seat}_types"
+            seat_types = {str(t) for t in (spec.get(seat_key) or ())}
+            value = formation.get(SUBJECT_COREFERENCE)
+            listed = set(resolve_coreference_types(value, doc)[0]) if names_types(value) else set()
+            if (listed & seat_types) if listed else seat_types:
+                continue
+            out.append(Problem(
+                ERROR,
+                f"relationships.{rel}.formation.{POSSESSIVE} is true and no type may possess: "
+                f"relationships.{rel}.formation.possessor_seat is {seat!r}, "
+                f"relationships.{rel}.{seat_key} is {sorted(seat_types)} and "
+                f"relationships.{rel}.formation.{SUBJECT_COREFERENCE} is {value!r}. The possessor's types are "
+                "the list (a subset of the possessor seat's types) or, with no list, that seat's types; an empty "
+                "set marks nothing. Declare the seat's types, or name a list inside them, or set the marker "
+                "false."))
+            continue
+        out.append(Problem(
+            ERROR,
+            f"relationships.{rel}.formation.{POSSESSIVE} is true and "
+            f"relationships.{rel}.formation.possessor_seat is absent: an armed possessive marker needs the seat "
+            "its possessor takes, subject or object. Declare it, or set the marker false."))
     return out
 
 
@@ -548,8 +623,10 @@ def subject_coreference_problems(doc: dict) -> list[Problem]:
     """Every unusable `formation.subject_coreference`.
 
     A value naming types must RESOLVE, and the
-    resolved set must be a SUBSET of the predicate's `subject_types` — else REFUSED,
-    the same shape as the refusal on an empty `subject_types` it replaces. The
+    resolved set must be a SUBSET of the types of the seat the possessor takes — the
+    `object_types` where `formation.possessor_seat` is `object`, else the `subject_types`
+    (from v6.3.50: the list limits the POSSESSOR) — else REFUSED, the same shape as the
+    refusal on an empty seat it replaces. The
     removed `any_company` is refused by name. kgspin-core refuses the same artifact
     at load (an unknown or empty type list); this is the authoring-time half, and
     the only half that can see a PARENT, because the artifact carries children only.
@@ -564,6 +641,8 @@ def subject_coreference_problems(doc: dict) -> list[Problem]:
         value = formation[SUBJECT_COREFERENCE]
         where = f"relationships.{rel}.formation.{SUBJECT_COREFERENCE}"
         subject_types = [str(t) for t in (spec.get("subject_types") or ())]
+        seat_key = "object_types" if possessor_seat(doc, rel) == "object" else "subject_types"
+        seat_types = [str(t) for t in (spec.get(seat_key) or ())]
         if isinstance(value, str) and value.strip().lower() == ANY_COMPANY:
             out.append(Problem(
                 ERROR,
@@ -577,25 +656,27 @@ def subject_coreference_problems(doc: dict) -> list[Problem]:
         if problems:
             out.append(Problem(ERROR, f"{where} is {value!r}: " + "; ".join(problems) + "."))
             continue
-        if not subject_types:
+        if not seat_types:
             out.append(Problem(
                 ERROR,
-                f"{where} names types ({resolved}) and relationships.{rel}.subject_types "
-                "is empty. The resolved set must be a subset of the predicate's subject "
-                "types; with none declared it would seat every "
-                "candidate before a possessive. Declare the subject types, or use "
+                f"{where} names types ({resolved}) and relationships.{rel}.{seat_key} "
+                "is empty. The resolved set must be a subset of the types of the seat the "
+                "possessor takes; with none declared it would seat every "
+                "candidate before a possessive. Declare the seat's types, or use "
                 "'protagonist'."))
             continue
-        outside = [t for t in resolved if t not in subject_types]
+        outside = [t for t in resolved if t not in seat_types]
         if outside:
             out.append(Problem(
                 ERROR,
                 f"{where} is {value!r}, which resolves through "
                 f"ontology.children_by_parent to {resolved}; {outside} "
                 f"{'is' if len(outside) == 1 else 'are'} not in "
-                f"relationships.{rel}.subject_types {subject_types}. The resolved set "
-                "must be a subset of the predicate's subject types. "
-                "Name only types this predicate seats, or declare them as subject types."))
+                f"relationships.{rel}.{seat_key} {seat_types} (the seat the possessor takes: "
+                f"relationships.{rel}.formation.possessor_seat is "
+                f"{possessor_seat(doc, rel) or 'absent'}). The resolved set must be a subset "
+                "of that seat's types: the list limits the possessor. "
+                "Name only types the possessor's seat admits, or declare them on that seat."))
     return out
 
 

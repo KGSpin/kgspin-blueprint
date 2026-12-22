@@ -5,6 +5,7 @@
   "relationships.advises.confidence_floor.cue_claim",
   "relationships.advises.confidence_floor.model_proposal",
   "relationships.advises.formation.possessive_is_rel_marker",
+  "relationships.advises.formation.possessor_seat",
   "relationships.advises.formation.structural_token_min_lower_occurrences",
   "relationships.advises.formation.subject_clause_gap_tokens",
   "relationships.advises.formation.subject_coreference",
@@ -18,5 +19,6 @@
   "relationships.advises.seats.subject.dominance_ratio",
   "relationships.advises.signal_strength",
   "relationships.advises.subject_types"
- ]
+ ],
+ "note": "A known false positive, recorded as a miss: advises arms the possessive marker with formation.possessor_seat subject and the type list PERSON, so \"Orrin Arland's Orvik Corporation\" seats the possessor Orrin Arland as the subject and forms Orrin Arland advises Orvik Corporation. PS03 runs the same construction with the marker off, where no advises edge forms."
 }

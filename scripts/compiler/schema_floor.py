@@ -1,6 +1,6 @@
 """The first public schema, and the one reading of a bundle's declared version every gate uses.
 
-Schema 6.3.49 is the schema floor (6.3.48 was the first public schema; a newer schema version moves the floor, and an
+Schema 6.3.50 is the schema floor (6.3.48 was the first public schema; a newer schema version moves the floor, and an
 older bundle is rebuilt on the current schema). Both commands that read a bundle (the compiler and the linter) refuse a bundle that declares an older version,
 by name and before anything else is read; an older bundle is rebuilt on the current schema. A bundle that declares
 a version this package has no schema file for (a newer one) is refused the same way, with its own message. A bundle names its
@@ -13,15 +13,15 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-FIRST_PUBLIC_SCHEMA = (6, 3, 49)
-FIRST_PUBLIC = "6.3.49"
+FIRST_PUBLIC_SCHEMA = (6, 3, 50)
+FIRST_PUBLIC = "6.3.50"
 OLDER = "schema_version.older"
 INVALID = "schema_version.invalid"
 UNKNOWN = "schema_version.unknown"
-OLDER_REFUSAL = ("this package reads bundles at schema 6.3.49 or newer; an older bundle is rebuilt on the current "
+OLDER_REFUSAL = ("this package reads bundles at schema 6.3.50 or newer; an older bundle is rebuilt on the current "
                  "schema")
 INVALID_REFUSAL = ("no valid bundle_schema_version: a bundle names its schema as identity.bundle_schema_version, a "
-                   "dotted version such as 6.3.49")
+                   "dotted version such as 6.3.50")
 
 #: The schema files, one per version: `references/schemas/v<version>.yaml`.
 ARCHIVE = Path(__file__).resolve().parents[2] / "references" / "schemas"
@@ -47,7 +47,7 @@ def declared_version(doc: object) -> str:
     """The version `doc` declares: `identity.bundle_schema_version`, else a top-level `bundle_schema_version`.
 
     The one reading: the compiler's own version gates read the version through this function, so a bundle the floor
-    admits is at 6.3.49 or newer for every one of them."""
+    admits is at 6.3.50 or newer for every one of them."""
     if not isinstance(doc, dict):
         return ""
     identity = doc.get("identity")
@@ -70,7 +70,7 @@ def problem(doc: object, archive_dir: Path | str = ARCHIVE) -> tuple[str, str] |
     """`(code, message)` when `doc` cannot be read at this package's schemas, else None.
 
     `code` is `schema_version.invalid` for a missing or malformed version, `schema_version.older` for a version
-    below 6.3.49, and `schema_version.unknown` for a version at or above it with no schema file in `archive_dir`;
+    below 6.3.50, and `schema_version.unknown` for a version at or above it with no schema file in `archive_dir`;
     each gate prefixes it with its own name (`compile.`, `lint.`)."""
     declared = declared_version(doc)
     key = version_tuple(declared)

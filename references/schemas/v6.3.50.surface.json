@@ -1,9 +1,9 @@
 {
   "artifact": "kgspin-domain-bundle-surface",
   "export_format": 5,
-  "schema_version": "6.3.49",
+  "schema_version": "6.3.50",
   "surface_contract": "v1",
-  "source": "references/schemas/v6.3.49.yaml",
+  "source": "references/schemas/v6.3.50.yaml",
   "purpose": "WHO may change each slot of the domain-bundle schema. the judge and the editor refuse an amendment on any other surface. Read this rather than re-deriving the tunable set re-deriving it is what this artifact exists to stop.",
   "surfaces": {
     "TUNABLE": {
@@ -106,7 +106,7 @@
       ]
     },
     "BOOTSTRAP_ONLY": {
-      "count": 140,
+      "count": 139,
       "slots": [
         "compound_formation",
         "compound_formation/enabled",
@@ -179,7 +179,6 @@
         "relationship_defaults/seat_choice/anchor_possessor_seat",
         "relationship_defaults/seat_choice/list_member_seat",
         "relationship_defaults/seat_choice/lone_candidate_keeps_type",
-        "relationship_defaults/seat_choice/possessive_seat",
         "relationships/<REL_NAME>",
         "relationships/<REL_NAME>/definition",
         "relationships/<REL_NAME>/direction",
@@ -195,6 +194,7 @@
         "relationships/<REL_NAME>/formation/co_member_pairs",
         "relationships/<REL_NAME>/formation/enumeration",
         "relationships/<REL_NAME>/formation/object_typing_by_role",
+        "relationships/<REL_NAME>/formation/possessor_seat",
         "relationships/<REL_NAME>/formation/subject_coreference",
         "relationships/<REL_NAME>/formation/subject_gate",
         "relationships/<REL_NAME>/formation/subject_typing_by_role",
@@ -212,7 +212,6 @@
         "relationships/<REL_NAME>/seat_choice/list_member_seat",
         "relationships/<REL_NAME>/seat_choice/lone_candidate_keeps_type",
         "relationships/<REL_NAME>/seat_choice/passive_voice",
-        "relationships/<REL_NAME>/seat_choice/possessive_seat",
         "relationships/<REL_NAME>/self_loop",
         "relationships/<REL_NAME>/status",
         "relationships/<REL_NAME>/subject_types",
@@ -1827,11 +1826,6 @@
       "why": "not a calibration.",
       "overrides": {}
     },
-    "relationship_defaults/seat_choice/possessive_seat": {
-      "surface": "BOOTSTRAP_ONLY",
-      "why": "The predicate's meaning: which seat a possessor fills. Set once, not swept.",
-      "overrides": {}
-    },
     "relationship_defaults/seat_choice/sentence_window": {
       "surface": "TUNABLE",
       "why": "How far, in sentences, a relationship's seats may stand from its anchor or cue; off by default",
@@ -2359,6 +2353,11 @@
         "possessor_parent_displaced"
       ]
     },
+    "relationships/<REL_NAME>/formation/possessor_seat": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "The predicate's meaning: which seat a possessor fills. Set once, not swept.",
+      "overrides": {}
+    },
     "relationships/<REL_NAME>/formation/structural_token_endpoint": {
       "surface": "STRUCTURAL",
       "why": "It decides WHETHER AN EDGE OF THIS PREDICATE MAY EXIST with an endpoint whose surface has a structural-token shape (a heading word, a section label, a role fragment, a code fragment): armed, the edge is refused at admission whichever producer formed it. An admission rule, not a score.",
@@ -2725,11 +2724,6 @@
     "relationships/<REL_NAME>/seat_choice/passive_voice": {
       "surface": "BOOTSTRAP_ONLY",
       "why": "The predicate's meaning: what a passive clause does to its seats. Set once in the bundle",
-      "overrides": {}
-    },
-    "relationships/<REL_NAME>/seat_choice/possessive_seat": {
-      "surface": "BOOTSTRAP_ONLY",
-      "why": "The predicate's meaning: which seat a possessor fills. Set once, not swept.",
       "overrides": {}
     },
     "relationships/<REL_NAME>/seat_choice/sentence_window": {
@@ -3297,10 +3291,10 @@
     }
   ],
   "stats": {
-    "slots": 257,
+    "slots": 256,
     "retired": 18,
     "slots_tunable": 94,
-    "slots_bootstrap_only": 140,
+    "slots_bootstrap_only": 139,
     "slots_agentic": 4,
     "slots_deployment": 6,
     "slots_structural": 13,

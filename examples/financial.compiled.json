@@ -1,9 +1,9 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 4,
-  "bundle_schema_version": "6.3.49",
+  "bundle_schema_version": "6.3.50",
   "identity": {
-    "bundle_schema_version": "6.3.49",
+    "bundle_schema_version": "6.3.50",
     "name": "financial",
     "domain": "financial",
     "domain_version": "6.3.48",
@@ -5396,8 +5396,7 @@
       "seat_choice": {
         "anchor_attachment_seat": "object",
         "anchor_complement_seat": "none",
-        "anchor_possessor_seat": "subject",
-        "possessive_seat": "none"
+        "anchor_possessor_seat": "subject"
       },
       "contradictors": [
         {
@@ -5630,7 +5629,6 @@
         "anchor_attachment_seat": "either",
         "anchor_complement_seat": "either",
         "anchor_possessor_seat": "either",
-        "possessive_seat": "none",
         "weights": {
           "co_member": {
             "value": 0.5
@@ -5826,8 +5824,7 @@
       "model_label": "divested",
       "seat_choice": {
         "anchor_attachment_seat": "object",
-        "anchor_possessor_seat": "subject",
-        "possessive_seat": "none"
+        "anchor_possessor_seat": "subject"
       },
       "anchors__origins": [
         {
@@ -6066,8 +6063,7 @@
       "seat_choice": {
         "anchor_attachment_seat": "object",
         "anchor_complement_seat": "subject",
-        "anchor_possessor_seat": "object",
-        "possessive_seat": "none"
+        "anchor_possessor_seat": "object"
       },
       "anchors__origins": [
         {
@@ -6282,6 +6278,7 @@
       },
       "formation": {
         "possessor_parent": true,
+        "possessor_seat": "object",
         "structural_token_endpoint": true
       },
       "confidence_floor": {
@@ -6325,8 +6322,7 @@
       "seat_choice": {
         "anchor_attachment_seat": "object",
         "anchor_complement_seat": "subject",
-        "anchor_possessor_seat": "object",
-        "possessive_seat": "object"
+        "anchor_possessor_seat": "object"
       },
       "anchors__origins": [
         {
@@ -6488,6 +6484,7 @@
       },
       "formation": {
         "possessive_is_rel_marker": true,
+        "possessor_seat": "subject",
         "object_seat": "typed_offerings_in_span",
         "type_signature": true,
         "structural_token_endpoint": true
@@ -6661,10 +6658,12 @@
         "anchor_attachment_seat": "subject",
         "anchor_complement_seat": "object",
         "anchor_possessor_seat": "subject",
-        "possessive_seat": "none",
         "weights": {
           "co_member": {
             "value": -0.5
+          },
+          "possessive": {
+            "value": 0.0
           }
         }
       },
@@ -7512,7 +7511,7 @@
     "relationship_defaults.seat_choice.sentence_window"
   ],
   "compile_provenance": {
-    "source_digest": "f8a38307c94afab2",
+    "source_digest": "a66aabe981a0ad36",
     "list_fields": {
       "files": {
         "linguistic/en-defaults@1.1.0": {

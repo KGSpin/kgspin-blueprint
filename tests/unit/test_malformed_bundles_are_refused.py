@@ -108,12 +108,12 @@ ADMITTED = {
     (("stoplist", "#", "tokens"), "list"): "an entry's tokens are a string or a list of strings (`entry list`)",
     (("anchors", "#"), "string"): "an entry is a literal, a list of literals or a `{ref}` map (`entry list`)",
     (("anchors", "#"), "list"): "an entry is a literal, a list of literals or a `{ref}` map (`entry list`)",
-    (("corporate_legal_forms", "#", "jurisdictions"), "string"):
-        "a provenance key (`provenance_keys`): the schema gives it no type and the engine carries it verbatim",
-    (("corporate_legal_forms", "#", "jurisdictions"), "number"):
-        "a provenance key (`provenance_keys`): the schema gives it no type and the engine carries it verbatim",
-    (("corporate_legal_forms", "#", "jurisdictions"), "list"):
-        "a provenance key (`provenance_keys`): the schema gives it no type and the engine carries it verbatim",
+    **{(("corporate_legal_forms", "#", key), kind):
+       "a provenance key (`provenance_keys`): the schema gives it no type and the engine carries it verbatim"
+       for key in ("elf_codes", "jurisdictions", "languages", "source", "source_kind")
+       for kind in ("string", "number", "list")},
+    (("positive_examples",), "list"): "a type's examples are a list of strings, and `[\"x\"]` is one (ontology only)",
+    (("negative_examples",), "list"): "a type's examples are a list of strings, and `[\"x\"]` is one (ontology only)",
     (("corporate_legal_forms", "#", "aliases"), "list"):
         "a legal form's aliases are a list of strings (`{form, aliases?, ...}` records), and `[\"x\"]` is one",
 }
@@ -121,6 +121,8 @@ ADMITTED = {
 
 def _admitted(path: tuple, kind: str) -> str | None:
     names = tuple("#" if isinstance(p, int) else p for p in path)
+    if names[-1] in ("positive_examples", "negative_examples") and names[0] != "ontology":
+        return None         # a relationship's examples are records, not strings
     return next((why for (tail, k), why in ADMITTED.items() if k == kind and names[-len(tail):] == tail), None)
 
 
@@ -210,7 +212,7 @@ def test_MUST_FAIL_the_commands_refuse_a_malformed_bundle_on_the_command_line(tm
 
 def test_MUST_FAIL_a_bundle_that_is_not_yaml_is_refused_without_a_traceback(tmp_path):
     instance = tmp_path / "broken.yaml"
-    instance.write_text("identity: {bundle_schema_version: 6.3.49\nontology: [\n", encoding="utf-8")
+    instance.write_text("identity: {bundle_schema_version: 6.3.50\nontology: [\n", encoding="utf-8")
     target = tmp_path / "out" / "bundle.json"
     lint_rc, lint_out = _run(conformance.main, [str(instance)])
     compile_rc, compile_out = _run(compile.main, ["--instance", str(instance), "--output", str(target)])

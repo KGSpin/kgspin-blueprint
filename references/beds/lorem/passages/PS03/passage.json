@@ -1,0 +1,8 @@
+{
+ "passage": "PS03",
+ "fields": [
+  "relationships.advises.formation.possessive_is_rel_marker"
+ ],
+ "bundle_variant": "possessive-none",
+ "note": "The possessive marker off: the variant bundle/variants/possessive-none sets advises' marker false, so the possessive forms no advises edge (the shared bundle's armed marker forms the false advises edge of GS0189 on the same construction). It does not witness formation.possessor_seat: with the marker off the seat reads nothing."
+}

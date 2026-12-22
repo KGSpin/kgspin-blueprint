@@ -1,12 +1,12 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 4,
-  "bundle_schema_version": "6.3.49",
+  "bundle_schema_version": "6.3.50",
   "identity": {
-    "bundle_schema_version": "6.3.49",
+    "bundle_schema_version": "6.3.50",
     "name": "lorem",
     "domain": "lorem",
-    "domain_version": "6.3.49.0-test.1",
+    "domain_version": "6.3.50.0-test.1",
     "description": "For engine testing, not for use. A made-up domain: every engine-read field is present, with types and predicates named for the mechanism they exercise rather than for a domain."
   },
   "ontology": {
@@ -5240,6 +5240,7 @@
           "PERSON"
         ],
         "possessive_is_rel_marker": true,
+        "possessor_seat": "subject",
         "acquirer_clause_licence": false,
         "possessor_parent": false,
         "structural_token_endpoint": true,
@@ -6663,6 +6664,7 @@
           "COMPANY"
         ],
         "possessive_is_rel_marker": true,
+        "possessor_seat": "subject",
         "object_seat": "typed_offerings_in_span",
         "type_signature": true,
         "enumeration": "enabled",
@@ -7722,7 +7724,7 @@
     "relationships.offers.fields.version"
   ],
   "compile_provenance": {
-    "source_digest": "b7ef8bdbc4c9b303",
+    "source_digest": "55095b34b0d5bd7b",
     "master_snapshots": [
       {
         "type": "COMMERCIAL_OFFERING",

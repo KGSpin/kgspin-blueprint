@@ -7,6 +7,68 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Changed
 
+- **Schema 6.3.50: the possessor's seat.** `references/schemas/v6.3.50.yaml`, `.surface.json` and
+  `.entry-grammar.json` replace 6.3.49's files (which remain in the history), with new hashes in
+  `PUBLIC-CHECKSUMS.json` and the archive test's pin; 6.3.50 is the schema floor, and the compiler and the linter
+  refuse a 6.3.49 bundle as older. Only text and refusals change:
+  - New slot `relationships.<REL>.formation.possessor_seat` (`subject | object`), beside
+    `formation.possessive_is_rel_marker`. It is read by every possessive the engine reads: the possessive/attributive
+    fixed point ("X's Y", "X Y"), at discovery, seating and the admission gate, and the verb frame's `possessive`
+    signal. `subject` forms X -> Y; `object` reverses the edge ("X's unit Y" forms Y -> X); absent forms no fixed
+    point. Declaring it arms no weighted seat choice: a relationship with no `seat_choice` block still seats the
+    construction directly.
+  - `seat_choice.possessive_seat` (per relationship and in `relationship_defaults`) is removed. The compiler and the
+    linter refuse it, naming the new field, as kgspin-core does at load.
+  - `formation.possessive_is_rel_marker` arms the fixed point and needs that seat: the compiler and the linter refuse
+    a marker with no seat, naming both fields (6.3.49's compiler warned), and a value outside `subject | object`. It
+    no longer needs `subject_coreference`, whose type list now limits who may be the possessor on either seat (with no
+    list: any subject-seat type on the subject seat, the main entity only on the object seat), and the compiler no
+    longer warns about a marker's `subject_coreference` when a seat is declared. kgspin-core refuses the same bundles
+    at load.
+  - A `subject_coreference` type list must be a subset of the types of the seat the possessor takes: the
+    `object_types` where `possessor_seat` is `object` (6.3.49 checked the `subject_types` always, which on a
+    person-to-company relation left the object seat with no possessor type). An armed marker whose possessor set is
+    empty is refused too, naming the fields. kgspin-core refuses both at load.
+  - The text states that the possessive's gate runs before its votes: a formation the gate refuses casts no vote
+    and makes no claim.
+- The example bundles declare `bundle_schema_version: 6.3.50` and are recompiled (version stamps and
+  `source_digest`). `examples/financial.yaml` moves its seats beside the markers: `offers` declares
+  `formation.possessor_seat: subject` and `weights.possessive: {value: 0.0}` (the seat keeps its fixed point's
+  possessor on the subject, and the weight keeps the verb frame's `possessive` signal silent, as `none` did);
+  `is_subsidiary_of` declares `formation.possessor_seat: object` (its former `possessive_seat`); the other
+  relationships' `possessive_seat: none` lines are dropped. The move alone changes no output (measured, both flows,
+  with and without a main entity). The extraction output does change, through kgspin-core's possessive gate (it now
+  judges a construction before its votes and withdraws a refused construction's births), on `discovery_deep` only;
+  `fan_out_deep` is identical (the fixed point does not form on these sentences there). Measured on invented
+  sentences, with and without a main entity:
+  - "Company's Person": the refused `offers` construction no longer votes COMMERCIAL_OFFERING onto the person, who
+    now types CORPORATE_LEADER where it read AMBIGUOUS ("Halvern Corporation's Vera Lisk joined the board of Brisk
+    Corporation.", "Brisk Corporation's Vera Lisk sold the Opal Engine to Quarro Corporation.", "Darvale
+    Corporation's Orrin Arland advises Brisk Corporation."). No relationship changes.
+  - "Company's Title Person": the titled duplicate the refused construction bore is gone with its edge
+    ("Halvern Corporation's Chairman Dana Quillon retired." no longer gives "Chairman Dana Quillon holds_position_at
+    Halvern Corporation"; "Dana Quillon holds_position_at Halvern Corporation" stays). The output equals the
+    marker off.
+  `examples/README.md` states the new hashes. The 2Wiki examples move by their version line only.
+- The lorem bed (6.3.50): `offers` and `advises` arm the marker, so each declares `formation.possessor_seat:
+  subject`; neither declares a `seat_choice` block. New passages: PS01 and PS04 (a true subject-seat fixed-point
+  edge; PS04's possessive stands inside an `offers` verb frame), PS02 (the object seat on the new variant
+  `bundle/variants/possessive-object.yaml`, which arms `holds_position_at`'s marker with `possessor_seat: object`; the
+  construction's edge replaces the relation model's proposal of the same edge and is removed by that relationship's
+  licensing-cue window, and kgspin-core admits the proposal as itself, since the edge that superseded it no longer
+  stands), PS03 (the marker off on the new variant
+  `bundle/variants/possessive-none.yaml`, forming no edge; tagged at the marker only, since with the marker off the
+  seat reads nothing) and PS05 (a refused possessive leaves nothing, its birth included: "Orvik Corporation's
+  Chairman Dana Quillon retired this spring." gives no "Chairman Dana Quillon", and "Dana Quillon" with their
+  `holds_position_at` edge stays; tagged at `offers`' marker; the bed's flow is a discovery flow, and on
+  `fan_out_deep` the fixed point forms no construction on it, so the fan-out side is witnessed by kgspin-core's
+  synthetic tests only). GS0189's ideal records its `advises` edge as a false positive, with a note. `manifest.json`
+  tags the passages (669 fields, 227 tagged, 174 passages) and `references/FILE-CHECKSUMS.json` holds the new
+  hashes. kgspin-core re-records its wiring-check baselines for it.
+- Tests: `tests/unit/test_possessive_marker_needs_a_seat.py` (the refusal, the retired `seat_choice.possessive_seat`,
+  the compiler carrying the seat and adding no `seat_choice`, the warning skipped for a declared seat, a value
+  outside the enum, a list inside and outside the possessor seat's types, an empty possessor set).
+
 - kgspin-core's engine-contract tests are now its wiring check (`kgspin_core.wiring_check`, `tests/wiring_check/`):
   the lorem bed README and the bed-gold test name the new module and paths. The bed-gold test imports
   `kgspin_core.wiring_check.score`, so it needs a kgspin-core release that has the wiring check.

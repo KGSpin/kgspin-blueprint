@@ -1,0 +1,7 @@
+{
+ "passage": "PS04",
+ "fields": [
+  "relationships.offers.formation.possessor_seat"
+ ],
+ "note": "A possessive inside an offers verb frame: offers declares formation.possessor_seat subject for its possessive fixed point, which forms the true edge. The seat arms no weighted seat choice (offers declares no seat_choice block), so the verb frame's possessive signal does not run."
+}

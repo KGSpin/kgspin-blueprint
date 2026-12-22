@@ -4,20 +4,20 @@
  "generator": "none in this package; the file is maintained by hand",
  "bundle": {
   "name": "lorem",
-  "domain_version": "6.3.49.0-test.1",
-  "bundle_schema_version": "6.3.49",
+  "domain_version": "6.3.50.0-test.1",
+  "bundle_schema_version": "6.3.50",
   "instance": "references/beds/lorem/bundle/lorem.yaml",
-  "instance_sha256": "53219262b4b5634d4a9f0772dceda5fcfa8e92a2753f08d1866489304a924e9c"
+  "instance_sha256": "c2e2cce8d3a97137fb70883b1417ef6772b4fc226499394c28d96ec96e478e15"
  },
  "status_vocabulary": {
   "TAGGED": "At least one passage names the field in its passage.json `fields` list.",
   "PENDING": "No passage names the field. The bundle still compiles; kgspin-core's field-coverage check counts the field as having no passage."
  },
  "summary": {
-  "fields": 666,
-  "TAGGED": 222,
-  "PENDING": 444,
-  "passages": 169
+  "fields": 669,
+  "TAGGED": 227,
+  "PENDING": 442,
+  "passages": 174
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -1108,8 +1108,10 @@
   },
   "relationships.holds_position_at.formation.possessive_is_rel_marker": {
    "slot": "relationships/<REL_NAME>/formation/possessive_is_rel_marker",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "PS02"
+   ]
   },
   "relationships.holds_position_at.formation.type_signature": {
    "slot": "relationships/<REL_NAME>/formation/type_signature",
@@ -2151,13 +2153,18 @@
    "status": "TAGGED",
    "passages": [
     "E001",
-    "GN2085"
+    "GN2085",
+    "PS01"
    ]
   },
   "relationships.offers.formation.possessive_is_rel_marker": {
    "slot": "relationships/<REL_NAME>/formation/possessive_is_rel_marker",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "TM03",
+    "PS01",
+    "PS05"
+   ]
   },
   "relationships.offers.formation.object_seat": {
    "slot": "relationships/<REL_NAME>/formation/object_seat",
@@ -2608,7 +2615,8 @@
    "slot": "relationships/<REL_NAME>/formation/possessive_is_rel_marker",
    "status": "TAGGED",
    "passages": [
-    "GS0189"
+    "GS0189",
+    "PS03"
    ]
   },
   "relationships.advises.formation.acquirer_clause_licence": {
@@ -2705,6 +2713,13 @@
   },
   "relationships.advises.confidence_floor.anchor": {
    "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "TAGGED",
+   "passages": [
+    "GS0189"
+   ]
+  },
+  "relationships.advises.formation.possessor_seat": {
+   "slot": "relationships/<REL_NAME>/formation/possessor_seat",
    "status": "TAGGED",
    "passages": [
     "GS0189"
@@ -4038,6 +4053,13 @@
     "RF19"
    ]
   },
+  "relationships.holds_position_at.formation.possessor_seat": {
+   "slot": "relationships/<REL_NAME>/formation/possessor_seat",
+   "status": "TAGGED",
+   "passages": [
+    "PS02"
+   ]
+  },
   "relationships.offers.fields.tense": {
    "slot": "relationships/<REL_NAME>/fields/tense",
    "status": "TAGGED",
@@ -4057,6 +4079,15 @@
     "RF12",
     "RF13",
     "RF14"
+   ]
+  },
+  "relationships.offers.formation.possessor_seat": {
+   "slot": "relationships/<REL_NAME>/formation/possessor_seat",
+   "status": "TAGGED",
+   "passages": [
+    "TM03",
+    "PS01",
+    "PS04"
    ]
   }
  }

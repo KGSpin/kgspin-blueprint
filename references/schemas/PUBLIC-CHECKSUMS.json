@@ -1,16 +1,16 @@
 {
  "artifact": "public-schema-checksums",
  "generator": "maintained by hand; no script in this repository regenerates it. These files are the schema of record and changes are made here by pull request; a changed file gets its new sha256 here in the same change, so a reader can verify the files. tests/test_schema_archive_immutability.py checks every file against it.",
- "version": "6.3.49",
+ "version": "6.3.50",
  "files": {
-  "v6.3.49.yaml": {
-   "sha256": "a01ae742015b0d05548f07c642de2875a80653c780257c17f751e36853b6eb1c"
+  "v6.3.50.yaml": {
+   "sha256": "521af21dcf451ab0e1e1fe2013c5ae326b65a7b3b1da7fecc5788e775abc0a0b"
   },
-  "v6.3.49.surface.json": {
-   "sha256": "a4bf29f4c8efc25acfe3adaf98de4f18a28d59eaede55f1a27b9a1226b80b62c"
+  "v6.3.50.surface.json": {
+   "sha256": "5b572e774a62b633bb6cad8a698ec8e76321707019f6f224c32c99230255c896"
   },
-  "v6.3.49.entry-grammar.json": {
-   "sha256": "d774147614f338081fa69109ec104e1ef624cfdce48d64c52bce78679916dd21"
+  "v6.3.50.entry-grammar.json": {
+   "sha256": "52638115527ecf2a23078ef152eec1b8b5ebef826ac82f665958672ff4d3cd19"
   },
   "ea-sidecar-v1.json": {
    "sha256": "a25302719ba2ca938ae5dbcc3e7893f149161061bbd95575c785d187424f46f6",

@@ -1,6 +1,8 @@
 {
  "passage": "TM03",
  "fields": [
-  "ontology.effective_lists.COMMERCIAL_OFFERING.anchors"
+  "ontology.effective_lists.COMMERCIAL_OFFERING.anchors",
+  "relationships.offers.formation.possessive_is_rel_marker",
+  "relationships.offers.formation.possessor_seat"
  ]
 }

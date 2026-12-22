@@ -31,7 +31,7 @@ import kgspin_blueprint as bp
 bp.example_bundle("financial")   # .../kgspin_blueprint/examples/financial.compiled.json
 bp.genre_path("sec_filing")        # .../kgspin_blueprint/references/genres/sec_filing.GENRE.yaml
 bp.flow_path("fan_out_deep")       # .../kgspin_blueprint/references/flows/fan_out_deep.FLOW.yaml
-bp.schema_path("6.3.49")           # .../kgspin_blueprint/references/schemas/v6.3.49.yaml
+bp.schema_path("6.3.50")           # .../kgspin_blueprint/references/schemas/v6.3.50.yaml
 bp.genres(), bp.flows(), bp.examples()
 ```
 
@@ -60,9 +60,9 @@ produces from the YAML deterministically: the same instance and packs always com
 
 ```
 references/
-  schemas/v6.3.49.yaml                 the bundle schema: every field, its type, default and documentation
-  schemas/v6.3.49.surface.json         the same schema as a flat list of fields, and the experimental ones
-  schemas/v6.3.49.entry-grammar.json   the grammar of list entries and references
+  schemas/v6.3.50.yaml                 the bundle schema: every field, its type, default and documentation
+  schemas/v6.3.50.surface.json         the same schema as a flat list of fields, and the experimental ones
+  schemas/v6.3.50.entry-grammar.json   the grammar of list entries and references
   schemas/ea-sidecar-v1.json           the schema of the per-run usage sidecar
   common/linguistic/                   the language packs a bundle includes (global@1.0.0, en@7.0.0, en-defaults@1.1.0)
   common/failure-mode-taxonomy-v3.yaml the failure codes the schema's `failure_modes` cite (definitions only)
@@ -94,7 +94,7 @@ tests/                                 the tests that run on this tree
 ```
 
 Start with [docs/authoring-a-bundle.md](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/authoring-a-bundle.md). The field reference is the schema itself,
-[references/schemas/v6.3.49.yaml](https://github.com/kgspin/kgspin-blueprint/blob/main/references/schemas/v6.3.49.yaml): every field carries its documentation there.
+[references/schemas/v6.3.50.yaml](https://github.com/kgspin/kgspin-blueprint/blob/main/references/schemas/v6.3.50.yaml): every field carries its documentation there.
 
 ## The example bundles
 
@@ -114,7 +114,7 @@ compiled file relates to its YAML.
 
 ## The fields: who sets what
 
-A bundle is one YAML file; the schema, `references/schemas/v6.3.49.yaml`, documents every field it may declare. The
+A bundle is one YAML file; the schema, `references/schemas/v6.3.50.yaml`, documents every field it may declare. The
 schema declares 293 fields and marks each with who sets it:
 
 | Mark in the schema | Fields | Who sets it | What it is |

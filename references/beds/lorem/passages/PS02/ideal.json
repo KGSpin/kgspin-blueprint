@@ -1,0 +1,30 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS02",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS02"
+   ]
+  },
+  {
+   "name": "Orrin Arland",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "PS02"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orrin Arland",
+   "predicate": "holds_position_at",
+   "object": "Orvik Corporation",
+   "passages": [
+    "PS02"
+   ]
+  }
+ ]
+}
