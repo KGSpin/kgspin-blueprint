@@ -1,9 +1,9 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 4,
-  "bundle_schema_version": "6.3.50",
+  "bundle_schema_version": "6.3.51",
   "identity": {
-    "bundle_schema_version": "6.3.50",
+    "bundle_schema_version": "6.3.51",
     "name": "twowiki",
     "domain": "twowiki",
     "domain_version": "6.3.48",
@@ -1634,6 +1634,10 @@
       "extraction_hints": {},
       "anchors": [],
       "negation": [],
+      "timeline": {
+        "family": "location",
+        "marks": "state"
+      },
       "confidence_floor": {
         "mass": 0.3
       },
@@ -2023,6 +2027,10 @@
       "extraction_hints": {},
       "anchors": [],
       "negation": [],
+      "timeline": {
+        "family": "detention",
+        "marks": "state"
+      },
       "confidence_floor": {
         "mass": 0.3
       },
@@ -2412,6 +2420,10 @@
       "extraction_hints": {},
       "anchors": [],
       "negation": [],
+      "timeline": {
+        "family": "employment",
+        "marks": "state"
+      },
       "confidence_floor": {
         "mass": 0.3
       },
@@ -2619,6 +2631,10 @@
       "extraction_hints": {},
       "anchors": [],
       "negation": [],
+      "timeline": {
+        "family": "manufacture",
+        "marks": "state"
+      },
       "confidence_floor": {
         "mass": 0.3
       },
@@ -2683,6 +2699,10 @@
       "extraction_hints": {},
       "anchors": [],
       "negation": [],
+      "timeline": {
+        "family": "membership",
+        "marks": "state"
+      },
       "confidence_floor": {
         "mass": 0.3
       },
@@ -2816,6 +2836,10 @@
       "extraction_hints": {},
       "anchors": [],
       "negation": [],
+      "timeline": {
+        "family": "presenting",
+        "marks": "state"
+      },
       "confidence_floor": {
         "mass": 0.3
       },
@@ -3146,6 +3170,10 @@
       "extraction_hints": {},
       "anchors": [],
       "negation": [],
+      "timeline": {
+        "family": "marriage",
+        "marks": "state"
+      },
       "confidence_floor": {
         "mass": 0.2
       },
@@ -4040,8 +4068,17 @@
       }
     ]
   },
+  "experimental_fields": [
+    "relationships.based_in.timeline",
+    "relationships.detained_in.timeline",
+    "relationships.employed_by.timeline",
+    "relationships.manufactured_by.timeline",
+    "relationships.member_of.timeline",
+    "relationships.presented_by.timeline",
+    "relationships.spouse_of.timeline"
+  ],
   "compile_provenance": {
-    "source_digest": "dac6e91d0ce2f049",
+    "source_digest": "ad437ef29392562e",
     "list_fields": {
       "files": {
         "linguistic/en-defaults@1.1.0": {

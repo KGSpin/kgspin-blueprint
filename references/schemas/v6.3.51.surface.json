@@ -1,9 +1,9 @@
 {
   "artifact": "kgspin-domain-bundle-surface",
   "export_format": 5,
-  "schema_version": "6.3.50",
+  "schema_version": "6.3.51",
   "surface_contract": "v1",
-  "source": "references/schemas/v6.3.50.yaml",
+  "source": "references/schemas/v6.3.51.yaml",
   "purpose": "WHO may change each slot of the domain-bundle schema. the judge and the editor refuse an amendment on any other surface. Read this rather than re-deriving the tunable set re-deriving it is what this artifact exists to stop.",
   "surfaces": {
     "TUNABLE": {
@@ -106,7 +106,7 @@
       ]
     },
     "BOOTSTRAP_ONLY": {
-      "count": 139,
+      "count": 142,
       "slots": [
         "compound_formation",
         "compound_formation/enabled",
@@ -215,6 +215,9 @@
         "relationships/<REL_NAME>/self_loop",
         "relationships/<REL_NAME>/status",
         "relationships/<REL_NAME>/subject_types",
+        "relationships/<REL_NAME>/timeline",
+        "relationships/<REL_NAME>/timeline/family",
+        "relationships/<REL_NAME>/timeline/marks",
         "scenarios",
         "scenarios/questions",
         "sections",
@@ -331,7 +334,7 @@
   },
   "experimental": {
     "marker": "experimental: true on a slot of the schema, and a slot under a marked slot is experimental too; on a map slot, experimental: [key, ...] marks those keys of its key domain (listed as <slot>/<key>)",
-    "count": 35,
+    "count": 38,
     "slots": [
       "mentions_record",
       "mentions_record/enabled",
@@ -367,7 +370,10 @@
       "relationships/<REL_NAME>/fields/version",
       "relationships/<REL_NAME>/fields/when",
       "relationships/<REL_NAME>/seat_choice/sentence_window",
-      "relationships/<REL_NAME>/seat_choice/weights/sentence_distance"
+      "relationships/<REL_NAME>/seat_choice/weights/sentence_distance",
+      "relationships/<REL_NAME>/timeline",
+      "relationships/<REL_NAME>/timeline/family",
+      "relationships/<REL_NAME>/timeline/marks"
     ]
   },
   "amendable_surface": "TUNABLE",
@@ -2942,6 +2948,24 @@
         ]
       }
     },
+    "relationships/<REL_NAME>/timeline": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "A statement of the relationship's MEANING, set once by a person beside its definition. It changes no extraction output, so no sweep can measure it.",
+      "overrides": {},
+      "experimental": true
+    },
+    "relationships/<REL_NAME>/timeline/family": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Part of the timeline statement, set with it by a person.",
+      "overrides": {},
+      "experimental": true
+    },
+    "relationships/<REL_NAME>/timeline/marks": {
+      "surface": "BOOTSTRAP_ONLY",
+      "why": "Part of the timeline statement, set with it by a person.",
+      "overrides": {},
+      "experimental": true
+    },
     "scenarios": {
       "surface": "BOOTSTRAP_ONLY",
       "why": "Container of the domain's demo question set: bootstrap-authored domain content that no engine reads and no sweep can measure.",
@@ -3291,10 +3315,10 @@
     }
   ],
   "stats": {
-    "slots": 256,
+    "slots": 259,
     "retired": 18,
     "slots_tunable": 94,
-    "slots_bootstrap_only": 139,
+    "slots_bootstrap_only": 142,
     "slots_agentic": 4,
     "slots_deployment": 6,
     "slots_structural": 13,

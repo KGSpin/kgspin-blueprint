@@ -1,9 +1,9 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 4,
-  "bundle_schema_version": "6.3.50",
+  "bundle_schema_version": "6.3.51",
   "identity": {
-    "bundle_schema_version": "6.3.50",
+    "bundle_schema_version": "6.3.51",
     "name": "financial",
     "domain": "financial",
     "domain_version": "6.3.48",
@@ -5325,6 +5325,10 @@
           "source": "linguistic/vocabulary/negation_markers"
         }
       ],
+      "timeline": {
+        "family": "acquisition",
+        "marks": "start"
+      },
       "precision": {
         "generic_endpoint_sieve": {
           "enabled": "enabled",
@@ -5407,6 +5411,14 @@
           ]
         }
       ],
+      "fields": {
+        "when": {
+          "experimental": true
+        },
+        "tense": {
+          "experimental": true
+        }
+      },
       "anchors__origins": [
         {
           "source": "inline",
@@ -5550,6 +5562,10 @@
           "source": "linguistic/vocabulary/negation_markers"
         }
       ],
+      "timeline": {
+        "family": "competition",
+        "marks": "state"
+      },
       "precision": {
         "generic_endpoint_sieve": {
           "enabled": "enabled",
@@ -5633,6 +5649,14 @@
           "co_member": {
             "value": 0.5
           }
+        }
+      },
+      "fields": {
+        "when": {
+          "experimental": true
+        },
+        "tense": {
+          "experimental": true
         }
       },
       "anchors__origins": [
@@ -5757,6 +5781,10 @@
           "source": "linguistic/vocabulary/negation_markers"
         }
       ],
+      "timeline": {
+        "family": "acquisition",
+        "marks": "end"
+      },
       "precision": {
         "generic_endpoint_sieve": {
           "enabled": "enabled",
@@ -5825,6 +5853,14 @@
       "seat_choice": {
         "anchor_attachment_seat": "object",
         "anchor_possessor_seat": "subject"
+      },
+      "fields": {
+        "when": {
+          "experimental": true
+        },
+        "tense": {
+          "experimental": true
+        }
       },
       "anchors__origins": [
         {
@@ -5991,6 +6027,10 @@
           "source": "literal"
         }
       ],
+      "timeline": {
+        "family": "position",
+        "marks": "state"
+      },
       "precision": {
         "generic_endpoint_sieve": {
           "enabled": "enabled",
@@ -6064,6 +6104,14 @@
         "anchor_attachment_seat": "object",
         "anchor_complement_seat": "subject",
         "anchor_possessor_seat": "object"
+      },
+      "fields": {
+        "when": {
+          "experimental": true
+        },
+        "tense": {
+          "experimental": true
+        }
       },
       "anchors__origins": [
         {
@@ -6242,6 +6290,10 @@
       "hierarchy": {
         "parent_seat": "object"
       },
+      "timeline": {
+        "family": "subsidiary",
+        "marks": "state"
+      },
       "precision": {
         "generic_endpoint_sieve": {
           "enabled": "enabled",
@@ -6323,6 +6375,14 @@
         "anchor_attachment_seat": "object",
         "anchor_complement_seat": "subject",
         "anchor_possessor_seat": "object"
+      },
+      "fields": {
+        "when": {
+          "experimental": true
+        },
+        "tense": {
+          "experimental": true
+        }
       },
       "anchors__origins": [
         {
@@ -6447,6 +6507,10 @@
       ],
       "hierarchy": {
         "parent_seat": "subject"
+      },
+      "timeline": {
+        "family": "offering",
+        "marks": "state"
       },
       "precision": {
         "generic_endpoint_sieve": {
@@ -6665,6 +6729,14 @@
           "possessive": {
             "value": 0.0
           }
+        }
+      },
+      "fields": {
+        "when": {
+          "experimental": true
+        },
+        "tense": {
+          "experimental": true
         }
       },
       "anchors__origins": [],
@@ -7508,10 +7580,28 @@
     ]
   },
   "experimental_fields": [
-    "relationship_defaults.seat_choice.sentence_window"
+    "relationship_defaults.seat_choice.sentence_window",
+    "relationships.acquired.fields.tense",
+    "relationships.acquired.fields.when",
+    "relationships.acquired.timeline",
+    "relationships.competes_with.fields.tense",
+    "relationships.competes_with.fields.when",
+    "relationships.competes_with.timeline",
+    "relationships.divested.fields.tense",
+    "relationships.divested.fields.when",
+    "relationships.divested.timeline",
+    "relationships.holds_position_at.fields.tense",
+    "relationships.holds_position_at.fields.when",
+    "relationships.holds_position_at.timeline",
+    "relationships.is_subsidiary_of.fields.tense",
+    "relationships.is_subsidiary_of.fields.when",
+    "relationships.is_subsidiary_of.timeline",
+    "relationships.offers.fields.tense",
+    "relationships.offers.fields.when",
+    "relationships.offers.timeline"
   ],
   "compile_provenance": {
-    "source_digest": "a66aabe981a0ad36",
+    "source_digest": "55f1a087cf67fed7",
     "list_fields": {
       "files": {
         "linguistic/en-defaults@1.1.0": {

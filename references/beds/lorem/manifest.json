@@ -4,10 +4,10 @@
  "generator": "none in this package; the file is maintained by hand",
  "bundle": {
   "name": "lorem",
-  "domain_version": "6.3.50.0-test.1",
-  "bundle_schema_version": "6.3.50",
+  "domain_version": "6.3.51.0-test.1",
+  "bundle_schema_version": "6.3.51",
   "instance": "references/beds/lorem/bundle/lorem.yaml",
-  "instance_sha256": "a015d88d29e6b27f9fa2459b2e415017ccdbd3721bca4f83f7c34db12c654eae"
+  "instance_sha256": "3f7810271d63e5d440f201507fe249f92825c6b6d0c3085e49887718dfae817d"
  },
  "status_vocabulary": {
   "TAGGED": "At least one passage names the field in its passage.json `fields` list.",

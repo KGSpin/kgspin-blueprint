@@ -1,5 +1,5 @@
 # ============================================================================
-# DOMAIN BUNDLE SCHEMA v6.3.50
+# DOMAIN BUNDLE SCHEMA v6.3.51
 #
 # The data dictionary of the domain-bundle schema: every field a bundle may
 # declare, its type, its legal values, who may change it, and what it does.
@@ -8,7 +8,7 @@
 # verify the file.
 # ============================================================================
 artifact: domain_bundle
-schema_version: "6.3.50"
+schema_version: "6.3.51"
 status: rc
 
 # ---------------------------------------------------------------------------
@@ -63,11 +63,21 @@ surface_contract: v1
 #
 #
 # DOCUMENTATION, like `surface:`: no command of this package reads
-# `tuning_mode:`. The version's `v6.3.50.surface.json` beside this file lists
+# `tuning_mode:`. The version's `v6.3.51.surface.json` beside this file lists
 # the mode per slot.
 # ---------------------------------------------------------------------------
 tuning_mode_contract: v1
 
+# ---------------------------------------------------------------------------
+# NEW IN 6.3.51 — A RELATIONSHIP'S TIMELINE (EXPERIMENTAL).
+#
+# NEW `relationships.<REL>.timeline: {family, marks}`: what a relationship
+# speaks of, shared by the relationships that speak of the same thing, and
+# whether stating it means the thing holds, begins or ends. A consumer reads it
+# from the compiled bundle; no extraction step does, so it changes no
+# extraction output. Optional; absent, nothing is filled in and nothing is
+# inferred. No other field changed.
+#
 # ---------------------------------------------------------------------------
 # CHANGED IN 6.3.50 — THE POSSESSOR'S SEAT.
 #
@@ -119,7 +129,7 @@ tuning_mode_contract: v1
 # when the instance writes none. Where an experimental field compiles to an
 # entry of its own (each relationship field, `relationships.<REL>.fields.<FIELD>`)
 # that entry carries `experimental`, copied from this marker, so the engine can
-# stamp it on what it emits. `v6.3.50.surface.json` beside this file lists every
+# stamp it on what it emits. `v6.3.51.surface.json` beside this file lists every
 # experimental slot under its `experimental` key and on each slot's record.
 #
 # The marker's value is `true`, or on a map slot a non-empty list of key names.
@@ -2017,6 +2027,58 @@ relationships:
         description: The seat whose entity is the parent.
         value: enum subject | object
         example: subject
+    # ---- WHAT A STATEMENT SAYS OVER TIME (NEW IN 6.3.51, EXPERIMENTAL) ----
+    timeline:
+      experimental: true
+      surface: BOOTSTRAP_ONLY
+      declared_since: "6.3.51"
+      read_site: "consumer:relationships.<REL>.timeline; no kgspin-core read site"
+      surface_why: >-
+        A statement of the relationship's MEANING, set once by a person beside its definition. It changes no
+        extraction output, so no sweep can measure it.
+      description: >-
+        NEW IN 6.3.51. EXPERIMENTAL. `{family: <name>, marks: state | start | end}`, both keys or neither: which
+        thing the relationship speaks of, and whether stating it means that thing holds, begins or ends. A document
+        says one of these at a time ("was appointed", "is", "resigned as"); a consumer that keeps every statement (a
+        graph store) needs both to work out what holds now between two entities. ABSENT = not declared: no value is
+        filled in and none is inferred from the relationship's name; a consumer keeps the statements and reports the
+        current state as unknown. Leave it out where the answer is not clear, and for a fact that cannot stop once it is
+        true (a birthplace, an author, a parent): as a `state`, its past wording ("was the son of") would read as
+        ended. It is NOT `relation_kind` (a structural class) and NOT `hierarchy` (which seat
+        is the parent). Carried verbatim into `relationships.<REL>.timeline` of the compiled bundle. REFUSED at
+        validate and compile (`scripts/compiler/timeline.py`): a missing or extra key; a value outside the enum; a
+        family name that is not lowercase letters, digits and underscores; a family with the name of a relationship
+        that is not in it; a family whose every member is an `end`; and a family whose members cannot run in the same
+        direction (see `family`).
+      family:
+        surface: BOOTSTRAP_ONLY
+        declared_since: "6.3.51"
+        read_site: "consumer:relationships.<REL>.timeline.family; no kgspin-core read site"
+        surface_why: "Part of the timeline statement, set with it by a person."
+        description: >-
+          The thing the relationship speaks of. Relationships that speak of the same thing name the same family; one
+          that stands alone names its own. THE MEMBERS OF A FAMILY RUN IN THE SAME DIRECTION: the subject plays the
+          same part in every member, and so does the object, because a consumer compares statements about one (subject,
+          object) pair. "A bought B" and "B is a subsidiary of A" run opposite ways and never share a family. Refused
+          where the bundle shows the mistake: directed and undirected members together; members whose
+          `hierarchy.parent_seat` differ; a member that shares no subject type and object type with another. A
+          family joining a relationship that declares a `hierarchy` with one that does not is a warning. Two
+          relationships with the same types on both seats can run opposite ways with none of these signs: the author
+          checks that.
+        value: string
+        example: position
+      marks:
+        surface: BOOTSTRAP_ONLY
+        declared_since: "6.3.51"
+        read_site: "consumer:relationships.<REL>.timeline.marks; no kgspin-core read site"
+        surface_why: "Part of the timeline statement, set with it by a person."
+        description: >-
+          What stating the relationship means for its family. `state` - it holds, and could later stop ("is a
+          director of"). `start` - it begins ("was appointed to"). `end` - it ends ("resigned from"). The value is
+          about the relationship's meaning, not about one sentence: a past or future wording is the statement's own
+          `tense` (`relationships.<REL>.fields.tense`), and does not change it.
+        value: enum state | start | end
+        example: state
     # ---- RELATIONSHIP FIELDS (NEW IN 6.3.49, EXPERIMENTAL) ----
     fields:
       surface: BOOTSTRAP_ONLY
@@ -4211,9 +4273,10 @@ entry_adornments:
 #
 # ---------------------------------------------------------------------------
 compiled_shape:
-  version: v11
+  version: v12
   surface: STRUCTURAL
   declared_since: "6.3.15"
+  _amended_6_3_51: "v11 -> v12 IN A NEW VERSION: the row `relationships.<REL>.timeline` joins, `core_status: pending`. Every other row is unchanged."
   _amended_6_3_49: "v10 -> v11 IN A NEW VERSION: the rows `relationships.<REL>.fields`, `mentions_record` and `experimental_fields` join, each `core_status: pending`. `master_growth` and `master_growth_by_genre` need no row of their own: they ride in `ontology.effective_lists.<TYPE>`, and that row's meaning now names them. Every other row is unchanged."
   _amended_6_3_44: "v9 -> v10 IN A NEW VERSION: the row `relationships.<REL>.hierarchy` joins, `core_status: pending`. Every other row is unchanged. The rows `linguistic_pack`, `identity.linguistic_pack`, `linguistic_pack.attributes`, `linguistic_packs`, `identity.linguistic_packs`, `compile_provenance.pack_digests` and `linguistic_packs.sources` are not part of this table: a 6.3.48 artifact carries no included pack and no pack pin, and core refuses an artifact that does."
   _amended_6_3_42: "v8 -> v9 IN A NEW VERSION: the row `list_vote` joins, `core_status: Every other row is unchanged."
@@ -4385,6 +4448,17 @@ compiled_shape:
         1): carried verbatim when the instance declares it, else FILLED at the dictionary's bootstrap `{value: 0.4,
         lineage: bootstrap}`, for every instance at 6.3.42 or above; absent below 6.3.42. Consumer: core's sibling
         vote (the unit's margin guard).
+    - compiled_key: "relationships.<REL>.timeline"
+      yaml_path: "relationships.<REL_NAME>.timeline"
+      sources: ["relationships.<REL_NAME>.timeline"]
+      projector: "scripts/compiler/compile.py::compile_instance"
+      projector_anchor: "relationships[name][timeline_mod.SLOT] = dict(spec[timeline_mod.SLOT])"
+      declared_since: "6.3.51"
+      core_status: pending
+      meaning: >-
+        `{family: <name>, marks: state | start | end}`, carried verbatim inside the predicate's block when declared,
+        absent otherwise. Consumer: a reader of the extracts that works out what holds now; kgspin-core does not read
+        it.
     - compiled_key: "relationships.<REL>.fields"
       yaml_path: "relationships.<REL_NAME>.fields"
       sources: ["relationships.<REL_NAME>.fields"]

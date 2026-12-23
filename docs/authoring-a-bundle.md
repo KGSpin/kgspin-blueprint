@@ -1,7 +1,7 @@
 # Authoring a bundle
 
 A bundle is one YAML file, an *instance* of the bundle schema. This guide covers the shape of an instance at schema
-6.3.50 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.50.yaml`, which
+6.3.51 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.51.yaml`, which
 carries the full documentation of every field.
 
 Start from the example, `examples/twowiki.yaml`, and change it.
@@ -12,7 +12,7 @@ Start from the example, `examples/twowiki.yaml`, and change it.
 include:
 - include: linguistic/en-defaults@1.1.0     # the word lists the bundle reads, by reference to a language pack
 identity:
-  bundle_schema_version: 6.3.50             # the schema the file conforms to
+  bundle_schema_version: 6.3.51             # the schema the file conforms to
   name: <bundle name>
   domain: <domain>
   domain_version: 1.0.0
@@ -45,7 +45,7 @@ Every field, its allowed values and its default are in the schema. Fields the sc
 The schema marks a field experimental on the field's own definition, with one key beside its documentation:
 
 ```yaml
-    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.50.yaml
+    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.51.yaml
       experimental: true
       value: boolean
 ```
@@ -62,8 +62,9 @@ message.
 
 The compiled bundle lists the experimental fields a bundle writes, as dotted paths, under `experimental_fields`
 (absent when it writes none), and each compiled relationship field carries the marker, `{experimental: true}`, so
-the engine can stamp it on the values it writes. `references/schemas/v6.3.50.surface.json` lists every experimental
-field under `experimental`. At 6.3.50 they are (all added in 6.3.49):
+the engine can stamp it on the values it writes. `references/schemas/v6.3.51.surface.json` lists every experimental
+field under `experimental`. At 6.3.51 they are (added in 6.3.49 unless
+stated):
 
 - **The sentence window**, `seat_choice.sentence_window` (in `relationship_defaults` and per relationship), and the
   `sentence_distance` weight that prices it, a key of `seat_choice.weights`. Off by default and not yet measured on
@@ -92,6 +93,55 @@ field under `experimental`. At 6.3.50 they are (all added in 6.3.49):
   {<TYPE>: {"master_growth": ..., "master_growth_by_genre": ...}}}` (`scripts/compiler/master_growth.py`,
   `settings_file`). kgspin-interface's `growth_settings_types` and `resolve_master_growth` read that file; decimals
   become integer parts per million there (`0.85` is 850000).
+
+- **The timeline**, `relationships.<REL_NAME>.timeline` (added in 6.3.51): see the next section.
+
+## What a statement says over time
+
+A document says a relationship begins, holds or ends, often with a different relationship for each. A consumer that
+keeps every statement (a graph store) can work out what holds now between two entities only when it knows which
+relationships speak of the same thing. The timeline says so, beside the relationship's definition:
+
+```yaml
+  acquired:
+    timeline:
+      family: acquisition     # what it speaks of; relationships that speak of the same thing share the name
+      marks: start            # state: it holds; start: it begins; end: it ends
+  divested:
+    timeline:
+      family: acquisition
+      marks: end
+  competes_with:
+    timeline:
+      family: competition     # alone in its family
+      marks: state
+```
+
+- **A person sets it once**, with the definition and the seat types. It changes no extraction output, so no
+  measurement on extracted graphs can set it, and a tuning run leaves it alone.
+- **Leave the block out when the answer is not clear.** The consumer then keeps the statements and reports the
+  current state as unknown; nothing is guessed from the relationship's name. Leave it out too for a fact that cannot
+  stop once it is true (a birthplace, an author, a parent): as a `state`, "was the son of" would read as ended.
+- **The members of a family run in the same direction.** The subject plays the same part in every member, and so
+  does the object: a consumer compares statements about one (subject, object) pair. `acquired` puts the buyer on the
+  subject and `is_subsidiary_of` puts the parent on the object, so they never share a family (and buying a company is
+  an event between two companies, not a parent and its subsidiary). The compiler and the linter refuse a family whose
+  members differ in `direction`, name different seats in `hierarchy.parent_seat`, or share no subject and object type.
+  They warn when a member that declares a `hierarchy` joins one that does not. They cannot see two opposite
+  relationships with the same types on both seats and neither sign: check that by reading the definitions.
+- Also refused: one key without the other, a value outside `state | start | end`, a family name that is not
+  lowercase letters, digits and underscores, a family with only an `end`, and a family that has the name of a
+  relationship outside it.
+- `marks` is about the relationship, not one sentence. Whether a sentence is past or future is its own `tense`
+  (`fields.tense`).
+
+The compiled bundle carries the block unchanged, so a consumer reads the mapping from it:
+
+```python
+bundle = json.load(open("bundle.json"))
+timelines = {name: rel["timeline"] for name, rel in bundle["relationships"].items() if "timeline" in rel}
+# {"acquired": {"family": "acquisition", "marks": "start"}, ...}; a relationship not in it is not declared
+```
 
 ## Rules worth knowing before you start
 

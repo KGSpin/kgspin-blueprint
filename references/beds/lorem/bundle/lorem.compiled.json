@@ -1,12 +1,12 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 4,
-  "bundle_schema_version": "6.3.50",
+  "bundle_schema_version": "6.3.51",
   "identity": {
-    "bundle_schema_version": "6.3.50",
+    "bundle_schema_version": "6.3.51",
     "name": "lorem",
     "domain": "lorem",
-    "domain_version": "6.3.50.0-test.1",
+    "domain_version": "6.3.51.0-test.1",
     "description": "For engine testing, not for use. A made-up domain: every engine-read field is present, with types and predicates named for the mechanism they exercise rather than for a domain."
   },
   "ontology": {
@@ -5043,6 +5043,10 @@
           "source": "literal"
         }
       ],
+      "timeline": {
+        "family": "acquisition",
+        "marks": "start"
+      },
       "precision": {
         "generic_endpoint_sieve": {
           "enabled": "enabled",
@@ -5234,6 +5238,10 @@
           "source": "literal"
         }
       ],
+      "timeline": {
+        "family": "advice",
+        "marks": "state"
+      },
       "formation": {
         "subject_coreference": [
           "CORPORATE_LEADER",
@@ -5777,6 +5785,10 @@
           "source": "literal"
         }
       ],
+      "timeline": {
+        "family": "competition",
+        "marks": "state"
+      },
       "precision": {
         "generic_endpoint_sieve": {
           "enabled": "enabled",
@@ -6082,6 +6094,10 @@
           "source": "literal"
         }
       ],
+      "timeline": {
+        "family": "acquisition",
+        "marks": "end"
+      },
       "precision": {
         "generic_endpoint_sieve": {
           "enabled": "enabled",
@@ -6293,6 +6309,10 @@
           "source": "literal"
         }
       ],
+      "timeline": {
+        "family": "position",
+        "marks": "state"
+      },
       "precision": {
         "generic_endpoint_sieve": {
           "enabled": "enabled",
@@ -6460,6 +6480,10 @@
           "source": "literal"
         }
       ],
+      "timeline": {
+        "family": "subsidiary",
+        "marks": "state"
+      },
       "precision": {
         "generic_endpoint_sieve": {
           "enabled": "enabled",
@@ -6637,6 +6661,10 @@
       ],
       "hierarchy": {
         "parent_seat": "subject"
+      },
+      "timeline": {
+        "family": "offering",
+        "marks": "state"
       },
       "precision": {
         "generic_endpoint_sieve": {
@@ -7724,20 +7752,27 @@
     "relationships.acquired.fields.when",
     "relationships.acquired.seat_choice.sentence_window",
     "relationships.acquired.seat_choice.weights.sentence_distance",
+    "relationships.acquired.timeline",
+    "relationships.advises.timeline",
+    "relationships.competes_with.timeline",
     "relationships.divested.fields.amount",
     "relationships.divested.fields.when",
     "relationships.divested.seat_choice.sentence_window",
     "relationships.divested.seat_choice.weights.sentence_distance",
+    "relationships.divested.timeline",
     "relationships.holds_position_at.fields.tense",
     "relationships.holds_position_at.fields.title",
     "relationships.holds_position_at.fields.when",
+    "relationships.holds_position_at.timeline",
     "relationships.is_subsidiary_of.seat_choice.sentence_window",
     "relationships.is_subsidiary_of.seat_choice.weights.sentence_distance",
+    "relationships.is_subsidiary_of.timeline",
     "relationships.offers.fields.tense",
-    "relationships.offers.fields.version"
+    "relationships.offers.fields.version",
+    "relationships.offers.timeline"
   ],
   "compile_provenance": {
-    "source_digest": "a015d88d29e6b27f",
+    "source_digest": "3f7810271d63e5d4",
     "master_snapshots": [
       {
         "type": "COMMERCIAL_OFFERING",

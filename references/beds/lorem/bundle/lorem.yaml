@@ -8,15 +8,15 @@
 # The passages are made-up text, each with a hand-written ideal graph. Every list value is declared inline, so no
 # pack release can change what this bundle sets.
 identity:
-  bundle_schema_version: 6.3.50
+  bundle_schema_version: 6.3.51
   name: lorem
   domain: lorem
-  domain_version: 6.3.50.0-test.1
+  domain_version: 6.3.51.0-test.1
   description: 'For engine testing, not for use. A made-up domain: every engine-read field is present, with types and
     predicates named for the mechanism they exercise rather than for a domain.'
   provenance:
     authored_by: KGSpin Team
-    bootstrap_edit: 'The lorem test bundle at schema 6.3.50: no include and no reference; every list field carries its
+    bootstrap_edit: 'The lorem test bundle at schema 6.3.51: no include and no reference; every list field carries its
       values inline, so a pack release cannot move what the engine-contract tests read.'
   kind: conformance_bed
 ontology:
@@ -4639,6 +4639,9 @@ relationships:
         confidence_floor:
           COMPANY: 0.5
     direction: directed
+    timeline:
+      family: position
+      marks: state
   is_subsidiary_of:
     definition: When a Company is a subsidiary or unit of another Company.
     subject_types:
@@ -4748,6 +4751,9 @@ relationships:
         confidence_floor:
           COMPANY: 0.5
     direction: directed
+    timeline:
+      family: subsidiary
+      marks: state
     reading_order_first_seat: subject
   acquired:
     fields:
@@ -4858,6 +4864,9 @@ relationships:
         confidence_floor:
           COMPANY: 0.5
     direction: directed
+    timeline:
+      family: acquisition
+      marks: start
     reading_order_first_seat: subject
   divested:
     fields:
@@ -4960,6 +4969,9 @@ relationships:
         confidence_floor:
           COMPANY: 0.5
     direction: directed
+    timeline:
+      family: acquisition
+      marks: end
     reading_order_first_seat: subject
   offers:
     fields:
@@ -5061,6 +5073,9 @@ relationships:
         confidence_floor:
           COMMERCIAL_OFFERING: 0.5
     direction: directed
+    timeline:
+      family: offering
+      marks: state
     embedded_master: subj
     hierarchy:
       parent_seat: subject
@@ -5147,6 +5162,9 @@ relationships:
         confidence_floor:
           COMPANY: 0.5
     direction: undirected
+    timeline:
+      family: competition
+      marks: state
   advises:
     definition: When a Person gives counsel to a Company. It seats PERSON as a subject so the person weights
       are readable through a relationship.
@@ -5193,6 +5211,9 @@ relationships:
         confidence_floor:
           COMPANY: 0.5
     direction: directed
+    timeline:
+      family: advice
+      marks: state
   overlap_floor_low:
     definition: Contrived predicate from ALPHA to BETA. It shares its only cue with overlap_floor_high
       and keeps the bootstrap floor.

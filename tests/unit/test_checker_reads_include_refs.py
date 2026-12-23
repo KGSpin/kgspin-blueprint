@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.compiler import uri  # noqa: E402
 from scripts.compiler.conformance import ERROR, Conformance  # noqa: E402
 
-SCHEMA = ROOT / "references" / "schemas" / "v6.3.50.yaml"
+SCHEMA = ROOT / "references" / "schemas" / "v6.3.51.yaml"
 EXAMPLES = ("twowiki", "twowiki-sr", "financial")
 
 

@@ -1,10 +1,10 @@
 {
   "artifact": "entry_grammar",
   "export_format": 1,
-  "schema_version": "6.3.50",
+  "schema_version": "6.3.51",
   "provenance": {
-    "schema_sha256": "a01ae742015b0d05548f07c642de2875a80653c780257c17f751e36853b6eb1c",
-    "surface_export_sha256": "a4bf29f4c8efc25acfe3adaf98de4f18a28d59eaede55f1a27b9a1226b80b62c",
+    "schema_sha256": "894b54eb9b83fbc645656e82041969c4b998dc8bd0d280239da90d46643fc8c3",
+    "surface_export_sha256": "232c3c3ea63097c900fecb2980908fc857fcaabddf189263ab02ba371065dcc4",
     "readers": {
       "scripts/compiler/adornments.py": "Documented in the field description.",
       "scripts/compiler/anchor_birth.py": "Documented in the field description.",

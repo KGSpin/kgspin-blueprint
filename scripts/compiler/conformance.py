@@ -58,6 +58,7 @@ from . import master_growth as master_growth_mod
 from . import mentions_record as mentions_record_mod
 from . import direction as direction_mod
 from . import hierarchy as hierarchy_mod
+from . import timeline as timeline_mod
 from . import subtype_prior as subtype_prior_mod
 from . import per_type_maps as per_type_maps_mod
 from . import ner_models as ner_models_mod
@@ -425,6 +426,7 @@ class Conformance:
         out.extend(self._mentions_record(result.data, name))
         out.extend(self._direction(result.data, name))
         out.extend(self._hierarchy(result.data, name))
+        out.extend(self._timeline(result.data, name))
         out.extend(self._subtype_prior(result.data, name))
         out.extend(self._per_type_maps(result.data, name))
         out.extend(self._ner_models(result.data, name))
@@ -1053,6 +1055,14 @@ class Conformance:
         if not isinstance(data, dict):
             return []
         return [Finding(ERROR, f"{name}/{hierarchy_mod.SLOT}", problem) for problem in hierarchy_mod.problems(data)]
+
+    def _timeline(self, data: dict, name: str) -> list[Finding]:
+        """Schema v6.3.51's `relationships.<REL>.timeline`: DOCUMENT-LEVEL because a family is judged over every
+        relationship in it. `scripts/compiler/timeline.py` states the rules once for both gates."""
+        if not isinstance(data, dict):
+            return []
+        return ([Finding(ERROR, f"{name}/{timeline_mod.SLOT}", problem) for problem in timeline_mod.problems(data)]
+                + [Finding(WARN, f"{name}/{timeline_mod.SLOT}", note) for note in timeline_mod.notes(data)])
 
     def _subtype_prior(self, data: dict, name: str) -> list[Finding]:
         """Schema v6.3.27's spaCy subtype priors — a CELL MEMBER the skeleton does not model (as

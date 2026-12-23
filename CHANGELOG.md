@@ -7,6 +7,40 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Changed
 
+- **The finance example reads dates and tenses.** `examples/financial.yaml` sets the experimental relationship fields
+  `when` and `tense` to `true` on all six relationships, as the lorem bundle does on its own, and is recompiled;
+  nothing else in the bundle moves. The fields decide no edge: on 332 invented sentences the entities and edges are the
+  same with and without them, on `discovery_deep` and `fan_out_deep`. **A run of this bundle must now be given the
+  relationship-field data** (`--relationship-fields-data references/lexicon/relationship-fields-en-0.2.0`); the
+  extractor refuses a bundle that declares fields without it. `examples/README.md` states the new hash.
+- **Schema 6.3.51: a relationship's timeline (experimental).** `references/schemas/v6.3.51.yaml`, `.surface.json` and
+  `.entry-grammar.json` replace 6.3.50's files (which remain in the history), with new hashes in
+  `PUBLIC-CHECKSUMS.json` and the archive test's pin; 6.3.51 is the schema floor. One optional field is added and
+  nothing else changes:
+  - New `relationships.<REL>.timeline: {family, marks}`, beside the relationship's definition. `family` names what the
+    relationship speaks of, shared by the relationships that speak of the same thing; `marks` says whether stating it
+    means that thing holds (`state`), begins (`start`) or ends (`end`). It is for a consumer that keeps every statement
+    (a graph store) and works out what holds now. Absent, nothing is filled in and nothing is inferred: the consumer
+    keeps the statements and reports the current state as unknown.
+  - It is set once by a person (`BOOTSTRAP_ONLY`, no tuning mode). No extraction step reads it, so it changes no
+    extraction output.
+  - The members of a family run in the same direction. The compiler and the linter refuse (`scripts/compiler/timeline.py`):
+    one key without the other or an extra key; a value outside `state | start | end`; a family name that is not
+    lowercase letters, digits and underscores; a family with only an `end`; a family that has the name of a
+    relationship outside it; and a family whose members differ in `direction`, name different seats in
+    `hierarchy.parent_seat`, or share no subject type and object type. They warn when a member that declares a
+    `hierarchy` joins one that does not. Two opposite relationships with the same types on both seats and neither
+    sign are not detected; the authoring guide says so.
+  - Compiled verbatim into `relationships.<REL>.timeline`, present only when declared (compiled shape table v12).
+- The example bundles and the lorem bed declare `bundle_schema_version: 6.3.51` and are recompiled. `financial`
+  declares a timeline on all six relationships (`acquired` and `divested` are the start and the end of one family),
+  the 2Wiki examples on seven of 26, and the lorem bundle (domain version 6.3.51.0-test.1) on seven of 14; the rest are
+  left out because the answer is not clear or the fact cannot stop once it is true. Nothing else in the compiled
+  bundles moves but the version stamps, `experimental_fields` and `source_digest`. No lorem passage is added: there
+  is no extraction behaviour to exercise. `examples/README.md` states the new hashes.
+- `v6.3.51.entry-grammar.json` names the sha256 of its own version's schema and surface files under `provenance`
+  (6.3.50's named 6.3.49's).
+- `docs/authoring-a-bundle.md` gains "What a statement says over time". Tests: `tests/unit/test_timeline.py`.
 - **The English pack lists the possessive clitic in capitals too.** `linguistic/en@7.0.0#possessive_clitics` gains ’S
   and 'S, in that order: kgspin-core has every local model read a clitic in the first form listed with its letters,
   and the pinned parser model reads a sentence in capitals much better with ’S (and one in mixed case better with 's).

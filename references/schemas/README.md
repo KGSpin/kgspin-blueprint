@@ -2,16 +2,23 @@
 
 | File | What |
 |---|---|
-| `v6.3.50.yaml` | The bundle schema, version 6.3.50: every field a bundle may declare, its type, default, allowed values and documentation, and which fields are experimental. A bundle names it with `identity.bundle_schema_version: 6.3.50`. |
-| `v6.3.50.surface.json` | The same fields as a flat list, one record per field path, with the field's surface (what kind of value it is and who sets it); `experimental` lists the experimental fields, and each one's record says so. |
-| `v6.3.50.entry-grammar.json` | The grammar of list entries, `{ref}` references and includes, and the reference lists each pack contributes. |
+| `v6.3.51.yaml` | The bundle schema, version 6.3.51: every field a bundle may declare, its type, default, allowed values and documentation, and which fields are experimental. A bundle names it with `identity.bundle_schema_version: 6.3.51`. |
+| `v6.3.51.surface.json` | The same fields as a flat list, one record per field path, with the field's surface (what kind of value it is and who sets it); `experimental` lists the experimental fields, and each one's record says so. |
+| `v6.3.51.entry-grammar.json` | The grammar of list entries, `{ref}` references and includes, and the reference lists each pack contributes. |
 | `PUBLIC-CHECKSUMS.json` | The sha256 of each of the three files above and of `ea-sidecar-v1.json`. |
 | `ea-sidecar-v1.json` | Not a bundle schema: the JSON Schema of the per-run usage sidecar a consumer may write beside a run. It is outside the bundle and outside its hash. |
 
 These files are the schema of record. Changes are made here by pull request, and the three schema files are changed
 together so they agree. `PUBLIC-CHECKSUMS.json` lets a reader verify the files.
 
-**Versions.** 6.3.50 is the current schema. It changes one thing from 6.3.49: the possessor's seat. The new
+**Versions.** 6.3.51 is the current schema. It adds one experimental field to 6.3.50, the timeline:
+`relationships.<REL>.timeline: {family, marks}` says which thing a relationship speaks of and whether stating it means
+that thing holds, begins or ends (`state`, `start`, `end`). It is optional, set once by a person, carried unchanged into the
+compiled bundle for a consumer, and read by no extraction step. No other field, type or default changed. A bundle
+moves to 6.3.51 by its version line; 6.3.50's files are not shipped (they remain in this repository's history), and the
+compiler and the linter refuse a 6.3.50 bundle as older.
+
+6.3.50 changed one thing from 6.3.49: the possessor's seat. The new
 `relationships.<REL>.formation.possessor_seat` (`subject` or `object`), beside the possessive marker, is read by every
 possessive the engine reads (the possessive/attributive fixed point and the verb frame's `possessive` signal; `object`
 reverses the edge; absent, the possessive says nothing). Declaring it arms no weighted seat choice. It is required
@@ -20,9 +27,7 @@ without it (6.3.49's compiler warned), and the marker no longer needs `subject_c
 limits who may be the possessor on either seat (a subset of that seat's types; an empty possessor set is refused).
 `seat_choice.possessive_seat`, which 6.3.45-6.3.49 read for the verb frame's signal, is removed and refused. No other
 field, type or default changed. A bundle moves to 6.3.50 by its version line once it declares the seat its armed
-marker needs and moves any `seat_choice.possessive_seat` to `formation.possessor_seat` (dropping `none`); 6.3.49's
-files are not shipped (they remain in this repository's history), and the compiler and the linter refuse a 6.3.49
-bundle as older.
+marker needs and moves any `seat_choice.possessive_seat` to `formation.possessor_seat` (dropping `none`).
 
 6.3.49 adds experimental fields to 6.3.48, the first public schema of record:
 a slot marked `experimental: true` (the relationship fields, the mentions record switch and master growth), and the

@@ -1,4 +1,4 @@
-"""Schema 6.3.50: experimental fields, the relationship fields, the mentions record switch and master growth.
+"""Schema 6.3.51: experimental fields, the relationship fields, the mentions record switch and master growth.
 
 One mechanism: a schema slot carries `experimental: true` (and every slot under it is experimental), or a map slot
 carries `experimental: [key, ...]` for those keys of its key domain. A bundle carries no experimental flag of its own
@@ -29,8 +29,8 @@ from scripts.compiler import (
     rel_fields,
 )
 
-SCHEMA = ROOT / "references" / "schemas" / "v6.3.50.yaml"
-SURFACE = ROOT / "references" / "schemas" / "v6.3.50.surface.json"
+SCHEMA = ROOT / "references" / "schemas" / "v6.3.51.yaml"
+SURFACE = ROOT / "references" / "schemas" / "v6.3.51.surface.json"
 LOREM = ROOT / "references" / "beds" / "lorem" / "bundle" / "lorem.yaml"
 LOREM_COMPILED = ROOT / "references" / "beds" / "lorem" / "bundle" / "lorem.compiled.json"
 TWOWIKI = ROOT / "examples" / "twowiki.yaml"
@@ -43,9 +43,11 @@ TYPE = "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>"
 SEAT_CHOICE = ("relationship_defaults/seat_choice", "relationships/<REL_NAME>/seat_choice")
 #: The key a map slot's marker names: `sentence_distance`, a key of `seat_choice.weights`.
 KEY_MARKED = sorted(f"{s}/weights/sentence_distance" for s in SEAT_CHOICE)
-#: Every experimental field of 6.3.50 (all of them added in 6.3.49), written out by hand.
+#: Every experimental field of 6.3.51 (added in 6.3.49, the timeline in 6.3.51), written out by hand.
 EXPERIMENTAL_SLOTS = sorted(
     [f"relationships/<REL_NAME>/fields/{f}" for f in FIELDS]
+    + ["relationships/<REL_NAME>/timeline", "relationships/<REL_NAME>/timeline/family",
+       "relationships/<REL_NAME>/timeline/marks"]
     + [f"{s}/sentence_window" for s in SEAT_CHOICE] + KEY_MARKED
     + ["mentions_record", "mentions_record/enabled", "mentions_record/labels"]
     + [f"{TYPE}/master_growth"] + [f"{TYPE}/master_growth/{p}" for p in GROWTH_RECORD]
@@ -113,7 +115,7 @@ def test_MUST_FAIL_a_marker_other_than_true_or_a_map_slots_key_list_is_a_schema_
     for part in slot.split("/"):
         node = node[part]
     node["experimental"] = value
-    path = tmp_path / "v6.3.50.yaml"
+    path = tmp_path / "v6.3.51.yaml"
     path.write_text(yaml.safe_dump(raw, sort_keys=False, allow_unicode=True), encoding="utf-8")
     with pytest.raises(ValueError, match="the marker is `true`, or on a map slot a list of the key names it marks"):
         dictionary.load(path)
@@ -202,7 +204,7 @@ def test_MUST_FAIL_an_undeclared_field_is_refused(tmp_path):
     def edit(doc):
         doc["relationships"]["acquired"]["fields"]["price"] = True
     _refused(_instance(tmp_path, LOREM, edit),
-             f"{conformance.UNDECLARED}: `relationships.acquired.fields.price` is not declared in schema 6.3.50")
+             f"{conformance.UNDECLARED}: `relationships.acquired.fields.price` is not declared in schema 6.3.51")
 
 
 def test_MUST_FAIL_a_field_that_is_not_a_boolean_is_refused(tmp_path):
@@ -226,9 +228,11 @@ def test_the_lorem_bundle_lists_the_experimental_slots_it_writes():
                                                           ("offers", ("tense", "version"))) for f in fs]
     seat = [f"relationships.{r}.seat_choice.{k}" for r in ("acquired", "divested", "is_subsidiary_of")
             for k in ("sentence_window", "weights.sentence_distance")]
+    timelines = [f"relationships.{r}.timeline" for r in ("acquired", "advises", "competes_with", "divested",
+                                                         "holds_position_at", "is_subsidiary_of", "offers")]
     assert compiled["experimental_fields"] == sorted(
         ["mentions_record", "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth",
-         "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth_by_genre"] + rel + seat)
+         "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth_by_genre"] + rel + seat + timelines)
     # the shared lorem bundle leaves the record off; the bed's variant bundle/variants/mentions-record switches it on
     assert compiled["mentions_record"] == {"enabled": False, "labels": ["DATE", "MONEY", "PERCENT", "TIME"]}
     import yaml
@@ -236,16 +240,29 @@ def test_the_lorem_bundle_lists_the_experimental_slots_it_writes():
     assert overlay == {"mentions_record": {"enabled": True}}
 
 
-#: What each example writes of the experimental fields: the finance bundle declares a sentence window (all widths 0).
-EXAMPLE_LISTINGS = {"financial.compiled.json": ["relationship_defaults.seat_choice.sentence_window"]}
+#: What each example writes of the experimental fields: timelines, and the finance bundle's sentence window (all widths
+#: 0).
+TWOWIKI_TIMELINES = [f"relationships.{r}.timeline" for r in (
+    "based_in", "detained_in", "employed_by", "manufactured_by", "member_of", "presented_by", "spouse_of")]
+#: The relationship fields each example switches on, on every relationship it declares.
+EXAMPLE_FIELDS = {"financial.compiled.json": {"when", "tense"}}
+EXAMPLE_LISTINGS = {
+    "financial.compiled.json": ["relationship_defaults.seat_choice.sentence_window"] + [
+        f"relationships.{r}.{slot}" for r in ("acquired", "competes_with", "divested", "holds_position_at",
+                                              "is_subsidiary_of", "offers")
+        for slot in ("fields.tense", "fields.when", "timeline")],
+    "twowiki.compiled.json": TWOWIKI_TIMELINES,
+    "twowiki-sr.compiled.json": TWOWIKI_TIMELINES,
+}
 
 
 @pytest.mark.parametrize("path", EXAMPLES, ids=lambda p: p.name)
 def test_the_examples_list_only_the_experimental_fields_they_write(path):
     compiled = json.loads(path.read_text(encoding="utf-8"))
-    assert compiled.get("experimental_fields") == EXAMPLE_LISTINGS.get(path.name)
+    assert compiled.get("experimental_fields") == EXAMPLE_LISTINGS[path.name]
     assert "mentions_record" not in compiled
-    assert not any("fields" in rel for rel in compiled["relationships"].values())
+    assert all(set(rel.get("fields", ())) == EXAMPLE_FIELDS.get(path.name, set())
+               for rel in compiled["relationships"].values())
     assert not any(slot in block for block in compiled["ontology"]["effective_lists"].values()
                    for slot in master_growth.SLOTS)
 
