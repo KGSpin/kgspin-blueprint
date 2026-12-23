@@ -1,0 +1,9 @@
+{
+ "passage": "PS13",
+ "fields": [
+  "relationships.is_subsidiary_of.anchors",
+  "relationships.is_subsidiary_of.formation.possessor_seat",
+  "relationships.is_subsidiary_of.seat_choice.weights.possessive.value"
+ ],
+ "note": "What a possessor possesses may be the noun the cue modifies: the anchor \"-owned\" stands in \"majority-owned\", which modifies \"unit\", the word Larkspan Corporation possesses, so its possessive vote counts and Orvik Corporation is_subsidiary_of Larkspan Corporation."
+}

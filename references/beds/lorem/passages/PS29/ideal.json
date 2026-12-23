@@ -1,0 +1,45 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS29",
+ "entities": [
+  {
+   "name": "Larkspan Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS29"
+   ]
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS29"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Larkspan Corporation",
+   "predicate": "acquired",
+   "object": "Orvik Corporation",
+   "passages": [
+    "PS29"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Larkspan",
+   "passages": [
+    "PS29"
+   ]
+  },
+  {
+   "name": "Orvik",
+   "passages": [
+    "PS29"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

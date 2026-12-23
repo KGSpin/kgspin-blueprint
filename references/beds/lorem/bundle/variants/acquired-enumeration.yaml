@@ -1,0 +1,10 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# One edge per member of a list for `acquired`, under an anchor floor, so each member is judged on its own pair.
+relationships:
+  acquired:
+    formation:
+      enumeration: enabled
+    confidence_floor:
+      anchor: 0.1

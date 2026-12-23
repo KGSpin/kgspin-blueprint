@@ -1,0 +1,73 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS20",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS20"
+   ]
+  },
+  {
+   "name": "Tessaly Platform",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "PS20"
+   ]
+  },
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS20"
+   ]
+  },
+  {
+   "name": "Dirve Platform",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "PS20"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Tessaly Platform",
+   "passages": [
+    "PS20"
+   ]
+  },
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "offers",
+   "object": "Dirve Platform",
+   "passages": [
+    "PS20"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Orvik Corporation's Tessaly Platform",
+   "passages": [
+    "PS20"
+   ]
+  },
+  {
+   "name": "Orvik Corporation's Tessaly Platform and Castrel Corporation",
+   "passages": [
+    "PS20"
+   ]
+  },
+  {
+   "name": "Tessaly Platform and Castrel Corporation",
+   "passages": [
+    "PS20"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

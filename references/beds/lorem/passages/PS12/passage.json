@@ -1,0 +1,10 @@
+{
+ "passage": "PS12",
+ "fields": [
+  "relationships.acquired.confidence_floor.anchor",
+  "relationships.acquired.formation.enumeration"
+ ],
+ "bundle_variant": "acquired-enumeration",
+ "flow_variant": "lorem_fan_out",
+ "note": "Every member of a list is judged on its own pair on the fan-out flow: with formation.enumeration armed (variant bundle/variants/acquired-enumeration) the head Orvik Corporation and the members Quenby Ipsum Corp and Brassvane Corporation are each judged at their own pair's seat-choice confidence, never the anchor's flat signal_strength (the edge then carries the stronger of that and the relation model's), and a member the choice forms no pair with forms no edge."
+}

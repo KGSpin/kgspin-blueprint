@@ -1,0 +1,8 @@
+{
+ "passage": "PS18",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "Two legal names joined by \"and\", which one model reads as one span: naming the runs of the fan-out flow ends whatever the models read, and both companies stand."
+}

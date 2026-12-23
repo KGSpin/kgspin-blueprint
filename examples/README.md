@@ -3,7 +3,7 @@
 | File | What |
 |---|---|
 | `twowiki.yaml` | The bundle instance, at schema 6.3.50. |
-| `twowiki.compiled.json` | The compiled bundle the engine loads, compiled from the YAML beside it with kgspin-core 0.3.3 (sha256 `33ec4a77db34e6bc94758c9198f8f2554f02f47536d3ad55d065f2939c78d546`). It reads as the bundle the 2WikiMultiHopQA benchmark ran (see below). |
+| `twowiki.compiled.json` | The compiled bundle the engine loads, compiled from the YAML beside it with kgspin-core 0.3.3 (sha256 `3272131d204d7dd40b6f15c69cc5f2ccd6284d61c45ef121dcb152e4c3f4a35d`). It reads as the bundle the 2WikiMultiHopQA benchmark ran, but for possessives written in capitals (see below). |
 | `twowiki-sr.yaml` | The same bundle with twelve self-reference words (see below). |
 | `twowiki-sr.compiled.json` | Its compiled bundle, compiled from the YAML beside it with kgspin-core 0.3.3. |
 | `financial.yaml` | The finance bundle instance, at schema 6.3.50 (see below). |
@@ -27,13 +27,15 @@ A fresh compile of the instance is byte for byte the shipped compiled bundle. Ag
 - `compile_provenance.engine`, which a compile against the installed kgspin-core adds: the engine's package and
   version (and its commit when it was installed from a git URL).
 - `compile_provenance.list_fields.files`, the sha256 of each language-pack file the bundle includes: the packs'
-  descriptions were reworded after the run, and no list changed.
+  descriptions were reworded after the run, and one list changed (the next item).
+- `list_fields.possessive_clitics`: the English pack has since listed the clitic in capitals too ("’S", "'S"). A text
+  that writes no possessive in capitals is read as the benchmarked bundle reads it.
 - The compiled list records the engine writes beside each list (`<list>__origins`, `<list>__removed`). kgspin-core
   0.3.3 writes them beside every list under the types and relationships; the engine that compiled the benchmarked
   bundle wrote fewer. The engine drops these records when it loads a bundle, before anything reads it.
 
-Measured with kgspin-core 0.3.3 installed: those are the only differences (302 parsed leaves: 2 version stamps, 6 in
-`compile_provenance` and 294 list records).
+Measured with kgspin-core 0.3.3 installed, before that list changed: the others are the only differences (302 parsed
+leaves: 2 version stamps, 6 in `compile_provenance` and 294 list records).
 
 To use the example, load `twowiki.compiled.json` with kgspin-core, or compile the instance:
 
@@ -52,8 +54,8 @@ without a subject has nothing for the words to resolve to, and they are left as 
 
 Its compiled bundle was compiled from this YAML through the default path; against the bundle the benchmark ran for
 this variant (sha256 `eec4d2becbb6837a97096ae062df1a12180dd68712884c76efcec028abe78fe5`) it differs only in the two
-version stamps, `compile_provenance` (`source_digest`, `engine`, the language-pack file digests) and the compiled list records, as
-described above for the first example.
+version stamps, `compile_provenance` (`source_digest`, `engine`, the language-pack file digests), `list_fields.possessive_clitics` and the compiled list
+records, as described above for the first example.
 
 ## The finance example: `financial`
 
@@ -74,7 +76,7 @@ as they appear in public 10-K filings.
 
 **The two files are not a byte-for-byte pair with the bundle that was run.** The shipped instance reproduces it only
 through a recompile. Against that bundle (sha256 `bda1e330e759bdec86cface7381ea956b51b5b3f208c409f2ed03473b5ff140b`),
-the shipped compiled bundle (sha256 `950a97e234d7f80f2fb9154b566c6d0e02e038b06f09634acd9549eff89dd0e6`) differs in:
+the shipped compiled bundle (sha256 `fb5a8887aac863f5267073cbd44bdeb22ea98c749324135b0b09b6b0b3db7967`) differs in:
 
 - `compile_provenance.source_digest`, `compile_provenance.engine` and the language-pack file digests in
   `compile_provenance.list_fields.files`, as described above for the 2Wiki example;

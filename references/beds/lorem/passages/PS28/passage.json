@@ -1,0 +1,8 @@
+{
+ "passage": "PS28",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "A name in capitals may carry its clitic in capitals: the possessor and what it possesses are two names on the fan-out flow too."
+}

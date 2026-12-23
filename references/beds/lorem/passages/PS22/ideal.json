@@ -1,0 +1,39 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS22",
+ "entities": [
+  {
+   "name": "Pellen Inc.",
+   "type": "COMPANY",
+   "passages": [
+    "PS22"
+   ]
+  },
+  {
+   "name": "Dirve Platform",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "PS22"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Pellen Inc.",
+   "predicate": "offers",
+   "object": "Dirve Platform",
+   "passages": [
+    "PS22"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Pellen Inc.'s Dirve Platform",
+   "passages": [
+    "PS22"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

@@ -7,8 +7,9 @@ named for the engine mechanism each one exercises, not for anything in the world
 kgspin-core's wiring check (`python -m kgspin_core.wiring_check`, in kgspin-core) reads this folder at a pinned
 blueprint version, and runs two checks:
 
-- **Lorem passages.** Each passage is extracted alone, with the lorem bundle and the lorem flow. The graph is
-  compared with the baseline graph core recorded for it, and scored against the passage's ideal graph below.
+- **Lorem passages.** Each passage is extracted alone, with the lorem bundle and the lorem flow (or the flow
+  variant it names). The graph is compared with the baseline graph core recorded for it, and scored against the
+  passage's ideal graph below.
 - **Field coverage.** Every field of the schema of record that the engine reads either has a passage here tagged at
   it (the bundle sets it and the passage names it), a read site in core, and a call path from a step of the lorem
   flow to that read site, or is on kgspin-core's accepted list (`tests/wiring_check/field-coverage-known-gaps.json` in
@@ -20,14 +21,19 @@ blueprint version, and runs two checks:
 ```
 bundle/lorem.yaml                    the lorem bundle instance, at schema 6.3.50
 bundle/lorem.compiled.json           its compiled form, the bytes the tests load
-flow/lorem_deep.FLOW.yaml            the flow every passage runs on: discovery_deep with graduation floor 0
+flow/lorem_deep.FLOW.yaml            the flow a passage runs on: discovery_deep with graduation floor 0 (a
+                                     passage naming a flow variant runs on that instead)
+flow/variants/<name>.FLOW.yaml       EXPERIMENTAL: another flow a passage may run on in place of lorem_deep, for a
+                                     mechanism only that flow's steps reach (lorem_fan_out: fan_out_deep with
+                                     graduation floor 0)
 genre/lorem.GENRE.yaml               the passages' document form (sec_filing's layout signals)
 master-data.json                     the made-up master-data records the passages name (maintained by hand)
 manifest.json                        every field of the bundle -> the passages that exercise it
 passages/<id>/passage.txt            a passage: one to three made-up sentences
 passages/<id>/passage.json           the bundle fields it exercises, its main entity if it has one, an
-                                     optional `note` (a known gap the passage records), and an optional
-                                     `bundle_variant` (EXPERIMENTAL: the variant bundle it runs on)
+                                     optional `note` (a known gap the passage records), an optional
+                                     `bundle_variant` (EXPERIMENTAL: the variant bundle it runs on) and an
+                                     optional `flow_variant` (EXPERIMENTAL: the flow variant it runs on)
 bundle/variants/<name>.yaml          EXPERIMENTAL: an overlay on lorem.yaml for a setting the shared bundle leaves
                                      off, holding only the keys that differ (mentions-record: mentions_record.enabled).
                                      kgspin-core's lorem runner merges it onto lorem.yaml (maps merge key by key; any

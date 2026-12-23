@@ -1,0 +1,45 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS24",
+ "entities": [
+  {
+   "name": "Brassvane Holdings",
+   "type": "COMPANY",
+   "passages": [
+    "PS24"
+   ]
+  },
+  {
+   "name": "Dirve Platform",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "PS24"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Brassvane Holdings",
+   "predicate": "offers",
+   "object": "Dirve Platform",
+   "passages": [
+    "PS24"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Brassvane Holdings’ Dirve Platform",
+   "passages": [
+    "PS24"
+   ]
+  },
+  {
+   "name": "Brassvane",
+   "passages": [
+    "PS24"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

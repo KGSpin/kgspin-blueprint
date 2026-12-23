@@ -1,0 +1,41 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS15",
+ "entities": [
+  {
+   "name": "Larkspan Maritime Holdings Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS15"
+   ]
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS15"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Larkspan Maritime Holdings Corporation",
+   "passages": [
+    "PS15"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": [
+  {
+   "subject": "Larkspan Maritime Holdings Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Orvik Corporation",
+   "passages": [
+    "PS15"
+   ]
+  }
+ ]
+}

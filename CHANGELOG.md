@@ -7,6 +7,31 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Changed
 
+- **The English pack lists the possessive clitic in capitals too.** `linguistic/en@7.0.0#possessive_clitics` gains ’S
+  and 'S, in that order: kgspin-core has every local model read a clitic in the first form listed with its letters,
+  and the pinned parser model reads a sentence in capitals much better with ’S (and one in mixed case better with 's).
+  The lorem bundle's own list and the four compiled bundles follow. An engine older than this change refuses the list
+  ("every clitic carries the same letters"), so kgspin-core moves with it.
+- **Lorem bed: twenty-five passages for the possessive rules on both flows, and a fan-out flow variant.**
+  `references/beds/lorem/flow/variants/lorem_fan_out.FLOW.yaml` (EXPERIMENTAL) is fan_out_deep with graduation
+  floor 0, run by a passage whose `passage.json` names `"flow_variant": "lorem_fan_out"`. On it: PS06 and PS11 (a
+  trailing possessive clitic is taken off a name and one inside it never cuts it, with a straight and a curly
+  apostrophe), PS07 (a noun anchor: the possessor is seated as the parent by the weighted seat choice), PS10 (PS07's
+  sentence with the anchor floor raised, on the new variant `subsidiary-anchor-floor`: the refused anchor edge leaves
+  the model's proposal standing), PS12 (each member of a list is judged on its own pair, on the new variant
+  `acquired-enumeration`), PS15 (a written self-reference stands at its own length), PS16 and PS17 (a possessor and
+  what it possesses are two names, with a straight and a curly apostrophe), PS18 (two legal names a model reads as one
+  span), PS19 (a company, a title and a person in one capitals run), PS20 (a list of possessives in one run), PS21 (a run
+  longer than the name a model reads whole), PS22 (a possessor that ends on its legal form's period), PS23 (a sentence the
+  models read otherwise when its apostrophe is curly), PS24 (a possessor whose possessive is the apostrophe alone) and
+  PS25 (every pair of a list of rivals, on the new variant `competitors-co-members`), PS26 (a run ends where a
+  quotation in single marks closes), PS28 (a possessor and its clitic in capitals), PS29 (one edge where a short name
+  resolves to the full one after its edge was formed) and PS30 (one rival, on PS25's variant). On lorem_deep: PS08 and PS14
+  (a possessor of a word the cue is not about casts no possessive vote), PS09 (PS07's sentence) and PS13 (the
+  possessor of the noun the cue modifies does), and PS27 (a sentence in capitals). The lorem bundle's `is_subsidiary_of` now declares
+  `formation.possessor_seat: object`, `seat_choice.anchor_complement_seat: subject`, `anchor_possessor_seat: object`,
+  the `possessive`, `anchor_complement` and `anchor_possessor` weights, and the anchor "wholly owned subsidiary"; the
+  compiled file, manifest and checksums follow.
 - **Schema 6.3.50: the possessor's seat.** `references/schemas/v6.3.50.yaml`, `.surface.json` and
   `.entry-grammar.json` replace 6.3.49's files (which remain in the history), with new hashes in
   `PUBLIC-CHECKSUMS.json` and the archive test's pin; 6.3.50 is the schema floor, and the compiler and the linter

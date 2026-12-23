@@ -1,0 +1,10 @@
+{
+ "passage": "PS10",
+ "fields": [
+  "relationships.is_subsidiary_of.confidence_floor.anchor",
+  "relationships.is_subsidiary_of.confidence_floor.model_proposal"
+ ],
+ "bundle_variant": "subsidiary-anchor-floor",
+ "flow_variant": "lorem_fan_out",
+ "note": "PS07's sentence with the anchor floor raised to 0.9 (variant bundle/variants/subsidiary-anchor-floor): the anchor's edge is refused at its own floor and does not take the relation model's proposal on the same pair with it, so Quenby Ipsum Corp is_subsidiary_of Larkspan Corporation stands on confidence_floor.model_proposal."
+}

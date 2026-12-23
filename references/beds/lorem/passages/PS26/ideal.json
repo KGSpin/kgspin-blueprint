@@ -1,0 +1,39 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS26",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS26"
+   ]
+  },
+  {
+   "name": "Brassvane Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS26"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Brassvane Corporation",
+   "passages": [
+    "PS26"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "One Orvik’ Orvik Corporation",
+   "passages": [
+    "PS26"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

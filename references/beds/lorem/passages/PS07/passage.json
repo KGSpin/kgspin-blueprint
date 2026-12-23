@@ -1,0 +1,14 @@
+{
+ "passage": "PS07",
+ "fields": [
+  "relationships.is_subsidiary_of.anchors",
+  "relationships.is_subsidiary_of.formation.possessor_seat",
+  "relationships.is_subsidiary_of.seat_choice.anchor_complement_seat",
+  "relationships.is_subsidiary_of.seat_choice.anchor_possessor_seat",
+  "relationships.is_subsidiary_of.seat_choice.weights.anchor_complement.value",
+  "relationships.is_subsidiary_of.seat_choice.weights.anchor_possessor.value",
+  "relationships.is_subsidiary_of.seat_choice.weights.possessive.value"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "A noun anchor on the fan-out flow: \"wholly owned subsidiary\" opens no verb frame, so the fan-out binder seats the pair by the weighted seat choice discovery's trigger runs. The possessor Larkspan Corporation votes for the object seat (possessive, toward formation.possessor_seat object, and anchor_possessor), the copula's complement Quenby Ipsum Corp for the subject seat (anchor_complement), so Quenby Ipsum Corp is_subsidiary_of Larkspan Corporation; reading order alone seated the possessor as the child. PS09 runs the same sentence on lorem_deep."
+}

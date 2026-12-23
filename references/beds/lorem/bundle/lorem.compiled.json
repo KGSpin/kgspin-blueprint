@@ -6433,7 +6433,8 @@
             "is a wholly owned subsidiary of",
             "subsidiaries of",
             "is a division of",
-            "is controlled by"
+            "is controlled by",
+            "wholly owned subsidiary"
           ],
           "source": "literal"
         },
@@ -6503,6 +6504,7 @@
         "object_seat": "first_typed_after_trigger",
         "acquirer_clause_licence": false,
         "possessor_parent": true,
+        "possessor_seat": "object",
         "structural_token_endpoint": true,
         "subject_clause_gap_tokens": 4,
         "structural_token_min_lower_occurrences": 3,
@@ -6530,7 +6532,18 @@
       "model_label": "is a subsidiary of",
       "reading_order_first_seat": "subject",
       "seat_choice": {
+        "anchor_complement_seat": "subject",
+        "anchor_possessor_seat": "object",
         "weights": {
+          "possessive": {
+            "value": 1.0
+          },
+          "anchor_complement": {
+            "value": 0.5
+          },
+          "anchor_possessor": {
+            "value": 0.5
+          },
           "position": {
             "value": 0.3
           },
@@ -7724,7 +7737,7 @@
     "relationships.offers.fields.version"
   ],
   "compile_provenance": {
-    "source_digest": "55095b34b0d5bd7b",
+    "source_digest": "a015d88d29e6b27f",
     "master_snapshots": [
       {
         "type": "COMMERCIAL_OFFERING",
@@ -91999,9 +92012,19 @@
     },
     "possessive_clitics": [
       "'s",
-      "\u2019s"
+      "\u2019s",
+      "\u2019S",
+      "'S"
     ],
     "possessive_clitics__origins": [
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
       {
         "source": "inline",
         "removed_by_not": false

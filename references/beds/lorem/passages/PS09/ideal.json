@@ -1,0 +1,40 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS09",
+ "entities": [
+  {
+   "name": "Larkspan Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS09"
+   ]
+  },
+  {
+   "name": "Quenby Ipsum Corp",
+   "type": "COMPANY",
+   "passages": [
+    "PS09"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Quenby Ipsum Corp",
+   "predicate": "is_subsidiary_of",
+   "object": "Larkspan Corporation",
+   "passages": [
+    "PS09"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Larkspan Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Quenby Ipsum Corp",
+   "passages": [
+    "PS09"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS14",
+ "entities": [],
+ "relationships": [],
+ "absent_entities": [],
+ "absent_relationships": [
+  {
+   "subject": "Larkspan Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Brassvane Corporation",
+   "passages": [
+    "PS14"
+   ]
+  },
+  {
+   "subject": "Brassvane Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Larkspan Corporation",
+   "passages": [
+    "PS14"
+   ]
+  }
+ ]
+}

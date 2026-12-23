@@ -1,0 +1,8 @@
+{
+ "passage": "PS17",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "PS16's sentence with a curly apostrophe: the same two names and the same edge."
+}

@@ -1,0 +1,10 @@
+{
+ "passage": "PS11",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors",
+  "relationships.is_subsidiary_of.formation.possessor_seat",
+  "relationships.is_subsidiary_of.seat_choice.weights.possessive.value"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "PS06's sentence with the name's own clitic written with a curly apostrophe: the characters a name may carry inside are the pack's possessive_clitics, both apostrophes, so the name is the same one name as with the straight apostrophe."
+}

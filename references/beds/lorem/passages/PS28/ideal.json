@@ -1,0 +1,39 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS28",
+ "entities": [
+  {
+   "name": "LARKSPAN CORPORATION",
+   "type": "COMPANY",
+   "passages": [
+    "PS28"
+   ]
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS28"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "LARKSPAN CORPORATION",
+   "passages": [
+    "PS28"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "LARKSPAN CORPORATION'S Orvik Corporation",
+   "passages": [
+    "PS28"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

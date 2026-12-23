@@ -1,0 +1,55 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS25",
+ "entities": [
+  {
+   "name": "Larkspan Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS25"
+   ]
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS25"
+   ]
+  },
+  {
+   "name": "Brassvane Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS25"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Larkspan Corporation",
+   "predicate": "competes_with",
+   "object": "Orvik Corporation",
+   "passages": [
+    "PS25"
+   ]
+  },
+  {
+   "subject": "Larkspan Corporation",
+   "predicate": "competes_with",
+   "object": "Brassvane Corporation",
+   "passages": [
+    "PS25"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "competes_with",
+   "object": "Brassvane Corporation",
+   "passages": [
+    "PS25"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

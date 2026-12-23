@@ -1,0 +1,54 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS11",
+ "entities": [
+  {
+   "name": "Marrick’s Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS11"
+   ]
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS11"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Marrick’s Corporation",
+   "passages": [
+    "PS11"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Marrick",
+   "passages": [
+    "PS11"
+   ]
+  },
+  {
+   "name": "Corporation",
+   "passages": [
+    "PS11"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Marrick’s Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Orvik Corporation",
+   "passages": [
+    "PS11"
+   ]
+  }
+ ]
+}

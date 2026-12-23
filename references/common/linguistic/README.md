@@ -13,4 +13,7 @@ defaults file, the list fields it sets (`fields:`).
 **Data, not rules.** The packs carry language facts (forms, titles, closed word classes). A bundle chooses which
 lists it reads; nothing in a pack names a company, a product or a person.
 
+**One list whose order counts.** `possessive_clitics`: the engine's models read a clitic in the first form the list
+holds with its letters, whichever apostrophe the text writes, so `'s` stands before `’s` and `’S` before `'S`.
+
 The third-party sources the packs were built from are credited in the repository's `NOTICE`.

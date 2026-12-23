@@ -1,0 +1,10 @@
+{
+ "passage": "PS30",
+ "fields": [
+  "relationships.competes_with.formation.co_member_pairs.COMPANY",
+  "relationships.competes_with.formation.enumeration"
+ ],
+ "bundle_variant": "competitors-co-members",
+ "flow_variant": "lorem_fan_out",
+ "note": "One rival, not a list: the possessor speaks for either side of the undirected pair and holds one, so the weighted seat choice forms the pair."
+}

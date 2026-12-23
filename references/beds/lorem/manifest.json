@@ -7,17 +7,17 @@
   "domain_version": "6.3.50.0-test.1",
   "bundle_schema_version": "6.3.50",
   "instance": "references/beds/lorem/bundle/lorem.yaml",
-  "instance_sha256": "c2e2cce8d3a97137fb70883b1417ef6772b4fc226499394c28d96ec96e478e15"
+  "instance_sha256": "a015d88d29e6b27f9fa2459b2e415017ccdbd3721bca4f83f7c34db12c654eae"
  },
  "status_vocabulary": {
   "TAGGED": "At least one passage names the field in its passage.json `fields` list.",
   "PENDING": "No passage names the field. The bundle still compiles; kgspin-core's field-coverage check counts the field as having no passage."
  },
  "summary": {
-  "fields": 669,
-  "TAGGED": 227,
-  "PENDING": 442,
-  "passages": 174
+  "fields": 675,
+  "TAGGED": 235,
+  "PENDING": 440,
+  "passages": 199
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -125,6 +125,21 @@
     "DT03",
     "DT04",
     "DT05",
+    "PS06",
+    "PS11",
+    "PS16",
+    "PS17",
+    "PS18",
+    "PS19",
+    "PS20",
+    "PS21",
+    "PS22",
+    "PS23",
+    "PS24",
+    "PS26",
+    "PS27",
+    "PS28",
+    "PS29",
     "SP01"
    ]
   },
@@ -1252,7 +1267,10 @@
    "status": "TAGGED",
    "passages": [
     "FN01a",
-    "XS04"
+    "XS04",
+    "PS07",
+    "PS09",
+    "PS13"
    ]
   },
   "relationships.is_subsidiary_of.negation": {
@@ -1350,6 +1368,20 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.is_subsidiary_of.formation.possessor_seat": {
+   "slot": "relationships/<REL_NAME>/formation/possessor_seat",
+   "status": "TAGGED",
+   "passages": [
+    "PS07",
+    "PS08",
+    "PS09",
+    "PS06",
+    "PS11",
+    "PS13",
+    "PS14",
+    "PS15"
+   ]
+  },
   "relationships.is_subsidiary_of.formation.structural_token_endpoint": {
    "slot": "relationships/<REL_NAME>/formation/structural_token_endpoint",
    "status": "PENDING",
@@ -1406,7 +1438,8 @@
    "status": "TAGGED",
    "passages": [
     "E021",
-    "E104"
+    "E104",
+    "PS10"
    ]
   },
   "relationships.is_subsidiary_of.confidence_floor.cue_claim": {
@@ -1422,7 +1455,54 @@
    "status": "TAGGED",
    "passages": [
     "E021",
-    "E104"
+    "E104",
+    "PS10"
+   ]
+  },
+  "relationships.is_subsidiary_of.seat_choice.anchor_complement_seat": {
+   "slot": "relationships/<REL_NAME>/seat_choice/anchor_complement_seat",
+   "status": "TAGGED",
+   "passages": [
+    "PS07",
+    "PS09"
+   ]
+  },
+  "relationships.is_subsidiary_of.seat_choice.anchor_possessor_seat": {
+   "slot": "relationships/<REL_NAME>/seat_choice/anchor_possessor_seat",
+   "status": "TAGGED",
+   "passages": [
+    "PS07",
+    "PS09"
+   ]
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.possessive.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "TAGGED",
+   "passages": [
+    "PS07",
+    "PS08",
+    "PS09",
+    "PS06",
+    "PS11",
+    "PS13",
+    "PS14",
+    "PS15"
+   ]
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.anchor_complement.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "TAGGED",
+   "passages": [
+    "PS07",
+    "PS09"
+   ]
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.anchor_possessor.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "TAGGED",
+   "passages": [
+    "PS07",
+    "PS09"
    ]
   },
   "relationships.is_subsidiary_of.seat_choice.weights.position.value": {
@@ -1569,8 +1649,10 @@
   },
   "relationships.acquired.formation.enumeration": {
    "slot": "relationships/<REL_NAME>/formation/enumeration",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "PS12"
+   ]
   },
   "relationships.acquired.formation.subject_gate": {
    "slot": "relationships/<REL_NAME>/formation/subject_gate",
@@ -1690,7 +1772,8 @@
    "slot": "relationships/<REL_NAME>/confidence_floor",
    "status": "TAGGED",
    "passages": [
-    "GN0175"
+    "GN0175",
+    "PS12"
    ]
   },
   "relationships.acquired.confidence_floor.cue_claim": {
@@ -2449,8 +2532,11 @@
   },
   "relationships.competes_with.formation.enumeration": {
    "slot": "relationships/<REL_NAME>/formation/enumeration",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "PS25",
+    "PS30"
+   ]
   },
   "relationships.competes_with.formation.subject_gate": {
    "slot": "relationships/<REL_NAME>/formation/subject_gate",
@@ -2514,7 +2600,9 @@
    "status": "TAGGED",
    "passages": [
     "E1622",
-    "FN23a"
+    "FN23a",
+    "PS25",
+    "PS30"
    ]
   },
   "relationships.competes_with.seats.subject.dominance_ratio": {
@@ -3762,7 +3850,8 @@
    "status": "TAGGED",
    "passages": [
     "E3117",
-    "GN2085"
+    "GN2085",
+    "PS15"
    ]
   },
   "identity_resolution.null_prior.arm": {

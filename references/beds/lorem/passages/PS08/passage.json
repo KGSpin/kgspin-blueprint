@@ -1,0 +1,8 @@
+{
+ "passage": "PS08",
+ "fields": [
+  "relationships.is_subsidiary_of.formation.possessor_seat",
+  "relationships.is_subsidiary_of.seat_choice.weights.possessive.value"
+ ],
+ "note": "The possessive seat vote speaks only for its trigger: Brassvane Corporation possesses \"chief\", a word that is neither the cue nor a role holder of the cue's frame, so it casts no possessive vote toward the object seat of is_subsidiary_of, and no Quenby Ipsum Corp is_subsidiary_of Brassvane Corporation edge forms. The true edge to Larkspan Corporation stands."
+}

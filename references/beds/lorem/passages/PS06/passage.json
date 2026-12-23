@@ -1,0 +1,10 @@
+{
+ "passage": "PS06",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors",
+  "relationships.is_subsidiary_of.formation.possessor_seat",
+  "relationships.is_subsidiary_of.seat_choice.weights.possessive.value"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "A name never ends on a possessive clitic and is never cut at one inside it, on the fan-out flow too: the clitic that ends \"Marrick's Corporation's\" is taken off at birth (the pack's possessive_clitics, the rule discovery's detections read) and the one inside \"Marrick's Corporation\" stays, so the company keeps its name and its legal form, no \"Marrick\" or \"Corporation\" is born, no key reads as a plural (\"marricks corporations\"), and the possessor is seated as the parent."
+}

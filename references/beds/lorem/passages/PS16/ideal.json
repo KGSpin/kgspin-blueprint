@@ -1,0 +1,45 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS16",
+ "entities": [
+  {
+   "name": "Larkspan Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS16"
+   ]
+  },
+  {
+   "name": "Dirve Platform",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "PS16"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Larkspan Corporation",
+   "predicate": "offers",
+   "object": "Dirve Platform",
+   "passages": [
+    "PS16"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Larkspan Corporation's Dirve Platform",
+   "passages": [
+    "PS16"
+   ]
+  },
+  {
+   "name": "Larkspan",
+   "passages": [
+    "PS16"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

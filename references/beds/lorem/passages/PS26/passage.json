@@ -1,0 +1,8 @@
+{
+ "passage": "PS26",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "A mark that closes a quotation is no apostrophe: the capitals run ends at it, so the quoted words and the company after them are two names."
+}

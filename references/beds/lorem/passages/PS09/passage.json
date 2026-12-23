@@ -1,0 +1,13 @@
+{
+ "passage": "PS09",
+ "fields": [
+  "relationships.is_subsidiary_of.anchors",
+  "relationships.is_subsidiary_of.formation.possessor_seat",
+  "relationships.is_subsidiary_of.seat_choice.anchor_complement_seat",
+  "relationships.is_subsidiary_of.seat_choice.anchor_possessor_seat",
+  "relationships.is_subsidiary_of.seat_choice.weights.anchor_complement.value",
+  "relationships.is_subsidiary_of.seat_choice.weights.anchor_possessor.value",
+  "relationships.is_subsidiary_of.seat_choice.weights.possessive.value"
+ ],
+ "note": "PS07's sentence on lorem_deep: discovery's trigger reads the same seat signals and declarations the fan-out binder reads on PS07, and seats Quenby Ipsum Corp is_subsidiary_of Larkspan Corporation."
+}

@@ -1,0 +1,54 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS18",
+ "entities": [
+  {
+   "name": "Halvern Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS18"
+   ]
+  },
+  {
+   "name": "Brisk Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS18"
+   ]
+  },
+  {
+   "name": "Quenby Ipsum Corp",
+   "type": "COMPANY",
+   "passages": [
+    "PS18"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Halvern Corporation",
+   "predicate": "acquired",
+   "object": "Quenby Ipsum Corp",
+   "passages": [
+    "PS18"
+   ]
+  },
+  {
+   "subject": "Brisk Corporation",
+   "predicate": "acquired",
+   "object": "Quenby Ipsum Corp",
+   "passages": [
+    "PS18"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Halvern Corporation and Brisk Corporation",
+   "passages": [
+    "PS18"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

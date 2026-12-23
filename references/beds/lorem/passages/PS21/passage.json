@@ -1,0 +1,8 @@
+{
+ "passage": "PS21",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "A capitals run longer than the name in it: the models read \"Corrin's Marine Group\" whole, so the possessive is the name's own and the run is not cut there."
+}

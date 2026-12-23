@@ -1,0 +1,8 @@
+{
+ "passage": "PS19",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "PS05's sentence on the fan-out flow. The capitals run holds the company, a title and the person: one reading ends at the possessive and another begins after it, so the run is cut there. The title stays on the person's name on this flow, a recorded miss."
+}

@@ -1,0 +1,8 @@
+{
+ "passage": "PS29",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "The first sentence's edge is formed under the short names, which resolve to the full ones afterwards: the two edges name one triple, and the graph holds it once."
+}

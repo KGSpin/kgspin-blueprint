@@ -1,0 +1,8 @@
+{
+ "passage": "PS20",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "A list of possessives is one capitals run holding four names: each possessive is judged by the readings around it and the connector by the list rule, so the four names stand and no longer wrong name takes an edge."
+}

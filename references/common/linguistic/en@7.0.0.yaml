@@ -490,6 +490,8 @@ lists:
     entries:
     - '''s'
     - ’s
+    - ’S
+    - '''S'
   proper_noun_patterns:
     type: pattern
     entries:

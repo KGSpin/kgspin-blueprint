@@ -1,0 +1,71 @@
+# lorem_fan_out: a flow a lorem passage may run on in place of lorem_deep (EXPERIMENTAL, the passage's
+# `flow_variant`), for a mechanism only the fan-out steps reach. FOR ENGINE TESTING, NOT FOR USE.
+#
+# A copy of references/flows/fan_out_deep.FLOW.yaml with one change, the one lorem_deep makes to discovery_deep:
+# `admit.graduation.min_rel_support` is 0 rather than 1, so an entity in a one-sentence passage can graduate on its
+# own evidence. Comments are left out.
+identity:
+  name: lorem_fan_out
+  display_name: Lorem (fan-out), for engine testing
+  description: >-
+    A flow variant of the engine-contract tests: fan_out_deep with one change, the graduation floor 0, so an entity
+    in a one-sentence passage can graduate on its own evidence.
+  version: "6.3.6"
+  pipeline_schema_version: "6.3"
+  engine_release: core_extractor_2026.09.1
+
+dependencies:
+  linguistic_pack: linguistic/en@6
+
+scoring_scope: full_vocab
+
+flow:
+  - step: preprocess_layout
+  - step: scan_relationship_signals
+    tags: [rel_scan]
+  - step: birth_slugs
+    policy:
+      max_candidates_per_role: 50
+      top_k: 50
+  - step: coalesce_slugs
+    identity: normalized_surface_and_section
+  - step: clean_candidates
+    policy:
+      sieves:
+        - lowercase_multiword
+        - span_shape
+        - sentence_initial_function_word
+        - ixbrl_camelcase_residue
+  - step: evidence_keywords
+  - step: evidence_model_ner
+    components: [spacy, gliner]
+  - step: evidence_anchors
+  - step: enrich_relation_model
+  - step: register_doc_aliases
+    self_reference_key: true
+  - step: claim_spans
+  - step: master_data_evidence
+  - step: discover_relationship_candidates
+  - step: observe_type
+    tags: [typing]
+    policy:
+      quorum_min_families: 1
+      dominance: {test: ratio, threshold: 1.25}
+      abstention: [UNKNOWN, AMBIGUOUS]
+      protection: [identity_confirmed_entropy_lock]
+      k_truncation: 5
+  - step: identity_snap
+  - step: bind_relationships
+    policy:
+      max_occurrences_per_role: 50
+  - step: admit
+    graduation: {min_rel_support: 0}
+  - step: suppressed_entity_registry
+
+decorators:
+  provenance_stamping:
+    decorates: pipeline
+    disposition: wired
+  assertion_semantics:
+    decorates: [bind_relationships]
+    disposition: {excluded: "no demonstrated output effect"}

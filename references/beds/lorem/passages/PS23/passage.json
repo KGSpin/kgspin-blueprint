@@ -1,0 +1,8 @@
+{
+ "passage": "PS23",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "How an apostrophe is typed changes nothing: the models read this sentence as one name with the curly apostrophe and as two with the straight one, so every model reads one form of it, and the text keeps its own."
+}

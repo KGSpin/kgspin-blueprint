@@ -1,0 +1,10 @@
+{
+ "passage": "PS25",
+ "fields": [
+  "relationships.competes_with.formation.co_member_pairs.COMPANY",
+  "relationships.competes_with.formation.enumeration"
+ ],
+ "bundle_variant": "competitors-co-members",
+ "flow_variant": "lorem_fan_out",
+ "note": "Every pair the weighted seat choice forms is an edge on the fan-out flow: on the variant bundle/variants/competitors-co-members the two members of the list pair with each other more strongly than with the name outside it, and that pair does not stand for the others."
+}

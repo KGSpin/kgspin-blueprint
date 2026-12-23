@@ -1,0 +1,87 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS12",
+ "entities": [
+  {
+   "name": "Larkspan Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS12"
+   ]
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS12"
+   ]
+  },
+  {
+   "name": "Quenby Ipsum Corp",
+   "type": "COMPANY",
+   "passages": [
+    "PS12"
+   ]
+  },
+  {
+   "name": "Brassvane Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS12"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Larkspan Corporation",
+   "predicate": "acquired",
+   "object": "Orvik Corporation",
+   "passages": [
+    "PS12"
+   ]
+  },
+  {
+   "subject": "Larkspan Corporation",
+   "predicate": "acquired",
+   "object": "Quenby Ipsum Corp",
+   "passages": [
+    "PS12"
+   ]
+  },
+  {
+   "subject": "Larkspan Corporation",
+   "predicate": "acquired",
+   "object": "Brassvane Corporation",
+   "passages": [
+    "PS12"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Larkspan Corporation",
+   "passages": [
+    "PS12"
+   ]
+  },
+  {
+   "subject": "Quenby Ipsum Corp",
+   "predicate": "acquired",
+   "object": "Larkspan Corporation",
+   "passages": [
+    "PS12"
+   ]
+  },
+  {
+   "subject": "Brassvane Corporation",
+   "predicate": "acquired",
+   "object": "Larkspan Corporation",
+   "passages": [
+    "PS12"
+   ]
+  }
+ ]
+}

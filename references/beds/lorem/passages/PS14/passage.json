@@ -1,0 +1,8 @@
+{
+ "passage": "PS14",
+ "fields": [
+  "relationships.is_subsidiary_of.formation.possessor_seat",
+  "relationships.is_subsidiary_of.seat_choice.weights.possessive.value"
+ ],
+ "note": "The verb that governs a noun cue is not the cue's own frame: \"chief\" is the subject of \"leads\", not what \"wholly owned subsidiary\" is about, so its possessor Brassvane Corporation casts no possessive vote toward the parent seat. No sentence word names the subsidiary, so no relationship between the two companies is stated. The engine still admits the edge the relationship model proposes between them, a recorded miss: the vote is right and the edge is not."
+}

@@ -1,0 +1,7 @@
+{
+ "passage": "PS27",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors"
+ ],
+ "note": "The pack's possessive_clitics lists the clitic in capitals under its own first form: the parser model reads a sentence in capitals with that form, whichever apostrophe is written, and the clitic is taken off the possessor's name."
+}

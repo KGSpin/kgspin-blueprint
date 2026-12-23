@@ -1,0 +1,35 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS21",
+ "entities": [
+  {
+   "name": "Corrin's Marine Group",
+   "type": "COMPANY",
+   "passages": [
+    "PS21"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "President of Corrin",
+   "passages": [
+    "PS21"
+   ]
+  },
+  {
+   "name": "Corrin",
+   "passages": [
+    "PS21"
+   ]
+  },
+  {
+   "name": "Marine Group",
+   "passages": [
+    "PS21"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

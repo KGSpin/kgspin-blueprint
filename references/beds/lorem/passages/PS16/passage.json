@@ -1,0 +1,8 @@
+{
+ "passage": "PS16",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "A possessor and what it possesses are two names on the fan-out flow, as on lorem_deep: the capitals run \"Larkspan Corporation's Dirve Platform\" was read whole by no model, and the models read \"Dirve Platform\" on its own, so the rule discovery's detections pass cuts it there and the company keeps its legal form."
+}

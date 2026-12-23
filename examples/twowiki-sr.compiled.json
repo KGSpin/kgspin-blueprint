@@ -4076,7 +4076,7 @@
         },
         "linguistic/en@7.0.0": {
           "path": "linguistic/en@7.0.0.yaml",
-          "sha256": "4a3d8bce89e9235f744220095105310dceba3c597c1573de145b87b275430607"
+          "sha256": "f1e8fd94a1bf61ec040945b99e3fb87d2b22b5b62d6bb39c0679c7c872dbedde"
         },
         "linguistic/global@1.0.0": {
           "path": "linguistic/global@1.0.0.yaml",
@@ -88311,9 +88311,19 @@
     },
     "possessive_clitics": [
       "'s",
-      "\u2019s"
+      "\u2019s",
+      "\u2019S",
+      "'S"
     ],
     "possessive_clitics__origins": [
+      {
+        "source": "linguistic/en@7.0.0#possessive_clitics",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#possessive_clitics",
+        "removed_by_not": false
+      },
       {
         "source": "linguistic/en@7.0.0#possessive_clitics",
         "removed_by_not": false

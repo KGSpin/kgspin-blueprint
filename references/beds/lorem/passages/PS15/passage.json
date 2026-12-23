@@ -1,0 +1,11 @@
+{
+ "passage": "PS15",
+ "fields": [
+  "protagonist.self_reference",
+  "relationships.is_subsidiary_of.formation.possessor_seat",
+  "relationships.is_subsidiary_of.seat_choice.weights.possessive.value"
+ ],
+ "main_entity": "Larkspan Maritime Holdings Corporation",
+ "flow_variant": "lorem_fan_out",
+ "note": "A written self-reference stands at its own words on the fan-out flow: \"Our\" is three letters, not the length of the registrant's name (which covered the words after it, the cue among them, and lost its possessive reading), so it votes the registrant into the parent seat."
+}
