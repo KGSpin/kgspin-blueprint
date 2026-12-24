@@ -1,0 +1,94 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "EV24",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV24"
+   ]
+  },
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV24"
+   ]
+  },
+  {
+   "name": "Darvale Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV24"
+   ]
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV24"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "bound_subsidiary",
+   "object": "Pellam Corporation",
+   "passages": [
+    "EV24"
+   ]
+  },
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "bound_subsidiary",
+   "object": "Darvale Corporation",
+   "passages": [
+    "EV24"
+   ]
+  },
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Darvale Corporation",
+   "passages": [
+    "EV24"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Pellam Corporation",
+   "passages": [
+    "EV24"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Darvale Corporation",
+   "predicate": "bound_subsidiary",
+   "object": "Castrel Corporation",
+   "passages": [
+    "EV24"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Darvale Corporation",
+   "passages": [
+    "EV24"
+   ]
+  },
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Orvik Corporation",
+   "passages": [
+    "EV24"
+   ]
+  }
+ ]
+}

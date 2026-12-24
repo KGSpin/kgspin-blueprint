@@ -1,0 +1,57 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "EV54",
+ "entities": [
+  {
+   "name": "Halvern Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV54"
+   ]
+  },
+  {
+   "name": "Vera Lisk",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "EV54"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Halvern Corporation",
+   "predicate": "bound_leader",
+   "object": "Vera Lisk",
+   "passages": [
+    "EV54"
+   ]
+  },
+  {
+   "subject": "Vera Lisk",
+   "predicate": "holds_position_at",
+   "object": "Halvern Corporation",
+   "passages": [
+    "EV54"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "President Vera Lisk",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "EV54"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Halvern Corporation",
+   "predicate": "offers",
+   "object": "Vera Lisk",
+   "passages": [
+    "EV54"
+   ]
+  }
+ ]
+}

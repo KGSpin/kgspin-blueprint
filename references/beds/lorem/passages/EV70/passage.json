@@ -1,0 +1,18 @@
+{
+ "passage": "EV70",
+ "fields": [
+  "relationships.offers.cues.threshold",
+  "relationships.offers.cues.tokens[0].weight"
+ ],
+ "main_entity": "Orvik Corporation",
+ "readings": [
+  {
+   "flow": "lorem_deep",
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Quellor Suite",
+   "reason": "list_unit"
+  }
+ ],
+ "note": "A list below its header: the header's cue word forms each row's offer, and the main company is written in the header. A known miss: the engine keeps the bullet in the names after the first, which the gold denies."
+}

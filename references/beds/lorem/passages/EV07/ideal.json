@@ -1,0 +1,30 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "EV07",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV07"
+   ]
+  },
+  {
+   "name": "Orvik Dynamics Kit",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "EV07"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Orvik Dynamics Kit",
+   "passages": [
+    "EV07"
+   ]
+  }
+ ]
+}

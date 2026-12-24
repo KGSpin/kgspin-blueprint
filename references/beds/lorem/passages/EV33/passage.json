@@ -1,0 +1,9 @@
+{
+ "passage": "EV33",
+ "fields": [
+  "relationships.acquired.anchors",
+  "relationships.acquired.confidence_floor.model_proposal"
+ ],
+ "bundle_variant": "contradictor-floors",
+ "note": "The same contradictor on a floor per source, at half weight. A strong model proposal stays above its floor, so the engine may keep the relationship: the contradictor's weight and the model's floor are the levers."
+}

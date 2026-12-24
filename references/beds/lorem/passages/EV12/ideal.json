@@ -1,0 +1,63 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "EV12",
+ "entities": [
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV12"
+   ]
+  },
+  {
+   "name": "Darvale Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV12"
+   ]
+  },
+  {
+   "name": "Jane Pell",
+   "type": "PERSON",
+   "passages": [
+    "EV12"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "bound_subsidiary",
+   "object": "Darvale Corporation",
+   "passages": [
+    "EV12"
+   ]
+  },
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Darvale Corporation",
+   "passages": [
+    "EV12"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Darvale Corporation",
+   "predicate": "acquired",
+   "object": "Castrel Corporation",
+   "passages": [
+    "EV12"
+   ]
+  },
+  {
+   "subject": "Darvale Corporation",
+   "predicate": "bound_person",
+   "object": "Jane Pell",
+   "passages": [
+    "EV12"
+   ]
+  }
+ ]
+}

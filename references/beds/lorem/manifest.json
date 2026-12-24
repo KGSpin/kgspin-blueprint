@@ -15,9 +15,9 @@
  },
  "summary": {
   "fields": 675,
-  "TAGGED": 235,
-  "PENDING": 440,
-  "passages": 212
+  "TAGGED": 243,
+  "PENDING": 432,
+  "passages": 261
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -646,8 +646,10 @@
   },
   "ontology.effective_lists.COMMERCIAL_OFFERING.surface_policy": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/surface_policy",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "EV71"
+   ]
   },
   "ontology.effective_lists.COMMERCIAL_OFFERING.model_label": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/model_label",
@@ -1054,7 +1056,8 @@
    "passages": [
     "OT01",
     "CN06",
-    "CN07"
+    "CN07",
+    "EV73"
    ]
   },
   "relationships.holds_position_at.negation": {
@@ -1079,8 +1082,10 @@
   },
   "relationships.holds_position_at.precision.licensing_cue.enabled": {
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "EV73"
+   ]
   },
   "relationships.holds_position_at.precision.licensing_cue.cue_window_tokens": {
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens",
@@ -1273,7 +1278,12 @@
     "XS04",
     "PS07",
     "PS09",
-    "PS13"
+    "PS13",
+    "EV04",
+    "EV09",
+    "EV10",
+    "EV25",
+    "EV43"
    ]
   },
   "relationships.is_subsidiary_of.negation": {
@@ -1313,8 +1323,20 @@
   },
   "relationships.is_subsidiary_of.precision.licensing_cue.inversion_cues": {
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "EV10",
+    "EV11",
+    "EV12",
+    "EV13",
+    "EV14",
+    "EV15",
+    "EV17",
+    "EV18",
+    "EV19",
+    "EV21",
+    "EV24"
+   ]
   },
   "relationships.is_subsidiary_of.precision.citation_shape_sieve.enabled": {
    "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
@@ -1459,7 +1481,8 @@
    "passages": [
     "E021",
     "E104",
-    "PS10"
+    "PS10",
+    "EV08"
    ]
   },
   "relationships.is_subsidiary_of.seat_choice.anchor_complement_seat": {
@@ -1596,7 +1619,15 @@
     "NG15",
     "NG16",
     "LF01",
-    "LC01"
+    "LC01",
+    "EV0L",
+    "EV16A",
+    "EV16B",
+    "EV30",
+    "EV31",
+    "EV32",
+    "EV33",
+    "EV34"
    ]
   },
   "relationships.acquired.negation": {
@@ -1642,8 +1673,17 @@
   },
   "relationships.acquired.precision.licensing_cue.inversion_cues": {
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "EV16A",
+    "EV16B",
+    "EV20A",
+    "EV20B",
+    "EV21",
+    "EV23",
+    "EV26",
+    "EV27"
+   ]
   },
   "relationships.acquired.precision.citation_shape_sieve.enabled": {
    "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
@@ -1798,7 +1838,9 @@
    "slot": "relationships/<REL_NAME>/confidence_floor",
    "status": "TAGGED",
    "passages": [
-    "GN0175"
+    "GN0175",
+    "EV33",
+    "EV34"
    ]
   },
   "relationships.acquired.seat_choice.weights.position.value": {
@@ -1962,8 +2004,11 @@
   },
   "relationships.divested.precision.licensing_cue.inversion_cues": {
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "EV23",
+    "EV26"
+   ]
   },
   "relationships.divested.precision.citation_shape_sieve.enabled": {
    "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
@@ -2154,14 +2199,16 @@
    "slot": "relationships/<REL_NAME>/subject_types",
    "status": "TAGGED",
    "passages": [
-    "E001"
+    "E001",
+    "EV06"
    ]
   },
   "relationships.offers.object_types": {
    "slot": "relationships/<REL_NAME>/object_types",
    "status": "TAGGED",
    "passages": [
-    "E001"
+    "E001",
+    "EV07"
    ]
   },
   "relationships.offers.protagonist_role": {
@@ -2194,8 +2241,10 @@
   },
   "relationships.offers.negation": {
    "slot": "relationships/<REL_NAME>/negation",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "EV05"
+   ]
   },
   "relationships.offers.embedded_master": {
    "slot": "relationships/<REL_NAME>/embedded_master",
@@ -2231,8 +2280,11 @@
   },
   "relationships.offers.precision.licensing_cue.inversion_cues": {
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "EV02",
+    "EV22"
+   ]
   },
   "relationships.offers.precision.citation_shape_sieve.enabled": {
    "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
@@ -2259,7 +2311,10 @@
    "passages": [
     "TM03",
     "PS01",
-    "PS05"
+    "PS05",
+    "EV01",
+    "EV02",
+    "EV54"
    ]
   },
   "relationships.offers.formation.object_seat": {
@@ -2278,7 +2333,8 @@
    "slot": "relationships/<REL_NAME>/formation/enumeration",
    "status": "TAGGED",
    "passages": [
-    "E001"
+    "E001",
+    "EV05"
    ]
   },
   "relationships.offers.formation.subject_gate": {
@@ -2340,14 +2396,17 @@
    "slot": "relationships/<REL_NAME>/cues/threshold",
    "status": "TAGGED",
    "passages": [
-    "GN0195"
+    "GN0195",
+    "EV03",
+    "EV70"
    ]
   },
   "relationships.offers.cues.tokens[0].weight": {
    "slot": "relationships/<REL_NAME>/cues/tokens/weight",
    "status": "TAGGED",
    "passages": [
-    "GN0195"
+    "GN0195",
+    "EV70"
    ]
   },
   "relationships.offers.cues.tokens[0].token": {
@@ -2530,8 +2589,11 @@
   },
   "relationships.competes_with.precision.licensing_cue.inversion_cues": {
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "EV15",
+    "EV27"
+   ]
   },
   "relationships.competes_with.precision.citation_shape_sieve.enabled": {
    "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
@@ -2617,7 +2679,8 @@
     "E1622",
     "FN23a",
     "PS25",
-    "PS30"
+    "PS30",
+    "EV72"
    ]
   },
   "relationships.competes_with.seats.subject.dominance_ratio": {
@@ -2719,7 +2782,10 @@
    "status": "TAGGED",
    "passages": [
     "GS0189",
-    "PS03"
+    "PS03",
+    "EV40",
+    "EV41",
+    "EV42"
    ]
   },
   "relationships.advises.formation.acquirer_clause_licence": {
@@ -3252,7 +3318,8 @@
    "slot": "relationships/<REL_NAME>/anchors",
    "status": "TAGGED",
    "passages": [
-    "L27a"
+    "L27a",
+    "EV10"
    ]
   },
   "relationships.bound_subsidiary.negation": {
@@ -3364,7 +3431,12 @@
    "status": "TAGGED",
    "passages": [
     "E001",
-    "E115"
+    "E115",
+    "EV50",
+    "EV51",
+    "EV52",
+    "EV53",
+    "EV55"
    ]
   },
   "relationships.bound_leader.protagonist_role": {

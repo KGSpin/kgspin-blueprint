@@ -1,0 +1,8 @@
+{
+ "passage": "EV51",
+ "fields": [
+  "relationships.bound_leader.object_types"
+ ],
+ "bundle_variant": "leader-title-cue",
+ "note": "The company written right before the title is tied to it."
+}

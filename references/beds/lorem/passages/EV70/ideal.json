@@ -1,0 +1,94 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "EV70",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV70"
+   ]
+  },
+  {
+   "name": "Quellor Suite",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "EV70"
+   ]
+  },
+  {
+   "name": "Vessal Kit",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "EV70"
+   ]
+  },
+  {
+   "name": "Tessaly Kit",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "EV70"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Quellor Suite",
+   "passages": [
+    "EV70"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Vessal Kit",
+   "passages": [
+    "EV70"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Tessaly Kit",
+   "passages": [
+    "EV70"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "• Vessal Kit",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "EV70"
+   ]
+  },
+  {
+   "name": "• Tessaly Kit",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "EV70"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "• Vessal Kit",
+   "passages": [
+    "EV70"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "• Tessaly Kit",
+   "passages": [
+    "EV70"
+   ]
+  }
+ ]
+}

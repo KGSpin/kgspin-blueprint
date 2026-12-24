@@ -1,0 +1,8 @@
+{
+ "passage": "EV05",
+ "fields": [
+  "relationships.offers.formation.enumeration",
+  "relationships.offers.negation"
+ ],
+ "note": "The negation word belongs to the second clause: it denies that offer and leaves the first."
+}

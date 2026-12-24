@@ -1,0 +1,17 @@
+{
+ "passage": "EV72",
+ "fields": [
+  "relationships.competes_with.formation.co_member_pairs.COMPANY"
+ ],
+ "bundle_variant": "competitors-pairs",
+ "readings": [
+  {
+   "flow": "lorem_deep",
+   "subject": "Orvik Corporation",
+   "predicate": "competes_with",
+   "object": "Pellam Corporation",
+   "reason": "co_member_list"
+  }
+ ],
+ "note": "The members of a list of competitors compete with each other as well as with the company the list belongs to."
+}

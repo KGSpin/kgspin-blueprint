@@ -1,0 +1,47 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "EV51",
+ "entities": [
+  {
+   "name": "Ostrevan Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV51"
+   ]
+  },
+  {
+   "name": "Dana Quillon",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "EV51"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Ostrevan Corporation",
+   "predicate": "bound_leader",
+   "object": "Dana Quillon",
+   "passages": [
+    "EV51"
+   ]
+  },
+  {
+   "subject": "Dana Quillon",
+   "predicate": "holds_position_at",
+   "object": "Ostrevan Corporation",
+   "passages": [
+    "EV51"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Chairman Dana Quillon",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "EV51"
+   ]
+  }
+ ]
+}

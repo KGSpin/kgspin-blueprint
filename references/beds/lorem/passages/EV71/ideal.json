@@ -1,0 +1,45 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "EV71",
+ "entities": [
+  {
+   "name": "Orchard",
+   "type": "COMPANY",
+   "passages": [
+    "EV71"
+   ]
+  },
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV71"
+   ]
+  },
+  {
+   "name": "Opal Engine",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "EV71"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orchard",
+   "predicate": "acquired",
+   "object": "Harvell Corporation",
+   "passages": [
+    "EV71"
+   ]
+  },
+  {
+   "subject": "Orchard",
+   "predicate": "offers",
+   "object": "Opal Engine",
+   "passages": [
+    "EV71"
+   ]
+  }
+ ]
+}

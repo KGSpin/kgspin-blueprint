@@ -1,0 +1,8 @@
+{
+ "passage": "EV55",
+ "fields": [
+  "relationships.bound_leader.object_types"
+ ],
+ "bundle_variant": "leader-title-cue",
+ "note": "A person a company hires holds a position there. Which company she chairs is not said, so no leadership is graded. A rule about titles moves no other relationship of the sentence."
+}

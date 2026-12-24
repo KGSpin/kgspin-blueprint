@@ -1,0 +1,8 @@
+{
+ "passage": "EV50",
+ "fields": [
+  "relationships.bound_leader.object_types"
+ ],
+ "bundle_variant": "leader-title-cue",
+ "note": "A title before a name belongs to the name and is not part of it; the possessive ties the company to the title."
+}

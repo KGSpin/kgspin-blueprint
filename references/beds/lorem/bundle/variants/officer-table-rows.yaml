@@ -1,0 +1,9 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# A row of an officer table holds no clause, so no cue in its clause can license the title in it: the licence is off.
+relationships:
+  holds_position_at:
+    precision:
+      licensing_cue:
+        enabled: disabled

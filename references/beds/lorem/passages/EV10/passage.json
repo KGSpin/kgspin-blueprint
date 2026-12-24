@@ -1,0 +1,9 @@
+{
+ "passage": "EV10",
+ "fields": [
+  "relationships.bound_subsidiary.anchors",
+  "relationships.is_subsidiary_of.anchors",
+  "relationships.is_subsidiary_of.precision.licensing_cue.inversion_cues"
+ ],
+ "note": "The contrasted name is not a party to the main statement, whichever producer proposes it."
+}

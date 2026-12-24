@@ -1,0 +1,25 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# A declared contradictor of `acquired` on a summed floor: the weighted confidence of every source together, against
+# one floor.
+relationships:
+  acquired:
+    contradictors:
+    - tokens:
+      - certain assets
+    evidence_weights:
+      anchor: {value: 1.0}
+      cue_claim: {value: 1.0}
+      model_proposal: {value: 0.6}
+      bind: {value: 1.0}
+      embedded_master: {value: 1.0}
+    confidence_floor:
+      anchor: null
+      cue_claim: null
+      model_proposal: null
+      mass: 0.2
+    seat_choice:
+      weights:
+        contradictor:
+          value: 1.0

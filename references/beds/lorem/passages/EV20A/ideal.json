@@ -1,0 +1,30 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "EV20A",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV20A"
+   ]
+  },
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV20A"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Harvell Corporation",
+   "passages": [
+    "EV20A"
+   ]
+  }
+ ]
+}

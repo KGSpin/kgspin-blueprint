@@ -1,0 +1,24 @@
+{
+ "passage": "EV71",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.surface_policy"
+ ],
+ "bundle_variant": "compound-offers",
+ "readings": [
+  {
+   "flow": "lorem_deep",
+   "subject": "Orchard",
+   "predicate": "offers",
+   "object": "Opal Engine",
+   "reason": "compound_formation"
+  },
+  {
+   "flow": "lorem_fan_out",
+   "subject": "Orchard",
+   "predicate": "offers",
+   "object": "Opal Engine",
+   "reason": "compound_formation"
+  }
+ ],
+ "note": "A product written after its maker's name: the compound itself states the offer."
+}

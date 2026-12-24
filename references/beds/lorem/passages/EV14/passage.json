@@ -1,0 +1,7 @@
+{
+ "passage": "EV14",
+ "fields": [
+  "relationships.is_subsidiary_of.precision.licensing_cue.inversion_cues"
+ ],
+ "note": "The contrast cancels Pellam's part in the main statement and nothing else: that Pellam is Orvik's parent is a fact inside it. The engine has no reading yet for a possessed parent, so that fact may be missed."
+}

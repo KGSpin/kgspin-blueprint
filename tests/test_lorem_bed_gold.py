@@ -112,6 +112,10 @@ def _passage_ids() -> List[str]:
     return sorted(p.name for p in PASSAGES.iterdir() if p.is_dir())
 
 
+def _passage(pid: str) -> Dict[str, Any]:
+    return json.loads((PASSAGES / pid / "passage.json").read_text(encoding="utf-8"))
+
+
 def test_the_bed_has_passages():
     assert len(_passage_ids()) > 100
 
@@ -122,6 +126,32 @@ def test_a_lorem_ideal_ties_every_item_to_its_passage_and_repeats_agree(pid):
     assert ideal.get("passage") == pid
     # a passage is extracted and graded alone: its graded unit is itself
     assert check_ideal(ideal, [pid]) == []
+
+
+def test_the_manifest_names_the_passages_there_are_at_the_fields_they_name():
+    manifest = json.loads((PASSAGES.parent / "manifest.json").read_text(encoding="utf-8"))
+    tagged = {pid: set() for pid in _passage_ids()}
+    for field, entry in manifest["fields"].items():
+        for pid in entry.get("passages") or ():
+            assert pid in tagged, f"{field} names {pid}, a passage with no file"
+            tagged[pid].add(field)
+        assert (entry["status"] == "TAGGED") is bool(entry.get("passages")), field
+    assert tagged == {pid: set(_passage(pid)["fields"]) for pid in tagged}
+    assert manifest["summary"]["passages"] == len(tagged)
+
+
+def test_a_reading_a_passage_is_there_for_is_a_fact_of_its_gold():
+    """`readings` in passage.json: kgspin-core's wiring check asks that each is made; the gold states each one."""
+    flows = {"lorem_deep", *(p.name.split(".")[0] for p in (PASSAGES.parent / "flow/variants").glob("*.FLOW.yaml"))}
+    seen = set()
+    for pid in _passage_ids():
+        ideal = json.loads((PASSAGES / pid / "ideal.json").read_text(encoding="utf-8"))
+        stated = {_rel_key(r, _spellings(ideal)) for r in ideal["relationships"]}
+        for reading in _passage(pid).get("readings") or ():
+            assert set(reading) == {"flow", "subject", "predicate", "object", "reason"}, pid
+            assert reading["flow"] in flows and _rel_key(reading, _spellings(ideal)) in stated, (pid, reading)
+            seen.add(reading["reason"])
+    assert {"list_unit", "compound_formation", "co_member_list", "officer_table"} <= seen
 
 
 # --- the rules on made-up ideals ----------------------------------------------------------------------------------

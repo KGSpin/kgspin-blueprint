@@ -1,0 +1,8 @@
+{
+ "passage": "EV26",
+ "fields": [
+  "relationships.acquired.precision.licensing_cue.inversion_cues",
+  "relationships.divested.precision.licensing_cue.inversion_cues"
+ ],
+ "note": "The contrast covers the verb \"acquired\" alone; Harvell is the object of both verbs. Read as covering Harvell too, the contrast would also take back the sale. The engine keeps the purchase today, because the two relationships exclude each other."
+}

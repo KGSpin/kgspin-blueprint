@@ -1,0 +1,48 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "EV11",
+ "entities": [
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV11"
+   ]
+  },
+  {
+   "name": "Darvale Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV11"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "bound_subsidiary",
+   "object": "Darvale Corporation",
+   "passages": [
+    "EV11"
+   ]
+  },
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Darvale Corporation",
+   "passages": [
+    "EV11"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Darvale Corporation",
+   "predicate": "bound_subsidiary",
+   "object": "Castrel Corporation",
+   "passages": [
+    "EV11"
+   ]
+  }
+ ]
+}

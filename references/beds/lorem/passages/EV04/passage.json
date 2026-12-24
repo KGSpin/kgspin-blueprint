@@ -1,0 +1,7 @@
+{
+ "passage": "EV04",
+ "fields": [
+  "relationships.is_subsidiary_of.anchors"
+ ],
+ "note": "A possessive list header. On fan-out the header's name may be read together with what it possesses."
+}

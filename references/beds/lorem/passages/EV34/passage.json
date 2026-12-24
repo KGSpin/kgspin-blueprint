@@ -1,0 +1,9 @@
+{
+ "passage": "EV34",
+ "fields": [
+  "relationships.acquired.anchors",
+  "relationships.acquired.confidence_floor.model_proposal"
+ ],
+ "bundle_variant": "contradictor-model-floor",
+ "note": "EV33 with the model's floor raised: the contradicted proposal falls below it."
+}

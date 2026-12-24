@@ -1,0 +1,7 @@
+{
+ "passage": "EV08",
+ "fields": [
+  "relationships.is_subsidiary_of.confidence_floor.model_proposal"
+ ],
+ "note": "An apposition states the parent with no declared trigger. A known miss: the engine reads the two names as members of one list."
+}

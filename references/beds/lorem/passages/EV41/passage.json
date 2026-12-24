@@ -1,0 +1,7 @@
+{
+ "passage": "EV41",
+ "fields": [
+  "relationships.advises.formation.possessive_is_rel_marker"
+ ],
+ "note": "\"client\" states the advice, and the title says the possessor is a person. The title also makes him a leader, and bound_person takes only a PERSON, so that edge is denied."
+}

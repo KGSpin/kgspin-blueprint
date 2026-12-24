@@ -1,0 +1,7 @@
+{
+ "passage": "EV40",
+ "fields": [
+  "relationships.advises.formation.possessive_is_rel_marker"
+ ],
+ "note": "A product has clients but advises nobody."
+}

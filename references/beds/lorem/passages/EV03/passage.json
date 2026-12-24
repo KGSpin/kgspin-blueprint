@@ -1,0 +1,7 @@
+{
+ "passage": "EV03",
+ "fields": [
+  "relationships.offers.cues.threshold"
+ ],
+ "note": "A list stands in its header's clause: the colon and the semicolon do not cut its rows from it. On lorem_deep the header's words stay below the cue threshold, so no list is read; EV70 is the list that is."
+}

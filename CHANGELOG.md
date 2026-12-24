@@ -7,6 +7,21 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Changed
 
+- **Lorem bed: forty-nine passages on what a relationship rests on.** EV01 to EV0L: what forms a relationship (a
+  possessive, a list, a cue, a relation model) and which of them a trigger's licence can speak of. EV10 to EV25: what a
+  contrast ("rather than", "instead of", "without") takes back, and what it leaves. EV30 to EV34: a declared
+  contradictor on a summed floor and on a floor per source. EV40 to EV43: endpoints that must be what they are on their
+  own evidence. EV50 to EV55: a title before a name. EV70 to EV73: one witness each for a list below its header, a
+  product named after its maker, two members of one list, and a row of an officer table; each names in `readings` the
+  reading that must have formed it. EV26 and EV27 show how far a contrast may reach. Each ideal graph
+  is what the text says; the engine misses some of them, and a passage's `note` says which are known misses. They run on
+  `lorem_deep`, and kgspin-core can run the whole bed on `lorem_fan_out` too (`lorem --flow lorem_fan_out`). Seven
+  bundle variants come with them: `contradictor-mass`, `contradictor-floors`, `contradictor-model-floor`,
+  `leader-title-cue`, `compound-offers`, `competitors-pairs` and `officer-table-rows`. Eight more fields have a passage:
+  `offers`' `negation`, and `precision.licensing_cue.inversion_cues` on `is_subsidiary_of`, `acquired`, `divested`,
+  `offers` and `competes_with`, `surface_policy` on COMMERCIAL_OFFERING, and `precision.licensing_cue.enabled` on
+  `holds_position_at`. A test holds the manifest to the passages there are. PS02's note now says which of its two
+  readings has a licence to lose. The lorem bundle does not move.
 - **Lorem bed: thirteen passages for corrected extraction behaviour.** On the fan-out flow variant: CN01 to CN04 (a name
   written with a comma before its legal form: alone, first in a list, before "and", and with a second comma), CN05 (the
   control: a place and its state after a comma), CN06 and CN07 (a person with letters after the name that are also a

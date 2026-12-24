@@ -1,0 +1,48 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "EV42",
+ "entities": [
+  {
+   "name": "Nelven Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV42"
+   ]
+  },
+  {
+   "name": "Rosalin Gaethen",
+   "type": "PERSON",
+   "passages": [
+    "EV42"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Rosalin Gaethen",
+   "predicate": "advises",
+   "object": "Nelven Corporation",
+   "passages": [
+    "EV42"
+   ]
+  },
+  {
+   "subject": "Nelven Corporation",
+   "predicate": "bound_person",
+   "object": "Rosalin Gaethen",
+   "passages": [
+    "EV42"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Nelven Corporation",
+   "predicate": "bound_leader",
+   "object": "Rosalin Gaethen",
+   "passages": [
+    "EV42"
+   ]
+  }
+ ]
+}

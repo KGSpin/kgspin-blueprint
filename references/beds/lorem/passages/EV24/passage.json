@@ -1,0 +1,7 @@
+{
+ "passage": "EV24",
+ "fields": [
+  "relationships.is_subsidiary_of.precision.licensing_cue.inversion_cues"
+ ],
+ "note": "A contrast covers a mention in its own sentence, never the company: the next sentence states a fact about the same one."
+}

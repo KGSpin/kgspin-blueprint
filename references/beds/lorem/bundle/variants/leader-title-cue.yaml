@@ -1,0 +1,15 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# A title as a cue of leadership: bound_leader declares the cue "chairman", which alone reaches the threshold.
+# A relationship with cues declares no bound anchor, so its one anchor loses its bind.
+relationships:
+  bound_leader:
+    anchors:
+    - tokens:
+      - is led by
+    cues:
+      threshold: 1.0
+      tokens:
+      - token: chairman
+        weight: 1.0

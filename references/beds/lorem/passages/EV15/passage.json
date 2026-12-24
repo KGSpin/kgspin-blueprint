@@ -1,0 +1,8 @@
+{
+ "passage": "EV15",
+ "fields": [
+  "relationships.competes_with.precision.licensing_cue.inversion_cues",
+  "relationships.is_subsidiary_of.precision.licensing_cue.inversion_cues"
+ ],
+ "note": "The contrasted name at the end: neither a parent nor, on this text, a rival."
+}

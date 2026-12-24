@@ -1,0 +1,30 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "EV43",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV43"
+   ]
+  },
+  {
+   "name": "Quellor Suite",
+   "type": "COMPANY",
+   "passages": [
+    "EV43"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Quellor Suite",
+   "predicate": "is_subsidiary_of",
+   "object": "Orvik Corporation",
+   "passages": [
+    "EV43"
+   ]
+  }
+ ]
+}

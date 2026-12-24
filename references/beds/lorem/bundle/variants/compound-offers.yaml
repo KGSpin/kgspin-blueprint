@@ -1,0 +1,15 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# A product written after its maker's name states the offer (compound_formation), and is graded by its own name. The
+# offers seat for a master's name inside a longer name is dropped: it would take the same words first.
+compound_formation:
+  enabled: true
+  predicate: offers
+ontology:
+  PRODUCT:
+    COMMERCIAL_OFFERING:
+      surface_policy: core
+relationships:
+  offers:
+    embedded_master: null

@@ -25,7 +25,7 @@ flow/lorem_deep.FLOW.yaml            the flow a passage runs on: discovery_deep 
                                      passage naming a flow variant runs on that instead)
 flow/variants/<name>.FLOW.yaml       EXPERIMENTAL: another flow a passage may run on in place of lorem_deep, for a
                                      mechanism only that flow's steps reach (lorem_fan_out: fan_out_deep with
-                                     graduation floor 0)
+                                     graduation floor 0); kgspin-core's runner can also run every passage on it
 genre/lorem.GENRE.yaml               the passages' document form (sec_filing's layout signals)
 master-data.json                     the made-up master-data records the passages name (maintained by hand)
 manifest.json                        every field of the bundle -> the passages that exercise it
@@ -33,9 +33,13 @@ passages/<id>/passage.txt            a passage: one to three made-up sentences
 passages/<id>/passage.json           the bundle fields it exercises, its main entity if it has one, an
                                      optional `note` (a known gap the passage records), an optional
                                      `bundle_variant` (EXPERIMENTAL: the variant bundle it runs on) and an
-                                     optional `flow_variant` (EXPERIMENTAL: the flow variant it runs on)
+                                     optional `flow_variant` (EXPERIMENTAL: the flow variant it runs on), and
+                                     optional `readings` (EXPERIMENTAL: the readings it is there to show, each a flow,
+                                     a relationship and the reason that must have formed it; kgspin-core's runner
+                                     fails a passage that does not show one)
 bundle/variants/<name>.yaml          EXPERIMENTAL: an overlay on lorem.yaml for a setting the shared bundle leaves
-                                     off, holding only the keys that differ (mentions-record: mentions_record.enabled).
+                                     off, holding only the keys that differ (mentions-record: mentions_record.enabled); a key
+                                     set to null is read as absent (contradictor-mass drops three floors).
                                      kgspin-core's lorem runner merges it onto lorem.yaml (maps merge key by key; any
                                      other value, a list included, replaces) and compiles the result with this
                                      repository's compiler into its work folder; no compiled variant is committed

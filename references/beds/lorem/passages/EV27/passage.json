@@ -1,0 +1,8 @@
+{
+ "passage": "EV27",
+ "fields": [
+  "relationships.acquired.precision.licensing_cue.inversion_cues",
+  "relationships.competes_with.precision.licensing_cue.inversion_cues"
+ ],
+ "note": "\"its rival\" states inside the contrast that the two compete. A model's reading names no word of its own, so nothing says that it read the fact inside the contrast and not the statement across it."
+}

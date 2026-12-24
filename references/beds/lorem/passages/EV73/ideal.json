@@ -1,0 +1,84 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "EV73",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "EV73"
+   ]
+  },
+  {
+   "name": "Wren Oyelaran",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "EV73"
+   ]
+  },
+  {
+   "name": "Marisol Adeyinka",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "EV73"
+   ]
+  },
+  {
+   "name": "Tove Arland",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "EV73"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Wren Oyelaran",
+   "predicate": "holds_position_at",
+   "object": "Orvik Corporation",
+   "passages": [
+    "EV73"
+   ]
+  },
+  {
+   "subject": "Marisol Adeyinka",
+   "predicate": "holds_position_at",
+   "object": "Orvik Corporation",
+   "passages": [
+    "EV73"
+   ]
+  },
+  {
+   "subject": "Tove Arland",
+   "predicate": "holds_position_at",
+   "object": "Orvik Corporation",
+   "passages": [
+    "EV73"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "bound_leader",
+   "object": "Wren Oyelaran",
+   "passages": [
+    "EV73"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "bound_leader",
+   "object": "Marisol Adeyinka",
+   "passages": [
+    "EV73"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "bound_leader",
+   "object": "Tove Arland",
+   "passages": [
+    "EV73"
+   ]
+  }
+ ]
+}
