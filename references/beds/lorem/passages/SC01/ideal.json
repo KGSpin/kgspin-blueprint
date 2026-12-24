@@ -1,0 +1,43 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "SC01",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "SC01"
+   ]
+  },
+  {
+   "name": "Corvexa® Desk Lamp",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "SC01"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Corvexa® Desk Lamp",
+   "passages": [
+    "SC01"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Corvexa",
+   "passages": [
+    "SC01"
+   ]
+  }
+ ],
+ "no_other_relationships": {
+  "passages": [
+   "SC01"
+  ]
+ }
+}

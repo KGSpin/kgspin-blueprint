@@ -1,0 +1,83 @@
+{
+ "passage": "LD01",
+ "fields": [
+  "relationships.acquired.anchors",
+  "relationships.competes_with.anchors",
+  "relationships.holds_position_at.anchors",
+  "relationships.is_subsidiary_of.anchors"
+ ],
+ "main_entity": "Orvik Corporation",
+ "readings": [
+  {
+   "flow": "lorem_fan_out",
+   "subject": "Orrin Talvek",
+   "predicate": "holds_position_at",
+   "object": "Orvik Corporation",
+   "reason": "anchor_binder"
+  },
+  {
+   "flow": "lorem_fan_out",
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Harvell Corporation",
+   "reason": "anchor_binder"
+  },
+  {
+   "flow": "lorem_fan_out",
+   "subject": "Castrel Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Orvik Corporation",
+   "reason": "anchor_binder"
+  },
+  {
+   "flow": "lorem_fan_out",
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Quellor Suite",
+   "reason": "typed_offerings_in_span"
+  },
+  {
+   "flow": "lorem_fan_out",
+   "subject": "Orvik Corporation",
+   "predicate": "competes_with",
+   "object": "Pellam Corporation",
+   "reason": "anchor_binder"
+  },
+  {
+   "flow": "lorem_deep",
+   "subject": "Orrin Talvek",
+   "predicate": "holds_position_at",
+   "object": "Orvik Corporation",
+   "reason": "trigger"
+  },
+  {
+   "flow": "lorem_deep",
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Harvell Corporation",
+   "reason": "trigger"
+  },
+  {
+   "flow": "lorem_deep",
+   "subject": "Castrel Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Orvik Corporation",
+   "reason": "trigger"
+  },
+  {
+   "flow": "lorem_deep",
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Quellor Suite",
+   "reason": "type_signature"
+  },
+  {
+   "flow": "lorem_deep",
+   "subject": "Orvik Corporation",
+   "predicate": "competes_with",
+   "object": "Pellam Corporation",
+   "reason": "trigger"
+  }
+ ],
+ "note": "A long document: five plain statements (an officer, an acquisition, a subsidiary, a product, a rival) among ninety made-up places, sixty before the first statement, each place named twice and each of the five names once. A limit on the names a whole document may hold, by order or by how often a name is written, drops the five, and on lorem_fan_out the `readings` of four statements then fail (the step that claims the product's sentence finds the product again). The places are not graded: lorem_fan_out admits a few of them under a wrong type."
+}

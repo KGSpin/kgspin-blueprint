@@ -29,7 +29,7 @@ flow/variants/<name>.FLOW.yaml       EXPERIMENTAL: another flow a passage may ru
 genre/lorem.GENRE.yaml               the passages' document form (sec_filing's layout signals)
 master-data.json                     the made-up master-data records the passages name (maintained by hand)
 manifest.json                        every field of the bundle -> the passages that exercise it
-passages/<id>/passage.txt            a passage: one to three made-up sentences
+passages/<id>/passage.txt            a passage: one to three made-up sentences (LD01: a long document)
 passages/<id>/passage.json           the bundle fields it exercises, its main entity if it has one, an
                                      optional `note` (a known gap the passage records), an optional
                                      `bundle_variant` (EXPERIMENTAL: the variant bundle it runs on) and an
@@ -110,7 +110,9 @@ request.
 
 ## What the set is
 
-The passages are made-up text, one to three sentences each. Each names the bundle fields it exercises
+The passages are made-up text, one to three sentences each, but for LD01: about ninety sentences and ninety
+filler names around five plain statements, so that a limit which binds only on a long document fails here. Each names
+the bundle fields it exercises
 (`passage.json`) and has an ideal graph written by hand for the wiring check; some are negative controls,
 whose ideal graph states that no relationship is found. The relationship-field passages (RF01 to RF65) and the mentions-record passage (MR01) state no document
 date unless their `passage.json` gives one (`document_date`, RF02 and RF31), so a tense they expect is one the

@@ -26,7 +26,6 @@ flow:
   - step: birth_slugs
     policy:
       max_candidates_per_role: 50
-      top_k: 50
   - step: coalesce_slugs
     identity: normalized_surface_and_section
   - step: clean_candidates
@@ -40,10 +39,10 @@ flow:
   - step: evidence_model_ner
     components: [spacy, gliner]
   - step: evidence_anchors
-  - step: enrich_relation_model
   - step: register_doc_aliases
     self_reference_key: true
   - step: claim_spans
+  - step: enrich_relation_model
   - step: master_data_evidence
   - step: discover_relationship_candidates
   - step: observe_type

@@ -1,0 +1,25 @@
+{
+ "passage": "SC01",
+ "fields": [
+  "relationships.offers.cues.threshold",
+  "relationships.offers.cues.tokens[0].weight"
+ ],
+ "main_entity": "Orvik Corporation",
+ "readings": [
+  {
+   "flow": "lorem_fan_out",
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Corvexa® Desk Lamp",
+   "reason": "model_probability"
+  },
+  {
+   "flow": "lorem_deep",
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Corvexa® Desk Lamp",
+   "reason": "type_signature"
+  }
+ ],
+ "note": "A name the capitals rule cuts at its mark. On lorem_fan_out \"Corvexa® Desk Lamp\" is found only by the step that claims the sentence (\"sells\"), so its edge forms only where the relation model runs after that step. A known miss there: the piece \"Corvexa\" is admitted beside the whole name, with an edge of its own."
+}

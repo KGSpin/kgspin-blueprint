@@ -20,7 +20,8 @@ flow:
   - step: birth_slugs
     policy:
       max_candidates_per_role: 50
-      top_k: 50
+      # No `top_k` (a cap on the distinct names of the whole document): it keeps the names written most often, so on a
+      # long document it drops the officers, targets and rivals, which are written once or twice.
   - step: coalesce_slugs
     identity: normalized_surface_and_section
   - step: clean_candidates
@@ -34,7 +35,6 @@ flow:
   - step: evidence_model_ner
     components: [spacy, gliner]
   - step: evidence_anchors
-  - step: enrich_relation_model
   - step: register_doc_aliases
     self_reference_key: true
   # members born by the span claim INSIDE `bind_relationships` after `observe_type` are never typed, and seat UNKNOWN.
@@ -57,6 +57,8 @@ flow:
   # anchors and the claiming predicate's own seat types, and it has no knob of its own: what claims a span is CONTENT,
   # which is the whole argument of schema v6.3.7.
   - step: claim_spans
+  # After `claim_spans`, so that a name born there is offered to the relation model too.
+  - step: enrich_relation_model
   - step: master_data_evidence
   - step: discover_relationship_candidates
     # the relationship's candidates are discovered and its role vote cast BEFORE the one collapse; bind reads the final

@@ -21,7 +21,8 @@ flow:
   - step: birth_slugs                # whole-doc text in; untyped slug candidates out
     policy:
       max_candidates_per_role: 50
-      top_k: 50
+      # No `top_k` (a cap on the distinct names of the whole document): it keeps the names written most often, so on a
+      # long document it drops the officers, targets and rivals, which are written once or twice.
   - step: coalesce_slugs
     identity: normalized_surface_and_section
   - step: clean_candidates

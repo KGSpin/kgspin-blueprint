@@ -7,6 +7,32 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Changed
 
+- **The fan-out flows no longer cap the names of a whole document.** `fan_out_deep`, `fan_out_balanced` and
+  `fan_out_rapid` set `birth_slugs.policy.top_k: 50`, which kept only the 50 names a document writes most often. A long
+  document holds hundreds, and the officers, targets, subsidiaries and rivals it writes once or twice were dropped
+  before any model read them. The setting is gone from the three flows; `max_candidates_per_role: 50`, a limit per
+  sentence, stays. Expect on long documents: many more fan-out relationships, false ones among them; more entities; and
+  a slower run, because the models and the binder judge more names. A document of 50 names or fewer is not affected by
+  this.
+- **In `fan_out_deep` the relation model runs after `claim_spans`.** `enrich_relation_model` ran before it, so a name
+  born there ("Corvexa® Desk Lamp", which the capitals rule cuts at its mark) was never offered to the relation model.
+  This can add relationships to a document of any length. `fan_out_balanced` and `fan_out_rapid` have no
+  relation-model step and keep their order.
+- Known limits of the fan-out flows after both changes: a name born in `claim_spans` still gets no vote from the entity
+  models, which run before it; the piece the capitals rule took ("Corvexa") stays beside the whole name, with a
+  relationship of its own; and a name that is not a run of capitalised words is found only in a sentence whose cues
+  claim it.
+- **Lorem bed: a long document (LD01) and a name born by the span claim (SC01).** LD01 states an officer, an
+  acquisition, a subsidiary, a product and a rival once each among ninety made-up places named twice each; with
+  `top_k: 50` put back, `lorem_fan_out` loses four of the five and kgspin-core's wiring check fails. SC01 is one
+  sentence whose relationship forms only where the relation model runs after `claim_spans`. Both run on `lorem_deep`
+  too. `lorem_fan_out` takes both flow changes; the lorem bundle and `lorem_deep` do not move. New tests
+  (`tests/test_fan_out_flows.py`): no flow sets `top_k`, the relation model comes after `claim_spans`, and
+  `lorem_fan_out` is `fan_out_deep` with graduation floor 0.
+- The flows' sha256 change: `fan_out_balanced` is now
+  773cedf7245a033fc8549ca293465eea57d2684856f2ca6207b58b375113d5f3; `fan_out_deep`
+  116476bffb281cd015b9bb7ad12c48964b9390f545ec041d420148ca97aea747; `fan_out_rapid`
+  7cba12faee0a4a760000414cea6dc1e0d6042a8a1df5f54f816fa44815eec7a2. `PUBLIC-CHECKSUMS.json` records them.
 - **Lorem bed: forty-nine passages on what a relationship rests on.** EV01 to EV0L: what forms a relationship (a
   possessive, a list, a cue, a relation model) and which of them a trigger's licence can speak of. EV10 to EV25: what a
   contrast ("rather than", "instead of", "without") takes back, and what it leaves. EV30 to EV34: a declared

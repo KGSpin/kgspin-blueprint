@@ -17,7 +17,7 @@
   "fields": 675,
   "TAGGED": 243,
   "PENDING": 432,
-  "passages": 261
+  "passages": 263
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -1057,7 +1057,8 @@
     "OT01",
     "CN06",
     "CN07",
-    "EV73"
+    "EV73",
+    "LD01"
    ]
   },
   "relationships.holds_position_at.negation": {
@@ -1283,7 +1284,8 @@
     "EV09",
     "EV10",
     "EV25",
-    "EV43"
+    "EV43",
+    "LD01"
    ]
   },
   "relationships.is_subsidiary_of.negation": {
@@ -1627,7 +1629,8 @@
     "EV31",
     "EV32",
     "EV33",
-    "EV34"
+    "EV34",
+    "LD01"
    ]
   },
   "relationships.acquired.negation": {
@@ -2398,7 +2401,8 @@
    "passages": [
     "GN0195",
     "EV03",
-    "EV70"
+    "EV70",
+    "SC01"
    ]
   },
   "relationships.offers.cues.tokens[0].weight": {
@@ -2406,7 +2410,8 @@
    "status": "TAGGED",
    "passages": [
     "GN0195",
-    "EV70"
+    "EV70",
+    "SC01"
    ]
   },
   "relationships.offers.cues.tokens[0].token": {
@@ -2545,7 +2550,8 @@
    "status": "TAGGED",
    "passages": [
     "NG02",
-    "XS07"
+    "XS07",
+    "LD01"
    ]
   },
   "relationships.competes_with.negation": {
