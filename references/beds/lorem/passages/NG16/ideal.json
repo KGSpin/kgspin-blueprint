@@ -1,0 +1,32 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NG16",
+ "entities": [
+  {
+   "name": "Orvane Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NG16"
+   ]
+  },
+  {
+   "name": "Quillon Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NG16"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvane Corporation",
+   "predicate": "acquired",
+   "object": "Quillon Corporation",
+   "passages": [
+    "NG16"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

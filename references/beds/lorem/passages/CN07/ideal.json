@@ -1,0 +1,32 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CN07",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CN07"
+   ]
+  },
+  {
+   "name": "Vera Lisk, MBE",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "CN07"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Vera Lisk, MBE",
+   "predicate": "holds_position_at",
+   "object": "Orvik Corporation",
+   "passages": [
+    "CN07"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

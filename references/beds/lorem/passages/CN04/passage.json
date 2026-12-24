@@ -1,0 +1,8 @@
+{
+ "passage": "CN04",
+ "fields": [
+  "relationships.acquired.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "Two commas: the first is inside the name, the second ends it."
+}

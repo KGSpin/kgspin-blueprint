@@ -1,0 +1,8 @@
+{
+ "passage": "CN02",
+ "fields": [
+  "relationships.acquired.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "A list whose first member carries a comma of its own: the comma before \"Inc.\" is inside the name, the next one separates."
+}

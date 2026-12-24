@@ -1,0 +1,7 @@
+{
+ "passage": "MR02",
+ "fields": [
+  "evidence_weights.COMPANY.master_data.value"
+ ],
+ "note": "Two master records, one ALPHA and one BETA, carry this surface: neither is evidence, whichever the file lists first, and the text decides."
+}

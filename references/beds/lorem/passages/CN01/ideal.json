@@ -1,0 +1,32 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CN01",
+ "entities": [
+  {
+   "name": "Tarnoq Systems, Inc.",
+   "type": "COMPANY",
+   "passages": [
+    "CN01"
+   ]
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CN01"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Tarnoq Systems, Inc.",
+   "predicate": "acquired",
+   "object": "Orvik Corporation",
+   "passages": [
+    "CN01"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

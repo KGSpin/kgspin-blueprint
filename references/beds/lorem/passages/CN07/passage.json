@@ -1,0 +1,8 @@
+{
+ "passage": "CN07",
+ "fields": [
+  "relationships.holds_position_at.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "The same, with the letters of an honour and the person first."
+}

@@ -7,6 +7,17 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Changed
 
+- **Lorem bed: thirteen passages for corrected extraction behaviour.** On the fan-out flow variant: CN01 to CN04 (a name
+  written with a comma before its legal form: alone, first in a list, before "and", and with a second comma), CN05 (the
+  control: a place and its state after a comma), CN06 and CN07 (a person with letters after the name that are also a
+  legal form) and LF01 (a legal form of several words). On lorem_deep: NG15 (a negated
+  pair whose endpoint has no recorded span), NG16 (a sentence that denies a relationship and a later one that states
+  it), LC01 (a capital dotted I before the anchor), LU01 (a colon list after an abbreviated name, on the variant
+  `competitors-co-members`) and MR02 (two master records with one surface; `master-data.json` gains them). Each ideal
+  graph is what the text says, whether or not the engine reaches it.
+- `docs/authoring-a-bundle.md` says where the engine reads `case: sensitive` (everywhere the entry is matched; the
+  schema's guidance text, which names one place, is corrected with the next schema version) and which misspelled
+  settings it refuses at load.
 - **The finance example reads dates and tenses.** `examples/financial.yaml` sets the experimental relationship fields
   `when` and `tense` to `true` on all six relationships, as the lorem bundle does on its own, and is recompiled;
   nothing else in the bundle moves. The fields decide no edge: on 332 invented sentences the entities and edges are the

@@ -1,0 +1,16 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "MR02",
+ "entities": [
+  {
+   "name": "Quillon Works",
+   "type": "COMPANY",
+   "passages": [
+    "MR02"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [],
+ "absent_relationships": []
+}

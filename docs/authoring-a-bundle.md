@@ -148,6 +148,13 @@ timelines = {name: rel["timeline"] for name, rel in bundle["relationships"].item
 - **Class vocabulary only in lists.** Keyword lists, stoplists and anchors carry words that describe a class
   ("company", "manufacturer"), never the name of one instance ("Apple Inc.", a ticker or a registry id).
 - **Lowercase self-reference tokens.** `self_reference` entries are written in lowercase ASCII ("the company").
+- **`case: sensitive` is read wherever the entry is.** On a type's anchor, keyword or stoplist entry and on a
+  suppress entry the token matches only as it is written, inside a name and beside it (`position: adjacent`, the
+  line under the name, its table row); a legal form always ignores case. The schema's guidance for an anchor's
+  `case` still says the engine reads `sensitive` only where an anchor gives birth to a name; that was so before this
+  release, and the text is corrected with the next schema version (a published version's files are never edited).
+- **A misspelled setting is refused.** An unknown key or value on an entry (`match`, `case`, `position`, ...), a negation
+  cue that is empty or longer than its `window`, and a `confidence_floor` written as text stop the bundle at load.
 - **No environment interpolation.** What the YAML says is what the engine reads.
 - **An armed possessive marker declares the possessor's seat.** `formation.possessive_is_rel_marker: true` makes a
   possessive or attributive construction ("X's Y", "X Y") a fixed point of the relationship, and it needs

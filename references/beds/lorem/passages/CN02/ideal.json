@@ -1,0 +1,62 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CN02",
+ "entities": [
+  {
+   "name": "Halvern Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CN02"
+   ]
+  },
+  {
+   "name": "Orvik, Inc.",
+   "type": "COMPANY",
+   "passages": [
+    "CN02"
+   ]
+  },
+  {
+   "name": "Pellen Corp.",
+   "type": "COMPANY",
+   "passages": [
+    "CN02"
+   ]
+  },
+  {
+   "name": "Brisk Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CN02"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Halvern Corporation",
+   "predicate": "acquired",
+   "object": "Orvik, Inc.",
+   "passages": [
+    "CN02"
+   ]
+  },
+  {
+   "subject": "Halvern Corporation",
+   "predicate": "acquired",
+   "object": "Pellen Corp.",
+   "passages": [
+    "CN02"
+   ]
+  },
+  {
+   "subject": "Halvern Corporation",
+   "predicate": "acquired",
+   "object": "Brisk Corporation",
+   "passages": [
+    "CN02"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

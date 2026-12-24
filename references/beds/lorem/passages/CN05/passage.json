@@ -1,0 +1,8 @@
+{
+ "passage": "CN05",
+ "fields": [
+  "relationships.acquired.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "The control: a place and its state, whose letters are also a declared legal form. No model reads a name up to that comma, so the name ends at it."
+}

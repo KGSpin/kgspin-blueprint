@@ -17,7 +17,7 @@
   "fields": 675,
   "TAGGED": 235,
   "PENDING": 440,
-  "passages": 199
+  "passages": 212
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -76,7 +76,8 @@
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
    "status": "TAGGED",
    "passages": [
-    "E001"
+    "E001",
+    "MR02"
    ]
   },
   "evidence_weights.COMPANY.role.value": {
@@ -1051,7 +1052,9 @@
    "slot": "relationships/<REL_NAME>/anchors",
    "status": "TAGGED",
    "passages": [
-    "OT01"
+    "OT01",
+    "CN06",
+    "CN07"
    ]
   },
   "relationships.holds_position_at.negation": {
@@ -1585,7 +1588,15 @@
     "XS01",
     "XS03",
     "XS05",
-    "XS06"
+    "XS06",
+    "CN01",
+    "CN02",
+    "CN04",
+    "CN05",
+    "NG15",
+    "NG16",
+    "LF01",
+    "LC01"
    ]
   },
   "relationships.acquired.negation": {
@@ -1594,7 +1605,9 @@
    "passages": [
     "NG01",
     "NG03",
-    "NG06"
+    "NG06",
+    "NG15",
+    "NG16"
    ]
   },
   "relationships.acquired.reading_order_first_seat": {
@@ -2535,7 +2548,9 @@
    "status": "TAGGED",
    "passages": [
     "PS25",
-    "PS30"
+    "PS30",
+    "CN03",
+    "LU01"
    ]
   },
   "relationships.competes_with.formation.subject_gate": {

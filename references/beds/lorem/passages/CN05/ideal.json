@@ -1,0 +1,56 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CN05",
+ "entities": [
+  {
+   "name": "Pellen Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CN05"
+   ]
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CN05"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Pellen Corporation",
+   "passages": [
+    "CN05"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Tarsk, CO",
+   "type": "COMPANY",
+   "passages": [
+    "CN05"
+   ]
+  },
+  {
+   "name": "Tarsk",
+   "type": "COMPANY",
+   "passages": [
+    "CN05"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Tarsk, CO",
+   "passages": [
+    "CN05"
+   ]
+  }
+ ]
+}

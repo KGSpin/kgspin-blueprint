@@ -1,0 +1,41 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LC01",
+ "entities": [
+  {
+   "name": "Orvane Corp",
+   "type": "COMPANY",
+   "passages": [
+    "LC01"
+   ]
+  },
+  {
+   "name": "Tellmark Inc",
+   "type": "COMPANY",
+   "passages": [
+    "LC01"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvane Corp",
+   "predicate": "acquired",
+   "object": "Tellmark Inc",
+   "passages": [
+    "LC01"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": [
+  {
+   "subject": "İskren",
+   "predicate": "advises",
+   "object": "Orvane Corp",
+   "passages": [
+    "LC01"
+   ]
+  }
+ ]
+}

@@ -1,8 +1,8 @@
 {
  "artifact": "bed_master_data",
- "generator": "maintained by hand; no script in this repository regenerates it. The 3 made-up records are the ones the passage texts name (see each record's `passages` under provenance)",
+ "generator": "maintained by hand; no script in this repository regenerates it. The 5 made-up records are the ones the passage texts name (see each record's `passages` under provenance)",
  "bundle": "lorem",
- "n_records": 3,
+ "n_records": 5,
  "records": {
   "quorrel meridian": {
    "id": "lorem:ALPHA:Quorrel Meridian",
@@ -28,6 +28,22 @@
    "surface": "Orchard",
    "common": true,
    "null_prior_weight": 0.3
+  },
+  "quillon works alpha": {
+   "id": "lorem:ALPHA:Quillon Works Alpha",
+   "type": "ALPHA",
+   "source": "lorem-bed",
+   "confidence": 1.0,
+   "surface": "Quillon Works",
+   "common": false
+  },
+  "quillon works beta": {
+   "id": "lorem:BETA:Quillon Works Beta",
+   "type": "BETA",
+   "source": "lorem-bed",
+   "confidence": 1.0,
+   "surface": "Quillon Works",
+   "common": false
   }
  },
  "provenance": {
@@ -51,6 +67,18 @@
     "E577"
    ],
    "common_reason": "whole alias is an ordinary noun lemma (orchard)"
+  },
+  "quillon works alpha": {
+   "passages": [
+    "MR02"
+   ],
+   "common_reason": "invented name; no lexicon lemma"
+  },
+  "quillon works beta": {
+   "passages": [
+    "MR02"
+   ],
+   "common_reason": "invented name; no lexicon lemma"
   }
  },
  "record_keys": [

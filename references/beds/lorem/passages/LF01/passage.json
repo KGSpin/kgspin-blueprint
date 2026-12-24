@@ -1,0 +1,8 @@
+{
+ "passage": "LF01",
+ "fields": [
+  "relationships.acquired.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "A legal form of several words is one form: the long name and its short form are one company."
+}

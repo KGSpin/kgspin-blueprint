@@ -1,0 +1,8 @@
+{
+ "passage": "NG15",
+ "fields": [
+  "relationships.acquired.anchors",
+  "relationships.acquired.negation"
+ ],
+ "note": "A detector joins \"Tellmark Inc. Orvane Corp\" across the sentence break, which leaves the second mention of Orvane Corp without a recorded span; the negated anchor still governs its pair."
+}

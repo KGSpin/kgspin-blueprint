@@ -1,0 +1,62 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LU01",
+ "entities": [
+  {
+   "name": "Orvane Corp.",
+   "type": "COMPANY",
+   "passages": [
+    "LU01"
+   ]
+  },
+  {
+   "name": "Tellmark Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LU01"
+   ]
+  },
+  {
+   "name": "Quillon Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LU01"
+   ]
+  },
+  {
+   "name": "Brisk Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LU01"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvane Corp.",
+   "predicate": "competes_with",
+   "object": "Tellmark Corporation",
+   "passages": [
+    "LU01"
+   ]
+  },
+  {
+   "subject": "Orvane Corp.",
+   "predicate": "competes_with",
+   "object": "Quillon Corporation",
+   "passages": [
+    "LU01"
+   ]
+  },
+  {
+   "subject": "Brisk Corporation",
+   "predicate": "competes_with",
+   "object": "Orvane Corp.",
+   "passages": [
+    "LU01"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

@@ -1,0 +1,55 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CN03",
+ "entities": [
+  {
+   "name": "Tarnoq Systems, Inc.",
+   "type": "COMPANY",
+   "passages": [
+    "CN03"
+   ]
+  },
+  {
+   "name": "Pravik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CN03"
+   ]
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CN03"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Tarnoq Systems, Inc.",
+   "predicate": "competes_with",
+   "object": "Orvik Corporation",
+   "passages": [
+    "CN03"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "competes_with",
+   "object": "Pravik Corporation",
+   "passages": [
+    "CN03"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Inc. and Pravik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CN03"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

@@ -1,0 +1,8 @@
+{
+ "passage": "CN03",
+ "fields": [
+  "relationships.competes_with.formation.enumeration"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "The legal form after the comma ends its own name and never opens the next one (\"Inc. and Pravik Corporation\" is no company). Known limit, with or without the comma: the first of two joined subjects gets no relationship."
+}

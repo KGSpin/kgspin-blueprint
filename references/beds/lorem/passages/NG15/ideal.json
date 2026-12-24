@@ -1,0 +1,41 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NG15",
+ "entities": [
+  {
+   "name": "Orvane Corp",
+   "type": "COMPANY",
+   "passages": [
+    "NG15"
+   ]
+  },
+  {
+   "name": "Tellmark Inc",
+   "type": "COMPANY",
+   "passages": [
+    "NG15"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvane Corp",
+   "predicate": "acquired",
+   "object": "Tellmark Inc",
+   "passages": [
+    "NG15"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": [
+  {
+   "subject": "Orvane Corp",
+   "predicate": "acquired",
+   "object": "Quillon Ltd",
+   "passages": [
+    "NG15"
+   ]
+  }
+ ]
+}
