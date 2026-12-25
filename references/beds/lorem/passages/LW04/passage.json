@@ -1,0 +1,9 @@
+{
+ "passage": "LW04",
+ "fields": [
+  "relationships.offers.precision.licensing_cue.bare_and_is_a_boundary",
+  "relationships.offers.precision.licensing_cue.clause_separators"
+ ],
+ "bundle_variant": "licence-and-ends-a-clause",
+ "note": "Two statements joined by \"and\", which ends a clause only where the bundle says a list word may."
+}

@@ -1,9 +1,9 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 4,
-  "bundle_schema_version": "6.3.51",
+  "bundle_schema_version": "6.3.52",
   "identity": {
-    "bundle_schema_version": "6.3.51",
+    "bundle_schema_version": "6.3.52",
     "name": "twowiki",
     "domain": "twowiki",
     "domain_version": "6.3.48",
@@ -1662,6 +1662,14 @@
         "embedded_master": {
           "value": 1.0,
           "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
+          "lineage": "bootstrap"
         }
       },
       "anchors__origins": [],
@@ -1725,6 +1733,14 @@
         },
         "embedded_master": {
           "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
           "lineage": "bootstrap"
         }
       },
@@ -1790,6 +1806,14 @@
         },
         "embedded_master": {
           "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
           "lineage": "bootstrap"
         }
       },
@@ -1859,6 +1883,14 @@
         "embedded_master": {
           "value": 1.0,
           "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
+          "lineage": "bootstrap"
         }
       },
       "anchors__origins": [],
@@ -1923,6 +1955,14 @@
         "embedded_master": {
           "value": 1.0,
           "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
+          "lineage": "bootstrap"
         }
       },
       "anchors__origins": [],
@@ -1986,6 +2026,14 @@
         },
         "embedded_master": {
           "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
           "lineage": "bootstrap"
         }
       },
@@ -2055,6 +2103,14 @@
         "embedded_master": {
           "value": 1.0,
           "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
+          "lineage": "bootstrap"
         }
       },
       "anchors__origins": [],
@@ -2119,6 +2175,14 @@
         },
         "embedded_master": {
           "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
           "lineage": "bootstrap"
         }
       },
@@ -2188,6 +2252,14 @@
         "embedded_master": {
           "value": 1.0,
           "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
+          "lineage": "bootstrap"
         }
       },
       "anchors__origins": [],
@@ -2251,6 +2323,14 @@
         },
         "embedded_master": {
           "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
           "lineage": "bootstrap"
         }
       },
@@ -2316,6 +2396,14 @@
         "embedded_master": {
           "value": 1.0,
           "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
+          "lineage": "bootstrap"
         }
       },
       "anchors__origins": [],
@@ -2379,6 +2467,14 @@
         },
         "embedded_master": {
           "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
           "lineage": "bootstrap"
         }
       },
@@ -2448,6 +2544,14 @@
         "embedded_master": {
           "value": 1.0,
           "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
+          "lineage": "bootstrap"
         }
       },
       "anchors__origins": [],
@@ -2511,6 +2615,14 @@
         },
         "embedded_master": {
           "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
           "lineage": "bootstrap"
         }
       },
@@ -2578,6 +2690,14 @@
         },
         "embedded_master": {
           "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
           "lineage": "bootstrap"
         }
       },
@@ -2659,6 +2779,14 @@
         "embedded_master": {
           "value": 1.0,
           "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
+          "lineage": "bootstrap"
         }
       },
       "anchors__origins": [],
@@ -2727,6 +2855,14 @@
         "embedded_master": {
           "value": 1.0,
           "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
+          "lineage": "bootstrap"
         }
       },
       "anchors__origins": [],
@@ -2791,6 +2927,14 @@
         },
         "embedded_master": {
           "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
           "lineage": "bootstrap"
         }
       },
@@ -2864,6 +3008,14 @@
         "embedded_master": {
           "value": 1.0,
           "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
+          "lineage": "bootstrap"
         }
       },
       "anchors__origins": [],
@@ -2928,6 +3080,14 @@
         "embedded_master": {
           "value": 1.0,
           "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
+          "lineage": "bootstrap"
         }
       },
       "anchors__origins": [],
@@ -2991,6 +3151,14 @@
         },
         "embedded_master": {
           "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
           "lineage": "bootstrap"
         }
       },
@@ -3057,6 +3225,14 @@
         },
         "embedded_master": {
           "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
           "lineage": "bootstrap"
         }
       },
@@ -3130,6 +3306,14 @@
         "embedded_master": {
           "value": 1.0,
           "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
+          "lineage": "bootstrap"
         }
       },
       "anchors__origins": [],
@@ -3198,6 +3382,14 @@
         "embedded_master": {
           "value": 1.0,
           "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
+          "lineage": "bootstrap"
         }
       },
       "anchors__origins": [],
@@ -3262,6 +3454,14 @@
         "embedded_master": {
           "value": 1.0,
           "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
+          "lineage": "bootstrap"
         }
       },
       "anchors__origins": [],
@@ -3325,6 +3525,14 @@
         },
         "embedded_master": {
           "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "construction": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        },
+        "agentic_proposal": {
+          "value": 0.6,
           "lineage": "bootstrap"
         }
       },
@@ -4078,7 +4286,7 @@
     "relationships.spouse_of.timeline"
   ],
   "compile_provenance": {
-    "source_digest": "ad437ef29392562e",
+    "source_digest": "193d4b0fd73ff19a",
     "list_fields": {
       "files": {
         "linguistic/en-defaults@1.1.0": {

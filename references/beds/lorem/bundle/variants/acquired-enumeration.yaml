@@ -8,3 +8,5 @@ relationships:
       enumeration: enabled
     confidence_floor:
       anchor: 0.1
+
+      construction: 0.1

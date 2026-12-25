@@ -2,11 +2,11 @@
 
 | File | What |
 |---|---|
-| `twowiki.yaml` | The bundle instance, at schema 6.3.51. |
-| `twowiki.compiled.json` | The compiled bundle the engine loads, compiled from the YAML beside it with kgspin-core 0.3.3 (sha256 `fcb76bf5cc20b0ce9faed6a5d510fbea59746f6e79f256d9dcc8210e240dcca3`). It reads as the bundle the 2WikiMultiHopQA benchmark ran, but for possessives written in capitals (see below). |
+| `twowiki.yaml` | The bundle instance, at schema 6.3.52. |
+| `twowiki.compiled.json` | The compiled bundle the engine loads, compiled from the YAML beside it with kgspin-core 0.3.3 (sha256 `6be8a35148a15419bb1a088e79f94258a5de50cc99165da1b1f36c77856db9a3`). It reads as the bundle the 2WikiMultiHopQA benchmark ran, but for possessives written in capitals (see below). |
 | `twowiki-sr.yaml` | The same bundle with twelve self-reference words (see below). |
 | `twowiki-sr.compiled.json` | Its compiled bundle, compiled from the YAML beside it with kgspin-core 0.3.3. |
-| `financial.yaml` | The finance bundle instance, at schema 6.3.51 (see below). |
+| `financial.yaml` | The finance bundle instance, at schema 6.3.52 (see below). |
 | `financial.compiled.json` | Its compiled bundle, compiled from the YAML beside it with kgspin-core 0.3.3. |
 
 The instance declares 9 entity types under the parent labels of its NER model and 26 relationships, each with a
@@ -18,9 +18,12 @@ block holds the schema's default seat-choice weights, as the benchmarked bundle 
 A fresh compile of the instance is byte for byte the shipped compiled bundle. Against the bundle the benchmark ran
 (sha256 `773125b12488c315f47121498b212856537e58f15b47b2f4a235c174bafeac7f`) it differs in:
 
-- `bundle_schema_version` and `identity.bundle_schema_version`: 6.3.51 here, 6.3.48 in the benchmarked bundle. The
+- `bundle_schema_version` and `identity.bundle_schema_version`: 6.3.52 here, 6.3.48 in the benchmarked bundle. The
   instance moved to schemas 6.3.49 and 6.3.50 by its version line alone; it uses none of the fields 6.3.49 adds and
   arms no possessive marker (the one setting 6.3.50 changes).
+- `relationships.<REL>.evidence_weights` on all 26 relationships: a weight each for the two producers schema 6.3.52
+  names, `construction` at the relationship's `anchor` weight and `agentic_proposal` at its `model_proposal` weight,
+  the weights those edges had. No edge moves.
 - `relationships.<REL>.timeline` on seven relationships (`based_in`, `detained_in`, `employed_by`, `manufactured_by`,
   `member_of`, `presented_by`, `spouse_of`), and the `experimental_fields` list that names them: schema 6.3.51 adds the
   field for a consumer of the graph, and no extraction step reads it. The other relationships state facts that do not
@@ -40,7 +43,7 @@ A fresh compile of the instance is byte for byte the shipped compiled bundle. Ag
 
 Measured with kgspin-core 0.3.3 installed, before that list changed and the timelines were added: the others are the
 only differences (302 parsed leaves: 2 version stamps, 6 in `compile_provenance` and 294 list records). The timelines
-add 14 values and their 7 names in `experimental_fields`.
+add 14 values and their 7 names in `experimental_fields`, and the two producers' weights 104 values.
 
 To use the example, load `twowiki.compiled.json` with kgspin-core, or compile the instance:
 
@@ -59,7 +62,7 @@ without a subject has nothing for the words to resolve to, and they are left as 
 
 Its compiled bundle was compiled from this YAML through the default path; against the bundle the benchmark ran for
 this variant (sha256 `eec4d2becbb6837a97096ae062df1a12180dd68712884c76efcec028abe78fe5`) it differs only in the two
-version stamps, the timelines and the `experimental_fields` list that names them, `compile_provenance`
+version stamps, the two producers' weights, the timelines and the `experimental_fields` list that names them, `compile_provenance`
 (`source_digest`, `engine`, the language-pack file digests), `list_fields.possessive_clitics` and the compiled list
 records, as described above for the first example.
 
@@ -82,7 +85,7 @@ as they appear in public 10-K filings.
 
 **The two files are not a byte-for-byte pair with the bundle that was run.** The shipped instance reproduces it only
 through a recompile. Against that bundle (sha256 `bda1e330e759bdec86cface7381ea956b51b5b3f208c409f2ed03473b5ff140b`),
-the shipped compiled bundle (sha256 `87b80034b90469be256ee905deeb66b2fd60c66a5498f6aadc435289f1ce7dd6`) differs in:
+the shipped compiled bundle (sha256 `e4e07e791c47e82e47688b1c77e21a5c6485b3008264020f7ec68cb0a169c02d`) differs in:
 
 - `compile_provenance.source_digest`, `compile_provenance.engine` and the language-pack file digests in
   `compile_provenance.list_fields.files`, as described above for the 2Wiki example;
@@ -91,9 +94,12 @@ the shipped compiled bundle (sha256 `87b80034b90469be256ee905deeb66b2fd60c66a549
   removed from the instance with `identity.provenance`. The engine reads only a contradictor's `tokens`;
 - `relationship_defaults.seat_choice.sentence_window`, added after the run with a width of 0 for each producer.
   A width of 0 is the behaviour before the field: the extraction output is unchanged;
-- `bundle_schema_version` and `identity.bundle_schema_version` (6.3.51, as for the 2Wiki example), and
+- `bundle_schema_version` and `identity.bundle_schema_version` (6.3.52, as for the 2Wiki example), and
   `experimental_fields`, which names the sentence window (marked experimental in schema 6.3.49), the six timelines and
   the relationship fields: the compiled bundle lists the experimental fields it writes. The engine does not read the list;
+- `relationships.<REL>.confidence_floor` on each of the six relationships: a floor each for the two producers schema
+  6.3.52 names, `construction` at the relationship's `anchor` floor and `agentic_proposal` at its `model_proposal`
+  floor, the floors those edges met. No edge moves;
 - `relationships.<REL>.timeline` on each of the six relationships, added in schema 6.3.51 for a consumer of the graph:
   `acquired` and `divested` are the start and the end of one family, and the other four are each a state of their own.
   No extraction step reads it;

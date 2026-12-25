@@ -1,0 +1,8 @@
+{
+ "passage": "LW03",
+ "fields": [
+  "relationships.offers.precision.licensing_cue.clause_separators"
+ ],
+ "bundle_variant": "licence-clause-words",
+ "note": "Two statements joined by a word the bundle declares a clause boundary: no company is given the other's product."
+}

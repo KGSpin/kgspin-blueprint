@@ -7,6 +7,34 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Changed
 
+- **Schema 6.3.52: two edge producers get their own names, and the licensing window's settings are declared.**
+  `references/schemas/v6.3.52.yaml`, `.surface.json` and `.entry-grammar.json` replace 6.3.51's files (which remain in
+  the history), with new hashes in `PUBLIC-CHECKSUMS.json` and the archive test's pin; 6.3.52 is the schema floor.
+  - `construction` is an edge read off how two names are written together (a possessive, a name written as another's
+    modifier, a maker inside its product's name), filed under `anchor` until now. `agentic_proposal` is an edge an LLM
+    asserted, filed under `model_proposal` until now. Each has a cell in the per-source
+    `relationships.<REL>.confidence_floor` map and in `relationships.<REL>.evidence_weights`.
+  - **Every bundle that declares either map adds the two cells.** Both maps name every producer, so the compiler, the
+    linter and kgspin-core refuse one that leaves a cell out; the message on a weight map says where the new weight
+    starts. The starting values are the cells the edges leave: `construction` the relationship's `anchor` value,
+    `agentic_proposal` its `model_proposal` value. No floor and no weight moves.
+  - Four settings of `relationships.<REL>.precision.licensing_cue` that the engine read and no schema declared are
+    declared, all optional and experimental: `refuse_cross_clause` and `require_cue_in_clause` (true when absent),
+    `clause_separators` (none when absent) and `bare_and_is_a_boundary` (false when absent). A bundle that writes none
+    of them behaves as before.
+  - An officer-table row and an LLM state no confidence; the descriptions of the `anchor` and `agentic_proposal` cells
+    say so.
+- The example bundles and the lorem bed (domain version 6.3.52.0-test.1) declare `bundle_schema_version: 6.3.52`, carry
+  the two cells and are recompiled; so do the five lorem variants that set a floor or a weight. The lorem bundle also
+  writes the four licensing settings, at their defaults (three on `offers`, `require_cue_in_clause` on
+  `holds_position_at`). Nothing else in the compiled bundles moves but the version stamps, `experimental_fields` (lorem)
+  and `source_digest`. `examples/README.md` states the new hashes.
+- `references/contracts/core-evidence-families.json` is copied from kgspin-core's new export: five relationship sources.
+- **Lorem bed: a passage for each licensing setting (LW01 to LW04).** Each runs on a variant of its own
+  (`licence-across-clauses`, `licence-without-a-cue`, `licence-clause-words`, `licence-and-ends-a-clause`) that changes
+  one setting (LW02's also arms the possessive marker and floors the relation model at 1.0, so the setting alone decides
+  its edge). The window judges these edges on `lorem_deep`; on `lorem_fan_out` the passages record what that flow
+  makes of the same text. EV01 is tagged at the `construction` floor too.
 - **The fan-out flows no longer cap the names of a whole document.** `fan_out_deep`, `fan_out_balanced` and
   `fan_out_rapid` set `birth_slugs.policy.top_k: 50`, which kept only the 50 names a document writes most often. A long
   document holds hundreds, and the officers, targets, subsidiaries and rivals it writes once or twice were dropped

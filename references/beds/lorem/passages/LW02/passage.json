@@ -1,0 +1,9 @@
+{
+ "passage": "LW02",
+ "fields": [
+  "relationships.holds_position_at.precision.licensing_cue.require_cue_in_clause"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "licence-without-a-cue",
+ "note": "A possessive states the relationship and its clause holds no declared trigger. The variant arms the possessive marker, sets the setting to false and floors the relation model's proposal at 1.0, so the setting alone decides: at the default (true) the licensing window refuses the possessive's reading on lorem_deep and no edge forms. lorem_fan_out reads no licence off a possessive and forms the edge either way."
+}

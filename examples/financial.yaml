@@ -1,7 +1,7 @@
 include:
 - include: linguistic/en-defaults@1.1.0
 identity:
-  bundle_schema_version: 6.3.51
+  bundle_schema_version: 6.3.52
   name: financial
   domain: financial
   domain_version: 6.3.48
@@ -423,6 +423,8 @@ relationships:
       anchor: 0.3
       cue_claim: 0.3
       model_proposal: 0.3
+      construction: 0.3
+      agentic_proposal: 0.3
     formation:
       structural_token_endpoint: true
       enumeration: enabled
@@ -527,6 +529,8 @@ relationships:
       anchor: 0.3
       cue_claim: 0.3
       model_proposal: 0.5
+      construction: 0.3
+      agentic_proposal: 0.5
     formation:
       possessor_parent: true
       possessor_seat: object
@@ -623,6 +627,8 @@ relationships:
       anchor: 0.3
       cue_claim: 0.3
       model_proposal: 0.4
+      construction: 0.3
+      agentic_proposal: 0.4
     formation:
       acquirer_clause_licence: true
       structural_token_endpoint: true
@@ -722,6 +728,8 @@ relationships:
       anchor: 0.3
       cue_claim: 0.3
       model_proposal: 0.5
+      construction: 0.3
+      agentic_proposal: 0.5
     formation:
       acquirer_clause_licence: true
       structural_token_endpoint: true
@@ -841,6 +849,8 @@ relationships:
       anchor: 0.3
       cue_claim: 0.3
       model_proposal: 0.35
+      construction: 0.3
+      agentic_proposal: 0.35
     seats:
       object:
         dominance_ratio: 1.0
@@ -956,6 +966,8 @@ relationships:
       anchor: 0.3
       cue_claim: 0.3
       model_proposal: 0.3
+      construction: 0.3
+      agentic_proposal: 0.3
     formation:
       structural_token_endpoint: true
       enumeration: enabled

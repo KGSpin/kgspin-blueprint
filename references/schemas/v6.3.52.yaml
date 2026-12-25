@@ -1,5 +1,5 @@
 # ============================================================================
-# DOMAIN BUNDLE SCHEMA v6.3.51
+# DOMAIN BUNDLE SCHEMA v6.3.52
 #
 # The data dictionary of the domain-bundle schema: every field a bundle may
 # declare, its type, its legal values, who may change it, and what it does.
@@ -8,7 +8,7 @@
 # verify the file.
 # ============================================================================
 artifact: domain_bundle
-schema_version: "6.3.51"
+schema_version: "6.3.52"
 status: rc
 
 # ---------------------------------------------------------------------------
@@ -63,11 +63,31 @@ surface_contract: v1
 #
 #
 # DOCUMENTATION, like `surface:`: no command of this package reads
-# `tuning_mode:`. The version's `v6.3.51.surface.json` beside this file lists
+# `tuning_mode:`. The version's `v6.3.52.surface.json` beside this file lists
 # the mode per slot.
 # ---------------------------------------------------------------------------
 tuning_mode_contract: v1
 
+# ---------------------------------------------------------------------------
+# NEW IN 6.3.52 — TWO EDGE PRODUCERS, AND THE LICENSING WINDOW'S SETTINGS.
+#
+# TWO PRODUCERS leave the names they were filed under. `construction` is an edge
+# read off how two names are written together (a possessive, a name written as
+# another's modifier, a maker inside its product's name), filed under `anchor`
+# through 6.3.51. `agentic_proposal` is an edge an LLM asserted, filed under
+# `model_proposal`. Each has its own cell in the per-source
+# `relationships.<REL>.confidence_floor` map and in
+# `relationships.<REL>.evidence_weights`, and both maps name every producer, so
+# a 6.3.51 bundle adds the two cells. Their starting values are the cells they
+# leave: `construction` takes the relationship's `anchor` value and
+# `agentic_proposal` its `model_proposal` value, so no floor and no weight moves.
+#
+# FOUR SETTINGS of `relationships.<REL>.precision.licensing_cue` that the engine
+# read and no schema declared are declared, all EXPERIMENTAL and optional:
+# `refuse_cross_clause`, `require_cue_in_clause`, `clause_separators` and
+# `bare_and_is_a_boundary`. Absent, the window behaves as it did. No other field
+# changed.
+#
 # ---------------------------------------------------------------------------
 # NEW IN 6.3.51 — A RELATIONSHIP'S TIMELINE (EXPERIMENTAL).
 #
@@ -129,7 +149,7 @@ tuning_mode_contract: v1
 # when the instance writes none. Where an experimental field compiles to an
 # entry of its own (each relationship field, `relationships.<REL>.fields.<FIELD>`)
 # that entry carries `experimental`, copied from this marker, so the engine can
-# stamp it on what it emits. `v6.3.51.surface.json` beside this file lists every
+# stamp it on what it emits. `v6.3.52.surface.json` beside this file lists every
 # experimental slot under its `experimental` key and on each slot's record.
 #
 # The marker's value is `true`, or on a map slot a non-empty list of key names.
@@ -626,7 +646,7 @@ role_contract:
 # `bootstrap:` stays exactly what v6.3.8 made it: the one number a
 # one-number slot lands with.
 #
-# THE THREE NAMES BELOW ARE NOT THIS SCHEMA'S TO CHOOSE. They are transcribed
+# THE NAMES BELOW ARE NOT THIS SCHEMA'S TO CHOOSE. They are transcribed
 # from core's receipt (`references/contracts/core-evidence-families.json` ->
 # `relationship_sources`, a copy of core's export
 # `docs/contracts/core-evidence-families.json`; authority
@@ -635,7 +655,7 @@ role_contract:
 # VALUE. A name here the receipt does not carry is a floor for a producer that
 # does not exist; a name in the receipt missing here is a source with no default
 # floor. Written down
-# because a three-item list in a schema reads exactly like a three-item list a
+# because a list of names in a schema reads exactly like a list a
 # schema decides, and this one is a mirror.
 #
 # `confidence_meaning` IS TRANSCRIBED TOO, and it is the field that makes the
@@ -663,8 +683,7 @@ relationship_floor_defaults:
       value: 0.5
       lineage: bootstrap
       confidence_meaning: >-
-        The model's own probability for the pair (agentic: the LLM's stated
-        confidence, or 1.0 marked uncalibrated). It is NOT commensurable with a
+        The model's own probability for the pair. It is NOT commensurable with a
         cue sum, and on the artifact of record it does not separate real edges
         from junk inside 0.30-0.40.
       why: "0.5 BECAUSE THE MODEL'S CONFIDENCE DOES NOT DISCRIMINATE, so the floor is not being asked to pick the good proposals out of the band it is being asked to require that a proposal be a strong one before an edge exists on nothing but a model's word. Nothing in the artifact said the relation was there; the model did, and the engine took it. On one filing's `discovery_deep` run 116 of 117 relationships came from the H-module at median confidence 0.36 segment names as subsidiaries of each other, `PricewaterhouseCoopers is_subsidiary_of JPMorgan Chase Bank`, `ROTCE competes_with TCE` with one real edge (`acquired First Republic Bank`, 0.69) above 0.5. A floor of 0.5 on this source is a deliberate recall cost on the proposal path, paid because the alternative measured worse"
@@ -696,9 +715,29 @@ relationship_floor_defaults:
       lineage: bootstrap
       confidence_meaning: >-
         The anchor entry's declared `signal_strength`, carried through as the
-        hit's confidence (0.0 where the entry declares none — the officer-table
-        row, whose evidence is the row itself).
+        hit's confidence (0.0 where the entry declares none). An officer-table row
+        states none: its edge carries null and stands on a floor of 0.0 only.
       why: "0.0 BECAUSE A DECLARED ANCHOR IS ADMITTED BY DECLARATION. The artifact named the token, the predicate and the direction; the engine seated it. There is no model and no cue block to be sceptical of the only thing a floor could be compared against here is a number the SAME artifact wrote two fields away, so a positive floor is the domain checking its own declaration against its own declaration. AND A POSITIVE FLOOR HERE DELETES THE BEST EXTRACTION ON THE FILING, which is what settled it. An officer-table row declares NO `signal_strength`, because the evidence IS the row so it arrives at 0.0, and any floor above 0.0 on this source refuses every officer edge on both filings of the artifact of record (9 of 9 on one, 11 on the other). Recorded rather than quietly corrected, because the mistake was SYMMETRY three cells, so three similar numbers and symmetry is exactly the reasoning a per-source floor exists to stop. 0.0 IS A FLOOR, NOT AN ABSENT ONE. Core's receipt states the distinction: \"a predicate wanting no floor for a source declares 0.0 there\", while a map that OMITS a cell is refused at load naming it. So this cell is written, at zero, deliberately the difference between an authoring slip and a deliberate exemption is that somebody wrote the exemption down. The cell is TUNABLE per predicate like the other two; what it may not be is raised by symmetry."
+    construction:
+      value: 0.0
+      lineage: bootstrap
+      confidence_meaning: >-
+        The seat choice's mass for the pair where the relationship declares one,
+        else its declared `signal_strength` (0.0 where it declares none): an
+        anchor's number.
+      why: >-
+        `anchor`'S VALUE, because these edges met the `anchor` cell through 6.3.51:
+        the new name moves no admission. In a bundle whose `anchor` cell is another
+        number the `construction` cell starts at that number.
+    agentic_proposal:
+      value: 0.5
+      lineage: bootstrap
+      confidence_meaning: >-
+        None. An LLM states no confidence for a relationship, so the edge carries
+        null, and it stands on any floor in [0, 1].
+      why: >-
+        `model_proposal`'S VALUE, because these edges met that cell through 6.3.51.
+        The number acts on nothing while the LLM states none.
   per_predicate:
     _why_exceptions_exist: >-
       A PREDICATE'S EDGES ARE NOT ALWAYS THE SAME POPULATION AS ITS SOURCE'S. The
@@ -711,6 +750,10 @@ relationship_floor_defaults:
         value: 0.3
         lineage: bootstrap
         why: "THE SIGNATURE-BLOCK POPULATION IS NOT THE PROSE POPULATION, measured on both filings of the artifact of record. Officer edges are REAL on both filings at 0.31-0.35 the H-module reading a signature block or an officer table, where the document's own layout is the evidence and the relation model (relex by default; see relation_model) is only confirming a pair the structure already put side by side. A prose proposal at 0.35 is a guess; a signature-block proposal at 0.35 is a reading. `model_proposal` 0.5 across the board would delete 9 of 9 officers on one filing and 13 on the other, which is the highest-value extraction on the filing. THE JUNK IT ADMITS IS DISCLOSED: two officer edges on one filing (`corporate`, `the controller of the firm`) survive this floor, and refusing them is an ENDPOINT admission question a common noun is not a person not a floor question. Recorded rather than solved here, because raising this cell to solve it would cost the 22 real officers."
+      agentic_proposal:
+        value: 0.3
+        lineage: bootstrap
+        why: "This relationship's `model_proposal` value, as for every other relationship."
   bound_unreachable:
     declared_since: "6.3.15"
     ruling: "a predicate that binds and declares a cue_claim floor must validate at compile, because it has no cue to claim. Evidence"
@@ -2563,7 +2606,9 @@ relationships:
       failure_modes:
         cells:
           "anchor.value": {raise: [FN-PRD-BELOWFLOOR], lower: [FP-PRD-UNLICENSED]}
+          "agentic_proposal.value": {raise: [FN-PRD-BELOWFLOOR]}
           "bind.value": {raise: [FN-PRD-BELOWFLOOR]}
+          "construction.value": {raise: [FN-PRD-BELOWFLOOR], lower: [FP-PRD-UNLICENSED]}
           "cue_claim.value": {raise: [FN-PRD-BELOWFLOOR]}
           "embedded_master.value": {raise: [FN-PRD-BELOWFLOOR], lower: [FP-PRD-UNLICENSED]}
           "model_proposal.value": {raise: [FN-PRD-BELOWFLOOR]}
@@ -2574,31 +2619,38 @@ relationships:
       surface_overrides:
         "*.lineage": BOOTSTRAP_ONLY
       surface_why: "NEW IN 6.3.35. The edge-side twin of `ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.evidence_weights`. A lever in each cell's `.value`: `.lineage` is BOOTSTRAP_ONLY: a measured value is written as `lineage: measured`."
-      description: "NEW IN 6.3.35. One weight per PRODUCER that can form an edge of this predicate: `anchor` (an anchor hit), `cue_claim` (the cue families: the claimed-span seat and the type signature), `model_proposal` (the relation model (relex by default; see relation_model), the H-module, the agentic proposer), `bind` (an anchor's `bind` seating) and `embedded_master` (the embedded-master claim). A producer's MASS is its weight x the confidence it formed the edge with (the confidence each producer reports today: the anchor entry's `signal_strength`, the cue ratio, the model's probability). the artifact named the token, the predicate and the direction, so an officer-table edge stays admitted, while an entry that DECLARES a strength below the floor no longer passes on its own. The masses of EVERY producer that formed the edge SUM, and the edge is admitted iff the sum is STRICTLY GREATER than `confidence_floor.mass`; A WEIGHT MAP DECLARES ALL FIVE PRODUCERS - a weight of 0.0 is LEGAL and means that producer's word counts for nothing on this predicate - for the reason the per-source floor map does: an unread weight and an absent one are indistinguishable downstream. Declared TOGETHER with `confidence_floor: {mass: x}`, never one without the other. ABSENT MEANS TODAY'S BEHAVIOUR: a predicate that declares no weights is admitted by the per-source floor of the producer that formed the edge first."
+      description: "NEW IN 6.3.35. One weight per PRODUCER that can form an edge of this predicate: `anchor` (an anchor hit), `cue_claim` (the cue families: the claimed-span seat and the type signature), `model_proposal` (the relation model (relex by default; see relation_model)), `bind` (an anchor's `bind` seating), `embedded_master` (the embedded-master claim) and, NEW IN 6.3.52, `construction` (a possessive, a name written as another's modifier, a maker inside its product's name) and `agentic_proposal` (an LLM's assertion). A producer's MASS is its weight x the confidence it formed the edge with (the confidence each producer reports today: the anchor entry's `signal_strength`, the cue ratio, the model's probability; a producer that states none is weighed at 1.0). the artifact named the token, the predicate and the direction, so an officer-table edge stays admitted, while an entry that DECLARES a strength below the floor no longer passes on its own. The masses of EVERY producer that formed the edge SUM, and the edge is admitted iff the sum is STRICTLY GREATER than `confidence_floor.mass`; A WEIGHT MAP DECLARES ALL SEVEN PRODUCERS - a weight of 0.0 is LEGAL and means that producer's word counts for nothing on this predicate - for the reason the per-source floor map does: an unread weight and an absent one are indistinguishable downstream. Declared TOGETHER with `confidence_floor: {mass: x}`, never one without the other. ABSENT MEANS TODAY'S BEHAVIOUR: a predicate that declares no weights is admitted by the per-source floor of the producer that formed the edge first."
       value: "map <REL_PRODUCER> -> float 0-1 | {value: float 0-1, lineage?: bootstrap | universal_row | measured}"
       # THE BOOTSTRAP KEEPS EVERY SINGLE-PRODUCER VERDICT (see `confidence_floor.mass` below): floor.mass is the lowest
       # per-source bootstrap floor that is not 0.0 (0.3), and each weight is floor.mass / that source's floor
       # (model_proposal 0.3 / 0.5 = 0.6; cue_claim 0.3 / 0.3 = 1.0). `bind` and `embedded_master` take the floor of the
       # source core stamps their edges with today (`anchor` and `cue_claim`). `anchor`'s bootstrap floor is 0.0, so its
       # weight is 1.0 and the collapse reads an anchor hit whose entry declares no `signal_strength` at confidence 1.0
-      # (the artifact named the token, the predicate and the direction; today that edge is always admitted)
+      # (the artifact named the token, the predicate and the direction; today that edge is always admitted).
+      # `construction` starts at the relationship's `anchor` weight and `agentic_proposal` at its `model_proposal` weight
       bootstrap:
         anchor: {value: 1.0, lineage: bootstrap}
         cue_claim: {value: 1.0, lineage: bootstrap}
         model_proposal: {value: 0.6, lineage: bootstrap}
         bind: {value: 1.0, lineage: bootstrap}
         embedded_master: {value: 1.0, lineage: bootstrap}
+        construction: {value: 1.0, lineage: bootstrap}
+        agentic_proposal: {value: 0.6, lineage: bootstrap}
       example:
         anchor: {value: 1.0, lineage: bootstrap}
         cue_claim: {value: 1.0, lineage: bootstrap}
         model_proposal: {value: 0.6, lineage: bootstrap}
         bind: {value: 1.0, lineage: bootstrap}
         embedded_master: {value: 1.0, lineage: bootstrap}
+        construction: {value: 1.0, lineage: bootstrap}
+        agentic_proposal: {value: 0.6, lineage: bootstrap}
     confidence_floor:
       surface: TUNABLE
       failure_modes:
         cells:
+          "agentic_proposal": {lower: [FN-PRD-BELOWFLOOR]}
           "anchor": {lower: [FN-PRD-BELOWFLOOR]}
+          "construction": {lower: [FN-PRD-BELOWFLOOR]}
           "cue_claim": {raise: [FP-PRD-UNLICENSED], lower: [FN-PRD-BELOWFLOOR]}
           "mass": {raise: [FP-PRD-UNLICENSED], lower: [FN-PRD-BELOWFLOOR]}
           "model_proposal": {lower: [FN-PRD-BELOWFLOOR]}
@@ -2610,9 +2662,11 @@ relationships:
         model_proposal: TUNABLE
         cue_claim: TUNABLE
         anchor: TUNABLE
+        construction: TUNABLE
+        agentic_proposal: TUNABLE
         mass: TUNABLE
       surface_why: "NEW IN 6.3.8; KEYED BY REL-EVIDENCE SOURCE IN 6.3.9. The per-PREDICATE admission floor the edge-side twin of `ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.confidence_floor`. A lever, and the one the rel-first path needs most: a cue claim and a type signature both produce edges with a confidence, and until this slot existed the only number that could refuse a weak one was a type floor on an ENDPOINT, which refuses the wrong thing. EACH CELL OF THE MAP IS A LEVER IN ITS OWN RIGHT and is declared so in `surface_overrides:` above"
-      description: "NEW IN 6.3.8. The minimum confidence a BINDING of this predicate must reach to be admitted. the same contract the type floor carries, one layer out. TWO LEGAL SHAPES FROM 6.3.9, AND NEITHER IS THE LEGACY ONE. (a) A SCALAR applies to every source. Legal, unchanged, and what every landed 6.3.8 instance carries; core reads it by its own contract line. (b) A MAP keyed by the rel-evidence SOURCE that formed the edge `model_proposal`, `cue_claim`, `anchor` one float per cell. WHY THE MAP EXISTS, measured rather than argued. A scalar floor is compared against three quantities that are not commensurable: a `model_proposal` confidence is the relation model's (relex by default; see relation_model) own score for a pair it was shown; a `cue_claim` confidence is a CUE-SUM RATIO over the block's declared threshold, capped at 1.0, which the artifact itself calibrated; an `anchor` confidence is the declared `signal_strength` of the entry that bound it, and 0.0 where the entry declares none because the evidence IS the officer-table row. On the artifact of record the H-module's real officer edges sit at 0.30-0.35 and its junk at 0.32-0.45 the same band while a cue-claim edge carries 1.0. One number cannot admit the first and refuse the second, and applying either to a cue-sum ratio compares it to a quantity nobody chose it for. A MAP DECLARES EVERY SOURCE. There is no partial map: core refuses one at load naming the missing cell, and the compiler refuses it earlier so the artifact never ships to find out. The reason is core's own \"an unread floor and an absent one are indistinguishable downstream\" and it cuts the other way too: a cell keyed on a name core never reads is a number that looks like a floor, survives review, and governs nothing. A BOUND PREDICATE'S cue_claim CELL (NEW IN 6.3.15, plan item 3a). A predicate whose `anchors` carry `bind` may not carry `cues` (core refuses `bind_not_admitted_for_cue_predicate`; so does the compiler), so unless it arms `formation.type_signature` whose ent-first edge is what carries a cue_claim basis on a bound predicate no edge of it can have source `cue_claim`, and the cell floors nothing. From 6.3.15 such a predicate declares `cue_claim: 0.0` in a map (\"a predicate that wants no floor for a source declares 0.0 there and says so\" core's own contract line) or a scalar; any other cue_claim value is REFUSED at compile with `validator.relationships.confidence_floor.cue_claim.unreachable predicate=<REL_NAME>`. The rule is DATA, in this dictionary's header (`relationship_floor_defaults.bound_unreachable`), so the compiler names no source id. 6.3.14 and earlier declare no such block and are not checked: THE CELL NAMES ARE CORE'S. They come from the receipt at `references/contracts/core-evidence-families.json` -> `relationship_sources:`, copied from core's export (authority `src/kgspin_core/capabilities/relationship_sources.py`). The three names in `relationship_floor_defaults:` are a transcription for the reader; the compile checks against the receipt, never against this file. BOOTSTRAP: see `relationship_floor_defaults:` in this dictionary's header, which carries the number per source AND the per-predicate exceptions. It is NOT a `bootstrap:` key on this slot, and the reason is structural rather than stylistic: this slot sits under a `<REL_NAME>` wildcard, so one declaration governs every predicate and the floor `holds_position_at` needs is not the floor `acquired` needs, because the signature-block H-module edges are real at 0.31-0.35 and are a different population from prose proposals. A number written here would be one predicate's floor standing in the declaration every other predicate reads. IT WAS ONE NUMBER FOR ABOUT A DAY, and before that 0.5 for about three hours. The 0.5 was set by analogy with the evidence FAMILY weights (\"counts, never wins alone\") and corrected on measurement; the single 0.3 that replaced it was right about the officers and wrong about everything a cue block claims. Both are recorded rather than quietly superseded, because the mistake each time was the same one treating two quantities as one and a version that hid the first would invite the next author to repeat the second. THE TYPE FLOOR DID NOT MOVE AND IS NOT KEYED. `ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.confidence_floor` stays where it was ruled: it refuses a CANDIDATE on an admission score, which is ONE quantity from ONE producer, so it has no second meaning to split out. NOT THE SAME QUANTITY AS THE TYPE FLOOR and neither defaults to the other. The type floor refuses a CANDIDATE of a type; this refuses an EDGE of a predicate, and an edge between two admitted candidates can still be a bad edge. The two share a NAME and nothing else, which is the `window_tokens` collision (see `legacy_key_index:`) arriving by a different route recorded here rather than avoided by renaming, because the name is right in both places and the paths are what distinguish them. The `under:` scoping of the `legacy_key_index:` entry is what keeps a gate from answering for the wrong one. ABSENT MEANS ABSENT: a predicate that declares no floor is admitted as it was before 6.3.8, so every landed instance behaves after this version as it behaved before. AMENDED IN 6.3.35: a THIRD legal shape, `{mass: x}` - the ONE floor of the relationship collapse. The summed mass of every producer that formed the edge (each producer's `evidence_weights` cell x its confidence) is admitted iff it is STRICTLY GREATER than `mass`. It is declared together with `relationships.<REL>.evidence_weights` and never without it. THE PER-SOURCE MAP IS SUPERSEDED by it: legal through 6.3.35, so every landed instance compiles to the bytes it compiled to, with a compile warning naming the predicate; a later version may refuse it. The scalar stays legal. Bootstrap `mass: 0.3`, the lowest per-source bootstrap floor that is not 0.0, with weights `floor.mass / floor_source`, so a single-producer edge keeps its verdict (see `evidence_weights`). AMENDED IN PLACE. The `mass` floor is in evidence units too, the sum over producers of weight × confidence; it passes only a mass strictly greater than the floor (it passes when its evidence is strictly greater than the floor), so a floor of 1.1 demands more than one fully confident producer at weight 1. It is finite and >= 0, with no upper bound, because the most an edge can reach is the sum of the bundle-declared weights; a floor above that is legal and never passes. Producer weights and the per-source floors stay in [0, 1]."
+      description: "NEW IN 6.3.8. The minimum confidence a BINDING of this predicate must reach to be admitted. the same contract the type floor carries, one layer out. TWO LEGAL SHAPES FROM 6.3.9, AND NEITHER IS THE LEGACY ONE. (a) A SCALAR applies to every source. Legal, unchanged, and what every landed 6.3.8 instance carries; core reads it by its own contract line. (b) A MAP keyed by the rel-evidence SOURCE that formed the edge `model_proposal`, `cue_claim`, `anchor` and, from 6.3.52, `construction` and `agentic_proposal`, one float per cell. WHY THE MAP EXISTS, measured rather than argued. A scalar floor is compared against three quantities that are not commensurable: a `model_proposal` confidence is the relation model's (relex by default; see relation_model) own score for a pair it was shown; a `cue_claim` confidence is a CUE-SUM RATIO over the block's declared threshold, capped at 1.0, which the artifact itself calibrated; an `anchor` confidence is the declared `signal_strength` of the entry that bound it, and 0.0 where the entry declares none. On the artifact of record the H-module's real officer edges sit at 0.30-0.35 and its junk at 0.32-0.45 the same band while a cue-claim edge carries 1.0. One number cannot admit the first and refuse the second, and applying either to a cue-sum ratio compares it to a quantity nobody chose it for. A MAP DECLARES EVERY SOURCE. There is no partial map: core refuses one at load naming the missing cell, and the compiler refuses it earlier so the artifact never ships to find out. The reason is core's own \"an unread floor and an absent one are indistinguishable downstream\" and it cuts the other way too: a cell keyed on a name core never reads is a number that looks like a floor, survives review, and governs nothing. A BOUND PREDICATE'S cue_claim CELL (NEW IN 6.3.15, plan item 3a). A predicate whose `anchors` carry `bind` may not carry `cues` (core refuses `bind_not_admitted_for_cue_predicate`; so does the compiler), so unless it arms `formation.type_signature` whose ent-first edge is what carries a cue_claim basis on a bound predicate no edge of it can have source `cue_claim`, and the cell floors nothing. From 6.3.15 such a predicate declares `cue_claim: 0.0` in a map (\"a predicate that wants no floor for a source declares 0.0 there and says so\" core's own contract line) or a scalar; any other cue_claim value is REFUSED at compile with `validator.relationships.confidence_floor.cue_claim.unreachable predicate=<REL_NAME>`. The rule is DATA, in this dictionary's header (`relationship_floor_defaults.bound_unreachable`), so the compiler names no source id. 6.3.14 and earlier declare no such block and are not checked: THE CELL NAMES ARE CORE'S. They come from the receipt at `references/contracts/core-evidence-families.json` -> `relationship_sources:`, copied from core's export (authority `src/kgspin_core/capabilities/relationship_sources.py`). The names in `relationship_floor_defaults:` are a transcription for the reader; the compile checks against the receipt, never against this file. BOOTSTRAP: see `relationship_floor_defaults:` in this dictionary's header, which carries the number per source AND the per-predicate exceptions. It is NOT a `bootstrap:` key on this slot, and the reason is structural rather than stylistic: this slot sits under a `<REL_NAME>` wildcard, so one declaration governs every predicate and the floor `holds_position_at` needs is not the floor `acquired` needs, because the signature-block H-module edges are real at 0.31-0.35 and are a different population from prose proposals. A number written here would be one predicate's floor standing in the declaration every other predicate reads. IT WAS ONE NUMBER FOR ABOUT A DAY, and before that 0.5 for about three hours. The 0.5 was set by analogy with the evidence FAMILY weights (\"counts, never wins alone\") and corrected on measurement; the single 0.3 that replaced it was right about the officers and wrong about everything a cue block claims. Both are recorded rather than quietly superseded, because the mistake each time was the same one treating two quantities as one and a version that hid the first would invite the next author to repeat the second. THE TYPE FLOOR DID NOT MOVE AND IS NOT KEYED. `ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.confidence_floor` stays where it was ruled: it refuses a CANDIDATE on an admission score, which is ONE quantity from ONE producer, so it has no second meaning to split out. NOT THE SAME QUANTITY AS THE TYPE FLOOR and neither defaults to the other. The type floor refuses a CANDIDATE of a type; this refuses an EDGE of a predicate, and an edge between two admitted candidates can still be a bad edge. The two share a NAME and nothing else, which is the `window_tokens` collision (see `legacy_key_index:`) arriving by a different route recorded here rather than avoided by renaming, because the name is right in both places and the paths are what distinguish them. The `under:` scoping of the `legacy_key_index:` entry is what keeps a gate from answering for the wrong one. ABSENT MEANS ABSENT: a predicate that declares no floor is admitted as it was before 6.3.8, so every landed instance behaves after this version as it behaved before. AMENDED IN 6.3.35: a THIRD legal shape, `{mass: x}` - the ONE floor of the relationship collapse. The summed mass of every producer that formed the edge (each producer's `evidence_weights` cell x its confidence) is admitted iff it is STRICTLY GREATER than `mass`. It is declared together with `relationships.<REL>.evidence_weights` and never without it. THE PER-SOURCE MAP IS SUPERSEDED by it: legal through 6.3.35, so every landed instance compiles to the bytes it compiled to, with a compile warning naming the predicate; a later version may refuse it. The scalar stays legal. Bootstrap `mass: 0.3`, the lowest per-source bootstrap floor that is not 0.0, with weights `floor.mass / floor_source`, so a single-producer edge keeps its verdict (see `evidence_weights`). AMENDED IN PLACE. The `mass` floor is in evidence units too, the sum over producers of weight × confidence; it passes only a mass strictly greater than the floor (it passes when its evidence is strictly greater than the floor), so a floor of 1.1 demands more than one fully confident producer at weight 1. It is finite and >= 0, with no upper bound, because the most an edge can reach is the sum of the bundle-declared weights; a floor above that is legal and never passes. Producer weights and the per-source floors stay in [0, 1]."
       value: float 0-1 OR map <REL_SOURCE> -> float 0-1 OR map <MASS_CELL> -> float >= 0, in evidence units
       # THE EXAMPLE IS THE BOOTSTRAP MAP, cells and all, including `anchor: 0.0`
       # — which is the one value in it a reader would otherwise assume was a
@@ -2621,7 +2675,7 @@ relationships:
       # declares 0.0 there"), and the distinction is load-bearing, because an
       # OMITTED cell is refused at load while a 0.0 cell is a deliberate
       # exemption somebody wrote down.
-      example: {model_proposal: 0.5, cue_claim: 0.3, anchor: 0.0}
+      example: {model_proposal: 0.5, cue_claim: 0.3, anchor: 0.0, construction: 0.0, agentic_proposal: 0.5}
     seats:
       surface: TUNABLE
       tuning_mode: calibrated
@@ -3059,6 +3113,78 @@ relationships:
           description: "NEW IN 6.3.3. The cue phrases whose presence inside the window inverts the claim. DOMAIN VOCABULARY, TUNED. An enabled cue window with NO cues looks for nothing and inverts nothing, which is the ACTS-ADMITS reading v6.8 recorded. Phrases, lowercased, matched as contiguous token runs; a phrase that is also a pack token is a duplicate and the gate says so. Entries are GENERIC licensing/comparison language, never a named licensor."
           value: list of strings
           example: ["rather than relying on", "as an alternative to", "compared with"]
+        refuse_cross_clause:
+          experimental: true
+          surface: TUNABLE
+          failure_modes:
+            disable: [FP-PRD-UNLICENSED]
+          tuning_mode: policy
+          tuning_mode_why: >-
+            One arm of the sieve, on or off; structural, swept.
+          read_site: "relationships.<REL>.precision"
+          declared_since: "6.3.52"
+          surface_why: >-
+            A switch of the clause window; read by execution/_licensing_clause_window.py.
+          description: >-
+            NEW IN 6.3.52. EXPERIMENTAL. Whether an edge whose two endpoints stand in different clauses is refused. DEFAULT
+            true, which is what the window did before the setting was declared. `false` admits such an edge without looking
+            for its cue. Clauses end at `;`, `:`, a dash and the relationship's own `clause_separators`.
+          value: boolean
+          example: false
+        require_cue_in_clause:
+          experimental: true
+          surface: TUNABLE
+          failure_modes:
+            disable: [FP-PRD-UNLICENSED]
+          tuning_mode: policy
+          tuning_mode_why: >-
+            One arm of the sieve, on or off; structural, swept.
+          read_site: "relationships.<REL>.precision"
+          declared_since: "6.3.52"
+          surface_why: >-
+            A switch of the clause window; read by execution/_licensing_clause_window.py.
+          description: >-
+            NEW IN 6.3.52. EXPERIMENTAL. Whether an edge an anchor formed is refused when both endpoints share a clause and
+            none of the relationship's anchors stands in it. DEFAULT true, which is what the window did before the setting
+            was declared. An anchor that stands there under one of `inversion_cues` is refused either way.
+          value: boolean
+          example: false
+        clause_separators:
+          experimental: true
+          surface: TUNABLE
+          failure_modes:
+            add: [FN-PRD-BELOWFLOOR]
+          tuning_mode: local
+          tuning_mode_why: >-
+            Domain vocabulary, one word or phrase per entry.
+          read_site: "relationships.<REL>.precision"
+          declared_since: "6.3.52"
+          surface_why: >-
+            Domain vocabulary, tuned; read by execution/_licensing_clause_window.py.
+          description: >-
+            NEW IN 6.3.52. EXPERIMENTAL. Words that open a new clause for this relationship's window, beside the fixed
+            marks (`;`, `:`, a dash). DEFAULT none. A comma or a word that joins the members of a list ("and", "or") is
+            left out unless `bare_and_is_a_boundary` is true, because it would cut a list of objects apart.
+          value: list of strings
+          example: [whereas, while]
+        bare_and_is_a_boundary:
+          experimental: true
+          surface: TUNABLE
+          failure_modes:
+            enable: [FN-PRD-BELOWFLOOR]
+          tuning_mode: policy
+          tuning_mode_why: >-
+            Whether a list word may end a clause; structural, swept.
+          read_site: "relationships.<REL>.precision"
+          declared_since: "6.3.52"
+          surface_why: >-
+            A switch of the clause window; read by execution/_licensing_clause_window.py.
+          description: >-
+            NEW IN 6.3.52. EXPERIMENTAL. DEFAULT false. `true` lets a comma or a list word written in `clause_separators`
+            ("and", "or") end a clause. It separates two statements joined by "and", and it also cuts "acquired A and B"
+            between A and B. It does nothing where `clause_separators` names no such word.
+          value: boolean
+          example: true
       citation_shape_sieve:
         surface: TUNABLE
         failure_modes:
@@ -4006,15 +4132,17 @@ composition_contract:
       src/kgspin_core/flow/spine_bindings.py:21089, :21103 (claim_spans confidence); :21476-21480 (type_signature
       confidence); :22136, :22141 (list_unit confidence)
     formula: >-
-      Collapse (6.3.35): mass = sum over producers P in (anchor, bind, cue_claim, embedded_master, model_proposal)
-      present on the edge of evidence_weights.P x confidence(P); a strength producer (anchor, bind, embedded_master)
-      carries confidence 1.0 unless the predicate declares `signal_strength`; one vote per producer (its strongest).
+      Collapse (6.3.35): mass = sum over producers P in (agentic_proposal, anchor, bind, construction, cue_claim, embedded_master,
+      model_proposal)
+      present on the edge of evidence_weights.P x confidence(P); a strength producer (anchor, bind, construction, embedded_master)
+      carries confidence 1.0 unless the predicate declares `signal_strength`, and so does a producer that states none; one vote per producer (its strongest).
       cue_claim's confidence is the edge's carried confidence: min(1, total / threshold) on claim_spans; min(1,
       type_signature weight + total) on the type-signature and list-unit producers.
     inputs: [relationships.<REL_NAME>.evidence_weights, relationships.<REL_NAME>.confidence_floor, ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.evidence_weights]
     comparison: >-
       mass >= confidence_floor.mass (no epsilon). Without a declared collapse: the edge's carried confidence >=
-      confidence_floor.<source> for its evidence source (model_proposal | cue_claim | anchor).
+      confidence_floor.<source> for its evidence source (agentic_proposal | anchor | construction | cue_claim |
+      model_proposal).
     outcome: admitted, or refused `rel_confidence_floor`.
   - id: cue_weights_vs_cue_threshold
     status: confirmed
@@ -4276,6 +4404,7 @@ compiled_shape:
   version: v12
   surface: STRUCTURAL
   declared_since: "6.3.15"
+  _amended_6_3_52: "No row changed: the four settings of `precision.licensing_cue` and the cells of the two producers ride in rows that exist."
   _amended_6_3_51: "v11 -> v12 IN A NEW VERSION: the row `relationships.<REL>.timeline` joins, `core_status: pending`. Every other row is unchanged."
   _amended_6_3_49: "v10 -> v11 IN A NEW VERSION: the rows `relationships.<REL>.fields`, `mentions_record` and `experimental_fields` join, each `core_status: pending`. `master_growth` and `master_growth_by_genre` need no row of their own: they ride in `ontology.effective_lists.<TYPE>`, and that row's meaning now names them. Every other row is unchanged."
   _amended_6_3_44: "v9 -> v10 IN A NEW VERSION: the row `relationships.<REL>.hierarchy` joins, `core_status: pending`. Every other row is unchanged. The rows `linguistic_pack`, `identity.linguistic_pack`, `linguistic_pack.attributes`, `linguistic_packs`, `identity.linguistic_packs`, `compile_provenance.pack_digests` and `linguistic_packs.sources` are not part of this table: a 6.3.48 artifact carries no included pack and no pack pin, and core refuses an artifact that does."

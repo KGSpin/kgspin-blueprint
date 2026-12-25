@@ -4,20 +4,20 @@
  "generator": "none in this package; the file is maintained by hand",
  "bundle": {
   "name": "lorem",
-  "domain_version": "6.3.51.0-test.1",
-  "bundle_schema_version": "6.3.51",
+  "domain_version": "6.3.52.0-test.1",
+  "bundle_schema_version": "6.3.52",
   "instance": "references/beds/lorem/bundle/lorem.yaml",
-  "instance_sha256": "3f7810271d63e5d440f201507fe249f92825c6b6d0c3085e49887718dfae817d"
+  "instance_sha256": "969e4f2e82e2d6de124b907b7d799030f5c45b97e8eded16ea6b5444f3bb2fcf"
  },
  "status_vocabulary": {
   "TAGGED": "At least one passage names the field in its passage.json `fields` list.",
   "PENDING": "No passage names the field. The bundle still compiles; kgspin-core's field-coverage check counts the field as having no passage."
  },
  "summary": {
-  "fields": 675,
-  "TAGGED": 243,
-  "PENDING": 432,
-  "passages": 263
+  "fields": 707,
+  "TAGGED": 248,
+  "PENDING": 459,
+  "passages": 267
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -1098,6 +1098,13 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.holds_position_at.precision.licensing_cue.require_cue_in_clause": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/require_cue_in_clause",
+   "status": "TAGGED",
+   "passages": [
+    "LW02"
+   ]
+  },
   "relationships.holds_position_at.precision.citation_shape_sieve.enabled": {
    "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
    "status": "PENDING",
@@ -1238,6 +1245,16 @@
     "E001",
     "L31a"
    ]
+  },
+  "relationships.holds_position_at.confidence_floor.construction": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.holds_position_at.confidence_floor.agentic_proposal": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
   },
   "relationships.is_subsidiary_of.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
@@ -1486,6 +1503,16 @@
     "PS10",
     "EV08"
    ]
+  },
+  "relationships.is_subsidiary_of.confidence_floor.construction": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.confidence_floor.agentic_proposal": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
   },
   "relationships.is_subsidiary_of.seat_choice.anchor_complement_seat": {
    "slot": "relationships/<REL_NAME>/seat_choice/anchor_complement_seat",
@@ -1846,6 +1873,16 @@
     "EV34"
    ]
   },
+  "relationships.acquired.confidence_floor.construction": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.confidence_floor.agentic_proposal": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.acquired.seat_choice.weights.position.value": {
    "slot": "relationships/<REL_NAME>/seat_choice/weights",
    "status": "PENDING",
@@ -2146,6 +2183,16 @@
     "E043"
    ]
   },
+  "relationships.divested.confidence_floor.construction": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.confidence_floor.agentic_proposal": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.divested.seat_choice.weights.position.value": {
    "slot": "relationships/<REL_NAME>/seat_choice/weights",
    "status": "PENDING",
@@ -2287,6 +2334,28 @@
    "passages": [
     "EV02",
     "EV22"
+   ]
+  },
+  "relationships.offers.precision.licensing_cue.refuse_cross_clause": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/refuse_cross_clause",
+   "status": "TAGGED",
+   "passages": [
+    "LW01"
+   ]
+  },
+  "relationships.offers.precision.licensing_cue.clause_separators": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/clause_separators",
+   "status": "TAGGED",
+   "passages": [
+    "LW03",
+    "LW04"
+   ]
+  },
+  "relationships.offers.precision.licensing_cue.bare_and_is_a_boundary": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/bare_and_is_a_boundary",
+   "status": "TAGGED",
+   "passages": [
+    "LW04"
    ]
   },
   "relationships.offers.precision.citation_shape_sieve.enabled": {
@@ -2514,6 +2583,18 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.offers.confidence_floor.construction": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "TAGGED",
+   "passages": [
+    "EV01"
+   ]
+  },
+  "relationships.offers.confidence_floor.agentic_proposal": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.competes_with.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
    "status": "TAGGED",
@@ -2724,6 +2805,16 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.competes_with.confidence_floor.construction": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.competes_with.confidence_floor.agentic_proposal": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.advises.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
    "status": "TAGGED",
@@ -2879,6 +2970,16 @@
     "GS0189"
    ]
   },
+  "relationships.advises.confidence_floor.construction": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.advises.confidence_floor.agentic_proposal": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.advises.confidence_floor.cue_claim": {
    "slot": "relationships/<REL_NAME>/confidence_floor",
    "status": "TAGGED",
@@ -3012,6 +3113,16 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.overlap_floor_low.confidence_floor.construction": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.confidence_floor.agentic_proposal": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.overlap_floor_low.confidence_floor.cue_claim": {
    "slot": "relationships/<REL_NAME>/confidence_floor",
    "status": "TAGGED",
@@ -3135,6 +3246,16 @@
    ]
   },
   "relationships.overlap_floor_high.confidence_floor.model_proposal": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.confidence_floor.construction": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.confidence_floor.agentic_proposal": {
    "slot": "relationships/<REL_NAME>/confidence_floor",
    "status": "PENDING",
    "passages": []
@@ -3281,6 +3402,16 @@
     "E114"
    ]
   },
+  "relationships.bound_offering.confidence_floor.construction": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.confidence_floor.agentic_proposal": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.bound_offering.confidence_floor.cue_claim": {
    "slot": "relationships/<REL_NAME>/confidence_floor",
    "status": "PENDING",
@@ -3413,6 +3544,16 @@
    "passages": []
   },
   "relationships.bound_subsidiary.confidence_floor.model_proposal": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.confidence_floor.construction": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.confidence_floor.agentic_proposal": {
    "slot": "relationships/<REL_NAME>/confidence_floor",
    "status": "PENDING",
    "passages": []
@@ -3568,6 +3709,16 @@
     "E115"
    ]
   },
+  "relationships.bound_leader.confidence_floor.construction": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.confidence_floor.agentic_proposal": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.bound_leader.confidence_floor.cue_claim": {
    "slot": "relationships/<REL_NAME>/confidence_floor",
    "status": "TAGGED",
@@ -3692,6 +3843,16 @@
    "passages": []
   },
   "relationships.bound_person.confidence_floor.model_proposal": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.confidence_floor.construction": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.confidence_floor.agentic_proposal": {
    "slot": "relationships/<REL_NAME>/confidence_floor",
    "status": "PENDING",
    "passages": []
@@ -3897,6 +4058,16 @@
    "passages": []
   },
   "relationships.derives_from.confidence_floor.model_proposal": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.derives_from.confidence_floor.construction": {
+   "slot": "relationships/<REL_NAME>/confidence_floor",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.derives_from.confidence_floor.agentic_proposal": {
    "slot": "relationships/<REL_NAME>/confidence_floor",
    "status": "PENDING",
    "passages": []

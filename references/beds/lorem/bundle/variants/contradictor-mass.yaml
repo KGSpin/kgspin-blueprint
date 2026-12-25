@@ -14,11 +14,15 @@ relationships:
       model_proposal: {value: 0.6}
       bind: {value: 1.0}
       embedded_master: {value: 1.0}
+      construction: {value: 1.0}
+      agentic_proposal: {value: 0.6}
     confidence_floor:
       anchor: null
       cue_claim: null
       model_proposal: null
       mass: 0.2
+      construction: null
+      agentic_proposal: null
     seat_choice:
       weights:
         contradictor:

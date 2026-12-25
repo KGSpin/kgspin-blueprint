@@ -25,9 +25,9 @@ ask this module, so an author is told one thing wherever they ask. Refused from 
 
 `superseded` returns the compile WARNINGS (not refusals): from 6.3.35 a per-source floor map is legal and SUPERSEDED.
 
-THE PRODUCERS ARE THE DESIGN'S, named here once. They are not yet core's `relationship_sources` export (anchor,
-cue_claim, model_proposal): core stamps a bind edge `anchor` and an embedded-master edge on the cue-claim seam today,
-and splits them out when it reads the collapse. When core's export carries all five, this list should be read from it.
+THE PRODUCERS are core's, named here once. Core's `relationship_sources` export carries five of the seven as sources of
+their own (`agentic_proposal`, `anchor`, `construction`, `cue_claim`, `model_proposal`); a bind edge and an
+embedded-master edge are stamped with the source `anchor`, and only the collapse weighs those two on their own.
 """
 
 from __future__ import annotations
@@ -37,7 +37,9 @@ import math
 SLOT = "evidence_weights"
 FLOOR = "confidence_floor"
 MASS = "mass"
-PRODUCERS = ("anchor", "cue_claim", "model_proposal", "bind", "embedded_master")
+PRODUCERS = ("anchor", "cue_claim", "model_proposal", "bind", "embedded_master", "construction", "agentic_proposal")
+#: The producers schema 6.3.52 took out of another: where their weight starts, the weight that covered them before.
+STARTS_AT = {"construction": "anchor", "agentic_proposal": "model_proposal"}
 #: The engine's lineage words (kgspin-core `algebra/calibration.py` LINEAGES). The engine reads a cell's `value` and
 #: nothing else, so a cell may be a bare number and its lineage is optional.
 LINEAGES = ("bootstrap", "universal_row", "measured")
@@ -79,7 +81,9 @@ def _rel_problems(name: str, spec: dict) -> list[str]:
             if missing:
                 out.append(f"{BAD_WEIGHTS} {where}.{SLOT} omits {', '.join(map(repr, missing))}: a weight map declares "
                            "every producer (0.0 is legal and says that producer counts for nothing here), because "
-                           "an unread weight and an absent one are indistinguishable downstream")
+                           "an unread weight and an absent one are indistinguishable downstream"
+                           + "".join(f"; {p} starts at this map's {STARTS_AT[p]} weight, {weights[STARTS_AT[p]]!r}"
+                                     for p in missing if STARTS_AT.get(p) in weights))
             for producer, cell in weights.items():
                 if producer not in PRODUCERS:
                     continue

@@ -114,6 +114,7 @@ ADMITTED = {
        "a provenance key (`provenance_keys`): the schema gives it no type and the engine carries it verbatim"
        for key in ("elf_codes", "jurisdictions", "languages", "source", "source_kind")
        for kind in ("string", "number", "list")},
+    (("stoplist",), "list"): "a type's stoplist is an entry list, and `[\"x\"]` is one literal entry",
     (("keywords",), "list"): "a type's keywords are an entry list, and `[\"x\"]` is one literal entry",
     (("licensing_cue", "inversion_cues"), "list"): "the inversion cues are a list of strings, and `[\"x\"]` is one",
     (("object_types",), "list"): "a list of type names; neither command checks that a name is a declared type",
@@ -217,7 +218,7 @@ def test_MUST_FAIL_the_commands_refuse_a_malformed_bundle_on_the_command_line(tm
 
 def test_MUST_FAIL_a_bundle_that_is_not_yaml_is_refused_without_a_traceback(tmp_path):
     instance = tmp_path / "broken.yaml"
-    instance.write_text("identity: {bundle_schema_version: 6.3.51\nontology: [\n", encoding="utf-8")
+    instance.write_text("identity: {bundle_schema_version: 6.3.52\nontology: [\n", encoding="utf-8")
     target = tmp_path / "out" / "bundle.json"
     lint_rc, lint_out = _run(conformance.main, [str(instance)])
     compile_rc, compile_out = _run(compile.main, ["--instance", str(instance), "--output", str(target)])

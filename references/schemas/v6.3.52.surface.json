@@ -1,13 +1,13 @@
 {
   "artifact": "kgspin-domain-bundle-surface",
   "export_format": 5,
-  "schema_version": "6.3.51",
+  "schema_version": "6.3.52",
   "surface_contract": "v1",
-  "source": "references/schemas/v6.3.51.yaml",
+  "source": "references/schemas/v6.3.52.yaml",
   "purpose": "WHO may change each slot of the domain-bundle schema. the judge and the editor refuse an amendment on any other surface. Read this rather than re-deriving the tunable set re-deriving it is what this artifact exists to stop.",
   "surfaces": {
     "TUNABLE": {
-      "count": 94,
+      "count": 98,
       "slots": [
         "gliner_label_aliases",
         "identity_resolution",
@@ -86,9 +86,13 @@
         "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
         "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
         "relationships/<REL_NAME>/precision/licensing_cue",
+        "relationships/<REL_NAME>/precision/licensing_cue/bare_and_is_a_boundary",
+        "relationships/<REL_NAME>/precision/licensing_cue/clause_separators",
         "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens",
         "relationships/<REL_NAME>/precision/licensing_cue/enabled",
         "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
+        "relationships/<REL_NAME>/precision/licensing_cue/refuse_cross_clause",
+        "relationships/<REL_NAME>/precision/licensing_cue/require_cue_in_clause",
         "relationships/<REL_NAME>/seat_choice",
         "relationships/<REL_NAME>/seat_choice/sentence_window",
         "relationships/<REL_NAME>/seat_choice/weights",
@@ -334,7 +338,7 @@
   },
   "experimental": {
     "marker": "experimental: true on a slot of the schema, and a slot under a marked slot is experimental too; on a map slot, experimental: [key, ...] marks those keys of its key domain (listed as <slot>/<key>)",
-    "count": 38,
+    "count": 42,
     "slots": [
       "mentions_record",
       "mentions_record/enabled",
@@ -369,6 +373,10 @@
       "relationships/<REL_NAME>/fields/title",
       "relationships/<REL_NAME>/fields/version",
       "relationships/<REL_NAME>/fields/when",
+      "relationships/<REL_NAME>/precision/licensing_cue/bare_and_is_a_boundary",
+      "relationships/<REL_NAME>/precision/licensing_cue/clause_separators",
+      "relationships/<REL_NAME>/precision/licensing_cue/refuse_cross_clause",
+      "relationships/<REL_NAME>/precision/licensing_cue/require_cue_in_clause",
       "relationships/<REL_NAME>/seat_choice/sentence_window",
       "relationships/<REL_NAME>/seat_choice/weights/sentence_distance",
       "relationships/<REL_NAME>/timeline",
@@ -1945,7 +1953,9 @@
       "surface": "TUNABLE",
       "why": "NEW IN 6.3.8; KEYED BY REL-EVIDENCE SOURCE IN 6.3.9. The per-PREDICATE admission floor the edge-side twin of `ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.confidence_floor`. A lever, and the one the rel-first path needs most: a cue claim and a type signature both produce edges with a confidence, and until this slot existed the only number that could refuse a weak one was a type floor on an ENDPOINT, which refuses the wrong thing. EACH CELL OF THE MAP IS A LEVER IN ITS OWN RIGHT and is declared so in `surface_overrides:` above",
       "overrides": {
+        "agentic_proposal": "TUNABLE",
         "anchor": "TUNABLE",
+        "construction": "TUNABLE",
         "cue_claim": "TUNABLE",
         "mass": "TUNABLE",
         "model_proposal": "TUNABLE"
@@ -1954,7 +1964,17 @@
       "tuning_mode_why": "Per-predicate, per-source admission floor; a threshold on a measured score.",
       "failure_modes": {
         "cells": {
+          "agentic_proposal": {
+            "lower": [
+              "FN-PRD-BELOWFLOOR"
+            ]
+          },
           "anchor": {
+            "lower": [
+              "FN-PRD-BELOWFLOOR"
+            ]
+          },
+          "construction": {
             "lower": [
               "FN-PRD-BELOWFLOOR"
             ]
@@ -2158,9 +2178,22 @@
               "FP-PRD-UNLICENSED"
             ]
           },
+          "agentic_proposal.value": {
+            "raise": [
+              "FN-PRD-BELOWFLOOR"
+            ]
+          },
           "bind.value": {
             "raise": [
               "FN-PRD-BELOWFLOOR"
+            ]
+          },
+          "construction.value": {
+            "raise": [
+              "FN-PRD-BELOWFLOOR"
+            ],
+            "lower": [
+              "FP-PRD-UNLICENSED"
             ]
           },
           "cue_claim.value": {
@@ -2623,6 +2656,32 @@
       "tuning_mode": "policy",
       "tuning_mode_why": "Container: window and switch (policy), inversion cues (local)."
     },
+    "relationships/<REL_NAME>/precision/licensing_cue/bare_and_is_a_boundary": {
+      "surface": "TUNABLE",
+      "why": "A switch of the clause window; read by execution/_licensing_clause_window.py.",
+      "overrides": {},
+      "experimental": true,
+      "tuning_mode": "policy",
+      "tuning_mode_why": "Whether a list word may end a clause; structural, swept.",
+      "failure_modes": {
+        "enable": [
+          "FN-PRD-BELOWFLOOR"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/precision/licensing_cue/clause_separators": {
+      "surface": "TUNABLE",
+      "why": "Domain vocabulary, tuned; read by execution/_licensing_clause_window.py.",
+      "overrides": {},
+      "experimental": true,
+      "tuning_mode": "local",
+      "tuning_mode_why": "Domain vocabulary, one word or phrase per entry.",
+      "failure_modes": {
+        "add": [
+          "FN-PRD-BELOWFLOOR"
+        ]
+      }
+    },
     "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens": {
       "surface": "TUNABLE",
       "why": "The window width in tokens; rides in the block read at flow/native_bundle.py:343.",
@@ -2659,6 +2718,32 @@
       "failure_modes": {
         "add": [
           "FP-ARG-INVERTED"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/precision/licensing_cue/refuse_cross_clause": {
+      "surface": "TUNABLE",
+      "why": "A switch of the clause window; read by execution/_licensing_clause_window.py.",
+      "overrides": {},
+      "experimental": true,
+      "tuning_mode": "policy",
+      "tuning_mode_why": "One arm of the sieve, on or off; structural, swept.",
+      "failure_modes": {
+        "disable": [
+          "FP-PRD-UNLICENSED"
+        ]
+      }
+    },
+    "relationships/<REL_NAME>/precision/licensing_cue/require_cue_in_clause": {
+      "surface": "TUNABLE",
+      "why": "A switch of the clause window; read by execution/_licensing_clause_window.py.",
+      "overrides": {},
+      "experimental": true,
+      "tuning_mode": "policy",
+      "tuning_mode_why": "One arm of the sieve, on or off; structural, swept.",
+      "failure_modes": {
+        "disable": [
+          "FP-PRD-UNLICENSED"
         ]
       }
     },
@@ -3315,9 +3400,9 @@
     }
   ],
   "stats": {
-    "slots": 259,
+    "slots": 263,
     "retired": 18,
-    "slots_tunable": 94,
+    "slots_tunable": 98,
     "slots_bootstrap_only": 142,
     "slots_agentic": 4,
     "slots_deployment": 6,
@@ -3462,7 +3547,7 @@
         ]
       },
       "policy": {
-        "count": 32,
+        "count": 35,
         "slots": [
           "identity_resolution",
           "identity_resolution/null_prior",
@@ -3489,8 +3574,11 @@
           "relationships/<REL_NAME>/precision/generic_endpoint_sieve",
           "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
           "relationships/<REL_NAME>/precision/licensing_cue",
+          "relationships/<REL_NAME>/precision/licensing_cue/bare_and_is_a_boundary",
           "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens",
           "relationships/<REL_NAME>/precision/licensing_cue/enabled",
+          "relationships/<REL_NAME>/precision/licensing_cue/refuse_cross_clause",
+          "relationships/<REL_NAME>/precision/licensing_cue/require_cue_in_clause",
           "relationships/<REL_NAME>/seat_choice",
           "relationships/<REL_NAME>/seat_prior_seeding_floor",
           "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
@@ -3499,7 +3587,7 @@
         ]
       },
       "local": {
-        "count": 28,
+        "count": 29,
         "slots": [
           "gliner_label_aliases",
           "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/anchors",
@@ -3528,10 +3616,11 @@
           "relationships/<REL_NAME>/negation/window",
           "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern",
           "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
+          "relationships/<REL_NAME>/precision/licensing_cue/clause_separators",
           "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues"
         ]
       }
     },
-    "total": 82
+    "total": 86
   }
 }

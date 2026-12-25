@@ -1,7 +1,8 @@
 {
  "passage": "EV01",
  "fields": [
-  "relationships.offers.formation.possessive_is_rel_marker"
+  "relationships.offers.formation.possessive_is_rel_marker",
+  "relationships.offers.confidence_floor.construction"
  ],
  "note": "The clitic alone states the relationship; no trigger word is needed, so the licensing window has nothing to judge."
 }

@@ -7,3 +7,5 @@ relationships:
   is_subsidiary_of:
     confidence_floor:
       anchor: 0.9
+
+      construction: 0.9

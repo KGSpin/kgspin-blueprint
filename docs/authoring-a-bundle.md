@@ -1,7 +1,7 @@
 # Authoring a bundle
 
 A bundle is one YAML file, an *instance* of the bundle schema. This guide covers the shape of an instance at schema
-6.3.51 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.51.yaml`, which
+6.3.52 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.52.yaml`, which
 carries the full documentation of every field.
 
 Start from the example, `examples/twowiki.yaml`, and change it.
@@ -12,7 +12,7 @@ Start from the example, `examples/twowiki.yaml`, and change it.
 include:
 - include: linguistic/en-defaults@1.1.0     # the word lists the bundle reads, by reference to a language pack
 identity:
-  bundle_schema_version: 6.3.51             # the schema the file conforms to
+  bundle_schema_version: 6.3.52             # the schema the file conforms to
   name: <bundle name>
   domain: <domain>
   domain_version: 1.0.0
@@ -45,7 +45,7 @@ Every field, its allowed values and its default are in the schema. Fields the sc
 The schema marks a field experimental on the field's own definition, with one key beside its documentation:
 
 ```yaml
-    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.51.yaml
+    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.52.yaml
       experimental: true
       value: boolean
 ```
@@ -62,8 +62,8 @@ message.
 
 The compiled bundle lists the experimental fields a bundle writes, as dotted paths, under `experimental_fields`
 (absent when it writes none), and each compiled relationship field carries the marker, `{experimental: true}`, so
-the engine can stamp it on the values it writes. `references/schemas/v6.3.51.surface.json` lists every experimental
-field under `experimental`. At 6.3.51 they are (added in 6.3.49 unless
+the engine can stamp it on the values it writes. `references/schemas/v6.3.52.surface.json` lists every experimental
+field under `experimental`. At 6.3.52 they are (added in 6.3.49 unless
 stated):
 
 - **The sentence window**, `seat_choice.sentence_window` (in `relationship_defaults` and per relationship), and the
@@ -95,6 +95,12 @@ stated):
   become integer parts per million there (`0.85` is 850000).
 
 - **The timeline**, `relationships.<REL_NAME>.timeline` (added in 6.3.51): see the next section.
+- **The licensing window's settings**, `relationships.<REL_NAME>.precision.licensing_cue` (added in 6.3.52; the engine
+  read them before a schema declared them). `refuse_cross_clause` and `require_cue_in_clause`, both true when absent,
+  switch off one refusal each: of two names in different clauses, and of two names whose clause holds none of the
+  relationship's anchors. `clause_separators` lists words that open a new clause beside `;`, `:` and a dash;
+  `bare_and_is_a_boundary` lets a comma or a list word ("and", "or") written there count, which also cuts a list of
+  objects apart. All four act only where `licensing_cue.enabled` is on.
 
 ## What a statement says over time
 

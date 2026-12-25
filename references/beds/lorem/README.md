@@ -19,7 +19,7 @@ blueprint version, and runs two checks:
 ## Layout
 
 ```
-bundle/lorem.yaml                    the lorem bundle instance, at schema 6.3.51
+bundle/lorem.yaml                    the lorem bundle instance, at schema 6.3.52
 bundle/lorem.compiled.json           its compiled form, the bytes the tests load
 flow/lorem_deep.FLOW.yaml            the flow a passage runs on: discovery_deep with graduation floor 0 (a
                                      passage naming a flow variant runs on that instead)

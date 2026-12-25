@@ -11,6 +11,8 @@ relationships:
     confidence_floor:
       anchor: 0.3
       model_proposal: 0.5
+      construction: 0.3
+      agentic_proposal: 0.5
     seat_choice:
       weights:
         contradictor:

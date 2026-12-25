@@ -45,7 +45,7 @@ layer, the evidence-family roster, the relationship floors, the carry assertions
 those stages itself (`stage_refusals`), so no instance passes one command and fails the other.
 
 NO PACK IS INCLUDED. From schema 6.3.47 kgspin-core's list layer resolves the lists a bundle includes, and this
-compiler refuses a bundle below 6.3.51, so it reads no language pack and the compiled bundle carries none. No field
+compiler refuses a bundle below 6.3.52, so it reads no language pack and the compiled bundle carries none. No field
 in the artifact names a filesystem path.
 """
 
@@ -479,7 +479,7 @@ class CompileError(ValueError):
 
 
 def _refuse_older_schema(doc: dict) -> None:
-    """compile.schema_version.older / .invalid / .unknown: a bundle below 6.3.51, with no valid version, or with a
+    """compile.schema_version.older / .invalid / .unknown: a bundle below 6.3.52, with no valid version, or with a
     version this package has no schema file for, is refused first."""
     refused = schema_floor.problem(doc)
     if refused:
@@ -1263,7 +1263,7 @@ def compile_instance(instance_path: str | Path) -> CompileResult:
     hash; it is checked against its snapshot pointer under `references/masterdata/` and stamped into
     `compile_provenance.master_snapshots`.
 
-    NO PACK. Every bundle this package compiles is at schema 6.3.51 or newer, where core's list layer resolves the
+    NO PACK. Every bundle this package compiles is at schema 6.3.52 or newer, where core's list layer resolves the
     lists a bundle includes, so the compile reads no language pack and the compiled bundle carries none."""
     with conformance.stage("load", CompileError):
         text = ""

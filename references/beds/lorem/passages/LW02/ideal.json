@@ -1,0 +1,23 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LW02",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LW02"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Tessa Marlow",
+   "predicate": "holds_position_at",
+   "object": "Orvik Corporation",
+   "passages": [
+    "LW02"
+   ]
+  }
+ ]
+}

@@ -1,9 +1,9 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 4,
-  "bundle_schema_version": "6.3.51",
+  "bundle_schema_version": "6.3.52",
   "identity": {
-    "bundle_schema_version": "6.3.51",
+    "bundle_schema_version": "6.3.52",
     "name": "financial",
     "domain": "financial",
     "domain_version": "6.3.48",
@@ -5372,7 +5372,9 @@
       "confidence_floor": {
         "anchor": 0.3,
         "cue_claim": 0.3,
-        "model_proposal": 0.4
+        "model_proposal": 0.4,
+        "construction": 0.3,
+        "agentic_proposal": 0.4
       },
       "seats": {
         "object": {
@@ -5611,7 +5613,9 @@
       "confidence_floor": {
         "anchor": 0.3,
         "cue_claim": 0.3,
-        "model_proposal": 0.3
+        "model_proposal": 0.3,
+        "construction": 0.3,
+        "agentic_proposal": 0.3
       },
       "seats": {
         "object": {
@@ -5827,7 +5831,9 @@
       "confidence_floor": {
         "anchor": 0.3,
         "cue_claim": 0.3,
-        "model_proposal": 0.5
+        "model_proposal": 0.5,
+        "construction": 0.3,
+        "agentic_proposal": 0.5
       },
       "seats": {
         "object": {
@@ -6072,7 +6078,9 @@
       "confidence_floor": {
         "anchor": 0.3,
         "cue_claim": 0.3,
-        "model_proposal": 0.3
+        "model_proposal": 0.3,
+        "construction": 0.3,
+        "agentic_proposal": 0.3
       },
       "seats": {
         "object": {
@@ -6336,7 +6344,9 @@
       "confidence_floor": {
         "anchor": 0.3,
         "cue_claim": 0.3,
-        "model_proposal": 0.5
+        "model_proposal": 0.5,
+        "construction": 0.3,
+        "agentic_proposal": 0.5
       },
       "seats": {
         "object": {
@@ -6681,7 +6691,9 @@
       "confidence_floor": {
         "anchor": 0.3,
         "cue_claim": 0.3,
-        "model_proposal": 0.35
+        "model_proposal": 0.35,
+        "construction": 0.3,
+        "agentic_proposal": 0.35
       },
       "seats": {
         "object": {
@@ -7601,7 +7613,7 @@
     "relationships.offers.timeline"
   ],
   "compile_provenance": {
-    "source_digest": "55f1a087cf67fed7",
+    "source_digest": "16bdf747dba05f98",
     "list_fields": {
       "files": {
         "linguistic/en-defaults@1.1.0": {

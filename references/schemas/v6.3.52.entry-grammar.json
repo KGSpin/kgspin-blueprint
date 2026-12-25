@@ -1,10 +1,10 @@
 {
   "artifact": "entry_grammar",
   "export_format": 1,
-  "schema_version": "6.3.51",
+  "schema_version": "6.3.52",
   "provenance": {
-    "schema_sha256": "894b54eb9b83fbc645656e82041969c4b998dc8bd0d280239da90d46643fc8c3",
-    "surface_export_sha256": "232c3c3ea63097c900fecb2980908fc857fcaabddf189263ab02ba371065dcc4",
+    "schema_sha256": "eaca7f52cde17c6883b1a47e2f88b563334d79037f793c525bffb4a0726ddd8d",
+    "surface_export_sha256": "6076223dd532db9714bb18beac8afd0eed7a5741f9d27cc4f89002407eb570e9",
     "readers": {
       "scripts/compiler/adornments.py": "Documented in the field description.",
       "scripts/compiler/anchor_birth.py": "Documented in the field description.",
@@ -1190,13 +1190,13 @@
         "src/kgspin_core/flow/spine_bindings.py:24996 (per-source floor, when no collapse is declared)",
         "src/kgspin_core/flow/spine_bindings.py:21089, :21103 (claim_spans confidence); :21476-21480 (type_signature confidence); :22136, :22141 (list_unit confidence)"
       ],
-      "formula": "Collapse (6.3.35): mass = sum over producers P in (anchor, bind, cue_claim, embedded_master, model_proposal) present on the edge of evidence_weights.P x confidence(P); a strength producer (anchor, bind, embedded_master) carries confidence 1.0 unless the predicate declares `signal_strength`; one vote per producer (its strongest). cue_claim's confidence is the edge's carried confidence: min(1, total / threshold) on claim_spans; min(1, type_signature weight + total) on the type-signature and list-unit producers.",
+      "formula": "Collapse (6.3.35): mass = sum over producers P in (agentic_proposal, anchor, bind, construction, cue_claim, embedded_master, model_proposal) present on the edge of evidence_weights.P x confidence(P); a strength producer (anchor, bind, construction, embedded_master) carries confidence 1.0 unless the predicate declares `signal_strength`, and so does a producer that states none; one vote per producer (its strongest). cue_claim's confidence is the edge's carried confidence: min(1, total / threshold) on claim_spans; min(1, type_signature weight + total) on the type-signature and list-unit producers.",
       "inputs": [
         "relationships.<REL_NAME>.evidence_weights",
         "relationships.<REL_NAME>.confidence_floor",
         "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.evidence_weights"
       ],
-      "comparison": "mass >= confidence_floor.mass (no epsilon). Without a declared collapse: the edge's carried confidence >= confidence_floor.<source> for its evidence source (model_proposal | cue_claim | anchor).",
+      "comparison": "mass >= confidence_floor.mass (no epsilon). Without a declared collapse: the edge's carried confidence >= confidence_floor.<source> for its evidence source (agentic_proposal | anchor | construction | cue_claim | model_proposal).",
       "outcome": "admitted, or refused `rel_confidence_floor`."
     },
     {
