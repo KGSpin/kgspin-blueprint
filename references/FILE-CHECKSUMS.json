@@ -896,7 +896,7 @@
   "references/common/linguistic/en-defaults@1.1.0.yaml": "7a3e0da4fd2f66ed2ae14392021e9e02fbf7eae06fe6955153611c9a842154ec",
   "references/common/linguistic/en@7.0.0.yaml": "f1e8fd94a1bf61ec040945b99e3fb87d2b22b5b62d6bb39c0679c7c872dbedde",
   "references/common/linguistic/global@1.0.0.yaml": "e952b81da7af2e85b97ef9b7dee9dab94c1ef9abe95cadc22b18f8301859f1c2",
-  "references/contracts/core-evidence-families.json": "15bea4440a308fe4c480cf4fd2675d223074ba62c7353c7bd013ad2595ceb941",
+  "references/contracts/core-evidence-families.json": "3754a40c7aa55cacd394a5b282d3f3347ca669bedb7291794314aaf21952c60f",
   "references/genres/arxiv_paper.GENRE.yaml": "310c8a2cda8ce82ba4bf3d8dcbccee60165308a7c76124e6c69b78f922bb3501",
   "references/genres/clinical_trial.GENRE.yaml": "9f4e9e3f3e7faf541c531064490379d03064ec2d45876695af32c455dcc65803",
   "references/genres/corporate_blog.GENRE.yaml": "ba56f1d5b0f367a440e5444a7b924bd2f8d632ecdaa5c4934ea7089768bfb2d5",
