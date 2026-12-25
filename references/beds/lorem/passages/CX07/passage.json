@@ -1,0 +1,8 @@
+{
+ "passage": "CX07",
+ "fields": [
+  "relationships.acquired.precision.licensing_cue.inversion_cues",
+  "relationships.is_subsidiary_of.precision.licensing_cue.inversion_cues"
+ ],
+ "note": "\"its\" is Harvell, the object, not the subject; and \"rather than just\" adds where the phrase alone denies."
+}

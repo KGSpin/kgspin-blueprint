@@ -1,5 +1,5 @@
 # ============================================================================
-# DOMAIN BUNDLE SCHEMA v6.3.52
+# DOMAIN BUNDLE SCHEMA v6.3.53
 #
 # The data dictionary of the domain-bundle schema: every field a bundle may
 # declare, its type, its legal values, who may change it, and what it does.
@@ -8,7 +8,7 @@
 # verify the file.
 # ============================================================================
 artifact: domain_bundle
-schema_version: "6.3.52"
+schema_version: "6.3.53"
 status: rc
 
 # ---------------------------------------------------------------------------
@@ -63,11 +63,38 @@ surface_contract: v1
 #
 #
 # DOCUMENTATION, like `surface:`: no command of this package reads
-# `tuning_mode:`. The version's `v6.3.52.surface.json` beside this file lists
+# `tuning_mode:`. The version's `v6.3.53.surface.json` beside this file lists
 # the mode per slot.
 # ---------------------------------------------------------------------------
 tuning_mode_contract: v1
 
+# ---------------------------------------------------------------------------
+# NEW IN 6.3.53 — WHAT A LOST LICENCE COSTS (EXPERIMENTAL).
+#
+# The engine judges every reading of a relationship on its own evidence. A
+# reading that fails the licensing window (`precision.licensing_cue`) or the
+# clause licence (`formation.acquirer_clause_licence`) loses worth; the
+# relationship stands on whatever other reading reaches its floor. Two optional
+# weights say how much:
+#
+#   `relationships.<REL>.precision.licensing_cue.weight`
+#   `relationships.<REL>.formation.clause_licence_weight`
+#
+# Each is a number of 0 or more. Absent, the failed reading is worth 0, so it
+# holds nothing up. The descriptions of the two checks say "a reading" where
+# they said "an edge", and two descriptions now say that `protagonist_role` only
+# fills an empty seat. The descriptions of the contrast phrases
+# (`inversion_cues`) and of `cue_window_tokens` say what the engine does with
+# them: a phrase denies what it introduces, read from the sentence's parse, and
+# the token window has no effect in a flow that parses. No other field changed; a 6.3.52 bundle moves by its
+# version line.
+#
+# WHAT AN EDGE SAYS. It keeps three separate numbers for the reading in front:
+# `confidence`, what that reading stated; `against`, what was taken off it, by
+# name; and `worth`, what is left. `worth` is the number a consumer should
+# threshold and sort on. `confidence` is never lowered by what speaks against
+# the reading, so an edge can show a high confidence and a low worth.
+#
 # ---------------------------------------------------------------------------
 # NEW IN 6.3.52 — TWO EDGE PRODUCERS, AND THE LICENSING WINDOW'S SETTINGS.
 #
@@ -149,7 +176,7 @@ tuning_mode_contract: v1
 # when the instance writes none. Where an experimental field compiles to an
 # entry of its own (each relationship field, `relationships.<REL>.fields.<FIELD>`)
 # that entry carries `experimental`, copied from this marker, so the engine can
-# stamp it on what it emits. `v6.3.52.surface.json` beside this file lists every
+# stamp it on what it emits. `v6.3.53.surface.json` beside this file lists every
 # experimental slot under its `experimental` key and on each slot's record.
 #
 # The marker's value is `true`, or on a map slot a non-empty list of key names.
@@ -2051,7 +2078,7 @@ relationships:
       failure_modes:
         set: [FP-ARG-ATTACHMENT]
       read_site: "relationships.<REL>.anchor_scan"
-      surface_why: "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: which side the document's main entity takes. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: Read at flow/native_bundle.py:486; it decides direction where the two seats share a type."
+      surface_why: "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: which side the document's main entity takes. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: Read at flow/native_bundle.py:486; it seats the main entity where the text leaves that seat empty, and never turns a pair the text writes."
       description: "Which side the protagonist takes in this rel (maps production registrant_role directly; the old direction enum expressed the wrong thing and is dead). FROM 6.3.16 it seats the registrant only in an EMPTY seat an explicit active clause subject takes the subject seat first (`formation.clause_subject_precedence`), and per clause a same-type predicate that seats the registrant in its own protagonist seat suppresses this one's opposite reading (`formation.claim_precedence`). FROM 6.3.27 REFUSED on an undirected predicate (`direction` undirected, or the `symmetric` true alias), as there is no side to take."
       value: enum subject | object | either
       example: object
@@ -2223,8 +2250,9 @@ relationships:
         NEW IN 6.3.28. Which seat the FIRST type-eligible candidate in reading
         order takes, used ONLY when nothing else decides direction for a
         `direction: directed` predicate whose subject and object types are
-        identical (no declared `bind`, the registrant not a side —
-        `protagonist_role` decides when it is). `subject` - the first candidate
+        identical (no declared `bind`, no seat the parse filled). A registrant among
+        the candidates is one of them: `protagonist_role` fills only a seat the
+        text leaves empty. `subject` - the first candidate
         is the subject (today's fallback); `object` - the first candidate is
         the object, the second the subject. ABSENT = `subject`, today's
         behaviour; NO `bootstrap:` default is declared and the bootstrap emits
@@ -3067,10 +3095,14 @@ relationships:
         surface_why: >-
           Read inside the precision block at flow/native_bundle.py:348; consumed by
           execution/_licensing_clause_window.py:249.
-        description: The INVERTED-CUE window. A licensing or comparison cue
-          ("rather than relying on", "as an alternative to") within the window
-          inverts the claim, so an anchor match inside it must not bind. The
-          window is in tokens and is part of the lever, not a global.
+        description: >-
+          Two checks on what a sentence states. THE CONTRAST, asked of every reading of the relationship, whichever way it
+          was formed: a phrase of `inversion_cues` ("rather than", "instead of") denies a reading whose parts, its two
+          names and its relationship word, stand on both sides of the words the phrase introduces. Those words are read
+          from the sentence's parse. A denied reading is worth 0; `weight` does not apply. A reading wholly inside those
+          words, or wholly outside them, is untouched. THE LICENCE, asked only of a reading a trigger word formed, at that
+          word: the word and both names stand in one clause; a list member stands where its list's header stands. A
+          reading that fails is worth `weight` less.
         enabled:
           surface: TUNABLE
           failure_modes:
@@ -3081,7 +3113,7 @@ relationships:
           read_site: "relationships.<REL>.precision"
           surface_why: >-
             The cue window's switch; normalised at flow/native_bundle.py:352.
-          description: Whether the cue window is applied for this rel.
+          description: Whether the two checks, the contrast and the licence, run for this rel.
           value: enum enabled | disabled
           example: enabled
         cue_window_tokens:
@@ -3096,7 +3128,7 @@ relationships:
           surface_why: >-
             The window width in tokens; rides in the block read at
             flow/native_bundle.py:343.
-          description: "How far from the anchor match the cue is looked for, in tokens. A cue outside it does not invert. RENAMED IN 6.3.3 from `window_tokens`, which collided by name with the DEAD pipeline knob of the same name and made v6.8 classify this live domain field as BLOCKED. See `legacy_key_index:`."
+          description: "NO EFFECT in a flow that parses its sentences, which is every shipped flow that reads trigger words: there the parse says what a phrase of `inversion_cues` introduces. It applies only where a sentence has no parse, to a reading a trigger word formed: a phrase standing within this many tokens before the trigger word costs that reading its licence, whatever the phrase introduces. RENAMED IN 6.3.3 from `window_tokens`, which collided by name with the DEAD pipeline knob of the same name and made v6.8 classify this live domain field as BLOCKED. See `legacy_key_index:`."
           value: integer >= 0
           example: 8
         inversion_cues:
@@ -3110,9 +3142,29 @@ relationships:
           surface_why: >-
             Domain vocabulary, tuned; rides in the block read at
             flow/native_bundle.py:343.
-          description: "NEW IN 6.3.3. The cue phrases whose presence inside the window inverts the claim. DOMAIN VOCABULARY, TUNED. An enabled cue window with NO cues looks for nothing and inverts nothing, which is the ACTS-ADMITS reading v6.8 recorded. Phrases, lowercased, matched as contiguous token runs; a phrase that is also a pack token is a duplicate and the gate says so. Entries are GENERIC licensing/comparison language, never a named licensor."
+          description: "NEW IN 6.3.3. The contrast phrases. Each denies the words it introduces and nothing else: a reading of this relationship whose parts (its two names and its relationship word) stand on both sides of those words is worth 0, whichever way it was formed, and a reading wholly inside or wholly outside them stands. The words are read from the sentence's parse. Declare phrases that come before what they set aside; one that comes after it introduces nothing and denies nothing. A flow that does not parse cannot read what a phrase introduces and denies nothing by it; there `cue_window_tokens` applies. DOMAIN VOCABULARY, TUNED. With NO phrases nothing is denied. Phrases, lowercased, matched as contiguous token runs; a phrase that is also a pack token is a duplicate and the gate says so. Entries are GENERIC licensing/comparison language, never a named licensor."
           value: list of strings
           example: ["rather than relying on", "as an alternative to", "compared with"]
+        weight:
+          experimental: true
+          surface: TUNABLE
+          failure_modes:
+            raise: [FN-PRD-BELOWFLOOR]
+            lower: [FP-PRD-UNLICENSED]
+          tuning_mode: policy
+          tuning_mode_why: >-
+            An amount of confidence no probability measures; swept.
+          read_site: "relationships.<REL>.precision"
+          declared_since: "6.3.53"
+          surface_why: >-
+            A magnitude of the lever; read by execution/_licensing_clause_window.py.
+          description: >-
+            NEW IN 6.3.53. EXPERIMENTAL. What a lost licence takes off the worth of the reading that lost it, in confidence
+            (on a summed floor, in mass). DEFAULT none: the reading is worth 0. Nothing is taken below 0, and a reading taken to
+            0 reaches no floor. A reading a contrast denies is worth 0 whatever this weight. The output keeps `confidence` (what the reading stated), `against` (what was taken off) and
+            `worth` (what is left) as three fields; `worth` is the number a consumer should threshold and sort on.
+          value: number >= 0
+          example: 0.5
         refuse_cross_clause:
           experimental: true
           surface: TUNABLE
@@ -3126,9 +3178,8 @@ relationships:
           surface_why: >-
             A switch of the clause window; read by execution/_licensing_clause_window.py.
           description: >-
-            NEW IN 6.3.52. EXPERIMENTAL. Whether an edge whose two endpoints stand in different clauses is refused. DEFAULT
-            true, which is what the window did before the setting was declared. `false` admits such an edge without looking
-            for its cue. Clauses end at `;`, `:`, a dash and the relationship's own `clause_separators`.
+            NEW IN 6.3.52. EXPERIMENTAL. Whether a reading whose two endpoints stand in different clauses loses its licence.
+            DEFAULT true. `false` lets such a reading keep it. Clauses end at `;`, `:`, a dash and the relationship's own `clause_separators`.
           value: boolean
           example: false
         require_cue_in_clause:
@@ -3144,9 +3195,8 @@ relationships:
           surface_why: >-
             A switch of the clause window; read by execution/_licensing_clause_window.py.
           description: >-
-            NEW IN 6.3.52. EXPERIMENTAL. Whether an edge an anchor formed is refused when both endpoints share a clause and
-            none of the relationship's anchors stands in it. DEFAULT true, which is what the window did before the setting
-            was declared. An anchor that stands there under one of `inversion_cues` is refused either way.
+            NEW IN 6.3.52. EXPERIMENTAL. Whether a reading a trigger word formed loses its licence when both endpoints share
+            a clause and that word stands outside it. DEFAULT true.
           value: boolean
           example: false
         clause_separators:
@@ -3383,11 +3433,11 @@ relationships:
         surface: STRUCTURAL
         declared_since: "6.3.21"
         read_site: "core:pending kgspin-core landing core:kgspin_core.flow.spine_bindings (trigger rule + admission: the agent licence, the clause test and the nominal empty-agent read), validated at load by execution/_native_formation.py FORMATION_FEATURES; nothing on core's main line reads it"
-        read_events: ["clause_licence/clause_licence_read", "subject_outside_clause", "model_proposal_agent_unlicensed"]
+        read_events: ["clause_licence/clause_licence_read", "subject_outside_clause", "agent_unlicensed", "object_in_relative_clause"]
         surface_why: >-
           It selects WHICH SEATING RULE governs the agent: armed, the subject seat
-          is taken only by the subject the sentence's own clause licenses, and a
-          model proposal whose agent the clause does not license is refused.
+          is taken only by the subject the sentence's own clause licenses, and any
+          other reading whose agent the clause does not license loses worth.
           Unarmed, neither check runs. A sweep that flipped it would change who
           an edge's subject can be, not how confident the edge is.
         description: >-
@@ -3395,8 +3445,10 @@ relationships:
           this predicate: the clause test — the subject stands in the trigger's clause (no
           `; : ( )` between them, at most `subject_clause_gap_tokens` words, one
           balanced comma insertion directly after the subject allowed); the agent licence — a
-          MODEL PROPOSAL of this predicate is admitted only with the agent the
-          sentence's own reading licenses. Meant for a predicate whose agent takes
+          reading of this predicate that no anchor seated (a relation model's, an
+          LLM's, a construction's) is worth `clause_licence_weight` less when its
+          subject is not the agent the sentence's own reading licenses, or its
+          object stands only in a clause about another name. Meant for a predicate whose agent takes
           the subject seat and whose two seats share a type (a deal between two
           companies: `acquired`, `divested`). `false` arms nothing. ABSENT: while
           no predicate of the artifact writes the key, core's landing arms it on
@@ -3427,6 +3479,26 @@ relationships:
           armed.
         value: integer >= 0
         example: 4
+      clause_licence_weight:
+        experimental: true
+        surface: TUNABLE
+        failure_modes:
+          raise: [FN-PRD-BELOWFLOOR]
+          lower: [FP-PRD-UNLICENSED]
+        tuning_mode: policy
+        tuning_mode_why: >-
+          An amount of confidence no probability measures; swept.
+        read_site: "relationships.<REL>.formation"
+        declared_since: "6.3.53"
+        read_events: ["agent_unlicensed", "object_in_relative_clause"]
+        surface_why: >-
+          A magnitude of an armed rule, not a rule; read at admission by flow/spine_bindings.py.
+        description: >-
+          NEW IN 6.3.53. EXPERIMENTAL. What a failed clause licence takes off the worth of the reading that failed it, in
+          confidence (on a summed floor, in mass). DEFAULT none: the reading is worth 0. Meaningful only with
+          `acquirer_clause_licence` armed.
+        value: number >= 0
+        example: 0.5
       possessor_parent:
         surface: STRUCTURAL
         declared_since: "6.3.21"
@@ -4404,6 +4476,7 @@ compiled_shape:
   version: v12
   surface: STRUCTURAL
   declared_since: "6.3.15"
+  _amended_6_3_53: "No row changed: the two licence weights ride in rows that exist."
   _amended_6_3_52: "No row changed: the four settings of `precision.licensing_cue` and the cells of the two producers ride in rows that exist."
   _amended_6_3_51: "v11 -> v12 IN A NEW VERSION: the row `relationships.<REL>.timeline` joins, `core_status: pending`. Every other row is unchanged."
   _amended_6_3_49: "v10 -> v11 IN A NEW VERSION: the rows `relationships.<REL>.fields`, `mentions_record` and `experimental_fields` join, each `core_status: pending`. `master_growth` and `master_growth_by_genre` need no row of their own: they ride in `ontology.effective_lists.<TYPE>`, and that row's meaning now names them. Every other row is unchanged."

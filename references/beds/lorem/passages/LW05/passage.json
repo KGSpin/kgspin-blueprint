@@ -1,0 +1,8 @@
+{
+ "passage": "LW05",
+ "fields": [
+  "relationships.acquired.precision.licensing_cue.weight"
+ ],
+ "bundle_variant": "licence-weight",
+ "note": "The dashes of an aside cut the sentence into clauses, so the trigger's reading loses its licence by mistake: the buyer stands in another clause. The variant prices the loss at 0.1 and floors the relation model at 1.0: the reading keeps the relationship on what is left of its confidence. At a weight of 1.0 with that floor no edge would form."
+}

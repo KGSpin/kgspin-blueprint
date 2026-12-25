@@ -8,15 +8,15 @@
 # The passages are made-up text, each with a hand-written ideal graph. Every list value is declared inline, so no
 # pack release can change what this bundle sets.
 identity:
-  bundle_schema_version: 6.3.52
+  bundle_schema_version: 6.3.53
   name: lorem
   domain: lorem
-  domain_version: 6.3.52.0-test.1
+  domain_version: 6.3.53.0-test.1
   description: 'For engine testing, not for use. A made-up domain: every engine-read field is present, with types and
     predicates named for the mechanism they exercise rather than for a domain.'
   provenance:
     authored_by: KGSpin Team
-    bootstrap_edit: 'The lorem test bundle at schema 6.3.52: no include and no reference; every list field carries its
+    bootstrap_edit: 'The lorem test bundle at schema 6.3.53: no include and no reference; every list field carries its
       values inline, so a pack release cannot move what the engine-contract tests read.'
   kind: conformance_bed
 ontology:
@@ -4810,6 +4810,7 @@ relationships:
         - inference
       licensing_cue:
         enabled: enabled
+        weight: 1.0
         cue_window_tokens: 4
         inversion_cues:
         - rather than
@@ -4841,6 +4842,7 @@ relationships:
       possessive_is_rel_marker: false
       object_seat: first_typed_after_trigger
       acquirer_clause_licence: true
+      clause_licence_weight: 1.0
       possessor_parent: false
       structural_token_endpoint: true
       subject_clause_gap_tokens: 4

@@ -1,0 +1,8 @@
+{
+ "passage": "CT01",
+ "fields": [
+  "relationships.acquired.precision.licensing_cue.inversion_cues",
+  "relationships.divested.precision.licensing_cue.inversion_cues"
+ ],
+ "note": "The phrase introduces one relationship word and nobody: that word is denied, the other stands."
+}

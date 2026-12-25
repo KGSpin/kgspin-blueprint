@@ -1,0 +1,55 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CT12",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CT12"
+   ]
+  },
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CT12"
+   ]
+  },
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CT12"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "acquired",
+   "object": "Harvell Corporation",
+   "passages": [
+    "CT12"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Harvell Corporation",
+   "passages": [
+    "CT12"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Castrel Corporation",
+   "passages": [
+    "CT12"
+   ]
+  }
+ ]
+}

@@ -4,20 +4,20 @@
  "generator": "none in this package; the file is maintained by hand",
  "bundle": {
   "name": "lorem",
-  "domain_version": "6.3.52.0-test.1",
-  "bundle_schema_version": "6.3.52",
+  "domain_version": "6.3.53.0-test.1",
+  "bundle_schema_version": "6.3.53",
   "instance": "references/beds/lorem/bundle/lorem.yaml",
-  "instance_sha256": "969e4f2e82e2d6de124b907b7d799030f5c45b97e8eded16ea6b5444f3bb2fcf"
+  "instance_sha256": "bc1086807ecb100492b2a06b7562f99e358015247b3f06c92b10658475a5a686"
  },
  "status_vocabulary": {
   "TAGGED": "At least one passage names the field in its passage.json `fields` list.",
   "PENDING": "No passage names the field. The bundle still compiles; kgspin-core's field-coverage check counts the field as having no passage."
  },
  "summary": {
-  "fields": 708,
-  "TAGGED": 252,
+  "fields": 710,
+  "TAGGED": 254,
   "PENDING": 456,
-  "passages": 286
+  "passages": 315
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -1363,6 +1363,10 @@
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
    "status": "TAGGED",
    "passages": [
+    "CT05",
+    "CT16",
+    "CX04",
+    "CX07",
     "EV10",
     "EV11",
     "EV12",
@@ -1727,6 +1731,14 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.acquired.precision.licensing_cue.weight": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/weight",
+   "status": "TAGGED",
+   "passages": [
+    "LW05",
+    "LW06"
+   ]
+  },
   "relationships.acquired.precision.licensing_cue.cue_window_tokens": {
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens",
    "status": "PENDING",
@@ -1736,6 +1748,30 @@
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
    "status": "TAGGED",
    "passages": [
+    "CT01",
+    "CT02",
+    "CT03",
+    "CT04",
+    "CT05",
+    "CT07",
+    "CT08",
+    "CT09",
+    "CT10",
+    "CT11",
+    "CT12",
+    "CT13",
+    "CT14",
+    "CT15",
+    "CX01",
+    "CX02",
+    "CX03",
+    "CX04",
+    "CX05",
+    "CX06",
+    "CX07",
+    "CX08",
+    "CX09",
+    "CX10",
     "EV16A",
     "EV16B",
     "EV20A",
@@ -1798,6 +1834,13 @@
    "status": "TAGGED",
    "passages": [
     "GN0175"
+   ]
+  },
+  "relationships.acquired.formation.clause_licence_weight": {
+   "slot": "relationships/<REL_NAME>/formation/clause_licence_weight",
+   "status": "TAGGED",
+   "passages": [
+    "LW07"
    ]
   },
   "relationships.acquired.formation.possessor_parent": {
@@ -1899,9 +1942,10 @@
    "slot": "relationships/<REL_NAME>/confidence_floor",
    "status": "TAGGED",
    "passages": [
-    "GN0175",
     "EV33",
-    "EV34"
+    "EV34",
+    "GN0175",
+    "LW06"
    ]
   },
   "relationships.acquired.confidence_floor.construction": {
@@ -2077,6 +2121,12 @@
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
    "status": "TAGGED",
    "passages": [
+    "CT01",
+    "CT13",
+    "CT14",
+    "CX01",
+    "CX06",
+    "CX10",
     "EV23",
     "EV26"
    ]
@@ -2363,6 +2413,7 @@
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
    "status": "TAGGED",
    "passages": [
+    "CT06",
     "EV02",
     "EV22"
    ]
@@ -2709,6 +2760,8 @@
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
    "status": "TAGGED",
    "passages": [
+    "CT10",
+    "CT11",
     "EV15",
     "EV27"
    ]

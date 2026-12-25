@@ -1,13 +1,13 @@
 {
   "artifact": "kgspin-domain-bundle-surface",
   "export_format": 5,
-  "schema_version": "6.3.52",
+  "schema_version": "6.3.53",
   "surface_contract": "v1",
-  "source": "references/schemas/v6.3.52.yaml",
+  "source": "references/schemas/v6.3.53.yaml",
   "purpose": "WHO may change each slot of the domain-bundle schema. the judge and the editor refuse an amendment on any other surface. Read this rather than re-deriving the tunable set re-deriving it is what this artifact exists to stop.",
   "surfaces": {
     "TUNABLE": {
-      "count": 98,
+      "count": 100,
       "slots": [
         "gliner_label_aliases",
         "identity_resolution",
@@ -72,6 +72,7 @@
         "relationships/<REL_NAME>/cues/tokens/weight",
         "relationships/<REL_NAME>/evidence_weights",
         "relationships/<REL_NAME>/formation",
+        "relationships/<REL_NAME>/formation/clause_licence_weight",
         "relationships/<REL_NAME>/formation/structural_token_min_lower_occurrences",
         "relationships/<REL_NAME>/formation/subject_clause_gap_tokens",
         "relationships/<REL_NAME>/model_label",
@@ -93,6 +94,7 @@
         "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
         "relationships/<REL_NAME>/precision/licensing_cue/refuse_cross_clause",
         "relationships/<REL_NAME>/precision/licensing_cue/require_cue_in_clause",
+        "relationships/<REL_NAME>/precision/licensing_cue/weight",
         "relationships/<REL_NAME>/seat_choice",
         "relationships/<REL_NAME>/seat_choice/sentence_window",
         "relationships/<REL_NAME>/seat_choice/weights",
@@ -338,7 +340,7 @@
   },
   "experimental": {
     "marker": "experimental: true on a slot of the schema, and a slot under a marked slot is experimental too; on a map slot, experimental: [key, ...] marks those keys of its key domain (listed as <slot>/<key>)",
-    "count": 42,
+    "count": 44,
     "slots": [
       "mentions_record",
       "mentions_record/enabled",
@@ -373,10 +375,12 @@
       "relationships/<REL_NAME>/fields/title",
       "relationships/<REL_NAME>/fields/version",
       "relationships/<REL_NAME>/fields/when",
+      "relationships/<REL_NAME>/formation/clause_licence_weight",
       "relationships/<REL_NAME>/precision/licensing_cue/bare_and_is_a_boundary",
       "relationships/<REL_NAME>/precision/licensing_cue/clause_separators",
       "relationships/<REL_NAME>/precision/licensing_cue/refuse_cross_clause",
       "relationships/<REL_NAME>/precision/licensing_cue/require_cue_in_clause",
+      "relationships/<REL_NAME>/precision/licensing_cue/weight",
       "relationships/<REL_NAME>/seat_choice/sentence_window",
       "relationships/<REL_NAME>/seat_choice/weights/sentence_distance",
       "relationships/<REL_NAME>/timeline",
@@ -2276,12 +2280,13 @@
     },
     "relationships/<REL_NAME>/formation/acquirer_clause_licence": {
       "surface": "STRUCTURAL",
-      "why": "It selects WHICH SEATING RULE governs the agent: armed, the subject seat is taken only by the subject the sentence's own clause licenses, and a model proposal whose agent the clause does not license is refused. Unarmed, neither check runs. A sweep that flipped it would change who an edge's subject can be, not how confident the edge is.",
+      "why": "It selects WHICH SEATING RULE governs the agent: armed, the subject seat is taken only by the subject the sentence's own clause licenses, and any other reading whose agent the clause does not license loses worth. Unarmed, neither check runs. A sweep that flipped it would change who an edge's subject can be, not how confident the edge is.",
       "overrides": {},
       "read_events": [
         "clause_licence/clause_licence_read",
         "subject_outside_clause",
-        "model_proposal_agent_unlicensed"
+        "agent_unlicensed",
+        "object_in_relative_clause"
       ]
     },
     "relationships/<REL_NAME>/formation/claim_precedence": {
@@ -2290,6 +2295,26 @@
       "overrides": {},
       "read_events": [
         "rel_endpoint_binding/claim_precedence"
+      ]
+    },
+    "relationships/<REL_NAME>/formation/clause_licence_weight": {
+      "surface": "TUNABLE",
+      "why": "A magnitude of an armed rule, not a rule; read at admission by flow/spine_bindings.py.",
+      "overrides": {},
+      "experimental": true,
+      "tuning_mode": "policy",
+      "tuning_mode_why": "An amount of confidence no probability measures; swept.",
+      "failure_modes": {
+        "raise": [
+          "FN-PRD-BELOWFLOOR"
+        ],
+        "lower": [
+          "FP-PRD-UNLICENSED"
+        ]
+      },
+      "read_events": [
+        "agent_unlicensed",
+        "object_in_relative_clause"
       ]
     },
     "relationships/<REL_NAME>/formation/clause_subject_precedence": {
@@ -2747,9 +2772,25 @@
         ]
       }
     },
+    "relationships/<REL_NAME>/precision/licensing_cue/weight": {
+      "surface": "TUNABLE",
+      "why": "A magnitude of the lever; read by execution/_licensing_clause_window.py.",
+      "overrides": {},
+      "experimental": true,
+      "tuning_mode": "policy",
+      "tuning_mode_why": "An amount of confidence no probability measures; swept.",
+      "failure_modes": {
+        "raise": [
+          "FN-PRD-BELOWFLOOR"
+        ],
+        "lower": [
+          "FP-PRD-UNLICENSED"
+        ]
+      }
+    },
     "relationships/<REL_NAME>/protagonist_role": {
       "surface": "BOOTSTRAP_ONLY",
-      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: which side the document's main entity takes. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: Read at flow/native_bundle.py:486; it decides direction where the two seats share a type.",
+      "why": "BOOTSTRAP_ONLY since 6.3.41: the slot states meaning, not a lever: which side the document's main entity takes. Its `failure_modes` stay as descriptive data. Until 6.3.40 it was TUNABLE, on this reasoning, whose engine read is unchanged: Read at flow/native_bundle.py:486; it seats the main entity where the text leaves that seat empty, and never turns a pair the text writes.",
       "overrides": {},
       "failure_modes": {
         "set": [
@@ -3400,9 +3441,9 @@
     }
   ],
   "stats": {
-    "slots": 263,
+    "slots": 265,
     "retired": 18,
-    "slots_tunable": 98,
+    "slots_tunable": 100,
     "slots_bootstrap_only": 142,
     "slots_agentic": 4,
     "slots_deployment": 6,
@@ -3547,7 +3588,7 @@
         ]
       },
       "policy": {
-        "count": 35,
+        "count": 37,
         "slots": [
           "identity_resolution",
           "identity_resolution/null_prior",
@@ -3565,6 +3606,7 @@
           "relationships/<REL_NAME>/cue_fold",
           "relationships/<REL_NAME>/cues",
           "relationships/<REL_NAME>/formation",
+          "relationships/<REL_NAME>/formation/clause_licence_weight",
           "relationships/<REL_NAME>/formation/structural_token_min_lower_occurrences",
           "relationships/<REL_NAME>/formation/subject_clause_gap_tokens",
           "relationships/<REL_NAME>/model_label",
@@ -3579,6 +3621,7 @@
           "relationships/<REL_NAME>/precision/licensing_cue/enabled",
           "relationships/<REL_NAME>/precision/licensing_cue/refuse_cross_clause",
           "relationships/<REL_NAME>/precision/licensing_cue/require_cue_in_clause",
+          "relationships/<REL_NAME>/precision/licensing_cue/weight",
           "relationships/<REL_NAME>/seat_choice",
           "relationships/<REL_NAME>/seat_prior_seeding_floor",
           "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
@@ -3621,6 +3664,6 @@
         ]
       }
     },
-    "total": 86
+    "total": 88
   }
 }

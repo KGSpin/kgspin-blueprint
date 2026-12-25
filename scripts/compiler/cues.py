@@ -713,6 +713,27 @@ FORMATION_LANDING_INTEGERS = {"subject_clause_gap_tokens": 0,
                               "structural_token_min_lower_occurrences": 1}
 
 
+#: Schema v6.3.53 — what a lost licence takes off a reading, by its place in a relationship: a number of 0 or more.
+LICENCE_WEIGHTS = (("precision", "licensing_cue", "weight"), ("formation", "clause_licence_weight"))
+
+
+def licence_weight_problems(doc: dict) -> list[Problem]:
+    """Every licence weight kgspin-core would refuse: anything but a finite number of 0 or more."""
+    out: list[Problem] = []
+    for rel, spec in sorted((doc.get("relationships") or {}).items()):
+        for path in LICENCE_WEIGHTS:
+            block = spec
+            for key in path[:-1]:
+                block = block.get(key) if isinstance(block, dict) else None
+            if not isinstance(block, dict) or block.get(path[-1]) is None:          # null reads as absent
+                continue
+            value = block[path[-1]]
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value < float("inf"):
+                out.append(Problem(ERROR, f"relationships.{rel}.{'.'.join(path)} is {value!r}; it is a number >= 0 "
+                                          "(leave it out to take the reading to 0)"))
+    return out
+
+
 def formation_landing_problems(doc: dict) -> list[Problem]:
     """Every v6.3.21 formation-landing value core would refuse at load.
 

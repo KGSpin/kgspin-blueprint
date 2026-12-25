@@ -1,0 +1,8 @@
+{
+ "passage": "LW06",
+ "fields": [
+  "relationships.acquired.precision.licensing_cue.weight",
+  "relationships.acquired.confidence_floor.model_proposal"
+ ],
+ "note": "LW05's text on the shared bundle: the trigger's reading is worth 0 and the relation model's, which has no licence to lose, holds the relationship up."
+}

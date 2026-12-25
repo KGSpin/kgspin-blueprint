@@ -4,5 +4,5 @@
   "relationships.acquired.precision.licensing_cue.inversion_cues",
   "relationships.divested.precision.licensing_cue.inversion_cues"
  ],
- "note": "The contrast covers the verb \"acquired\" alone; Harvell is the object of both verbs. Read as covering Harvell too, the contrast would also take back the sale. The engine keeps the purchase today, because the two relationships exclude each other."
+ "note": "The contrast covers the verb \"acquired\" alone; Harvell is the object of both verbs, though the parse hangs it on \"acquired\". The two relationships exclude each other and the bundle lists the purchase first, so the sale shows only where the contrast has denied the purchase."
 }

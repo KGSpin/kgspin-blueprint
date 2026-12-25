@@ -1057,7 +1057,7 @@ class Conformance:
         return [Finding(ERROR, f"{name}/{hierarchy_mod.SLOT}", problem) for problem in hierarchy_mod.problems(data)]
 
     def _timeline(self, data: dict, name: str) -> list[Finding]:
-        """Schema v6.3.52's `relationships.<REL>.timeline`: DOCUMENT-LEVEL because a family is judged over every
+        """Schema v6.3.53's `relationships.<REL>.timeline`: DOCUMENT-LEVEL because a family is judged over every
         relationship in it. `scripts/compiler/timeline.py` states the rules once for both gates."""
         if not isinstance(data, dict):
             return []

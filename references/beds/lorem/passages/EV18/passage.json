@@ -3,5 +3,5 @@
  "fields": [
   "relationships.is_subsidiary_of.precision.licensing_cue.inversion_cues"
  ],
- "note": "The contrast covers the trigger and the parent, with an aside between the marker and them."
+ "note": "The contrast covers the trigger and the parent, with an aside between the marker and them. The parse gives the marker nothing, so the engine denies nothing and records a miss."
 }

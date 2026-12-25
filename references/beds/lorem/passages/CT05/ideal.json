@@ -1,0 +1,86 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CT05",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CT05"
+   ]
+  },
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CT05"
+   ]
+  },
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CT05"
+   ]
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CT05"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Harvell Corporation",
+   "passages": [
+    "CT05"
+   ]
+  },
+  {
+   "subject": "Pellam Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Castrel Corporation",
+   "passages": [
+    "CT05"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Pellam Corporation",
+   "passages": [
+    "CT05"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Castrel Corporation",
+   "passages": [
+    "CT05"
+   ]
+  },
+  {
+   "subject": "Pellam Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Orvik Corporation",
+   "passages": [
+    "CT05"
+   ]
+  },
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "bound_subsidiary",
+   "object": "Pellam Corporation",
+   "passages": [
+    "CT05"
+   ]
+  }
+ ]
+}

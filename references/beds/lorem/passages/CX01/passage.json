@@ -1,0 +1,8 @@
+{
+ "passage": "CX01",
+ "fields": [
+  "relationships.acquired.precision.licensing_cue.inversion_cues",
+  "relationships.divested.precision.licensing_cue.inversion_cues"
+ ],
+ "note": "Two infinitives share the object, with no comma to say so; neither is a declared word of its relationship."
+}

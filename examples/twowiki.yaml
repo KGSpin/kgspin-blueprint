@@ -1,7 +1,7 @@
 include:
 - include: linguistic/en-defaults@1.1.0
 identity:
-  bundle_schema_version: 6.3.52
+  bundle_schema_version: 6.3.53
   name: twowiki
   domain: twowiki
   domain_version: 6.3.48

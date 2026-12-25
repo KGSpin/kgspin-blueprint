@@ -1,12 +1,12 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 4,
-  "bundle_schema_version": "6.3.52",
+  "bundle_schema_version": "6.3.53",
   "identity": {
-    "bundle_schema_version": "6.3.52",
+    "bundle_schema_version": "6.3.53",
     "name": "lorem",
     "domain": "lorem",
-    "domain_version": "6.3.52.0-test.1",
+    "domain_version": "6.3.53.0-test.1",
     "description": "For engine testing, not for use. A made-up domain: every engine-read field is present, with types and predicates named for the mechanism they exercise rather than for a domain."
   },
   "ontology": {
@@ -5066,6 +5066,7 @@
         },
         "licensing_cue": {
           "enabled": "enabled",
+          "weight": 1.0,
           "cue_window_tokens": 4,
           "inversion_cues": [
             "rather than",
@@ -5090,6 +5091,7 @@
         "possessive_is_rel_marker": false,
         "object_seat": "first_typed_after_trigger",
         "acquirer_clause_licence": true,
+        "clause_licence_weight": 1.0,
         "possessor_parent": false,
         "structural_token_endpoint": true,
         "subject_clause_gap_tokens": 4,
@@ -7782,6 +7784,8 @@
     "relationships.acquired.fields.amount",
     "relationships.acquired.fields.tense",
     "relationships.acquired.fields.when",
+    "relationships.acquired.formation.clause_licence_weight",
+    "relationships.acquired.precision.licensing_cue.weight",
     "relationships.acquired.seat_choice.sentence_window",
     "relationships.acquired.seat_choice.weights.sentence_distance",
     "relationships.acquired.timeline",
@@ -7808,7 +7812,7 @@
     "relationships.offers.timeline"
   ],
   "compile_provenance": {
-    "source_digest": "969e4f2e82e2d6de",
+    "source_digest": "bc1086807ecb1004",
     "master_snapshots": [
       {
         "type": "COMMERCIAL_OFFERING",

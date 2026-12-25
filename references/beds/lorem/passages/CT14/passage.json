@@ -1,0 +1,8 @@
+{
+ "passage": "CT14",
+ "fields": [
+  "relationships.acquired.precision.licensing_cue.inversion_cues",
+  "relationships.divested.precision.licensing_cue.inversion_cues"
+ ],
+ "note": "The phrase introduces a verb with an object of its own."
+}

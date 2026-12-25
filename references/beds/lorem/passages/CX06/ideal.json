@@ -1,0 +1,78 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CX06",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CX06"
+   ]
+  },
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CX06"
+   ]
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CX06"
+   ]
+  },
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CX06"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Harvell Corporation",
+   "passages": [
+    "CX06"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "divested",
+   "object": "Castrel Corporation",
+   "passages": [
+    "CX06"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Pellam Corporation",
+   "passages": [
+    "CX06"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "divested",
+   "object": "Pellam Corporation",
+   "passages": [
+    "CX06"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Castrel Corporation",
+   "passages": [
+    "CX06"
+   ]
+  }
+ ]
+}

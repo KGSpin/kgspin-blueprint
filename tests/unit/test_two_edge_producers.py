@@ -10,7 +10,7 @@ import yaml
 from scripts.compiler import compile, conformance, rel_mass
 
 ROOT = Path(__file__).resolve().parents[2]
-SCHEMA = ROOT / "references" / "schemas" / "v6.3.52.yaml"
+SCHEMA = ROOT / "references" / "schemas" / "v6.3.53.yaml"
 LOREM = ROOT / "references" / "beds" / "lorem" / "bundle"
 SHIPPED = [LOREM / "lorem.yaml", *sorted((ROOT / "examples").glob("*.yaml"))]
 #: The new producer -> the one that stood for it before.

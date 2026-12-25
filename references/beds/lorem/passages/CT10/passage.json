@@ -1,0 +1,8 @@
+{
+ "passage": "CT10",
+ "fields": [
+  "relationships.acquired.precision.licensing_cue.inversion_cues",
+  "relationships.competes_with.precision.licensing_cue.inversion_cues"
+ ],
+ "note": "Two phrases, the first with a possessive that stands for the company the sentence goes on to name."
+}

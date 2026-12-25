@@ -7,6 +7,34 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Changed
 
+- **Schema 6.3.53: what a lost licence costs.** `references/schemas/v6.3.53.yaml`, `.surface.json` and
+  `.entry-grammar.json` replace 6.3.52's files (which remain in the history); 6.3.53 is the schema floor. kgspin-core
+  judges every reading of a relationship on its own evidence, so a reading that fails the licensing window or the
+  clause licence loses worth and the relationship stands on its other readings. Two optional experimental weights say
+  how much: `relationships.<REL>.precision.licensing_cue.weight` and
+  `relationships.<REL>.formation.clause_licence_weight`, each a number of 0 or more, refused as anything else by the
+  compiler. Absent, the failed reading is worth 0. A 6.3.52 bundle moves by its version line; the descriptions of the
+  two checks and of their settings say what the engine now does, and those of `protagonist_role` and `first_seat` say
+  that the main entity only fills an empty seat. The schema also says how to read an edge: `confidence`, `against` and
+  `worth` are three separate fields, and `worth` is the number a consumer should threshold and sort on.
+- **The finance example is version 6.3.53**, the schema it is now written at, with no fourth number: its content is that
+  of 6.3.52.1. Only the version lines and `source_digest` move in the compiled bundle.
+- The example bundles and the lorem bed (domain version 6.3.53.0-test.1) declare `bundle_schema_version: 6.3.53` and are
+  recompiled; only the version stamps and `source_digest` move in the examples. The lorem bundle writes both weights at
+  1.0 on `acquired`, which costs a reading everything, as leaving them out does.
+- **A contrast phrase denies the words it introduces (kgspin-core).** `docs/authoring-a-bundle.md` says what the engine
+  does with `relationships.<REL>.precision.licensing_cue.inversion_cues`, and so do that field's description in schema
+  6.3.53 and those of `licensing_cue` and `cue_window_tokens` (no effect in a flow that parses). No field moves and no
+  bundle changes.
+- **Lorem bed: CT01 to CT16 and CX01 to CX10, on contrasts.** The CT passages are the forms a contrast takes: the phrase
+  introduces a relationship's word, a company, a company with a possessive, a whole clause; opens the sentence; stands
+  twice in one; or introduces nothing ("is almost absent"). In CT16 the denied statement is one a bound anchor seats, the
+  reverse of the true one. The CX passages were written to break the rule, and their
+  ideal graphs say what the text says, not what the engine finds. EV18, EV26 and EV27's notes say what the engine does.
+- **Lorem bed: LW05 to LW07, on what a lost licence costs.** One text whose trigger loses its licence by mistake, with
+  the loss priced at 0.1 (LW05, variant `licence-weight`) and at everything, where the relation model's reading holds
+  the relationship up (LW06); and two purchases whose clause does not name the buyer, kept by the relation model's
+  readings where that loss is priced at 0.1 (LW07, variant `clause-licence-weight`).
 - **The finance example is version 6.3.52.** `examples/financial.yaml` has `identity.domain_version: 6.3.52`, the number
   of the schema it is written at, and is recompiled. It had stayed at 6.3.48 since the first release while the bundle's
   content changed, so a consumer that registers bundles by name and version could meet two contents under one version.
@@ -15,7 +43,7 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
   benchmark ran; `examples/README.md` says how they differ from it, and states the finance bundle's new hash.
 - **A finance example whose content changes within one schema version takes a fourth number.** `identity.domain_version`
   is the number of the schema the bundle is written at, then, from the first change of its compiled content under that
-  schema version, a count of those changes. The example is now 6.3.52.1: the entry below changes its content. The
+  schema version, a count of those changes. The entry below made it 6.3.52.1. The
   schema's own number does not move, and the count starts again at the next schema version. `examples/README.md` states
   the rule.
 - **The finance example reads "X's parent Y" as X `is_subsidiary_of` Y.** Three values of `is_subsidiary_of` in

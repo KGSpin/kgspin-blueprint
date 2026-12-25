@@ -37,7 +37,9 @@ ARCHIVE_DIR = REPO_ROOT / "references" / "schemas"
 #: second — and the entry below is how that move is made explicit rather than
 #: implied.
 FROZEN_ARCHIVES: dict[str, str] = {
-    # The one schema this package ships. 6.3.52 adds the `construction` and `agentic_proposal` cells and the licensing
+    # The one schema this package ships. 6.3.53 adds the two licence weights to 6.3.52
+    # (eaca7f52cde17c6883b1a47e2f88b563334d79037f793c525bffb4a0726ddd8d). 6.3.52 added the `construction` and
+    # `agentic_proposal` cells and the licensing
     # window's four settings to 6.3.51 (894b54eb9b83fbc645656e82041969c4b998dc8bd0d280239da90d46643fc8c3). 6.3.51
     # added the experimental `relationships.<REL>.timeline` to 6.3.50
     # (521af21dcf451ab0e1e1fe2013c5ae326b65a7b3b1da7fecc5788e775abc0a0b). 6.3.50 moved the possessor's seat to `formation.possessor_seat` (it was
@@ -46,7 +48,7 @@ FROZEN_ARCHIVES: dict[str, str] = {
     # the first public schema of record (f2913ed8862ffca3d5351a93a0925b35755c74126d7639852faf2230b699ca31). None of them is
     # shipped; all remain in the repository's history. A published version's files are never edited; a change is a new
     # version. PUBLIC-CHECKSUMS.json records the same value, so a reader can verify the file.
-    "v6.3.52.yaml": "eaca7f52cde17c6883b1a47e2f88b563334d79037f793c525bffb4a0726ddd8d",
+    "v6.3.53.yaml": "12ccaef2dbeab7adbbb2781dc1dfbf0e377fd41e38b9e4842cb9ad8eb09288d4",
 }
 
 #: Artifacts in the archive that are NOT bundle-authoring schemas. They are

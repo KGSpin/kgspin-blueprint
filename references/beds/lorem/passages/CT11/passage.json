@@ -1,0 +1,8 @@
+{
+ "passage": "CT11",
+ "fields": [
+  "relationships.acquired.precision.licensing_cue.inversion_cues",
+  "relationships.competes_with.precision.licensing_cue.inversion_cues"
+ ],
+ "note": "\"is almost absent\" stands after what it is about and introduces nothing: it denies nothing, and the next clause stands."
+}

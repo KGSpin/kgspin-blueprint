@@ -1,0 +1,8 @@
+{
+ "passage": "LW07",
+ "fields": [
+  "relationships.acquired.formation.clause_licence_weight"
+ ],
+ "bundle_variant": "clause-licence-weight",
+ "note": "The clause around \"acquired\" does not name its buyer, so the relation model's readings of Orvik Corporation fail the clause licence. The variant prices the failure at 0.1 and both purchases stand; at the shared bundle's 1.0 the readings are worth 0 and both are lost. A known limit counts as a miss: the trigger word reads the nearest company, Harvell Corporation, as the buyer of Castrel Corporation."
+}

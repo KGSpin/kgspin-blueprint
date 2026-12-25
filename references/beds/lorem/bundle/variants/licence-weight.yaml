@@ -1,0 +1,12 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# A lost licence of `acquired` costs its reading 0.1, not all of it. The model floor is 1.0, so the relation model's
+# reading of the same sentence never carries the edge and the weight alone decides it.
+relationships:
+  acquired:
+    precision:
+      licensing_cue:
+        weight: 0.1
+    confidence_floor:
+      model_proposal: 1.0

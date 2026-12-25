@@ -1,7 +1,7 @@
 # Authoring a bundle
 
 A bundle is one YAML file, an *instance* of the bundle schema. This guide covers the shape of an instance at schema
-6.3.52 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.52.yaml`, which
+6.3.53 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.53.yaml`, which
 carries the full documentation of every field.
 
 Start from the example, `examples/twowiki.yaml`, and change it.
@@ -12,7 +12,7 @@ Start from the example, `examples/twowiki.yaml`, and change it.
 include:
 - include: linguistic/en-defaults@1.1.0     # the word lists the bundle reads, by reference to a language pack
 identity:
-  bundle_schema_version: 6.3.52             # the schema the file conforms to
+  bundle_schema_version: 6.3.53             # the schema the file conforms to
   name: <bundle name>
   domain: <domain>
   domain_version: 1.0.0
@@ -45,7 +45,7 @@ Every field, its allowed values and its default are in the schema. Fields the sc
 The schema marks a field experimental on the field's own definition, with one key beside its documentation:
 
 ```yaml
-    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.52.yaml
+    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.53.yaml
       experimental: true
       value: boolean
 ```
@@ -62,8 +62,8 @@ message.
 
 The compiled bundle lists the experimental fields a bundle writes, as dotted paths, under `experimental_fields`
 (absent when it writes none), and each compiled relationship field carries the marker, `{experimental: true}`, so
-the engine can stamp it on the values it writes. `references/schemas/v6.3.52.surface.json` lists every experimental
-field under `experimental`. At 6.3.52 they are (added in 6.3.49 unless
+the engine can stamp it on the values it writes. `references/schemas/v6.3.53.surface.json` lists every experimental
+field under `experimental`. At 6.3.53 they are (added in 6.3.49 unless
 stated):
 
 - **The sentence window**, `seat_choice.sentence_window` (in `relationship_defaults` and per relationship), and the
@@ -97,10 +97,22 @@ stated):
 - **The timeline**, `relationships.<REL_NAME>.timeline` (added in 6.3.51): see the next section.
 - **The licensing window's settings**, `relationships.<REL_NAME>.precision.licensing_cue` (added in 6.3.52; the engine
   read them before a schema declared them). `refuse_cross_clause` and `require_cue_in_clause`, both true when absent,
-  switch off one refusal each: of two names in different clauses, and of two names whose clause holds none of the
-  relationship's anchors. `clause_separators` lists words that open a new clause beside `;`, `:` and a dash;
+  switch off one check each: that the two names stand in one clause, and that the trigger word stands in it too. `clause_separators` lists words that open a new clause beside `;`, `:` and a dash;
   `bare_and_is_a_boundary` lets a comma or a list word ("and", "or") written there count, which also cuts a list of
   objects apart. All four act only where `licensing_cue.enabled` is on.
+- **The contrast phrases**, `relationships.<REL_NAME>.precision.licensing_cue.inversion_cues` ("rather than", "instead
+  of", "without"). A phrase denies the words it introduces and nothing else, read from the sentence's parse. "Orvik
+  Corporation acquired Harvell Corporation rather than Pellam Corporation" keeps the first purchase and denies the
+  second, whichever way the engine came to it; "divested, instead of acquired, Harvell Corporation" denies `acquired`
+  and keeps `divested`. A fact stated wholly inside the contrast stands. Declare phrases that come before what they set
+  aside: one that comes after it ("is almost absent") introduces nothing and denies nothing. A flow that does not parse
+  (the LLM flows) reads no contrast and says so in its ledger. `cue_window_tokens` has no part in it.
+- **What a lost licence costs**, two weights (added in 6.3.53):
+  `relationships.<REL_NAME>.precision.licensing_cue.weight` for a reading whose trigger word does not license it, and
+  `relationships.<REL_NAME>.formation.clause_licence_weight` for a reading whose subject or object the sentence's own
+  clause gives to another statement (armed by `acquirer_clause_licence`). Each is what the reading loses, a number of 0
+  or more. Absent, the reading is worth 0. A relationship stands on its other readings either way: each reading is
+  judged on its own evidence.
 
 ## What a statement says over time
 

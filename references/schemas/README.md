@@ -2,25 +2,30 @@
 
 | File | What |
 |---|---|
-| `v6.3.52.yaml` | The bundle schema, version 6.3.52: every field a bundle may declare, its type, default, allowed values and documentation, and which fields are experimental. A bundle names it with `identity.bundle_schema_version: 6.3.52`. |
-| `v6.3.52.surface.json` | The same fields as a flat list, one record per field path, with the field's surface (what kind of value it is and who sets it); `experimental` lists the experimental fields, and each one's record says so. |
-| `v6.3.52.entry-grammar.json` | The grammar of list entries, `{ref}` references and includes, and the reference lists each pack contributes. |
+| `v6.3.53.yaml` | The bundle schema, version 6.3.53: every field a bundle may declare, its type, default, allowed values and documentation, and which fields are experimental. A bundle names it with `identity.bundle_schema_version: 6.3.53`. |
+| `v6.3.53.surface.json` | The same fields as a flat list, one record per field path, with the field's surface (what kind of value it is and who sets it); `experimental` lists the experimental fields, and each one's record says so. |
+| `v6.3.53.entry-grammar.json` | The grammar of list entries, `{ref}` references and includes, and the reference lists each pack contributes. |
 | `PUBLIC-CHECKSUMS.json` | The sha256 of each of the three files above and of `ea-sidecar-v1.json`. |
 | `ea-sidecar-v1.json` | Not a bundle schema: the JSON Schema of the per-run usage sidecar a consumer may write beside a run. It is outside the bundle and outside its hash. |
 
 These files are the schema of record. Changes are made here by pull request, and the three schema files are changed
 together so they agree. `PUBLIC-CHECKSUMS.json` lets a reader verify the files.
 
-**Versions.** 6.3.52 is the current schema. It gives two edge producers their own names. `construction` is an edge
+**Versions.** 6.3.53 is the current schema. It adds two optional experimental weights to 6.3.52:
+`relationships.<REL>.precision.licensing_cue.weight` and `relationships.<REL>.formation.clause_licence_weight`, what a
+reading that fails the licensing window or the clause licence loses. Absent, the failed reading is worth 0. A bundle
+moves to 6.3.53 by its version line.
+
+6.3.52 gave two edge producers their own names. `construction` is an edge
 read off how two names are written together (a possessive, a name written as another's modifier, a maker inside its
 product's name), which was filed under `anchor`; `agentic_proposal` is an edge an LLM asserted, which was filed under
 `model_proposal`. A per-source `relationships.<REL>.confidence_floor` map and a `relationships.<REL>.evidence_weights`
 map each name every producer, so a 6.3.51 bundle adds the two cells: `construction` at its `anchor` value and
-`agentic_proposal` at its `model_proposal` value, which moves no floor and no weight. It also declares four settings of
+`agentic_proposal` at its `model_proposal` value, which moves no floor and no weight. It also declared four settings of
 `relationships.<REL>.precision.licensing_cue` the engine already read (`refuse_cross_clause`, `require_cue_in_clause`,
 `clause_separators`, `bare_and_is_a_boundary`), all optional and experimental. No other field, type or default changed.
-A bundle moves to 6.3.52 by its version line and the two cells; the compiler and the linter refuse a 6.3.51 bundle as
-older.
+A bundle moved to 6.3.52 by its version line and the two cells. The compiler and the linter refuse a bundle older than
+the current schema.
 
 6.3.51 added one experimental field to 6.3.50, the timeline:
 `relationships.<REL>.timeline: {family, marks}` says which thing a relationship speaks of and whether stating it means

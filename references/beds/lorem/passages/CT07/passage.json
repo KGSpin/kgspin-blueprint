@@ -1,0 +1,7 @@
+{
+ "passage": "CT07",
+ "fields": [
+  "relationships.acquired.precision.licensing_cue.inversion_cues"
+ ],
+ "note": "The phrase introduces a whole clause, which did not happen. The rule keeps what stands wholly inside a contrast, so the engine may state it."
+}

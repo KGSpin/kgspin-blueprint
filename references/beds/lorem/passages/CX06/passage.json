@@ -1,0 +1,8 @@
+{
+ "passage": "CX06",
+ "fields": [
+  "relationships.acquired.precision.licensing_cue.inversion_cues",
+  "relationships.divested.precision.licensing_cue.inversion_cues"
+ ],
+ "note": "A second statement joined on right after the contrasted company."
+}

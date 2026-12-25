@@ -1,0 +1,8 @@
+{
+ "passage": "CT05",
+ "fields": [
+  "relationships.acquired.precision.licensing_cue.inversion_cues",
+  "relationships.is_subsidiary_of.precision.licensing_cue.inversion_cues"
+ ],
+ "note": "A company with a possessive inside the contrast: whose subsidiary Pellam is, is a fact of its own. The engine has no reading for a possessed subsidiary written this way, so that fact may be missed."
+}

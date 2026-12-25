@@ -1,0 +1,8 @@
+{
+ "passage": "CT16",
+ "fields": [
+  "relationships.is_subsidiary_of.precision.licensing_cue.inversion_cues"
+ ],
+ "bundle_variant": "parent-anchor",
+ "note": "The phrase sets aside a statement that turns the true one round, and the anchor \"parent\" (variant bundle/variants/parent-anchor) seats that denied statement by its bind. A bound anchor refuses a relation model's proposal of the same pair the other way round; one the contrast denies is worth 0 and refuses nothing, so the relation model's reading of the true statement stands."
+}
