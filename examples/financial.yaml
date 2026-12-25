@@ -4,7 +4,7 @@ identity:
   bundle_schema_version: 6.3.52
   name: financial
   domain: financial
-  domain_version: 6.3.52
+  domain_version: 6.3.52.1
   description: 'Finance: companies, offerings, leadership, and their relations.'
   analyst_persona: a financial analyst of companies, the people who lead them, the offerings they sell
     and the transactions between them
@@ -495,9 +495,16 @@ relationships:
       - wholly-owned by
     - tokens:
       - subsidiaries
+    - tokens:
+      - parent
+      bind:
+        object:
+        - appos_right
     negation:
     - tokens:
-        ref: linguistic/en@7.0.0#negation_markers
+      - not
+      - ceased to
+      - ceased
     precision:
       generic_endpoint_sieve:
         enabled: enabled
@@ -527,7 +534,7 @@ relationships:
         - \bet\s+al\b\.?
     confidence_floor:
       anchor: 0.3
-      cue_claim: 0.3
+      cue_claim: 0.0
       model_proposal: 0.5
       construction: 0.3
       agentic_proposal: 0.5

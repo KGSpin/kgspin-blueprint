@@ -1,0 +1,64 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS45",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS45"
+   ]
+  },
+  {
+   "name": "Larkspan Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS45"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Larkspan Corporation",
+   "passages": [
+    "PS45"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Larkspan Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Orvik Corporation",
+   "passages": [
+    "PS45"
+   ]
+  },
+  {
+   "subject": "Velmora Banking Commission",
+   "predicate": "is_subsidiary_of",
+   "object": "Larkspan Corporation",
+   "passages": [
+    "PS45"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Velmora Banking Commission",
+   "passages": [
+    "PS45"
+   ]
+  },
+  {
+   "subject": "Larkspan Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Velmora Banking Commission",
+   "passages": [
+    "PS45"
+   ]
+  }
+ ]
+}

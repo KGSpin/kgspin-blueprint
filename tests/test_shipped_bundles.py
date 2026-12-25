@@ -50,6 +50,7 @@ LOREM_VARIANTS = {
 #: they keep the version of the bundle the benchmark ran, and examples/README.md lists how they differ from it.
 FINANCIAL_VERSIONS = {
     "6.3.52": "16e2f6cda4c6d37191da60f2ed7fa6b47279fddea98c2b30f37c3ae00e406584",
+    "6.3.52.1": "bd8f7e5424787244dddca4ae673abf7f414339843260cf258f4522416da864b5",
 }
 
 _MAX_PATHS = 40

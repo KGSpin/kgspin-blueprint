@@ -1,0 +1,9 @@
+{
+ "passage": "PS40",
+ "fields": [
+  "relationships.is_subsidiary_of.protagonist_role"
+ ],
+ "main_entity": "Brassvane Corporation",
+ "bundle_variant": "parent-anchor",
+ "note": "PS31's sentence with a third company as the main entity, named beside it: it takes no seat."
+}

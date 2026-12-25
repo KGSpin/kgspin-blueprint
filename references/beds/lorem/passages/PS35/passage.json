@@ -1,0 +1,9 @@
+{
+ "passage": "PS35",
+ "fields": [
+  "relationships.is_subsidiary_of.anchors",
+  "relationships.is_subsidiary_of.confidence_floor.cue_claim"
+ ],
+ "bundle_variant": "parent-anchor",
+ "note": "Negative control: the name after \"parent\" is not in apposition to it, so the bind refuses and no edge forms."
+}

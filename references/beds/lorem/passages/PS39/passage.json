@@ -1,0 +1,9 @@
+{
+ "passage": "PS39",
+ "fields": [
+  "relationships.is_subsidiary_of.protagonist_role"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "parent-anchor",
+ "note": "PS31's sentence with the possessor as the main entity: the anchor's reading and the relation model's stand on one edge."
+}

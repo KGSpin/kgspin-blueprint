@@ -1,0 +1,8 @@
+{
+ "passage": "PS47",
+ "fields": [
+  "relationships.acquired.protagonist_role"
+ ],
+ "main_entity": "Orvik Corporation",
+ "note": "The same rule on another relationship, on the lorem bundle itself: acquired declares the subject's seat for the main entity, and the main entity is the company acquired. The written order stands."
+}

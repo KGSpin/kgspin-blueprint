@@ -1,0 +1,9 @@
+{
+ "passage": "PS45",
+ "fields": [
+  "relationships.is_subsidiary_of.protagonist_role"
+ ],
+ "main_entity": "Larkspan Corporation",
+ "bundle_variant": "parent-anchor",
+ "note": "A regulator in the sentence: it is not typed a company here, and it takes no seat."
+}

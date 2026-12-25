@@ -1,0 +1,8 @@
+{
+ "passage": "PS48",
+ "fields": [
+  "relationships.bound_subsidiary.anchors"
+ ],
+ "main_entity": "Larkspan Corporation",
+ "note": "The anchor's bind names who takes each seat. A relation model's proposal of the same pair the other way round, from the same sentence, is refused: the main entity's declared seat no longer hides it."
+}

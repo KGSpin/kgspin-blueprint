@@ -85,7 +85,7 @@ as they appear in public 10-K filings.
 
 **The two files are not a byte-for-byte pair with the bundle that was run.** The shipped instance reproduces it only
 through a recompile. Against that bundle (sha256 `bda1e330e759bdec86cface7381ea956b51b5b3f208c409f2ed03473b5ff140b`),
-the shipped compiled bundle (sha256 `16e2f6cda4c6d37191da60f2ed7fa6b47279fddea98c2b30f37c3ae00e406584`) differs in:
+the shipped compiled bundle (sha256 `bd8f7e5424787244dddca4ae673abf7f414339843260cf258f4522416da864b5`) differs in:
 
 - `compile_provenance.source_digest`, `compile_provenance.engine` and the language-pack file digests in
   `compile_provenance.list_fields.files`, as described above for the 2Wiki example;
@@ -94,9 +94,11 @@ the shipped compiled bundle (sha256 `16e2f6cda4c6d37191da60f2ed7fa6b47279fddea98
   removed from the instance with `identity.provenance`. The engine reads only a contradictor's `tokens`;
 - `relationship_defaults.seat_choice.sentence_window`, added after the run with a width of 0 for each producer.
   A width of 0 is the behaviour before the field: the extraction output is unchanged;
-- `identity.domain_version`: 6.3.52 here, 6.3.48 in the bundle that was run. It is the bundle's own version and takes
-  the number of the schema the bundle is written at. Consumers may register a bundle by name and version, so a change to
-  the shipped compiled bundle comes with a new `domain_version`; a test holds this one to its version;
+- `identity.domain_version`: 6.3.52.1 here, 6.3.48 in the bundle that was run. It is the bundle's own version and takes
+  the number of the schema the bundle is written at, followed, once the compiled content changes within that schema
+  version, by a fourth number that counts those changes (6.3.52, 6.3.52.1, 6.3.52.2). Consumers may register a bundle by
+  name and version, so a change to the shipped compiled bundle comes with a new `domain_version`; a test holds this one
+  to its version;
 - `bundle_schema_version` and `identity.bundle_schema_version` (6.3.52, as for the 2Wiki example), and
   `experimental_fields`, which names the sentence window (marked experimental in schema 6.3.49), the six timelines and
   the relationship fields: the compiled bundle lists the experimental fields it writes. The engine does not read the list;
@@ -120,7 +122,14 @@ the shipped compiled bundle (sha256 `16e2f6cda4c6d37191da60f2ed7fa6b47279fddea98
   `possessive_seat` its `seat_choice` block carried in the run. The other relationships' `possessive_seat: none`
   lines are dropped. Measured on invented sentences with possessives inside and around `offers` and
   `is_subsidiary_of` verb frames, with and without a main entity, on `discovery_deep` and `fan_out_deep`: the move
-  changes no graph (the engine and bundle before the move against those after it).
+  changes no graph (the engine and bundle before the move against those after it);
+- the "parent" reading of `is_subsidiary_of`. The bundle that was run read "X's subsidiary Y" and had no anchor for
+  "X's parent Y". It now has the anchor `parent`, whose `bind` takes the name in apposition after it as the parent, so
+  the possessor is the child; "subsidiary" keeps the predicate's `possessor_seat: object`. `confidence_floor.cue_claim`
+  moves from 0.3 to 0.0, which a relationship with a `bind` must declare; the relationship has no cues, so it decides
+  nothing. Its `negation` is now `not`, `ceased to` and `ceased` in place of the language pack's list: "former",
+  "formerly", "previously" and "no longer" say that the ownership is over, which the relationship's definition counts,
+  and its `tense` field records it as past. **This changes the output**; the changelog states the measurement.
 
 No other value the engine reads was changed. To use it, load `financial.compiled.json` with kgspin-core. Since the
 bundle declares relationship fields, a run must name the relationship-field data (`--relationship-fields-data

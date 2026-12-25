@@ -13,6 +13,50 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
   Nothing else in the compiled bundle moves but `source_digest`. A new test records the compiled file's sha256 for its
   version, so a later change without a new version fails. The 2Wiki examples keep 6.3.48, the version of the bundle the
   benchmark ran; `examples/README.md` says how they differ from it, and states the finance bundle's new hash.
+- **A finance example whose content changes within one schema version takes a fourth number.** `identity.domain_version`
+  is the number of the schema the bundle is written at, then, from the first change of its compiled content under that
+  schema version, a count of those changes. The example is now 6.3.52.1: the entry below changes its content. The
+  schema's own number does not move, and the count starts again at the next schema version. `examples/README.md` states
+  the rule.
+- **The finance example reads "X's parent Y" as X `is_subsidiary_of` Y.** Three values of `is_subsidiary_of` in
+  `examples/financial.yaml` change, and the bundle is recompiled (`examples/README.md` states the new hash):
+  - A new anchor `parent` with `bind: {object: [appos_right]}`: the name in apposition after "parent" takes the parent's
+    seat, so the possessor is the child. The predicate's own `possessor_seat: object` goes on seating "X's subsidiary
+    Y". Where the parser does not read the name as an apposition ("Orvik Corporation's parent Pellam Holdings"), the
+    anchor forms no edge and the relation model's proposal gives it, on the two flows that run that model.
+  - `confidence_floor.cue_claim: 0.0` (was 0.3), which a relationship with a `bind` must declare. It has no cues.
+  - `negation` is `not`, `ceased to` and `ceased` (was the language pack's `negation_markers`). "former", "formerly",
+    "previously" and "no longer" say that the ownership is over. The relationship's definition counts past ownership, and
+    the `tense` field reads the same four words as past, so "Orvik Corporation's former parent Pellam Holdings" gives the
+    relationship with the tense past. A consumer that reads no tense sees an ended subsidiary as a subsidiary. "Ceased
+    to" stays a denial: the tense data does not read it.
+
+  `protagonist_role: object` stays. It needs the kgspin-core that seats the main entity only where the text leaves the
+  parent's seat empty; an older one turns "X's parent, Y" round when X is the main entity.
+
+  Measured with that kgspin-core on 132 invented sentences that state 125 parent and subsidiary pairs, on
+  `discovery_deep` and `fan_out_deep`, against the bundle and engine before. With the subsidiary as the main entity: 61
+  and 69 right pairs become 99 and 107, and 48 and 49 reversed ones become 3 and 5. With the parent as the main entity:
+  73 and 81 right become 98 and 106, and 9 and 11 reversed become 3 and 5. No right pair is lost. `acquired` and
+  `divested` turn the right way in the same sentences where the main entity is the company sold ("<main entity> became a
+  wholly owned subsidiary of Y" gave <main entity> `acquired` Y). Costs, each on one sentence, a false edge: "Y, as
+  parent guarantor, and Z, as lender, ..."; "X's parent company, not Y, ..."; and "Y sold its former subsidiary X to Z",
+  which gives the reverse beside the right edge, as "Y sold its subsidiary X to Z" already did. `fan_out_rapid` has no
+  relation model and still misses most of these forms.
+- **Lorem bed: nineteen passages for who takes the parent's seat**, PS31 to PS49. PS31 to PS46 run on the new variant
+  `parent-anchor`; the lorem bundle does not move.
+  - The two noun anchors that seat the possessor differently: "X's parent, Y" (PS31), its mirror "X's subsidiary Y"
+    (PS32), a control where the name after "parent" is not in apposition to it (PS35), "X's former parent, Y" (PS36)
+    beside "Y is not the parent of X" (PS37), and "X was previously a wholly owned subsidiary of Y" (PS38).
+  - The main entity never turns a pair the text writes: it is the child (PS33, PS39), the parent (PS34), or neither
+    (PS40, and PS44 with "our" elsewhere in the sentence). "Our subsidiary X" (PS41), "Our parent X" (PS42) and "We are a
+    wholly owned subsidiary of X" (PS43) each seat it where they say. A regulator in the sentence takes no seat (PS45),
+    nor does one written as the parent (PS46). PS47 is the same rule on `acquired`.
+  - A bound anchor's seats outrank a relation model's reversed proposal (PS48).
+  - The main entity takes a seat the text leaves empty (PS49, "X is a wholly owned subsidiary."), on the new variant
+    `unwritten-main-entity`, which gives `seat_choice.weights.filer_unwritten` a weight. The lorem bundle gives it none,
+    and the finance example gives it 0: there the anchor forms no edge from it. `lorem_fan_out` misses PS49's edge, since
+    its binder weighs the seats only where the anchor's sentence has two names.
 - **Schema 6.3.52: two edge producers get their own names, and the licensing window's settings are declared.**
   `references/schemas/v6.3.52.yaml`, `.surface.json` and `.entry-grammar.json` replace 6.3.51's files (which remain in
   the history), with new hashes in `PUBLIC-CHECKSUMS.json` and the archive test's pin; 6.3.52 is the schema floor.

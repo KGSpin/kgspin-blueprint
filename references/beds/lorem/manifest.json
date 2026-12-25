@@ -14,10 +14,10 @@
   "PENDING": "No passage names the field. The bundle still compiles; kgspin-core's field-coverage check counts the field as having no passage."
  },
  "summary": {
-  "fields": 707,
-  "TAGGED": 248,
-  "PENDING": 459,
-  "passages": 267
+  "fields": 708,
+  "TAGGED": 252,
+  "PENDING": 456,
+  "passages": 286
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -1268,8 +1268,20 @@
   },
   "relationships.is_subsidiary_of.protagonist_role": {
    "slot": "relationships/<REL_NAME>/protagonist_role",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "PS33",
+    "PS34",
+    "PS39",
+    "PS40",
+    "PS41",
+    "PS42",
+    "PS43",
+    "PS44",
+    "PS45",
+    "PS46",
+    "PS49"
+   ]
   },
   "relationships.is_subsidiary_of.excludes": {
    "slot": "relationships/<REL_NAME>/excludes",
@@ -1302,13 +1314,20 @@
     "EV10",
     "EV25",
     "EV43",
-    "LD01"
+    "LD01",
+    "PS31",
+    "PS32",
+    "PS35"
    ]
   },
   "relationships.is_subsidiary_of.negation": {
    "slot": "relationships/<REL_NAME>/negation",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "PS36",
+    "PS37",
+    "PS38"
+   ]
   },
   "relationships.is_subsidiary_of.reading_order_first_seat": {
    "slot": "relationships/<REL_NAME>/reading_order_first_seat",
@@ -1491,7 +1510,10 @@
    "status": "TAGGED",
    "passages": [
     "E021",
-    "E104"
+    "E104",
+    "PS31",
+    "PS32",
+    "PS35"
    ]
   },
   "relationships.is_subsidiary_of.confidence_floor.model_proposal": {
@@ -1575,6 +1597,13 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.is_subsidiary_of.seat_choice.weights.filer_unwritten.value": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "TAGGED",
+   "passages": [
+    "PS49"
+   ]
+  },
   "relationships.is_subsidiary_of.seat_choice.weights.cue.value": {
    "slot": "relationships/<REL_NAME>/seat_choice/weights",
    "status": "PENDING",
@@ -1610,8 +1639,10 @@
   },
   "relationships.acquired.protagonist_role": {
    "slot": "relationships/<REL_NAME>/protagonist_role",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "PS47"
+   ]
   },
   "relationships.acquired.excludes": {
    "slot": "relationships/<REL_NAME>/excludes",
@@ -3456,7 +3487,8 @@
    "status": "TAGGED",
    "passages": [
     "L27a",
-    "EV10"
+    "EV10",
+    "PS48"
    ]
   },
   "relationships.bound_subsidiary.negation": {

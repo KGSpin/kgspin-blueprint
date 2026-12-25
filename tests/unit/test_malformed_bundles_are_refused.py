@@ -106,6 +106,8 @@ ADMITTED = {
     (("anchors", "#", "tokens"), "list"): "an entry's tokens are a string or a list of strings (`entry list`)",
     (("stoplist", "#", "tokens"), "string"): "an entry's tokens are a string or a list of strings (`entry list`)",
     (("stoplist", "#", "tokens"), "list"): "an entry's tokens are a string or a list of strings (`entry list`)",
+    (("suppress", "#", "tokens"), "string"): "an entry's tokens are a string or a list of strings (`entry list`)",
+    (("suppress", "#", "tokens"), "list"): "an entry's tokens are a string or a list of strings (`entry list`)",
     (("suppress", "#"), "string"): "an entry is a literal, a list of literals or a `{ref}` map (`entry list`)",
     (("suppress", "#"), "list"): "an entry is a literal, a list of literals or a `{ref}` map (`entry list`)",
     (("anchors", "#"), "string"): "an entry is a literal, a list of literals or a `{ref}` map (`entry list`)",
@@ -117,6 +119,8 @@ ADMITTED = {
     (("stoplist",), "list"): "a type's stoplist is an entry list, and `[\"x\"]` is one literal entry",
     (("keywords",), "list"): "a type's keywords are an entry list, and `[\"x\"]` is one literal entry",
     (("licensing_cue", "inversion_cues"), "list"): "the inversion cues are a list of strings, and `[\"x\"]` is one",
+    (("generic_endpoint_sieve", "generic_noun_lexicon"), "list"):
+        "the generic nouns are a list of strings, and `[\"x\"]` is one",
     (("object_types",), "list"): "a list of type names; neither command checks that a name is a declared type",
     (("positive_examples",), "list"): "a type's examples are a list of strings, and `[\"x\"]` is one (ontology only)",
     (("negative_examples",), "list"): "a type's examples are a list of strings, and `[\"x\"]` is one (ontology only)",

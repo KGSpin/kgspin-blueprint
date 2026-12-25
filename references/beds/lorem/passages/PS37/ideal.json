@@ -1,0 +1,24 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS37",
+ "entities": [],
+ "relationships": [],
+ "absent_relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Larkspan Corporation",
+   "passages": [
+    "PS37"
+   ]
+  },
+  {
+   "subject": "Larkspan Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Orvik Corporation",
+   "passages": [
+    "PS37"
+   ]
+  }
+ ]
+}

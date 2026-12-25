@@ -1,0 +1,9 @@
+{
+ "passage": "PS41",
+ "fields": [
+  "relationships.is_subsidiary_of.protagonist_role"
+ ],
+ "main_entity": "Larkspan Corporation",
+ "bundle_variant": "parent-anchor",
+ "note": "The text names the subsidiary only; \"Our\" is the main entity, in the parent's seat."
+}

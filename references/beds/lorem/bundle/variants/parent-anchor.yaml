@@ -1,0 +1,33 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# The anchor "parent" beside lorem.yaml's own anchors (repeated here, since a list replaces), bound to the name in
+# apposition after it. A bound relationship declares no cue floor. The words that say the relationship is over ("former",
+# "previously") are not denials here: the tense field records them.
+relationships:
+  is_subsidiary_of:
+    fields:
+      tense: true
+    anchors:
+    - tokens:
+      - is a subsidiary of
+      - is a wholly owned subsidiary of
+      - subsidiaries of
+      - is a division of
+      - is controlled by
+      - wholly owned subsidiary
+    - tokens:
+      - -owned
+      - -controlled
+    - tokens:
+      - parent
+      bind:
+        object:
+        - appos_right
+    negation:
+    - tokens:
+      - not
+      - ceased to
+      - ceased
+    confidence_floor:
+      cue_claim: 0.0

@@ -1,0 +1,8 @@
+{
+ "passage": "PS36",
+ "fields": [
+  "relationships.is_subsidiary_of.negation"
+ ],
+ "bundle_variant": "parent-anchor",
+ "note": "An ended relationship is stated, not denied: the variant's negation list leaves out the words that say it is over, and the edge carries the tense past."
+}

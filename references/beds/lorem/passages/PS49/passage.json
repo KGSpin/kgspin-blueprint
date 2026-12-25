@@ -1,0 +1,10 @@
+{
+ "passage": "PS49",
+ "fields": [
+  "relationships.is_subsidiary_of.protagonist_role",
+  "relationships.is_subsidiary_of.seat_choice.weights.filer_unwritten.value"
+ ],
+ "main_entity": "Larkspan Corporation",
+ "bundle_variant": "unwritten-main-entity",
+ "note": "The sentence names the subsidiary and nobody as its parent: the main entity takes the empty seat, at the weight the variant gives it (without one its seat has no mass and no edge forms). lorem_deep only: the fan-out binder's weighted choice needs two names in the anchor's sentence, so lorem_fan_out misses the edge."
+}

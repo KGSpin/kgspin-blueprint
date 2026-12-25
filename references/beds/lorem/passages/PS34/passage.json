@@ -1,0 +1,9 @@
+{
+ "passage": "PS34",
+ "fields": [
+  "relationships.is_subsidiary_of.protagonist_role"
+ ],
+ "main_entity": "Larkspan Corporation",
+ "bundle_variant": "parent-anchor",
+ "note": "The other side of PS33: the main entity is the parent and stays the parent."
+}

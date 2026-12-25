@@ -1,0 +1,9 @@
+{
+ "passage": "PS33",
+ "fields": [
+  "relationships.is_subsidiary_of.protagonist_role"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "parent-anchor",
+ "note": "The main entity is the child, and the bundle declares protagonist_role object (the parent's seat). Both seats are written, so the direction the relation model reads stands: the role fills only a seat the text leaves empty."
+}

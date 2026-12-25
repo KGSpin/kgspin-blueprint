@@ -1,0 +1,9 @@
+{
+ "passage": "PS44",
+ "fields": [
+  "relationships.is_subsidiary_of.protagonist_role"
+ ],
+ "main_entity": "Brassvane Corporation",
+ "bundle_variant": "parent-anchor",
+ "note": "Both seats are named, and a word for the main entity stands elsewhere in the sentence: it takes neither seat."
+}

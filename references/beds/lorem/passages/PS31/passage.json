@@ -1,0 +1,9 @@
+{
+ "passage": "PS31",
+ "fields": [
+  "relationships.is_subsidiary_of.anchors",
+  "relationships.is_subsidiary_of.confidence_floor.cue_claim"
+ ],
+ "bundle_variant": "parent-anchor",
+ "note": "The anchor \"parent\" (variant bundle/variants/parent-anchor) seats its own way: its bind asks for the name in apposition after it as the parent, so the possessor is the child. The predicate's possessor seat is the parent's (\"X's subsidiary Y\"), and one setting for every anchor could not say both."
+}

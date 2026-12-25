@@ -1,0 +1,9 @@
+{
+ "passage": "PS42",
+ "fields": [
+  "relationships.is_subsidiary_of.protagonist_role"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "parent-anchor",
+ "note": "The text names the parent only; \"Our\" is the main entity, in the subsidiary's seat, although the bundle declares the parent's seat as the main entity's usual one."
+}

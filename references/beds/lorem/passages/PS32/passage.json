@@ -1,0 +1,9 @@
+{
+ "passage": "PS32",
+ "fields": [
+  "relationships.is_subsidiary_of.anchors",
+  "relationships.is_subsidiary_of.confidence_floor.cue_claim"
+ ],
+ "bundle_variant": "parent-anchor",
+ "note": "The mirror of PS31 on the same variant bundle: the possessor of \"subsidiary\" is the parent."
+}
