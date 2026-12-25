@@ -2,8 +2,8 @@
  "artifact": "file-checksums",
  "note": "sha256 of every shipped file under references/ and examples/ that no other checksum file declares (references/schemas/PUBLIC-CHECKSUMS.json and references/flows/PUBLIC-CHECKSUMS.json cover theirs; README.md files are prose). tests/test_declared_hashes.py holds each file to its hash and every shipped file to an entry.",
  "files": {
-  "examples/financial.compiled.json": "e4e07e791c47e82e47688b1c77e21a5c6485b3008264020f7ec68cb0a169c02d",
-  "examples/financial.yaml": "16bdf747dba05f98047b1607fcddd1368b28eb520eb93d5511e6c8459ede9974",
+  "examples/financial.compiled.json": "16e2f6cda4c6d37191da60f2ed7fa6b47279fddea98c2b30f37c3ae00e406584",
+  "examples/financial.yaml": "000d73fab1935950da877dc82780cf373861d79267765e51160a79fc98781c45",
   "examples/twowiki-sr.compiled.json": "ecb088ecbc06abcac51c1bd3f95c6fd54a9635853bdf31196ed7880cc02d78e8",
   "examples/twowiki-sr.yaml": "a812abb37c611aee3fe503d70f5e11bf58ad36bcc00e1a823b6f9acfd1058a29",
   "examples/twowiki.compiled.json": "6be8a35148a15419bb1a088e79f94258a5de50cc99165da1b1f36c77856db9a3",

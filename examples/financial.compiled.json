@@ -6,7 +6,7 @@
     "bundle_schema_version": "6.3.52",
     "name": "financial",
     "domain": "financial",
-    "domain_version": "6.3.48",
+    "domain_version": "6.3.52",
     "description": "Finance: companies, offerings, leadership, and their relations.",
     "analyst_persona": "a financial analyst of companies, the people who lead them, the offerings they sell and the transactions between them"
   },
@@ -7613,7 +7613,7 @@
     "relationships.offers.timeline"
   ],
   "compile_provenance": {
-    "source_digest": "16bdf747dba05f98",
+    "source_digest": "000d73fab1935950",
     "list_fields": {
       "files": {
         "linguistic/en-defaults@1.1.0": {

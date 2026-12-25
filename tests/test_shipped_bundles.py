@@ -15,6 +15,8 @@ All are held to the same rule: the raw bytes of a fresh compile must equal the s
 compiled file, with nothing normalised or ignored. When they differ, the failure reports both
 sha256 values and lengths and the first differing JSON leaves (or the first differing byte),
 rather than letting pytest diff two multi-megabyte operands.
+
+The finance example is also held to its version: one `identity.domain_version` names one compiled file.
 """
 
 from __future__ import annotations
@@ -40,6 +42,14 @@ BUNDLES = {
 #: EXPERIMENTAL lorem variants: name -> the leaves its overlay sets (it may set no other)
 LOREM_VARIANTS = {
     "mentions-record": {("mentions_record", "enabled")},
+}
+
+#: The finance example's compiled file, by its `identity.domain_version`: version -> sha256. A consumer may register a
+#: bundle by name and version, and then refuses other content under a version it has. When the file changes, give the
+#: bundle a new version and add a line; do not edit one that is published. The 2Wiki examples are not held to this:
+#: they keep the version of the bundle the benchmark ran, and examples/README.md lists how they differ from it.
+FINANCIAL_VERSIONS = {
+    "6.3.52": "16e2f6cda4c6d37191da60f2ed7fa6b47279fddea98c2b30f37c3ae00e406584",
 }
 
 _MAX_PATHS = 40
@@ -142,6 +152,15 @@ def test_a_fresh_compile_is_the_shipped_compiled_file(name, compiled):
     if fresh != shipped:
         pytest.fail(f"a fresh compile of {name} differs from {BUNDLES[name][1]}\n"
                     + _describe_difference(shipped, fresh), pytrace=False)
+
+
+def test_the_finance_examples_version_names_one_compiled_file():
+    shipped = (REPO / BUNDLES["financial"][1]).read_bytes()
+    version = json.loads(shipped)["identity"]["domain_version"]
+    assert version in FINANCIAL_VERSIONS, f"record the compiled file's sha256 for version {version}"
+    assert hashlib.sha256(shipped).hexdigest() == FINANCIAL_VERSIONS[version], (
+        f"examples/financial.compiled.json changed but its identity.domain_version is still {version}: "
+        "give examples/financial.yaml a new domain_version, recompile, and record the new file's sha256")
 
 
 def _yaml_leaves(node, path=()):

@@ -85,7 +85,7 @@ as they appear in public 10-K filings.
 
 **The two files are not a byte-for-byte pair with the bundle that was run.** The shipped instance reproduces it only
 through a recompile. Against that bundle (sha256 `bda1e330e759bdec86cface7381ea956b51b5b3f208c409f2ed03473b5ff140b`),
-the shipped compiled bundle (sha256 `e4e07e791c47e82e47688b1c77e21a5c6485b3008264020f7ec68cb0a169c02d`) differs in:
+the shipped compiled bundle (sha256 `16e2f6cda4c6d37191da60f2ed7fa6b47279fddea98c2b30f37c3ae00e406584`) differs in:
 
 - `compile_provenance.source_digest`, `compile_provenance.engine` and the language-pack file digests in
   `compile_provenance.list_fields.files`, as described above for the 2Wiki example;
@@ -94,6 +94,9 @@ the shipped compiled bundle (sha256 `e4e07e791c47e82e47688b1c77e21a5c6485b300826
   removed from the instance with `identity.provenance`. The engine reads only a contradictor's `tokens`;
 - `relationship_defaults.seat_choice.sentence_window`, added after the run with a width of 0 for each producer.
   A width of 0 is the behaviour before the field: the extraction output is unchanged;
+- `identity.domain_version`: 6.3.52 here, 6.3.48 in the bundle that was run. It is the bundle's own version and takes
+  the number of the schema the bundle is written at. Consumers may register a bundle by name and version, so a change to
+  the shipped compiled bundle comes with a new `domain_version`; a test holds this one to its version;
 - `bundle_schema_version` and `identity.bundle_schema_version` (6.3.52, as for the 2Wiki example), and
   `experimental_fields`, which names the sentence window (marked experimental in schema 6.3.49), the six timelines and
   the relationship fields: the compiled bundle lists the experimental fields it writes. The engine does not read the list;

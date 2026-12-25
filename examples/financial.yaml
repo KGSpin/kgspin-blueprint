@@ -4,7 +4,7 @@ identity:
   bundle_schema_version: 6.3.52
   name: financial
   domain: financial
-  domain_version: 6.3.48
+  domain_version: 6.3.52
   description: 'Finance: companies, offerings, leadership, and their relations.'
   analyst_persona: a financial analyst of companies, the people who lead them, the offerings they sell
     and the transactions between them

@@ -7,6 +7,12 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Changed
 
+- **The finance example is version 6.3.52.** `examples/financial.yaml` has `identity.domain_version: 6.3.52`, the number
+  of the schema it is written at, and is recompiled. It had stayed at 6.3.48 since the first release while the bundle's
+  content changed, so a consumer that registers bundles by name and version could meet two contents under one version.
+  Nothing else in the compiled bundle moves but `source_digest`. A new test records the compiled file's sha256 for its
+  version, so a later change without a new version fails. The 2Wiki examples keep 6.3.48, the version of the bundle the
+  benchmark ran; `examples/README.md` says how they differ from it, and states the finance bundle's new hash.
 - **Schema 6.3.52: two edge producers get their own names, and the licensing window's settings are declared.**
   `references/schemas/v6.3.52.yaml`, `.surface.json` and `.entry-grammar.json` replace 6.3.51's files (which remain in
   the history), with new hashes in `PUBLIC-CHECKSUMS.json` and the archive test's pin; 6.3.52 is the schema floor.
