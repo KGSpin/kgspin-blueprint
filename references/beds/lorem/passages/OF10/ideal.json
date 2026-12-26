@@ -1,0 +1,45 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "OF10",
+ "entities": [
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "OF10"
+   ]
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "OF10"
+   ]
+  },
+  {
+   "name": "Velmar Pistol",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "OF10"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Harvell Corporation",
+   "predicate": "offers",
+   "object": "Velmar Pistol",
+   "passages": [
+    "OF10"
+   ]
+  },
+  {
+   "subject": "Pellam Corporation",
+   "predicate": "offers",
+   "object": "Velmar Pistol",
+   "passages": [
+    "OF10"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "passage": "OF15",
+ "fields": [
+  "relationships.offers.confidence_floor.cue_claim",
+  "relationships.offers.confidence_floor.model_proposal"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "offers-contradictors",
+ "note": "The word describes the seller. It says nothing of what the seller sells, and its product stays on lorem_fan_out; lorem_deep does not type the product."
+}

@@ -1,0 +1,10 @@
+{
+ "passage": "OF03",
+ "fields": [
+  "relationships.offers.protagonist_role",
+  "relationships.offers.seats.subject.dominance_ratio"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "offers-seat-choice",
+ "note": "Each company has its own product. On lorem_deep a written self-reference is a subject candidate only where the sentence names no other company, so the rival takes both there; lorem_fan_out reads it right."
+}

@@ -1,0 +1,47 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "OF09",
+ "entities": [
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "OF09"
+   ]
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "OF09"
+   ]
+  },
+  {
+   "name": "Quellor Suite",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "OF09"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Harvell Corporation",
+   "predicate": "offers",
+   "object": "Quellor Suite",
+   "passages": [
+    "OF09"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Pellam Corporation",
+   "predicate": "offers",
+   "object": "Deposits",
+   "passages": [
+    "OF09"
+   ]
+  }
+ ]
+}

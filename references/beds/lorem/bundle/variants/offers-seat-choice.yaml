@@ -1,0 +1,51 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# `offers` with a weighted seat choice, so that several subjects of one sentence are weighed against each other (the
+# subject seat's dominance ratio is lorem.yaml's own), and with the cue stems a product sentence is written with.
+relationships:
+  offers:
+    cues:
+      threshold: 1.0
+      tokens:
+      - token: sells
+        weight: 1.0
+      - token: sell
+        weight: 1.0
+      - token: product
+        stem: true
+        weight: 0.6
+      - token: include
+        stem: true
+        weight: 0.5
+    seat_choice:
+      anchor_attachment_seat: subject
+      anchor_complement_seat: object
+      anchor_possessor_seat: subject
+      weights:
+        anchor_attachment:
+          value: 0.5
+        anchor_complement:
+          value: 0.5
+        anchor_possessor:
+          value: 0.5
+        co_member:
+          value: -0.5
+        coordination:
+          value: 0.5
+        cue:
+          value: 0.5
+        list_member:
+          value: 0.5
+        position:
+          value: 0.3
+        possessive:
+          value: 0.0
+        possessive_clitic:
+          value: 0.5
+        role:
+          value: 1.0
+        type:
+          value: 0.4
+        type_signature:
+          value: 0.5

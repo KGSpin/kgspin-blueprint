@@ -1,0 +1,9 @@
+{
+ "passage": "OF09",
+ "fields": [
+  "relationships.offers.formation.possessive_is_rel_marker",
+  "relationships.offers.formation.possessor_seat"
+ ],
+ "bundle_variant": "offers-seat-choice",
+ "note": "The possessed word is written in lower case: no name, no edge, from either look."
+}

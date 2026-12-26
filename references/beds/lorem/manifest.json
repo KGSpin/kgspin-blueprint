@@ -15,9 +15,9 @@
  },
  "summary": {
   "fields": 710,
-  "TAGGED": 254,
-  "PENDING": 456,
-  "passages": 315
+  "TAGGED": 259,
+  "PENDING": 451,
+  "passages": 335
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -1930,7 +1930,8 @@
    "status": "TAGGED",
    "passages": [
     "GN0175",
-    "PS12"
+    "PS12",
+    "OF21"
    ]
   },
   "relationships.acquired.confidence_floor.cue_claim": {
@@ -1945,7 +1946,8 @@
     "EV33",
     "EV34",
     "GN0175",
-    "LW06"
+    "LW06",
+    "OF21"
    ]
   },
   "relationships.acquired.confidence_floor.construction": {
@@ -2347,7 +2349,14 @@
    "status": "TAGGED",
    "passages": [
     "E001",
-    "GN2085"
+    "GN2085",
+    "OF01",
+    "OF02",
+    "OF03",
+    "OF04",
+    "OF06",
+    "OF07",
+    "OF08"
    ]
   },
   "relationships.offers.excludes": {
@@ -2391,13 +2400,19 @@
   },
   "relationships.offers.precision.generic_endpoint_sieve.enabled": {
    "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "OF12",
+    "OF13"
+   ]
   },
   "relationships.offers.precision.generic_endpoint_sieve.generic_noun_lexicon": {
    "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "OF12",
+    "OF13"
+   ]
   },
   "relationships.offers.precision.licensing_cue.enabled": {
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
@@ -2468,7 +2483,10 @@
     "PS05",
     "EV01",
     "EV02",
-    "EV54"
+    "EV54",
+    "OF09",
+    "OF10",
+    "OF11"
    ]
   },
   "relationships.offers.formation.object_seat": {
@@ -2528,8 +2546,15 @@
   },
   "relationships.offers.seats.subject.dominance_ratio": {
    "slot": "relationships/<REL_NAME>/seats/subject/dominance_ratio",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "OF01",
+    "OF02",
+    "OF03",
+    "OF04",
+    "OF06",
+    "OF07"
+   ]
   },
   "relationships.offers.seats.subject.confidence_floor.COMPANY": {
    "slot": "relationships/<REL_NAME>/seats/subject/confidence_floor",
@@ -2657,13 +2682,29 @@
   },
   "relationships.offers.confidence_floor.cue_claim": {
    "slot": "relationships/<REL_NAME>/confidence_floor",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "OF14",
+    "OF15",
+    "OF16",
+    "OF17",
+    "OF18",
+    "OF19",
+    "OF20"
+   ]
   },
   "relationships.offers.confidence_floor.model_proposal": {
    "slot": "relationships/<REL_NAME>/confidence_floor",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "OF14",
+    "OF15",
+    "OF16",
+    "OF17",
+    "OF18",
+    "OF19",
+    "OF20"
+   ]
   },
   "relationships.offers.confidence_floor.construction": {
    "slot": "relationships/<REL_NAME>/confidence_floor",
@@ -4525,7 +4566,10 @@
    "passages": [
     "TM03",
     "PS01",
-    "PS04"
+    "PS04",
+    "OF09",
+    "OF10",
+    "OF11"
    ]
   }
  }

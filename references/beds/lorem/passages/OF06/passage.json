@@ -1,0 +1,10 @@
+{
+ "passage": "OF06",
+ "fields": [
+  "relationships.offers.protagonist_role",
+  "relationships.offers.seats.subject.dominance_ratio"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "offers-seat-choice",
+ "note": "A subsidiary's product is the subsidiary's."
+}

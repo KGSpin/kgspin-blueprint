@@ -1,0 +1,54 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "OF20",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "OF20"
+   ]
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "OF20"
+   ]
+  },
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "OF20"
+   ]
+  },
+  {
+   "name": "Vessal Kit",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "OF20"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Harvell Corporation",
+   "predicate": "offers",
+   "object": "Vessal Kit",
+   "passages": [
+    "OF20"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Pellam Corporation",
+   "predicate": "offers",
+   "object": "Vessal Kit",
+   "passages": [
+    "OF20"
+   ]
+  }
+ ]
+}

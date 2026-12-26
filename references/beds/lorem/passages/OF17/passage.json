@@ -1,0 +1,10 @@
+{
+ "passage": "OF17",
+ "fields": [
+  "relationships.offers.confidence_floor.cue_claim",
+  "relationships.offers.confidence_floor.model_proposal"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "offers-contradictors",
+ "note": "A statement joined by \"and\" is another statement: the main entity keeps its product, and the other company does not get it."
+}

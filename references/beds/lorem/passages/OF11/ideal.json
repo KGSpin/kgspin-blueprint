@@ -1,0 +1,30 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "OF11",
+ "entities": [
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "OF11"
+   ]
+  },
+  {
+   "name": "iQuell",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "OF11"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Harvell Corporation",
+   "predicate": "offers",
+   "object": "iQuell",
+   "passages": [
+    "OF11"
+   ]
+  }
+ ]
+}

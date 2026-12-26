@@ -1,0 +1,9 @@
+{
+ "passage": "OF12",
+ "fields": [
+  "relationships.offers.precision.generic_endpoint_sieve.enabled",
+  "relationships.offers.precision.generic_endpoint_sieve.generic_noun_lexicon"
+ ],
+ "main_entity": "Orvik Corporation",
+ "note": "A generic word is refused as a product on both flows, whichever producer formed the edge; the product beside it stays."
+}

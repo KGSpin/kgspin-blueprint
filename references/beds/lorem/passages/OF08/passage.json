@@ -1,0 +1,9 @@
+{
+ "passage": "OF08",
+ "fields": [
+  "relationships.offers.protagonist_role"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "offers-seat-choice",
+ "note": "An indefinite company is not the main entity. Both flows read it as such: the self-reference word on lorem_deep, the relation model on lorem_fan_out."
+}

@@ -1,0 +1,9 @@
+{
+ "passage": "OF10",
+ "fields": [
+  "relationships.offers.formation.possessive_is_rel_marker",
+  "relationships.offers.formation.possessor_seat"
+ ],
+ "bundle_variant": "offers-seat-choice",
+ "note": "A possessed name stays."
+}

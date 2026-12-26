@@ -1,0 +1,47 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "OF04",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "OF04"
+   ]
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "OF04"
+   ]
+  },
+  {
+   "name": "Marrow Engine",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "OF04"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Pellam Corporation",
+   "predicate": "offers",
+   "object": "Marrow Engine",
+   "passages": [
+    "OF04"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Marrow Engine",
+   "passages": [
+    "OF04"
+   ]
+  }
+ ]
+}

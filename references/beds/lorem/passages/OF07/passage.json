@@ -1,0 +1,10 @@
+{
+ "passage": "OF07",
+ "fields": [
+  "relationships.offers.protagonist_role",
+  "relationships.offers.seats.subject.dominance_ratio"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "offers-seat-choice",
+ "note": "Neither flow gives the main entity its product, and on lorem_deep the company that licensed it takes it."
+}

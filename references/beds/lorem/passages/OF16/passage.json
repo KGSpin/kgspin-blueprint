@@ -1,0 +1,10 @@
+{
+ "passage": "OF16",
+ "fields": [
+  "relationships.offers.confidence_floor.cue_claim",
+  "relationships.offers.confidence_floor.model_proposal"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "offers-contradictors",
+ "note": "A contradictor that describes the product does not count against who offers it."
+}

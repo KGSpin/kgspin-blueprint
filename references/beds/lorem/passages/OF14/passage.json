@@ -1,0 +1,10 @@
+{
+ "passage": "OF14",
+ "fields": [
+  "relationships.offers.confidence_floor.cue_claim",
+  "relationships.offers.confidence_floor.model_proposal"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "offers-contradictors",
+ "note": "The word lowers the claimant's reading, which runs through it, and leaves the main entity's, which stands inside \"our products\". That one still misses the cue's floor on its own confidence (0.100 against 0.3 on lorem_fan_out), and does not form on lorem_deep."
+}

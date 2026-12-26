@@ -1,0 +1,66 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# offers-seat-choice with words that speak against `offers`: a reading whose names or relationship word one of them
+# joins, or stands with, loses the `contradictor` weight before its floor. The floors are one per source.
+relationships:
+  offers:
+    contradictors:
+    - tokens:
+      - neighbour
+      - visitor
+      - argues
+      - noise
+      - spoil
+    confidence_floor:
+      anchor: 0.3
+      cue_claim: 0.3
+      model_proposal: 0.35
+      construction: 0.3
+      agentic_proposal: 0.35
+    cues:
+      threshold: 1.0
+      tokens:
+      - token: sells
+        weight: 1.0
+      - token: sell
+        weight: 1.0
+      - token: product
+        stem: true
+        weight: 0.6
+      - token: include
+        stem: true
+        weight: 0.5
+    seat_choice:
+      anchor_attachment_seat: subject
+      anchor_complement_seat: object
+      anchor_possessor_seat: subject
+      weights:
+        anchor_attachment:
+          value: 0.5
+        anchor_complement:
+          value: 0.5
+        anchor_possessor:
+          value: 0.5
+        co_member:
+          value: -0.5
+        contradictor:
+          value: 0.5
+        coordination:
+          value: 0.5
+        cue:
+          value: 0.5
+        list_member:
+          value: 0.5
+        position:
+          value: 0.3
+        possessive:
+          value: 0.0
+        possessive_clitic:
+          value: 0.5
+        role:
+          value: 1.0
+        type:
+          value: 0.4
+        type_signature:
+          value: 0.5

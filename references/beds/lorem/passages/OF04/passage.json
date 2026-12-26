@@ -1,0 +1,10 @@
+{
+ "passage": "OF04",
+ "fields": [
+  "relationships.offers.protagonist_role",
+  "relationships.offers.seats.subject.dominance_ratio"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "offers-seat-choice",
+ "note": "\"Our\" belongs to the clients: the seller named keeps its product, and the main entity does not get it."
+}

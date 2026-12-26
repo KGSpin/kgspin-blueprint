@@ -1,0 +1,10 @@
+{
+ "passage": "OF20",
+ "fields": [
+  "relationships.offers.confidence_floor.cue_claim",
+  "relationships.offers.confidence_floor.model_proposal"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "offers-contradictors",
+ "note": "The claimant does not offer the product it complains of; the maker does, on lorem_fan_out. lorem_deep does not type the product."
+}

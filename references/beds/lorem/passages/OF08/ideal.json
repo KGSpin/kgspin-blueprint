@@ -1,0 +1,31 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "OF08",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "OF08"
+   ]
+  },
+  {
+   "name": "Marrow Engine",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "OF08"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Marrow Engine",
+   "passages": [
+    "OF08"
+   ]
+  }
+ ]
+}

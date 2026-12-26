@@ -7,6 +7,11 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Changed
 
+- **The lorem bed has twenty passages on who offers what** (OF01 to OF21, there is no OF05; 335 in all) and two bundle
+  variants, `offers-seat-choice` and `offers-contradictors`. They hold a written self-reference beside a named company, a
+  possessive before a common noun, a generic word as a product, and words that speak against `offers`. Those words
+  (`neighbour`, `visitor`, `argues`, `noise`, `spoil`) are the bed's own and mean nothing outside it; OF21 holds a
+  contradictor of `acquired`. The notes of OF01 to OF03, OF07, OF08 and OF14 say what the engine still gets wrong.
 - **Schema 6.3.53: what a lost licence costs.** `references/schemas/v6.3.53.yaml`, `.surface.json` and
   `.entry-grammar.json` replace 6.3.52's files (which remain in the history); 6.3.53 is the schema floor. kgspin-core
   judges every reading of a relationship on its own evidence, so a reading that fails the licensing window or the

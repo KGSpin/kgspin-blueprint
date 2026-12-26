@@ -1,0 +1,9 @@
+{
+ "passage": "OF11",
+ "fields": [
+  "relationships.offers.formation.possessive_is_rel_marker",
+  "relationships.offers.formation.possessor_seat"
+ ],
+ "bundle_variant": "offers-seat-choice",
+ "note": "A name that starts in lower case and has an inner capital is a name."
+}

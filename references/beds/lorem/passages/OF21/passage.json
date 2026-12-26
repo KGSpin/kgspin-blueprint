@@ -1,0 +1,9 @@
+{
+ "passage": "OF21",
+ "fields": [
+  "relationships.acquired.confidence_floor.anchor",
+  "relationships.acquired.confidence_floor.model_proposal"
+ ],
+ "bundle_variant": "contradictor-floors",
+ "note": "The same rule on another relationship: the assets are Pellam's, so the purchase of Harvell stays and one of Pellam does not form."
+}

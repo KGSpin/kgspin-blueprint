@@ -1,0 +1,10 @@
+{
+ "passage": "OF18",
+ "fields": [
+  "relationships.offers.confidence_floor.cue_claim",
+  "relationships.offers.confidence_floor.model_proposal"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "offers-contradictors",
+ "note": "The word and the seller's name are one thing said twice: the seller keeps its product."
+}
