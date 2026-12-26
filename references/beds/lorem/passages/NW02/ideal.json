@@ -1,0 +1,40 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NW02",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NW02"
+   ]
+  },
+  {
+   "name": "Quellor Suite",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "NW02"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Quellor Suite",
+   "passages": [
+    "NW02"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Velmar Badges",
+   "passages": [
+    "NW02"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "passage": "NW01",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist",
+  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist[0].match"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "last-word-types",
+ "note": "\"Badge\" ends the name and says what it is: in this bed a badge is no product. lorem_deep does not type the product beside it, with or without the entry."
+}

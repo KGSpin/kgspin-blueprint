@@ -1,0 +1,10 @@
+{
+ "passage": "NW02",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist",
+  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist[0].match"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "last-word-types",
+ "note": "The listed word in the plural, listed as its own entry: refused, and the product beside it stays."
+}

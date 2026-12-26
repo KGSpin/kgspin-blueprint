@@ -1,0 +1,9 @@
+{
+ "passage": "NW05",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist",
+  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist[0].match"
+ ],
+ "bundle_variant": "last-word-types",
+ "note": "The entry is on the product type: a company whose name ends in the word stays a company. lorem_fan_out does not form the purchase of Harvell, with or without the entry."
+}

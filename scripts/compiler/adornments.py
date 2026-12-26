@@ -61,6 +61,9 @@ _ANCHOR_MATCH = ("word_boundary", "exact", "compositional")
 #: the reader-alignment fix (align to core, the reader). `self_reference` (use:
 #: resolve) keeps all four, as core's `resolve` does.
 _SUPPRESS_MATCH = ("whole_surface", "compositional", "exact")
+#: A type's `stoplist` takes one more (schema 6.3.54): `last_word` refuses THAT type to a name ending in the word, so it
+#: has no meaning on `ontology.suppress`, which has no type.
+_STOPLIST_MATCH = ("whole_surface", "last_word", "compositional", "exact")
 _CASE = ("sensitive", "insensitive", "positional")
 
 #: What an ABSENT adornment means where the absence is not one of the legal values (the entry-grammar export's
@@ -154,7 +157,7 @@ SUGARS: dict[str, Sugar] = {
         # type's stoplist only) are `scripts/compiler/zero_determiner.py`'s, which both gates call. NO DEFAULT is
         # rendered: absent reads as false in core, and a rendered `false` on every stoplist entry of every older
         # version would be a key those versions never declared.
-        legal={"match": _SUPPRESS_MATCH, "case": _CASE, "zero_determiner": (True, False)},
+        legal={"match": _STOPLIST_MATCH, "case": _CASE, "zero_determiner": (True, False)},
     ),
     # `ontology.suppress` (schema v6.3.2) — the TYPE-LESS veto list.
     # Same discriminator and the same union as `stoplist`, because it IS the
@@ -265,6 +268,14 @@ def _readable_tokens(tokens: object) -> bool:
     return isinstance(tokens, dict)                     # a token map: its `ref` is checked where refs are
 
 
+LAST_WORD_POSITIONAL = ("match: last_word is not legal beside case: positional: a word inside a name says nothing by its "
+                        "capital (use insensitive or sensitive)")
+
+
+def _last_word_positional(entry: dict) -> bool:
+    return entry.get("match") == "last_word" and entry.get("case") == "positional"
+
+
 def render(entry: object, sugar_name: str) -> EffectiveEntry:
     """Render one entry's EFFECTIVE adornments: literal + inherited defaults."""
     problems: list[str] = []
@@ -320,6 +331,8 @@ def render(entry: object, sugar_name: str) -> EffectiveEntry:
                 f"(legal: {', '.join(str(v) for v in legal)})"
             )
         effective[key] = Adornment(value, "literal")
+    if _last_word_positional(literal):
+        problems.append(LAST_WORD_POSITIONAL)
 
     for key, default in union.defaults.items():
         effective.setdefault(key, Adornment(default, RATIFIED))
@@ -387,4 +400,6 @@ def compile_refusals(doc: dict) -> list[str]:
                 if key in entry and key in legal and legal[key] is not None and entry[key] not in legal[key]:
                     out.append(f"{BAD_VALUE} {where}[{i}].{key} is {entry[key]!r}; `{sugar_name}` admits "
                                f"{' | '.join(map(str, legal[key]))}, and kgspin-core refuses any other at load")
+            if _last_word_positional(entry):
+                out.append(f"{BAD_VALUE} {where}[{i}]: {LAST_WORD_POSITIONAL}")
     return out

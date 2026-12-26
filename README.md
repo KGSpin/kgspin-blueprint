@@ -31,7 +31,7 @@ import kgspin_blueprint as bp
 bp.example_bundle("financial")   # .../kgspin_blueprint/examples/financial.compiled.json
 bp.genre_path("sec_filing")        # .../kgspin_blueprint/references/genres/sec_filing.GENRE.yaml
 bp.flow_path("fan_out_deep")       # .../kgspin_blueprint/references/flows/fan_out_deep.FLOW.yaml
-bp.schema_path("6.3.53")           # .../kgspin_blueprint/references/schemas/v6.3.53.yaml
+bp.schema_path("6.3.54")           # .../kgspin_blueprint/references/schemas/v6.3.54.yaml
 bp.genres(), bp.flows(), bp.examples()
 ```
 
@@ -60,9 +60,9 @@ produces from the YAML deterministically: the same instance and packs always com
 
 ```
 references/
-  schemas/v6.3.53.yaml                 the bundle schema: every field, its type, default and documentation
-  schemas/v6.3.53.surface.json         the same schema as a flat list of fields, and the experimental ones
-  schemas/v6.3.53.entry-grammar.json   the grammar of list entries and references
+  schemas/v6.3.54.yaml                 the bundle schema: every field, its type, default and documentation
+  schemas/v6.3.54.surface.json         the same schema as a flat list of fields, and the experimental ones
+  schemas/v6.3.54.entry-grammar.json   the grammar of list entries and references
   schemas/ea-sidecar-v1.json           the schema of the per-run usage sidecar
   common/linguistic/                   the language packs a bundle includes (global@1.0.0, en@7.0.0, en-defaults@1.1.0)
   common/failure-mode-taxonomy-v3.yaml the failure codes the schema's `failure_modes` cite (definitions only)
@@ -94,7 +94,7 @@ tests/                                 the tests that run on this tree
 ```
 
 Start with [docs/authoring-a-bundle.md](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/authoring-a-bundle.md). The field reference is the schema itself,
-[references/schemas/v6.3.53.yaml](https://github.com/kgspin/kgspin-blueprint/blob/main/references/schemas/v6.3.53.yaml): every field carries its documentation there.
+[references/schemas/v6.3.54.yaml](https://github.com/kgspin/kgspin-blueprint/blob/main/references/schemas/v6.3.54.yaml): every field carries its documentation there.
 
 ## The example bundles
 
@@ -114,7 +114,7 @@ compiled file relates to its YAML.
 
 ## The fields: who sets what
 
-A bundle is one YAML file; the schema, `references/schemas/v6.3.53.yaml`, documents every field it may declare. The
+A bundle is one YAML file; the schema, `references/schemas/v6.3.54.yaml`, documents every field it may declare. The
 schema declares 302 fields and marks each with who sets it:
 
 | Mark in the schema | Fields | Who sets it | What it is |
@@ -153,7 +153,9 @@ bundle carries its numbers at their declared starting values (`lineage: bootstra
 ## Failure codes
 
 Many tunable fields in the schema carry `failure_modes`, naming the failure codes the field is a remedy for
-(`FN-MEN-MISSED`, `FP-PRD-SENSE`, ...). The codes are defined in
+(`FN-MEN-MISSED`, `FP-PRD-SENSE`, ...), by the edit that cures them. An edit that lets more through (a weight raised, a
+floor lowered, a cue added, a check turned off) cures a missing fact; an edit that holds more back (a floor, a margin
+or a penalty raised, a stoplist entry added, a check turned on) cures a false one. The codes are defined in
 `references/common/failure-mode-taxonomy-v3.yaml`: a vocabulary for classifying extraction misses (`FN`, something
 the text expresses is missing) and false edges or entities (`FP`, something the text does not support), by the stage
 of reading where it goes wrong (layout, orthography, segmentation, mention, span, category, reference, grounding,

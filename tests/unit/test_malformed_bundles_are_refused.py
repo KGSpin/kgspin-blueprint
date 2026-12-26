@@ -222,7 +222,7 @@ def test_MUST_FAIL_the_commands_refuse_a_malformed_bundle_on_the_command_line(tm
 
 def test_MUST_FAIL_a_bundle_that_is_not_yaml_is_refused_without_a_traceback(tmp_path):
     instance = tmp_path / "broken.yaml"
-    instance.write_text("identity: {bundle_schema_version: 6.3.53\nontology: [\n", encoding="utf-8")
+    instance.write_text("identity: {bundle_schema_version: 6.3.54\nontology: [\n", encoding="utf-8")
     target = tmp_path / "out" / "bundle.json"
     lint_rc, lint_out = _run(conformance.main, [str(instance)])
     compile_rc, compile_out = _run(compile.main, ["--instance", str(instance), "--output", str(target)])

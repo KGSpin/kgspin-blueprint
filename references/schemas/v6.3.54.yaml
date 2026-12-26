@@ -1,5 +1,5 @@
 # ============================================================================
-# DOMAIN BUNDLE SCHEMA v6.3.53
+# DOMAIN BUNDLE SCHEMA v6.3.54
 #
 # The data dictionary of the domain-bundle schema: every field a bundle may
 # declare, its type, its legal values, who may change it, and what it does.
@@ -8,7 +8,7 @@
 # verify the file.
 # ============================================================================
 artifact: domain_bundle
-schema_version: "6.3.53"
+schema_version: "6.3.54"
 status: rc
 
 # ---------------------------------------------------------------------------
@@ -63,11 +63,51 @@ surface_contract: v1
 #
 #
 # DOCUMENTATION, like `surface:`: no command of this package reads
-# `tuning_mode:`. The version's `v6.3.53.surface.json` beside this file lists
+# `tuning_mode:`. The version's `v6.3.54.surface.json` beside this file lists
 # the mode per slot.
 # ---------------------------------------------------------------------------
 tuning_mode_contract: v1
 
+# ---------------------------------------------------------------------------
+# NEW IN 6.3.54 — THE LAST WORD OF A NAME.
+#
+# NEW VALUE `match: last_word` on an entry of a type's stoplist
+# (`ontology.<SPACY_TYPE>.stoplist`, `ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.stoplist`).
+# The last word of a name often says what kind of thing it names: "Class D
+# Badge" is a badge. An entry with this value refuses its type to a name that ends
+# in one of its words, and to no other: the word at the front or in the middle
+# of a name says nothing, and the name may still take another type. A brand mark
+# after the last word is no word. It is refused on every other list,
+# `ontology.suppress` included (that list has no type), and beside
+# `case: positional`. No bundle has it until it is written; without it nothing
+# changes.
+#
+# The descriptions of `relationships.<REL>.contradictors` and of an anchor's
+# `case: sensitive` now say what the engine does.
+#
+# ---------------------------------------------------------------------------
+# NEW IN 6.3.54 — THE FAILURE CODES OF ELEVEN FIELDS.
+#
+# `failure_modes:` names, for each edit of a field, the codes that edit cures.
+# An edit that lets more through (a weight raised, a floor lowered, a cue added,
+# a check turned off) cures a missing fact (`FN-`). An edit that holds more back
+# (a floor, a margin or a penalty raised, a stoplist entry added, a check turned
+# on) cures a false one (`FP-`).
+#
+# Eleven fields had the two the wrong way round and are corrected:
+# `relationships.<REL>.precision.licensing_cue`: `weight`, `refuse_cross_clause`,
+# `require_cue_in_clause`, `clause_separators`, `bare_and_is_a_boundary` and
+# `cue_window_tokens`; `relationships.<REL>.formation.clause_licence_weight`;
+# `seat_choice.sentence_window`, in `relationship_defaults` and in a relationship;
+# `list_vote.min_margin`; and `embedded_master_factors.tail_common_penalty`. The
+# description of `seat_choice.weights` names its two signals that take worth off.
+#
+# The two stoplists gain a code for an added entry, `FP-CAT-WRONG`: a name that
+# `match: last_word` keeps out of a type was given the wrong one.
+#
+# No field is added or removed and no default changed, and the engine reads no
+# failure code: a 6.3.53 bundle moves by its version line.
+#
 # ---------------------------------------------------------------------------
 # NEW IN 6.3.53 — WHAT A LOST LICENCE COSTS (EXPERIMENTAL).
 #
@@ -176,7 +216,7 @@ tuning_mode_contract: v1
 # when the instance writes none. Where an experimental field compiles to an
 # entry of its own (each relationship field, `relationships.<REL>.fields.<FIELD>`)
 # that entry carries `experimental`, copied from this marker, so the engine can
-# stamp it on what it emits. `v6.3.53.surface.json` beside this file lists every
+# stamp it on what it emits. `v6.3.54.surface.json` beside this file lists every
 # experimental slot under its `experimental` key and on each slot's record.
 #
 # The marker's value is `true`, or on a map slot a non-empty list of key names.
@@ -1267,12 +1307,12 @@ ontology:
     stoplist:
       surface: TUNABLE
       failure_modes:
-        add: [FP-MEN-NONREF]
+        add: [FP-MEN-NONREF, FP-CAT-WRONG]
       tuning_mode: local
       tuning_mode_why: >-
         Suppression, one token per entry; the editor's list.
       read_site: "ontology"
-      read_events: ["entityhood_veto/stoplist_refused", "suppression/stoplist_suppression_evidence"]
+      read_events: ["entityhood_veto/stoplist_refused", "suppression/stoplist_suppression_evidence", "suppression/stoplist_last_word"]
       surface_why: >-
         Suppression, unioned into the child's effective list and read at
         flow/native_bundle.py:167.
@@ -1516,12 +1556,12 @@ ontology:
       stoplist:
         surface: TUNABLE
         failure_modes:
-          add: [FP-MEN-NONREF, FP-PRD-UNLICENSED]
+          add: [FP-MEN-NONREF, FP-CAT-WRONG, FP-PRD-UNLICENSED]
         tuning_mode: local
         tuning_mode_why: >-
           Type-scoped suppression; the editor's list.
         read_site: "ontology.<TYPE>.stoplist"
-        read_events: ["entityhood_veto/stoplist_refused", "suppression/stoplist_suppression_evidence"]
+        read_events: ["entityhood_veto/stoplist_refused", "suppression/stoplist_suppression_evidence", "suppression/stoplist_last_word"]
         surface_why: >-
           Type-scoped suppression; read at flow/native_bundle.py:167 through the
           effective list.
@@ -2908,7 +2948,9 @@ relationships:
           NEW IN 6.3.45. KEY DOMAIN - a seat signal, a member of `key_lists.seat_signals` (`sentence_distance` from 6.3.48, EXPERIMENTAL like `sentence_window`, off by default and not yet measured on real documents: the price of a `sentence_window`, read at admission as raw -d per sentence apart; it does not lower the emitted confidence and plays no part in the seat choice). VALUE - a number or
           `{value: number}`, >= 0; `co_member` alone may be negative (its weight carries the direction). REFUSED at
           load: a key outside the signal list, a value that is not a number, a negative weight on any other signal.
-          No upper bound. Absent signal = weight 0.
+          No upper bound. Absent signal = weight 0. `failure_modes` speaks of the signals that vote for a seat.
+          `contradictor` and `sentence_distance` take worth off a reading instead: raising one cures a false
+          relationship, lowering it a missing one.
         value: "map SIGNAL in key_lists.seat_signals -> float >= 0 | {value: float >= 0} (co_member: any sign)"
         example: {role: {value: 1.0}, type: {value: 0.4}, co_member: {value: -0.5}}
       anchor_complement_seat:
@@ -2970,8 +3012,8 @@ relationships:
         experimental: true
         surface: TUNABLE
         failure_modes:
-          raise: [FP-ARG-ATTACHMENT]
-          lower: [FN-PRD-UNBOUND]
+          raise: [FN-PRD-UNBOUND]
+          lower: [FP-ARG-ATTACHMENT]
         tuning_mode: calibrated
         tuning_mode_why: >-
           Sentences on each side of a hit whose candidates compete for its seats; set by the sweep with the
@@ -3008,8 +3050,8 @@ relationships:
       declared_since: "6.3.45"
       read_site: "core:pending flow/spine_bindings.py _seat_decl)"
       surface_why: >-
-        Tokens that, standing in a hit's sentence, speak against the predicate there.
-      description: "NEW IN 6.3.45. Records `{tokens: string | list of strings}`, or a bare string as one token; core reads each record's literal `tokens` (a string or a list of strings) and nothing else - no adornment. A token standing word-bounded (case-insensitive) in a hit's sentence lowers every pair of the hit through the weighted `contradictor` seat signal (`seat_choice.weights.contradictor`). Absent = none."
+        Tokens that speak against the readings of the predicate they join or describe.
+      description: "NEW IN 6.3.45. Records `{tokens: string | list of strings}`, or a bare string as one token; core reads each record's literal `tokens` (a string or a list of strings) and nothing else - no adornment. A token (word-bounded, case-insensitive) lowers a reading of the predicate by the `contradictor` weight (`seat_choice.weights.contradictor`) where the sentence's parse puts it among the words that join the reading's two names and its relationship word, or hangs it on one of those words that is not a name. It does not count where it describes a name, where the reading stands inside what it is said of, or in a statement joined on by 'and'. Where the flow does not parse, or the sentence holds fewer than two of those parts, a token anywhere in the sentence counts. Absent = none."
       value: list of {tokens} records or strings
       example: [{tokens: ["certain assets"]}]
     extraction_hints:
@@ -3119,8 +3161,8 @@ relationships:
         cue_window_tokens:
           surface: TUNABLE
           failure_modes:
-            raise: [FN-PRD-BELOWFLOOR]
-            lower: [FP-PRD-UNLICENSED]
+            raise: [FP-PRD-UNLICENSED]
+            lower: [FN-PRD-BELOWFLOOR]
           tuning_mode: policy
           tuning_mode_why: >-
             A window width in tokens; no probability to measure, swept.
@@ -3149,8 +3191,8 @@ relationships:
           experimental: true
           surface: TUNABLE
           failure_modes:
-            raise: [FN-PRD-BELOWFLOOR]
-            lower: [FP-PRD-UNLICENSED]
+            raise: [FP-PRD-UNLICENSED]
+            lower: [FN-PRD-BELOWFLOOR]
           tuning_mode: policy
           tuning_mode_why: >-
             An amount of confidence no probability measures; swept.
@@ -3169,7 +3211,7 @@ relationships:
           experimental: true
           surface: TUNABLE
           failure_modes:
-            disable: [FP-PRD-UNLICENSED]
+            disable: [FN-PRD-BELOWFLOOR]
           tuning_mode: policy
           tuning_mode_why: >-
             One arm of the sieve, on or off; structural, swept.
@@ -3186,7 +3228,7 @@ relationships:
           experimental: true
           surface: TUNABLE
           failure_modes:
-            disable: [FP-PRD-UNLICENSED]
+            disable: [FN-PRD-BELOWFLOOR]
           tuning_mode: policy
           tuning_mode_why: >-
             One arm of the sieve, on or off; structural, swept.
@@ -3203,7 +3245,7 @@ relationships:
           experimental: true
           surface: TUNABLE
           failure_modes:
-            add: [FN-PRD-BELOWFLOOR]
+            add: [FP-PRD-UNLICENSED]
           tuning_mode: local
           tuning_mode_why: >-
             Domain vocabulary, one word or phrase per entry.
@@ -3221,7 +3263,7 @@ relationships:
           experimental: true
           surface: TUNABLE
           failure_modes:
-            enable: [FN-PRD-BELOWFLOOR]
+            enable: [FP-PRD-UNLICENSED]
           tuning_mode: policy
           tuning_mode_why: >-
             Whether a list word may end a clause; structural, swept.
@@ -3483,8 +3525,8 @@ relationships:
         experimental: true
         surface: TUNABLE
         failure_modes:
-          raise: [FN-PRD-BELOWFLOOR]
-          lower: [FP-PRD-UNLICENSED]
+          raise: [FP-PRD-UNLICENSED]
+          lower: [FN-PRD-BELOWFLOOR]
         tuning_mode: policy
         tuning_mode_why: >-
           An amount of confidence no probability measures; swept.
@@ -4364,8 +4406,8 @@ entry_adornments:
         grounding: "Documented in the field description."
       case:
         description: >-
-          Whether capitalisation counts. `insensitive` (default): it is ignored. `sensitive`: it counts — core reads
-          it on the anchor-BIRTH path only; ordinary anchor matching folds case. `positional`: case is a signal
+          Whether capitalisation counts. `insensitive` (default): it is ignored. `sensitive`: it counts,
+          inside a name and beside it; a legal form always ignores case. `positional`: case is a signal
           only mid-sentence (a sentence or line start, a heading, a table cell or a Title-Case line carries none),
           and only a CAPITALISED mid-sentence occurrence matches. Set `positional` for a word that is a name only
           when written capitalised.
@@ -4418,15 +4460,17 @@ entry_adornments:
       match:
         description: >-
           How the entry must meet the candidate's surface to suppress it. `whole_surface` (default): the entry is
-          the whole candidate. `compositional`: a component of a larger surface — DEMOTES the veto to outvotable
-          suppression evidence. `exact`: an exact-surface match (the old descriptor blocklist). Alias resolution
-          in the document outranks suppression.
+          the whole candidate. `last_word`: the entry is the last word, or words, of the candidate's name; the name
+          cannot take THIS type, whatever votes for it, and may take another. `compositional`: a component of a larger
+          surface — DEMOTES the veto to outvotable suppression evidence. `exact`: an exact-surface match (the old
+          descriptor blocklist). Alias resolution in the document outranks suppression.
         grounding: "Documented in the field description."
       case:
         description: >-
           `insensitive` (default), `sensitive`, or `positional`: a positional entry still suppresses at a no-signal
           position (sentence or line start, heading, table cell, Title-Case line), lets a CAPITALISED mid-sentence
           occurrence through as a candidate, and keeps a LOWERCASE mid-sentence one suppressed (the generic use).
+          Refused beside `match: last_word`.
         grounding: "Documented in the field description."
       zero_determiner:
         description: >-
@@ -5056,7 +5100,7 @@ embedded_master_factors:
     surface: BOOTSTRAP_ONLY
     failure_modes:
       cells:
-        "value": {raise: [FP-GND-WRONG], lower: [FN-GND-UNLINKED]}
+        "value": {raise: [FN-GND-UNLINKED], lower: [FP-GND-WRONG]}
     declared_since: "6.3.34"
     read_site: "core:pending — span stage, execution/_cue_claim.py second trigger (tail lexicon check, core c42)"
     surface_why: "Tuning it later needs a schema version that re-classes it."
@@ -5117,7 +5161,9 @@ relationship_defaults:
         NEW IN 6.3.45. KEY DOMAIN - a seat signal, a member of `key_lists.seat_signals` (`sentence_distance` from 6.3.48, EXPERIMENTAL like `sentence_window`, off by default and not yet measured on real documents: the price of a `sentence_window`, read at admission as raw -d per sentence apart; it does not lower the emitted confidence and plays no part in the seat choice). VALUE - a number or
         `{value: number}`, >= 0; `co_member` alone may be negative (its weight carries the direction). REFUSED at
         load: a key outside the signal list, a value that is not a number, a negative weight on any other signal.
-        No upper bound. Absent signal = weight 0.
+        No upper bound. Absent signal = weight 0. `failure_modes` speaks of the signals that vote for a seat.
+        `contradictor` and `sentence_distance` take worth off a reading instead: raising one cures a false
+        relationship, lowering it a missing one.
       value: "map SIGNAL in key_lists.seat_signals -> float >= 0 | {value: float >= 0} (co_member: any sign)"
       example: {role: {value: 1.0}, type: {value: 0.4}, co_member: {value: -0.5}}
     anchor_complement_seat:
@@ -5171,8 +5217,8 @@ relationship_defaults:
       experimental: true
       surface: TUNABLE
       failure_modes:
-        raise: [FP-ARG-ATTACHMENT]
-        lower: [FN-PRD-UNBOUND]
+        raise: [FN-PRD-UNBOUND]
+        lower: [FP-ARG-ATTACHMENT]
       tuning_mode: calibrated
       tuning_mode_why: >-
         Sentences on each side of a hit whose candidates compete for its seats; set by the sweep with the
@@ -5219,8 +5265,8 @@ list_vote:
     failure_modes:
       cells:
         value:
-          raise: [FN-CAT-NONE]
-          lower: [FP-CAT-WRONG]
+          raise: [FP-CAT-WRONG]
+          lower: [FN-CAT-NONE]
     tuning_mode: calibrated
     tuning_mode_why: >-
       A threshold on a measured share (dominant minus runner-up); its level is read off a measured distribution

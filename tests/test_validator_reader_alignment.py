@@ -41,9 +41,20 @@ def test_whole_surface_stays_legal_where_core_suppresses_or_resolves(sugar):
 
 
 
-@pytest.mark.parametrize("sugar", ["stoplist", "suppress"])
-def test_suppress_sugars_take_cores_suppress_match(sugar):
-    assert set(adornments.SUGARS[sugar].legal["match"]) == {"whole_surface", "compositional", "exact"}
+@pytest.mark.parametrize("sugar, more", [("stoplist", {"last_word"}), ("suppress", set())])
+def test_suppress_sugars_take_cores_suppress_match(sugar, more):
+    assert set(adornments.SUGARS[sugar].legal["match"]) == {"whole_surface", "compositional", "exact"} | more
+
+
+def test_last_word_is_a_types_stoplist_value_and_reads_no_position():
+    entry = {"tokens": ["badge"], "match": "last_word"}
+    legal = {"ontology": {"PRODUCT": {"stoplist": [entry], "OFFERING": {"stoplist": [entry]}}}}
+    assert adornments.compile_refusals(legal) == [] and adornments.render(entry, "stoplist").problems == []
+    for doc in ({"ontology": {"suppress": [entry]}}, {"ontology": {"PRODUCT": {"anchors": [entry]}}},
+                {"ontology": {"PRODUCT": {"keywords": [entry]}}}, {"relationships": {"offers": {"anchors": [entry]}}},
+                {"ontology": {"PRODUCT": {"stoplist": [{**entry, "case": "positional"}]}}}):
+        assert len(adornments.compile_refusals(doc)) == 1, doc
+    assert adornments.render({**entry, "case": "positional"}, "stoplist").problems == [adornments.LAST_WORD_POSITIONAL]
 
 
 def test_replace_is_not_a_legal_anchor_surface():

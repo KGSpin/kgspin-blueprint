@@ -2,19 +2,27 @@
 
 | File | What |
 |---|---|
-| `v6.3.53.yaml` | The bundle schema, version 6.3.53: every field a bundle may declare, its type, default, allowed values and documentation, and which fields are experimental. A bundle names it with `identity.bundle_schema_version: 6.3.53`. |
-| `v6.3.53.surface.json` | The same fields as a flat list, one record per field path, with the field's surface (what kind of value it is and who sets it); `experimental` lists the experimental fields, and each one's record says so. |
-| `v6.3.53.entry-grammar.json` | The grammar of list entries, `{ref}` references and includes, and the reference lists each pack contributes. |
+| `v6.3.54.yaml` | The bundle schema, version 6.3.54: every field a bundle may declare, its type, default, allowed values and documentation, and which fields are experimental. A bundle names it with `identity.bundle_schema_version: 6.3.54`. |
+| `v6.3.54.surface.json` | The same fields as a flat list, one record per field path, with the field's surface (what kind of value it is and who sets it); `experimental` lists the experimental fields, and each one's record says so. |
+| `v6.3.54.entry-grammar.json` | The grammar of list entries, `{ref}` references and includes, and the reference lists each pack contributes. |
 | `PUBLIC-CHECKSUMS.json` | The sha256 of each of the three files above and of `ea-sidecar-v1.json`. |
 | `ea-sidecar-v1.json` | Not a bundle schema: the JSON Schema of the per-run usage sidecar a consumer may write beside a run. It is outside the bundle and outside its hash. |
 
 These files are the schema of record. Changes are made here by pull request, and the three schema files are changed
 together so they agree. `PUBLIC-CHECKSUMS.json` lets a reader verify the files.
 
-**Versions.** 6.3.53 is the current schema. It adds two optional experimental weights to 6.3.52:
+**Versions.** 6.3.54 is the current schema. It adds one value to 6.3.53: `match: last_word` on an entry of a type's
+stoplist, which refuses that type to a name ending in one of the entry's words ("Class D Badge", where `badge` is
+listed) and says nothing of a name that holds the word elsewhere. The name may still take another type. It also
+corrects the `failure_modes` of eleven fields, which named the wrong direction (raising a penalty cures a false
+relationship, not a missing one). The descriptions of `relationships.<REL>.contradictors` and of an anchor's
+`case: sensitive` now say what the engine does. No field is added or removed and no default changed; a bundle moves to
+6.3.54 by its version line.
+
+6.3.53 added two optional experimental weights to 6.3.52:
 `relationships.<REL>.precision.licensing_cue.weight` and `relationships.<REL>.formation.clause_licence_weight`, what a
 reading that fails the licensing window or the clause licence loses. Absent, the failed reading is worth 0. A bundle
-moves to 6.3.53 by its version line.
+moved to 6.3.53 by its version line.
 
 6.3.52 gave two edge producers their own names. `construction` is an edge
 read off how two names are written together (a possessive, a name written as another's modifier, a maker inside its

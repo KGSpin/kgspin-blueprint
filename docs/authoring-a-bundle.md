@@ -1,7 +1,7 @@
 # Authoring a bundle
 
 A bundle is one YAML file, an *instance* of the bundle schema. This guide covers the shape of an instance at schema
-6.3.53 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.53.yaml`, which
+6.3.54 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.54.yaml`, which
 carries the full documentation of every field.
 
 Start from the example, `examples/twowiki.yaml`, and change it.
@@ -12,7 +12,7 @@ Start from the example, `examples/twowiki.yaml`, and change it.
 include:
 - include: linguistic/en-defaults@1.1.0     # the word lists the bundle reads, by reference to a language pack
 identity:
-  bundle_schema_version: 6.3.53             # the schema the file conforms to
+  bundle_schema_version: 6.3.54             # the schema the file conforms to
   name: <bundle name>
   domain: <domain>
   domain_version: 1.0.0
@@ -45,7 +45,7 @@ Every field, its allowed values and its default are in the schema. Fields the sc
 The schema marks a field experimental on the field's own definition, with one key beside its documentation:
 
 ```yaml
-    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.53.yaml
+    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.54.yaml
       experimental: true
       value: boolean
 ```
@@ -62,8 +62,8 @@ message.
 
 The compiled bundle lists the experimental fields a bundle writes, as dotted paths, under `experimental_fields`
 (absent when it writes none), and each compiled relationship field carries the marker, `{experimental: true}`, so
-the engine can stamp it on the values it writes. `references/schemas/v6.3.53.surface.json` lists every experimental
-field under `experimental`. At 6.3.53 they are (added in 6.3.49 unless
+the engine can stamp it on the values it writes. `references/schemas/v6.3.54.surface.json` lists every experimental
+field under `experimental`. At 6.3.54 they are (added in 6.3.49 unless
 stated):
 
 - **The sentence window**, `seat_choice.sentence_window` (in `relationship_defaults` and per relationship), and the
@@ -168,9 +168,12 @@ timelines = {name: rel["timeline"] for name, rel in bundle["relationships"].item
 - **Lowercase self-reference tokens.** `self_reference` entries are written in lowercase ASCII ("the company").
 - **`case: sensitive` is read wherever the entry is.** On a type's anchor, keyword or stoplist entry and on a
   suppress entry the token matches only as it is written, inside a name and beside it (`position: adjacent`, the
-  line under the name, its table row); a legal form always ignores case. The schema's guidance for an anchor's
-  `case` still says the engine reads `sensitive` only where an anchor gives birth to a name; that was so before this
-  release, and the text is corrected with the next schema version (a published version's files are never edited).
+  line under the name, its table row); a legal form always ignores case.
+- **The last word of a name says what it names.** A stoplist entry with `match: last_word` (added in 6.3.54) refuses its
+  type to every name that ends in one of its words: with `badge` and `badges` on a product type, "Class D Badge" and
+  "Velmar Badges" are not products, and "Badge Ledger Pro" still can be. The name may take another type: "Tarvane
+  Badges" stays a company. List a word only where no product you want ends in it, since a product sold as "Quellor
+  Badges" cannot be told from a badge by its last word, and a brand mark after the word does not save it.
 - **A misspelled setting is refused.** An unknown key or value on an entry (`match`, `case`, `position`, ...), a negation
   cue that is empty or longer than its `window`, and a `confidence_floor` written as text stop the bundle at load.
 - **No environment interpolation.** What the YAML says is what the engine reads.

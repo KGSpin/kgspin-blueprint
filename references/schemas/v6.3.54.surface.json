@@ -1,9 +1,9 @@
 {
   "artifact": "kgspin-domain-bundle-surface",
   "export_format": 5,
-  "schema_version": "6.3.53",
+  "schema_version": "6.3.54",
   "surface_contract": "v1",
-  "source": "references/schemas/v6.3.53.yaml",
+  "source": "references/schemas/v6.3.54.yaml",
   "purpose": "WHO may change each slot of the domain-bundle schema. the judge and the editor refuse an amendment on any other surface. Read this rather than re-deriving the tunable set re-deriving it is what this artifact exists to stop.",
   "surfaces": {
     "TUNABLE": {
@@ -477,10 +477,10 @@
         "cells": {
           "value": {
             "raise": [
-              "FP-GND-WRONG"
+              "FN-GND-UNLINKED"
             ],
             "lower": [
-              "FN-GND-UNLINKED"
+              "FP-GND-WRONG"
             ]
           }
         }
@@ -1145,10 +1145,10 @@
         "cells": {
           "value": {
             "raise": [
-              "FN-CAT-NONE"
+              "FP-CAT-WRONG"
             ],
             "lower": [
-              "FP-CAT-WRONG"
+              "FN-CAT-NONE"
             ]
           }
         }
@@ -1585,12 +1585,14 @@
       "failure_modes": {
         "add": [
           "FP-MEN-NONREF",
+          "FP-CAT-WRONG",
           "FP-PRD-UNLICENSED"
         ]
       },
       "read_events": [
         "entityhood_veto/stoplist_refused",
-        "suppression/stoplist_suppression_evidence"
+        "suppression/stoplist_suppression_evidence",
+        "suppression/stoplist_last_word"
       ]
     },
     "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/structured_fields": {
@@ -1663,12 +1665,14 @@
       "tuning_mode_why": "Suppression, one token per entry; the editor's list.",
       "failure_modes": {
         "add": [
-          "FP-MEN-NONREF"
+          "FP-MEN-NONREF",
+          "FP-CAT-WRONG"
         ]
       },
       "read_events": [
         "entityhood_veto/stoplist_refused",
-        "suppression/stoplist_suppression_evidence"
+        "suppression/stoplist_suppression_evidence",
+        "suppression/stoplist_last_word"
       ]
     },
     "ontology/suppress": {
@@ -1852,10 +1856,10 @@
       "tuning_mode_why": "Sentences on each side of a hit whose candidates compete for its seats; set by the sweep with the `sentence_distance` weight that prices it.",
       "failure_modes": {
         "raise": [
-          "FP-ARG-ATTACHMENT"
+          "FN-PRD-UNBOUND"
         ],
         "lower": [
-          "FN-PRD-UNBOUND"
+          "FP-ARG-ATTACHMENT"
         ]
       },
       "experimental": true
@@ -2009,7 +2013,7 @@
     },
     "relationships/<REL_NAME>/contradictors": {
       "surface": "TUNABLE",
-      "why": "Tokens that, standing in a hit's sentence, speak against the predicate there.",
+      "why": "Tokens that speak against the readings of the predicate they join or describe.",
       "overrides": {},
       "tuning_mode": "local",
       "tuning_mode_why": "Contradictor tokens bound to this predicate, one token per entry; the editor's list.",
@@ -2306,10 +2310,10 @@
       "tuning_mode_why": "An amount of confidence no probability measures; swept.",
       "failure_modes": {
         "raise": [
-          "FN-PRD-BELOWFLOOR"
+          "FP-PRD-UNLICENSED"
         ],
         "lower": [
-          "FP-PRD-UNLICENSED"
+          "FN-PRD-BELOWFLOOR"
         ]
       },
       "read_events": [
@@ -2690,7 +2694,7 @@
       "tuning_mode_why": "Whether a list word may end a clause; structural, swept.",
       "failure_modes": {
         "enable": [
-          "FN-PRD-BELOWFLOOR"
+          "FP-PRD-UNLICENSED"
         ]
       }
     },
@@ -2703,7 +2707,7 @@
       "tuning_mode_why": "Domain vocabulary, one word or phrase per entry.",
       "failure_modes": {
         "add": [
-          "FN-PRD-BELOWFLOOR"
+          "FP-PRD-UNLICENSED"
         ]
       }
     },
@@ -2715,10 +2719,10 @@
       "tuning_mode_why": "A window width in tokens; no probability to measure, swept.",
       "failure_modes": {
         "raise": [
-          "FN-PRD-BELOWFLOOR"
+          "FP-PRD-UNLICENSED"
         ],
         "lower": [
-          "FP-PRD-UNLICENSED"
+          "FN-PRD-BELOWFLOOR"
         ]
       }
     },
@@ -2755,7 +2759,7 @@
       "tuning_mode_why": "One arm of the sieve, on or off; structural, swept.",
       "failure_modes": {
         "disable": [
-          "FP-PRD-UNLICENSED"
+          "FN-PRD-BELOWFLOOR"
         ]
       }
     },
@@ -2768,7 +2772,7 @@
       "tuning_mode_why": "One arm of the sieve, on or off; structural, swept.",
       "failure_modes": {
         "disable": [
-          "FP-PRD-UNLICENSED"
+          "FN-PRD-BELOWFLOOR"
         ]
       }
     },
@@ -2781,10 +2785,10 @@
       "tuning_mode_why": "An amount of confidence no probability measures; swept.",
       "failure_modes": {
         "raise": [
-          "FN-PRD-BELOWFLOOR"
+          "FP-PRD-UNLICENSED"
         ],
         "lower": [
-          "FP-PRD-UNLICENSED"
+          "FN-PRD-BELOWFLOOR"
         ]
       }
     },
@@ -2866,10 +2870,10 @@
       "tuning_mode_why": "Sentences on each side of a hit whose candidates compete for its seats; set by the sweep with the `sentence_distance` weight that prices it.",
       "failure_modes": {
         "raise": [
-          "FP-ARG-ATTACHMENT"
+          "FN-PRD-UNBOUND"
         ],
         "lower": [
-          "FN-PRD-UNBOUND"
+          "FP-ARG-ATTACHMENT"
         ]
       },
       "experimental": true

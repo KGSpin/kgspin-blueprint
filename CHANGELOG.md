@@ -7,6 +7,31 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Changed
 
+- **Schema 6.3.54: the last word of a name.** `references/schemas/v6.3.54.yaml`, `.surface.json` and
+  `.entry-grammar.json` replace 6.3.53's files (which remain in the history); 6.3.54 is the schema floor. An entry of a
+  type's stoplist may say `match: last_word`: the type is refused to a name that ends in one of the entry's words, and to
+  no other name, and the name may take another type. The compiler and the linter refuse the value on every other list and
+  beside `case: positional`. The two stoplists gain the failure code `FP-CAT-WRONG`. The descriptions of
+  `relationships.<REL>.contradictors` and of an anchor's `case: sensitive` now say what the engine does. A bundle that
+  uses the value needs the kgspin-core release that reads it: an earlier one refuses the bundle at load. Any other 6.3.53
+  bundle moves by its version line.
+- **Schema 6.3.54 also corrects the failure codes of eleven fields.** `failure_modes` names, for each edit of a field, the
+  failure codes that edit cures. Eleven fields had missing and false the wrong way round: raising a penalty was said to
+  cure a missing relationship. Corrected, by field:
+  - `relationships.<REL>.precision.licensing_cue`: `weight`, `cue_window_tokens`, `refuse_cross_clause`,
+    `require_cue_in_clause`, `clause_separators` and `bare_and_is_a_boundary`;
+  - `relationships.<REL>.formation.clause_licence_weight`;
+  - `seat_choice.sentence_window`, in `relationship_defaults` and in a relationship;
+  - `list_vote.min_margin` and `embedded_master_factors.tail_common_penalty`.
+
+  The description of `seat_choice.weights` names the two signals that take worth off (`contradictor` and
+  `sentence_distance`), and the README states the rule. The engine reads no failure code, so no graph moves by this. A
+  test now holds every field to the rule.
+- **The three examples are written at schema 6.3.54** and recompiled; nothing else in them changes. The finance example is
+  version 6.3.54. `examples/README.md` states the new hashes.
+- **The lorem bed has six passages on the last word of a name** (NW01 to NW06; 341 in all) and a bundle variant,
+  `last-word-types`, whose words (`badge`, `badges`, `token`) are the bed's own. NW06 is the known cost: a product whose
+  name ends in a listed word is refused. The bed is written at schema 6.3.54 (domain version 6.3.54.0-test.1).
 - **The lorem bed has twenty passages on who offers what** (OF01 to OF21, there is no OF05; 335 in all) and two bundle
   variants, `offers-seat-choice` and `offers-contradictors`. They hold a written self-reference beside a named company, a
   possessive before a common noun, a generic word as a product, and words that speak against `offers`. Those words

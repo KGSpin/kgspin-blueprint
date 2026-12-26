@@ -1,0 +1,10 @@
+{
+ "passage": "NW04",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist",
+  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist[0].match"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "last-word-types",
+ "note": "A listed word that does not end the name says nothing: the product stays."
+}

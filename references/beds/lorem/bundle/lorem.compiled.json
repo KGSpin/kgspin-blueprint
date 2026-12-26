@@ -1,12 +1,12 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 4,
-  "bundle_schema_version": "6.3.53",
+  "bundle_schema_version": "6.3.54",
   "identity": {
-    "bundle_schema_version": "6.3.53",
+    "bundle_schema_version": "6.3.54",
     "name": "lorem",
     "domain": "lorem",
-    "domain_version": "6.3.53.0-test.1",
+    "domain_version": "6.3.54.0-test.1",
     "description": "For engine testing, not for use. A made-up domain: every engine-read field is present, with types and predicates named for the mechanism they exercise rather than for a domain."
   },
   "ontology": {
@@ -7812,7 +7812,7 @@
     "relationships.offers.timeline"
   ],
   "compile_provenance": {
-    "source_digest": "bc1086807ecb1004",
+    "source_digest": "d2e41c7f4a191e03",
     "master_snapshots": [
       {
         "type": "COMMERCIAL_OFFERING",

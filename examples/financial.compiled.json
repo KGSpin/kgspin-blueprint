@@ -1,12 +1,12 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 4,
-  "bundle_schema_version": "6.3.53",
+  "bundle_schema_version": "6.3.54",
   "identity": {
-    "bundle_schema_version": "6.3.53",
+    "bundle_schema_version": "6.3.54",
     "name": "financial",
     "domain": "financial",
-    "domain_version": "6.3.53",
+    "domain_version": "6.3.54",
     "description": "Finance: companies, offerings, leadership, and their relations.",
     "analyst_persona": "a financial analyst of companies, the people who lead them, the offerings they sell and the transactions between them"
   },
@@ -7624,7 +7624,7 @@
     "relationships.offers.timeline"
   ],
   "compile_provenance": {
-    "source_digest": "ca357aba3c506460",
+    "source_digest": "f73f812666943ce8",
     "list_fields": {
       "files": {
         "linguistic/en-defaults@1.1.0": {

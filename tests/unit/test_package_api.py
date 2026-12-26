@@ -77,10 +77,10 @@ def test_every_shipped_file_is_reachable_by_name() -> None:
 
 
 def test_schema_archive() -> None:
-    assert bp.schema_versions() == ["6.3.53"]
-    assert bp.schema_path() == REPO / "references/schemas/v6.3.53.yaml"
-    assert bp.schema_path("v6.3.53") == bp.schema_path("6.3.53") == REPO / "references/schemas/v6.3.53.yaml"
-    # 6.3.53 is the schema floor: no older version is shipped
+    assert bp.schema_versions() == ["6.3.54"]
+    assert bp.schema_path() == REPO / "references/schemas/v6.3.54.yaml"
+    assert bp.schema_path("v6.3.54") == bp.schema_path("6.3.54") == REPO / "references/schemas/v6.3.54.yaml"
+    # 6.3.54 is the schema floor: no older version is shipped
     with pytest.raises(bp.BlueprintDataError, match="no bundle schema v6.3.27"):
         bp.schema_path("6.3.27")
     # the schema of record is the version every example declares

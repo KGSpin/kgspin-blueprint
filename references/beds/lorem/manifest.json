@@ -4,10 +4,10 @@
  "generator": "none in this package; the file is maintained by hand",
  "bundle": {
   "name": "lorem",
-  "domain_version": "6.3.53.0-test.1",
-  "bundle_schema_version": "6.3.53",
+  "domain_version": "6.3.54.0-test.1",
+  "bundle_schema_version": "6.3.54",
   "instance": "references/beds/lorem/bundle/lorem.yaml",
-  "instance_sha256": "bc1086807ecb100492b2a06b7562f99e358015247b3f06c92b10658475a5a686"
+  "instance_sha256": "d2e41c7f4a191e03b9250e33620f0373b8dc0af4ae3ffb7d7911311e37d1d2a3"
  },
  "status_vocabulary": {
   "TAGGED": "At least one passage names the field in its passage.json `fields` list.",
@@ -15,9 +15,9 @@
  },
  "summary": {
   "fields": 710,
-  "TAGGED": 259,
-  "PENDING": 451,
-  "passages": 335
+  "TAGGED": 261,
+  "PENDING": 449,
+  "passages": 341
  },
  "fields": {
   "ontology.ORG.stoplist": {
@@ -624,8 +624,15 @@
   },
   "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "NW01",
+    "NW02",
+    "NW03",
+    "NW04",
+    "NW05",
+    "NW06"
+   ]
   },
   "ontology.effective_lists.COMMERCIAL_OFFERING.negation": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negation",
@@ -660,8 +667,15 @@
   },
   "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist[0].match": {
    "slot": "ontology/<SPACY_TYPE>/stoplist",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "NW01",
+    "NW02",
+    "NW03",
+    "NW04",
+    "NW05",
+    "NW06"
+   ]
   },
   "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist[1].match": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",

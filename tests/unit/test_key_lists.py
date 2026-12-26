@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from scripts.compiler import compile, conformance, dictionary, shapes
 
-SCHEMA = ROOT / "references" / "schemas" / "v6.3.53.yaml"
+SCHEMA = ROOT / "references" / "schemas" / "v6.3.54.yaml"
 FINANCIAL = ROOT / "examples" / "financial.yaml"
 TWOWIKI = ROOT / "examples" / "twowiki.yaml"
 
@@ -110,7 +110,7 @@ REFUSED = {
 def test_MUST_FAIL_refused_by_lint_and_compile(tmp_path, capsys, case):
     source, edit, dotted = REFUSED[case]
     instance = _write(tmp_path, source, edit)
-    text = f"{conformance.UNDECLARED}: `{dotted}` is not declared in schema 6.3.53"
+    text = f"{conformance.UNDECLARED}: `{dotted}` is not declared in schema 6.3.54"
     assert conformance.main([str(instance)]) == 1
     assert text in capsys.readouterr().out
     assert compile.main(["--instance", str(instance), "--output", str(tmp_path / "bundle.json")]) == 2

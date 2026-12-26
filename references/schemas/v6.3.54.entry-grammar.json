@@ -1,10 +1,10 @@
 {
   "artifact": "entry_grammar",
   "export_format": 1,
-  "schema_version": "6.3.53",
+  "schema_version": "6.3.54",
   "provenance": {
-    "schema_sha256": "12ccaef2dbeab7adbbb2781dc1dfbf0e377fd41e38b9e4842cb9ad8eb09288d4",
-    "surface_export_sha256": "a3c0e6cc7384257c8568ce7cd614eb31d6145e79c66bcd98b08340ed7a3b6dc9",
+    "schema_sha256": "d37ee764936c09a00334e20135f4f880d987167b6bb81c768af39c4500ac4aa5",
+    "surface_export_sha256": "6f08428afe954f51bf1c67a90512d44dffe7da924fabb9c8703306b788985bd3",
     "readers": {
       "scripts/compiler/adornments.py": "Documented in the field description.",
       "scripts/compiler/anchor_birth.py": "Documented in the field description.",
@@ -84,7 +84,7 @@
           "default": "insensitive",
           "default_basis": "ratified",
           "declared_since": null,
-          "guidance": "Whether capitalisation counts. `insensitive` (default): it is ignored. `sensitive`: it counts — core reads it on the anchor-BIRTH path only; ordinary anchor matching folds case. `positional`: case is a signal only mid-sentence (a sentence or line start, a heading, a table cell or a Title-Case line carries none), and only a CAPITALISED mid-sentence occurrence matches. Set `positional` for a word that is a name only when written capitalised."
+          "guidance": "Whether capitalisation counts. `insensitive` (default): it is ignored. `sensitive`: it counts, inside a name and beside it; a legal form always ignores case. `positional`: case is a signal only mid-sentence (a sentence or line start, a heading, a table cell or a Title-Case line carries none), and only a CAPITALISED mid-sentence occurrence matches. Set `positional` for a word that is a name only when written capitalised."
         },
         "bind": {
           "legal": {
@@ -316,13 +316,14 @@
         "match": {
           "legal": [
             "whole_surface",
+            "last_word",
             "compositional",
             "exact"
           ],
           "default": "whole_surface",
           "default_basis": "ratified",
           "declared_since": null,
-          "guidance": "How the entry must meet the candidate's surface to suppress it. `whole_surface` (default): the entry is the whole candidate. `compositional`: a component of a larger surface — DEMOTES the veto to outvotable suppression evidence. `exact`: an exact-surface match (the old descriptor blocklist). Alias resolution in the document outranks suppression."
+          "guidance": "How the entry must meet the candidate's surface to suppress it. `whole_surface` (default): the entry is the whole candidate. `last_word`: the entry is the last word, or words, of the candidate's name; the name cannot take THIS type, whatever votes for it, and may take another. `compositional`: a component of a larger surface — DEMOTES the veto to outvotable suppression evidence. `exact`: an exact-surface match (the old descriptor blocklist). Alias resolution in the document outranks suppression."
         },
         "case": {
           "legal": [
@@ -333,7 +334,7 @@
           "default": "insensitive",
           "default_basis": "ratified",
           "declared_since": null,
-          "guidance": "`insensitive` (default), `sensitive`, or `positional`: a positional entry still suppresses at a no-signal position (sentence or line start, heading, table cell, Title-Case line), lets a CAPITALISED mid-sentence occurrence through as a candidate, and keeps a LOWERCASE mid-sentence one suppressed (the generic use)."
+          "guidance": "`insensitive` (default), `sensitive`, or `positional`: a positional entry still suppresses at a no-signal position (sentence or line start, heading, table cell, Title-Case line), lets a CAPITALISED mid-sentence occurrence through as a candidate, and keeps a LOWERCASE mid-sentence one suppressed (the generic use). Refused beside `match: last_word`."
         },
         "zero_determiner": {
           "legal": [
@@ -427,7 +428,7 @@
           "default": "insensitive",
           "default_basis": "ratified",
           "declared_since": null,
-          "guidance": "Whether capitalisation counts. `insensitive` (default): it is ignored. `sensitive`: it counts — core reads it on the anchor-BIRTH path only; ordinary anchor matching folds case. `positional`: case is a signal only mid-sentence (a sentence or line start, a heading, a table cell or a Title-Case line carries none), and only a CAPITALISED mid-sentence occurrence matches. Set `positional` for a word that is a name only when written capitalised."
+          "guidance": "Whether capitalisation counts. `insensitive` (default): it is ignored. `sensitive`: it counts, inside a name and beside it; a legal form always ignores case. `positional`: case is a signal only mid-sentence (a sentence or line start, a heading, a table cell or a Title-Case line carries none), and only a CAPITALISED mid-sentence occurrence matches. Set `positional` for a word that is a name only when written capitalised."
         },
         "bind": {
           "legal": {
@@ -659,13 +660,14 @@
         "match": {
           "legal": [
             "whole_surface",
+            "last_word",
             "compositional",
             "exact"
           ],
           "default": "whole_surface",
           "default_basis": "ratified",
           "declared_since": null,
-          "guidance": "How the entry must meet the candidate's surface to suppress it. `whole_surface` (default): the entry is the whole candidate. `compositional`: a component of a larger surface — DEMOTES the veto to outvotable suppression evidence. `exact`: an exact-surface match (the old descriptor blocklist). Alias resolution in the document outranks suppression."
+          "guidance": "How the entry must meet the candidate's surface to suppress it. `whole_surface` (default): the entry is the whole candidate. `last_word`: the entry is the last word, or words, of the candidate's name; the name cannot take THIS type, whatever votes for it, and may take another. `compositional`: a component of a larger surface — DEMOTES the veto to outvotable suppression evidence. `exact`: an exact-surface match (the old descriptor blocklist). Alias resolution in the document outranks suppression."
         },
         "case": {
           "legal": [
@@ -676,7 +678,7 @@
           "default": "insensitive",
           "default_basis": "ratified",
           "declared_since": null,
-          "guidance": "`insensitive` (default), `sensitive`, or `positional`: a positional entry still suppresses at a no-signal position (sentence or line start, heading, table cell, Title-Case line), lets a CAPITALISED mid-sentence occurrence through as a candidate, and keeps a LOWERCASE mid-sentence one suppressed (the generic use)."
+          "guidance": "`insensitive` (default), `sensitive`, or `positional`: a positional entry still suppresses at a no-signal position (sentence or line start, heading, table cell, Title-Case line), lets a CAPITALISED mid-sentence occurrence through as a candidate, and keeps a LOWERCASE mid-sentence one suppressed (the generic use). Refused beside `match: last_word`."
         },
         "zero_determiner": {
           "legal": [
@@ -860,7 +862,7 @@
           "default": "insensitive",
           "default_basis": "ratified",
           "declared_since": null,
-          "guidance": "Whether capitalisation counts. `insensitive` (default): it is ignored. `sensitive`: it counts — core reads it on the anchor-BIRTH path only; ordinary anchor matching folds case. `positional`: case is a signal only mid-sentence (a sentence or line start, a heading, a table cell or a Title-Case line carries none), and only a CAPITALISED mid-sentence occurrence matches. Set `positional` for a word that is a name only when written capitalised."
+          "guidance": "Whether capitalisation counts. `insensitive` (default): it is ignored. `sensitive`: it counts, inside a name and beside it; a legal form always ignores case. `positional`: case is a signal only mid-sentence (a sentence or line start, a heading, a table cell or a Title-Case line carries none), and only a CAPITALISED mid-sentence occurrence matches. Set `positional` for a word that is a name only when written capitalised."
         },
         "bind": {
           "legal": {
