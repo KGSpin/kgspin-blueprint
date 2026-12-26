@@ -28,7 +28,7 @@ jobs:
           # installed from a local checkout, not from a git URL: an install from a git URL records the commit, the
           # compiler then stamps it into every compiled bundle, and a fresh compile would no longer be byte for byte the
           # shipped compiled files. The interface is not stamped into compiled bundles, so it installs from its git URL.
-          KGSPIN_CORE_EXPERIMENTAL: fb763e8eb8c1b4d64b3e79bf970caaac2bc0fb49
+          KGSPIN_CORE_EXPERIMENTAL: aee07671dc90347b69241481f4ab1eec90471b5b
           KGSPIN_INTERFACE_EXPERIMENTAL: 62bf42f6263c8f46913d9cb32618a6dc061b3afc
         run: |
           printf '%s' "$KGSPIN_CORE_EXPERIMENTAL" | grep -Eq '^[0-9a-f]{40}$' \
