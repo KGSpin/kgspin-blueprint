@@ -1,12 +1,12 @@
 {
   "_what": "RECEIPT — kgspin-core's EVIDENCE-FAMILY roster, frozen into this repo so the compile is hermetic: a copy of kgspin-core's public export `docs/contracts/core-evidence-families.json` (`source_path`, `source_sha256` and `core_sha` below name it) with these notes added. Edit it only by copying a newer export; tests/test_evidence_family_receipt_matches_core.py checks the roster against the installed kgspin-core.",
   "_why_not_read_live": "Reading kgspin-core at compile time would let the engine installed beside this package decide what it refuses. The compile reads only the bytes below.",
-  "_contract": "Every family core can produce or read a weight for, each with its SURFACE and the flows of record it can emit on. A bootstrap emits ontology.<parent>.<T>.evidence_weights.<name> for every family in `bootstrap_families` (surface TUNABLE or FORMATION_CONFIDENCE); a validator refuses an artifact that omits one. A family with surface AGENTIC is NOT in that set: it is not a sensitivity surface, the bootstrap emits no live weight for it and no lorem scenario is required. Core holds no weight, so an omitted cell is not a default — it is a family that produces nothing and says so in the ledger.",
+  "_contract": "Every family core can produce or read a weight for, each with its SURFACE and the flows of record it can emit on.  A bootstrap emits ontology.<parent>.<T>.evidence_weights.<name> for every family in `bootstrap_families` (surface TUNABLE or FORMATION_CONFIDENCE); a validator refuses an artifact that omits one.  A family with surface AGENTIC is NOT in that set: it is not a sensitivity surface, the bootstrap emits no live weight for it and no lorem scenario is required.  Core holds no weight, so an omitted cell is not a default — it is a family that produces nothing and says so in the ledger.",
   "source": "core evidence-families export",
   "source_path": "docs/contracts/core-evidence-families.json",
   "source_sha256": "1d74536a57dfa9a3b10ad8e277bc0519921adb99559b44c5ac6f5e0da8c2be33",
   "source_dirty_at_receipt": false,
-  "core_sha": "aee07671dc90347b69241481f4ab1eec90471b5b",
+  "core_sha": "2d7232e2390599eb395405dbd830192e1542de9d",
   "core_authority": "kgspin_core/capabilities/evidence_families.py",
   "core_generator": "maintained by hand beside its authority modules; no script in this repository regenerates it. Changes are made here by pull request.",
   "export_schema_version": 1,
@@ -187,13 +187,13 @@
     "spacy",
     "type_signature"
   ],
-  "_relationship_sources_contract": "relationships.<p>.confidence_floor is EITHER a scalar (legal; applies to every source) OR a map keyed by exactly these ids. A map that omits an id is refused at load naming the missing cell, and a map carrying an id not in this list is refused naming it: an unread floor and an absent one are indistinguishable downstream, which is the failure the whole key is a remedy for.",
+  "_relationship_sources_contract": "relationships.<p>.confidence_floor is EITHER a scalar (legal; applies to every source) OR a map keyed by exactly these ids.  A map that omits an id is refused at load naming the missing cell, and a map carrying an id not in this list is refused naming it: an unread floor and an absent one are indistinguishable downstream, which is the failure the whole key is a remedy for.",
   "core_authority_relationship_sources": "kgspin_core/capabilities/relationship_sources.py",
   "relationship_sources": [
     {
       "name": "agentic_proposal",
-      "description": "An edge an LLM asserted in its answer to an extraction prompt (the agentic family). The vocabulary filter has kept only relationships the artifact declares.",
-      "confidence_meaning": "None: the LLM states no confidence for a relationship, so the edge carries null (`confidence_basis: undeclared`). A summed floor weighs it at 1.0 and it stands on any floor in [0, 1].",
+      "description": "An edge an LLM asserted in its answer to an extraction prompt (the agentic family).  The vocabulary filter has kept only relationships the artifact declares.",
+      "confidence_meaning": "None: the LLM states no confidence for a relationship, so the edge carries null (`confidence_basis: undeclared`) and is judged at 1.0 on either floor.",
       "floor_key": "relationships.{PREDICATE}.confidence_floor.agentic_proposal",
       "produced_by": [
         "kgspin_core/flow/agentic_bindings.py::agentic_extract"
@@ -201,8 +201,8 @@
     },
     {
       "name": "anchor",
-      "description": "An edge bound from a DECLARED anchor: the trigger rule, the anchor binder's `bind` block (including its colon-list and enumeration continuations), and the officer-table row whose title cell carries the predicate's declared token. The artifact named the token, the predicate and the direction; the engine seated it.",
-      "confidence_meaning": "The anchor entry's declared `signal_strength`, carried through as the hit's confidence (0.0 where the entry declares none). An officer-table row states none: its edge carries null and stands on a floor of 0.0 only.",
+      "description": "An edge bound from a DECLARED anchor: the trigger rule, the anchor binder's `bind` block (including its colon-list and enumeration continuations), and the officer-table row whose title cell carries the predicate's declared token.  The artifact named the token, the predicate and the direction; the engine seated it.",
+      "confidence_meaning": "The anchor entry's declared `signal_strength`, carried through as the hit's confidence, an officer-table row's included.  An artifact that declares anchors and no strength is refused at load.",
       "floor_key": "relationships.{PREDICATE}.confidence_floor.anchor",
       "produced_by": [
         "kgspin_core/flow/spine_bindings.py::bind_relationships",
@@ -213,8 +213,8 @@
     },
     {
       "name": "construction",
-      "description": "An edge read off how two names are written together, with no declared word between them: a possessive or a name written as another's modifier (the artifact's possessive marker) and a maker written inside its product's name (`compound_formation`). The artifact names the relationship and the seats; the grammar of the phrase links the two.",
-      "confidence_meaning": "The seat choice's mass for the pair where the predicate declares one, else the predicate's declared `signal_strength` (0.0 where it declares none), as an anchor's.",
+      "description": "An edge read off how two names are written together, with no declared word between them: a possessive or a name written as another's modifier (the artifact's possessive marker) and a maker written inside its product's name (`compound_formation`).  The artifact names the relationship and the seats; the grammar of the phrase links the two.",
+      "confidence_meaning": "The seat choice's mass for the pair where the predicate declares one, else the predicate's declared `signal_strength`, as an anchor's.",
       "floor_key": "relationships.{PREDICATE}.confidence_floor.construction",
       "produced_by": [
         "kgspin_core/flow/spine_bindings.py::_seat_possessive_claims",
@@ -223,8 +223,8 @@
     },
     {
       "name": "cue_claim",
-      "description": "An edge formed by the CUE families over a sentence the artifact's `relationships.<p>.cues` block scored: the claimed-span seat (`typed_offerings_in_span`) and the ent-first type signature (`type_signature`), which triangulates a cue with the types that co-occur and never binds on co-occurrence alone.\n\nTHE CUE CONTRACT (B9). A cue token is matched as a LITERAL, word-bounded phrase over the lower-cased sentence, with detected entity spans and proper-noun runs masked first: no tokenisation, no lemmas, no stopword stripping, no phrase-length limit, and internal spacing must match (`head to head` does not match `head-to-head`); `stem: true` makes it a word-initial prefix. Cues are read on exactly two seams — the claimed-span seat (`claim_spans` + `formation.object_seat`) and the type-signature formation (`formation.type_signature`, discovery trigger step) — and nowhere else. The `keyword_capture` 'trigger keyword(s) matched' event counts ANCHOR hits, not cues. Where a predicate's seats share a type, the type-signature seam orients the edge by the first cue (subject before it, object after it) and refuses a sentence it cannot orient.",
-      "confidence_meaning": "A CUE-SUM RATIO -- the sentence's summed cue weights over the block's declared threshold, capped at 1.0 -- or, on the type-signature seam, the declared `evidence_weights.<T>.type_signature` plus that sum. Both are quantities the ARTIFACT calibrated; neither is a probability. THE FLOOR'S SCOPE (B10): a claimed-span edge exists only when the sum reaches the threshold, so its confidence is exactly 1.0 and no `confidence_floor.cue_claim` in [0, 1] (compared with a strict `<`) can refuse it; the floor acts on TYPE-SIGNATURE edges, whose confidence is the weight plus the sum.",
+      "description": "An edge formed by the CUE families over a sentence the artifact's `relationships.<p>.cues` block scored: the claimed-span seat (`typed_offerings_in_span`) and the ent-first type signature (`type_signature`), which triangulates a cue with the types that co-occur and never binds on co-occurrence alone.\n\nTHE CUE CONTRACT (B9).  A cue token is matched as a LITERAL, word-bounded phrase over the lower-cased sentence, with detected entity spans and proper-noun runs masked first: no tokenisation, no lemmas, no stopword stripping, no phrase-length limit, and internal spacing must match (`head to head` does not match `head-to-head`); `stem: true` makes it a word-initial prefix.  Cues are read on exactly two seams — the claimed-span seat (`claim_spans` + `formation.object_seat`) and the type-signature formation (`formation.type_signature`, discovery trigger step) — and nowhere else.  The `keyword_capture` 'trigger keyword(s) matched' event counts ANCHOR hits, not cues.  Where a predicate's seats share a type, the type-signature seam orients the edge by the first cue (subject before it, object after it) and refuses a sentence it cannot orient.",
+      "confidence_meaning": "A CUE-SUM RATIO -- the sentence's summed cue weights over the block's declared threshold, capped at 1.0 -- or, on the type-signature seam, the declared `evidence_weights.<T>.type_signature` plus that sum.  Both are quantities the ARTIFACT calibrated; neither is a probability.  THE FLOOR'S SCOPE (B10): a claimed-span edge exists only when the sum reaches the threshold, so its confidence is exactly 1.0 and no `confidence_floor.cue_claim` in [0, 1] (compared with a strict `<`) can refuse it; the floor acts on TYPE-SIGNATURE edges, whose confidence is the weight plus the sum.",
       "floor_key": "relationships.{PREDICATE}.confidence_floor.cue_claim",
       "produced_by": [
         "kgspin_core/flow/spine_bindings.py::_seat_claimed_spans",
@@ -233,8 +233,8 @@
     },
     {
       "name": "model_proposal",
-      "description": "An edge the RELATION MODEL proposed over a pair it was shown, on the fan-out and the discovery bindings. Nothing in the artifact said the relation was there; the model did, and the engine took it.",
-      "confidence_meaning": "The model's own probability for the pair. It is NOT commensurable with a cue sum, and on the artifact of record it does not separate real edges from junk inside 0.30-0.40.",
+      "description": "An edge the RELATION MODEL proposed over a pair it was shown, on the fan-out and the discovery bindings.  Nothing in the artifact said the relation was there; the model did, and the engine took it.",
+      "confidence_meaning": "The model's own probability for the pair.  It is NOT commensurable with a cue sum, and on the artifact of record it does not separate real edges from junk inside 0.30-0.40.",
       "floor_key": "relationships.{PREDICATE}.confidence_floor.model_proposal",
       "produced_by": [
         "kgspin_core/flow/spine_bindings.py::_relation_model_propose"

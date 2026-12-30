@@ -1913,7 +1913,7 @@
   "references/common/linguistic/en-defaults@1.1.0.yaml": "21b9d51b6a507a62ad0eb03172b6d5443ba886a4a6be299103cb8f6389227893",
   "references/common/linguistic/en@7.0.0.yaml": "92c63a002badc9bb0e0d68112ae421014112fb788acad9729ddaf9965eb11c98",
   "references/common/linguistic/global@1.0.0.yaml": "c66c2c33fbe5e08e6f4d1b9cf99a0e8140055adafcf5cde617d972d56956ec8f",
-  "references/contracts/core-evidence-families.json": "1fd2f61bc3750ae386cff82c77c677d0c0c40056196f5c37c217ab2ef084f799",
+  "references/contracts/core-evidence-families.json": "4a6a1450d25d61717fa1352ac5ea06b5e4997311672c8e6c67402aa872759fca",
   "references/genres/arxiv_paper.GENRE.yaml": "310c8a2cda8ce82ba4bf3d8dcbccee60165308a7c76124e6c69b78f922bb3501",
   "references/genres/clinical_trial.GENRE.yaml": "9f4e9e3f3e7faf541c531064490379d03064ec2d45876695af32c455dcc65803",
   "references/genres/corporate_blog.GENRE.yaml": "ba56f1d5b0f367a440e5444a7b924bd2f8d632ecdaa5c4934ea7089768bfb2d5",
