@@ -17,7 +17,7 @@
   "fields": 996,
   "TAGGED": 359,
   "PENDING": 637,
-  "passages": 593
+  "passages": 598
  },
  "fields": {
   "ontology.ORG.stoplist.whole_surface": {
@@ -154,7 +154,8 @@
     "PS27",
     "PS28",
     "PS29",
-    "SP01"
+    "SP01",
+    "MT05"
    ]
   },
   "ontology.effective_lists.COMPANY.keywords": {
@@ -374,7 +375,11 @@
     "NM06",
     "NT04",
     "TK01",
-    "TK02"
+    "TK02",
+    "MT01",
+    "MT02",
+    "MT03",
+    "MT04"
    ]
   },
   "ontology.effective_lists.PERSON.model_label": {
@@ -532,7 +537,11 @@
     "NT03",
     "TK01",
     "TK02",
-    "UD06"
+    "UD06",
+    "MT01",
+    "MT02",
+    "MT03",
+    "MT04"
    ]
   },
   "ontology.effective_lists.CORPORATE_LEADER.model_label": {

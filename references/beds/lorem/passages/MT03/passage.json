@@ -1,0 +1,13 @@
+{
+ "passage": "MT03",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.surface_policy",
+  "ontology.effective_lists.PERSON.surface_policy"
+ ],
+ "bundle_variant": "titles-kept-main-entity",
+ "main_entity": "Orla Vennick",
+ "main_entity_aliases": [
+  "Vennick"
+ ],
+ "note": "MT01 with no title: the control."
+}

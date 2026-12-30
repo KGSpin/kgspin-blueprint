@@ -1,0 +1,13 @@
+{
+ "passage": "MT04",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.surface_policy",
+  "ontology.effective_lists.PERSON.surface_policy"
+ ],
+ "bundle_variant": "titles-kept-main-entity",
+ "main_entity": "Orla Vennick",
+ "main_entity_aliases": [
+  "Vennick"
+ ],
+ "note": "A second titled person has the same family name and is written first: the alias is the main entity's, not his."
+}

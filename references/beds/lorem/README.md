@@ -34,7 +34,8 @@ genre/lorem.GENRE.yaml               the passages' document form (sec_filing's l
 master-data.json                     the made-up master-data records the passages name (maintained by hand)
 manifest.json                        every field of the bundle -> the passages that exercise it
 passages/<id>/passage.txt            a passage: one to three made-up sentences (LD01: a long document)
-passages/<id>/passage.json           the bundle fields it exercises, its main entity if it has one, an
+passages/<id>/passage.json           the bundle fields it exercises, its main entity if it has one (`main_entity`, and
+                                     `main_entity_aliases`, a list of its other names), an
                                      optional `note` (a known gap the passage records), an optional
                                      `bundle_variant` (EXPERIMENTAL: the variant bundle it runs on) and an
                                      optional `flow_variant` (EXPERIMENTAL: the flow variant it runs on), an
@@ -133,7 +134,9 @@ compound-name passages (CR01 to CR12) say when
 "<Maker> <Product>" is one name and when it is two; the `compound-*` variants change the product type's `surface_policy`,
 the relationship that joins the two types, or the evidence. The passages CU01 to CU05 are on the precision levers written once
 for every relationship: one contrast phrase switched off, a relationship's own list in place of the shared one, and the
-citation shape. The passages AS02 to AS91 are on what a sentence says of its own statement: it is denied or only supposed
+citation shape. The passages MT01 to MT05 are on a main entity the text writes
+with a title in front, where the person types keep titles in their names (`titles-kept-main-entity`), with controls that
+have no title. The passages AS02 to AS91 are on what a sentence says of its own statement: it is denied or only supposed
 (there is no such relationship), over or still to come (there is one, and its `tense` says which). Seven of them show known
 limits, and their notes say so. The bundle is a made-up domain for engine
 testing; its identity block marks it as a test bundle.

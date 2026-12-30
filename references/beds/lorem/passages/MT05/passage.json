@@ -1,0 +1,11 @@
+{
+ "passage": "MT05",
+ "fields": [
+  "ontology.effective_lists.COMPANY.anchors"
+ ],
+ "main_entity": "Orvik Corporation",
+ "main_entity_aliases": [
+  "Orvik"
+ ],
+ "note": "A company main entity with a legal form, and its short name as an alias: the control for a name with no title. lorem_deep does not form the second purchase."
+}

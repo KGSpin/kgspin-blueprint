@@ -1,0 +1,13 @@
+{
+ "passage": "MT01",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.surface_policy",
+  "ontology.effective_lists.PERSON.surface_policy"
+ ],
+ "bundle_variant": "titles-kept-main-entity",
+ "main_entity": "Orla Vennick",
+ "main_entity_aliases": [
+  "Vennick"
+ ],
+ "note": "The person types keep a title in the name. The main entity's name is the one behind the title, not the bare alias, and what the text says of the alias is said of her."
+}

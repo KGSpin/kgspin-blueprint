@@ -7,6 +7,10 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Added
 
+- Bed: passages MT01 to MT05, on the new variant `titles-kept-main-entity`: the declared main entity is found where the text
+  writes its name behind a title ("Ms. Orla Vennick"), with or without an alias, and an alias stays the main entity's
+  where another titled person has the same family name. A passage may give its main entity's other names
+  (`main_entity_aliases`), which needs the kgspin-core commit that reads them.
 - **How a list's words are compared with the text is written once.** `entry_matching` (schema 6.3.55) has one line for each
   kind of token list: `type_anchors` and `keywords` `{match, case}`, `stoplist` `{case}`, `suppress` `{match, case}`,
   `self_reference` `{case}`, `negation` `{position}`. Every line is required and refused by name where it is missing. An

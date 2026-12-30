@@ -1,0 +1,10 @@
+{
+ "passage": "MT02",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.surface_policy",
+  "ontology.effective_lists.PERSON.surface_policy"
+ ],
+ "bundle_variant": "titles-kept-main-entity",
+ "main_entity": "Orla Vennick",
+ "note": "As MT01 with no alias declared: the text writes the main entity's name only behind a title, and it is still found."
+}

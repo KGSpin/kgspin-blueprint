@@ -1,0 +1,38 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "MT02",
+ "entities": [
+  {
+   "name": "Ms. Orla Vennick",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "MT02"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "MT02"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Ms. Orla Vennick",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "MT02"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Orla Vennick",
+   "passages": [
+    "MT02"
+   ]
+  }
+ ]
+}
