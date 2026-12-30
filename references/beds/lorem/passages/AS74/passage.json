@@ -1,0 +1,8 @@
+{
+ "passage": "AS74",
+ "fields": [
+  "relationship_defaults.precision.assertion.marker_links"
+ ],
+ "bundle_variant": "marker-links-zero",
+ "note": "The marker hangs one link from the statement, which this variant does not let it."
+}

@@ -1,0 +1,63 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM61",
+ "entities": [
+  {
+   "name": "Eva Novik",
+   "type": "PERSON",
+   "passages": [
+    "NM61"
+   ]
+  },
+  {
+   "name": "Boris Tannek",
+   "type": "PERSON",
+   "passages": [
+    "NM61"
+   ]
+  },
+  {
+   "name": "Anna Lorre",
+   "type": "CORPORATE_LEADER",
+   "aliases": [],
+   "passages": [
+    "NM61"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM61"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Anna Lorre",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM61"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Boris Tannek and Anna Lorre",
+   "passages": [
+    "NM61"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Boris Tannek and Anna Lorre",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM61"
+   ]
+  }
+ ]
+}

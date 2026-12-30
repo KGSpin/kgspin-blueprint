@@ -4,7 +4,7 @@ The fold is split per predicate (kgspin-core's fold-split design note, §2b and 
 
   relationships.<REL_NAME>.cue_fold   list from enum lower | norm | lemma; absent or [] = exact only
         (exact is always matched first and is implied); scope = the predicate's `anchors` entries and
-        its multi-word anchor phrases; read by kgspin-core's v2 anchor scan only (flow `surface: v2`)
+        its multi-word anchor phrases; read by kgspin-core's anchor scan
 
 ONE READER FOR BOTH GATES, in the form `seeding_floor` set: `Conformance` (validate) and `compile`
 (compile) ask this module, so an author is told one thing wherever they ask. Refused from 6.3.30:
@@ -14,10 +14,6 @@ ONE READER FOR BOTH GATES, in the form `seeding_floor` set: `Conformance` (valid
   * `exact` as a member: it is implied and always matched first, so writing it states nothing and
     reads as if leaving it out turned exact matching off;
   * a duplicate member: a set written as a list, where a repeat is a typo nothing would ever read.
-
-NOTED, not refused (`notes`): every predicate that declares a non-empty `cue_fold`, because the field is
-read only under flow `surface: v2` and a bundle cannot see which flow runs it — the author is told the
-value is ignored under `v1`.
 """
 
 from __future__ import annotations
@@ -33,8 +29,6 @@ NOT_A_LIST = "validator.cue_fold.not_a_list"
 BAD_FOLD = "validator.cue_fold.value"
 EXACT_MEMBER = "validator.cue_fold.exact_member"
 DUPLICATE = "validator.cue_fold.duplicate"
-V1_IGNORED = "compile.cue_fold.v2_only"
-
 
 
 def _fold_problems(rel: str, value: object) -> list[str]:
@@ -64,12 +58,3 @@ def problems(doc: dict) -> list[str]:
         if SLOT in spec:
             out.extend(_fold_problems(rel, spec[SLOT]))
     return out
-
-
-def notes(doc: dict) -> list[str]:
-    """The compile's notice for each predicate whose `cue_fold` moves nothing under flow `surface: v1`."""
-    return [f"{V1_IGNORED} relationships.{rel}.{SLOT} = {spec[SLOT]!r} is read only under flow "
-            "`surface: v2`; a `surface: v1` flow ignores it (identity merging is the flow's "
-            "`surface_identity_fold`, not this field)"
-            for rel, spec in model_labels_mod.relationships(doc)
-            if isinstance(spec.get(SLOT), list) and spec[SLOT]]

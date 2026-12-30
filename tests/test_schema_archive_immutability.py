@@ -37,7 +37,10 @@ ARCHIVE_DIR = REPO_ROOT / "references" / "schemas"
 #: second — and the entry below is how that move is made explicit rather than
 #: implied.
 FROZEN_ARCHIVES: dict[str, str] = {
-    # The one schema this package ships. 6.3.54 adds the stoplist's `match: last_word` to 6.3.53 and corrects the failure
+    # The current schema and the schema floor: it names every setting a bundle must write (`required:`) with the value the
+    # bootstrap writes there, and drops the name detector's old label mode. 6.3.54 ships beside it as history.
+    "v6.3.55.yaml": "c56f41e118b81b9b8a397d89fb3d0a6ca2db1e4f12ffc760d59ce6e6afb366c9",
+    # 6.3.54 adds the stoplist's `match: last_word` to 6.3.53 and corrects the failure
     # codes of eleven of its fields
     # (12ccaef2dbeab7adbbb2781dc1dfbf0e377fd41e38b9e4842cb9ad8eb09288d4). 6.3.53 added the two licence weights to 6.3.52
     # (eaca7f52cde17c6883b1a47e2f88b563334d79037f793c525bffb4a0726ddd8d). 6.3.52 added the `construction` and
@@ -47,8 +50,8 @@ FROZEN_ARCHIVES: dict[str, str] = {
     # (521af21dcf451ab0e1e1fe2013c5ae326b65a7b3b1da7fecc5788e775abc0a0b). 6.3.50 moved the possessor's seat to `formation.possessor_seat` (it was
     # `seat_choice.possessive_seat`) and changed the refusals of `formation.possessive_is_rel_marker`, from 6.3.49
     # (a01ae742015b0d05548f07c642de2875a80653c780257c17f751e36853b6eb1c), which added the experimental fields to 6.3.48,
-    # the first public schema of record (f2913ed8862ffca3d5351a93a0925b35755c74126d7639852faf2230b699ca31). None of them is
-    # shipped; all remain in the repository's history. A published version's files are never edited; a change is a new
+    # the first public schema of record (f2913ed8862ffca3d5351a93a0925b35755c74126d7639852faf2230b699ca31). None of those before
+    # 6.3.54 is shipped; all remain in the repository's history. A published version's files are never edited; a change is a new
     # version. PUBLIC-CHECKSUMS.json records the same value, so a reader can verify the file.
     "v6.3.54.yaml": "d37ee764936c09a00334e20135f4f880d987167b6bb81c768af39c4500ac4aa5",
 }

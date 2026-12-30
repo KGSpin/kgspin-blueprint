@@ -1,0 +1,8 @@
+{
+ "passage": "ST01",
+ "fields": [
+  "ontology.effective_lists.COMPANY.span_completion",
+  "ontology.effective_lists.COMPANY.span_completion_max_extension_tokens"
+ ],
+ "note": "The detectors read the name without its legal form. The completion adds the form, two words long."
+}

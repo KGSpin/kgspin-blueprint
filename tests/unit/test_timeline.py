@@ -14,11 +14,10 @@ sys.path.insert(0, str(ROOT))
 from scripts.compiler import compile, conformance, timeline
 
 EXAMPLE = ROOT / "examples" / "financial.yaml"
-SCHEMA = ROOT / "references" / "schemas" / "v6.3.54.yaml"
+SCHEMA = ROOT / "references" / "schemas" / "v6.3.55.yaml"
 BUNDLES = {
     "financial": "examples/financial",
     "twowiki": "examples/twowiki",
-    "twowiki-sr": "examples/twowiki-sr",
     "lorem": "references/beds/lorem/bundle/lorem",
 }
 

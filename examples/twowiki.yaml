@@ -1,7 +1,7 @@
 include:
 - include: linguistic/en-defaults@1.1.0
 identity:
-  bundle_schema_version: 6.3.54
+  bundle_schema_version: 6.3.55
   name: twowiki
   domain: twowiki
   domain_version: 6.3.48
@@ -11,10 +11,23 @@ identity:
     It declares no sub-type, no predicate, no anchor and no master source; the declared
     NER model''s labels (each with its category and definition, carried by the compile)
     are the bootstrap''s input. A bootstrap input, not a deployed bundle.'
+# How the words of each kind of list below are compared with the text: one line per kind, for every entry of it.
+entry_matching:
+  type_anchors: {match: word_boundary, case: insensitive}
+  keywords: {match: word_boundary, case: insensitive}
+  stoplist: {case: insensitive}
+  suppress: {match: whole_surface, case: insensitive}
+  self_reference: {case: insensitive}
+  negation: {position: preceding}
 ontology:
   PERSON:
-    stoplist: []
+    stoplist: {whole_surface: [], compositional: [], last_word: []}
     INDIVIDUAL_PERSON:
+      document_name_matching:
+        key_steps: [strip_titles, fold_accents, fold_case, split_initials, ordered_tokens]
+        min_matched_tokens: 2
+        min_full_words: 1
+        naming: fullest_tokens
       definition: A named human being who may hold multiple roles including family
         relationships, professional positions, creative works, and other personal
         attributes.
@@ -50,151 +63,96 @@ ontology:
         type_signature:
           value: 0.5
           lineage: bootstrap
+        agentic: {value: 0.7, lineage: bootstrap}
+        sibling: {value: 0.5, lineage: bootstrap}
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
+      every_anchor: {position: leading, birth: true, birth_max_tokens: 4}
       anchors:
       - tokens:
         - boyar
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - brother
         - brothers
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - daughter
         - daughters
-        birth: true
-        birth_max_tokens: 4
-        case: insensitive
-        match: word_boundary
-        position: leading
       - tokens:
         - professor
         - professors
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - sister
         - sisters
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - national
         - nationals
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - award
         - awards
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - sibling
         - siblings
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - person
         - persons
-        birth: true
-        birth_max_tokens: 4
-        case: insensitive
-        match: word_boundary
-        position: leading
       - tokens:
         - director
         - directors
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - wife
         - wives
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - award winner
         - award winners
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - deceased
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - patient
         - patients
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - student
         - students
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - graduate
         - graduates
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - spouse
         - spouses
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - firstborn
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - father
         - fathers
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - husband
         - husbands
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - royal wife
         - royal wives
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       keywords: []
       stoplist:
-      - tokens:
-        - he
-        case: insensitive
-        match: whole_surface
-      - tokens:
-        - she
-        case: insensitive
-        match: whole_surface
+        whole_surface:
+        - tokens:
+          - he
+        - tokens:
+          - she
+        compositional: []
+        last_word: []
       negation: []
       span_completion: enabled
+      surface_policy: whole
       confidence_floor: 0.5
       model_label: individual person
+      span_completion_max_extension_tokens: 4
+    keywords: []
+    anchors: []
+    negation: []
   NORP:
-    stoplist: []
+    stoplist: {whole_surface: [], compositional: [], last_word: []}
     NATIONALITY_WORD:
+      document_name_matching:
+        key_steps: [strip_article, fold_case, cut_form]
+        naming: longest_form
       definition: A word describing a nationality or national origin, such as 'American',
         'Pakistani', 'Indian', 'German' etc.
       evidence_weights:
@@ -229,28 +187,35 @@ ontology:
         type_signature:
           value: 0.5
           lineage: bootstrap
+        agentic: {value: 0.7, lineage: bootstrap}
+        sibling: {value: 0.5, lineage: bootstrap}
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
+      every_anchor: {position: leading, birth: true, birth_max_tokens: 4}
       anchors:
       - tokens:
         - nationality
         - nationalities
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - dual nationality
         - dual nationalities
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       keywords: []
-      stoplist: []
+      stoplist: {whole_surface: [], compositional: [], last_word: []}
       negation: []
       span_completion: enabled
+      surface_policy: whole
       confidence_floor: 0.5
       model_label: nationality
+      span_completion_max_extension_tokens: 4
+    keywords: []
+    anchors: []
+    negation: []
   OTHER:
-    stoplist: []
+    stoplist: {whole_surface: [], compositional: [], last_word: []}
     AWARD:
+      document_name_matching:
+        key_steps: [strip_article, fold_case, cut_form]
+        naming: longest_form
       definition: A recognition or honor given for achievement in a particular field.
       evidence_weights:
         anchor:
@@ -284,50 +249,42 @@ ontology:
         type_signature:
           value: 0.5
           lineage: bootstrap
+        agentic: {value: 0.7, lineage: bootstrap}
+        sibling: {value: 0.5, lineage: bootstrap}
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
+      every_anchor: {position: leading, birth: true, birth_max_tokens: 4}
       anchors:
       - tokens:
         - award
         - awards
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - prize
         - prizes
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - honor
         - honors
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - medal
         - medals
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - recognition
         - recognitions
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - trophy
         - trophies
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       keywords: []
-      stoplist: []
+      stoplist: {whole_surface: [], compositional: [], last_word: []}
       negation: []
       span_completion: enabled
+      surface_policy: whole
       confidence_floor: 0.5
       agentic_only: true
+      span_completion_max_extension_tokens: 4
     MEDICAL_CONDITION:
+      document_name_matching:
+        key_steps: [strip_article, fold_case, cut_form]
+        naming: longest_form
       definition: A named disease, injury or other medical cause of death.
       evidence_weights:
         anchor:
@@ -361,40 +318,41 @@ ontology:
         type_signature:
           value: 0.5
           lineage: bootstrap
+        agentic: {value: 0.7, lineage: bootstrap}
+        sibling: {value: 0.5, lineage: bootstrap}
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
+      every_anchor: {position: leading, birth: true, birth_max_tokens: 4}
       anchors:
       - tokens:
         - disease
         - diseases
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - cause of death
         - causes of death
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - illness
         - illnesses
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - medical condition
         - medical conditions
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       keywords: []
-      stoplist: []
+      stoplist: {whole_surface: [], compositional: [], last_word: []}
       negation: []
       span_completion: enabled
+      surface_policy: whole
       confidence_floor: 0.5
       agentic_only: true
+      span_completion_max_extension_tokens: 4
+    keywords: []
+    anchors: []
+    negation: []
   ORG:
-    stoplist: []
+    stoplist: {whole_surface: [], compositional: [], last_word: []}
     ORG:
+      document_name_matching:
+        key_steps: [strip_article, strip_legal_suffix, fold_case, defined_term, cut_form]
+        naming: longest_form
       definition: 'Any organisation: a company, institution, agency, band or other
         organised group. Use a more specific type when one fits.'
       evidence_weights:
@@ -429,82 +387,60 @@ ontology:
         type_signature:
           value: 0.5
           lineage: bootstrap
+        agentic: {value: 0.7, lineage: bootstrap}
+        sibling: {value: 0.5, lineage: bootstrap}
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
+      every_anchor: {position: leading, birth: true, birth_max_tokens: 4}
       anchors:
       - tokens:
         - village
         - villages
-        birth: true
-        birth_max_tokens: 4
-        case: insensitive
-        match: word_boundary
-        position: leading
       - tokens:
         - company
         - companies
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - police force
         - police forces
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - organization
         - organizations
-        birth: true
-        birth_max_tokens: 4
-        case: insensitive
-        match: word_boundary
-        position: leading
       - tokens:
         - content company
         - content companies
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - university
         - universities
-        birth: true
-        birth_max_tokens: 4
-        case: insensitive
-        match: word_boundary
-        position: leading
       - tokens:
         - institution
         - institutions
-        birth: true
-        birth_max_tokens: 4
-        case: insensitive
-        match: word_boundary
-        position: leading
       - tokens:
         - school
         - schools
-        birth: true
-        birth_max_tokens: 4
-        case: insensitive
-        match: word_boundary
-        position: leading
       keywords: []
       stoplist:
-      - tokens:
-        - republican
-        case: insensitive
-        match: whole_surface
-      - tokens:
-        - film studio
-        case: insensitive
-        match: whole_surface
+        whole_surface:
+        - tokens:
+          - republican
+        - tokens:
+          - film studio
+        compositional: []
+        last_word: []
       negation: []
       span_completion: enabled
+      surface_policy: whole
       confidence_floor: 0.5
       model_label: organization
+      span_completion_max_extension_tokens: 4
+    keywords: []
+    anchors: []
+    negation: []
   WORK_OF_ART:
-    stoplist: []
+    stoplist: {whole_surface: [], compositional: [], last_word: []}
     WORK_OF_ART:
+      document_name_matching:
+        key_steps: [strip_article, fold_case, cut_form]
+        naming: longest_form
       definition: 'Any titled creative work: a film, programme, song, album, book
         or periodical. Use a more specific type when one fits.'
       evidence_weights:
@@ -539,127 +475,86 @@ ontology:
         type_signature:
           value: 0.5
           lineage: bootstrap
+        agentic: {value: 0.7, lineage: bootstrap}
+        sibling: {value: 0.5, lineage: bootstrap}
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
+      every_anchor: {position: leading, birth: true, birth_max_tokens: 4}
       anchors:
       - tokens:
         - film
         - films
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - game show
         - game shows
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - magazine
         - magazines
-        birth: true
-        birth_max_tokens: 4
-        case: insensitive
-        match: word_boundary
-        position: leading
       - tokens:
         - singer
         - singers
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - songwriter
         - songwriters
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - comedian
         - comedians
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - song
         - songs
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - album
         - albums
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - edition
         - editions
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - webcast
         - webcasts
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - short film
         - short films
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - creative work
         - creative works
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - show
         - shows
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - editor
         - editors
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - single
         - singles
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - published work
         - published works
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - entertainment magazine
         - entertainment magazines
-        birth: true
-        birth_max_tokens: 4
-        case: insensitive
-        match: word_boundary
-        position: leading
       keywords: []
       stoplist:
-      - tokens:
-        - girl of the ozarks
-        - girl of the ozark
-        case: insensitive
-        match: whole_surface
+        whole_surface:
+        - tokens:
+          - girl of the ozarks
+          - girl of the ozark
+        compositional: []
+        last_word: []
       negation: []
       span_completion: enabled
+      surface_policy: whole
       confidence_floor: 0.45
       model_label: work of art
+      span_completion_max_extension_tokens: 4
+    keywords: []
+    anchors: []
+    negation: []
   GPE:
-    stoplist: []
+    stoplist: {whole_surface: [], compositional: [], last_word: []}
     GPE:
+      document_name_matching:
+        key_steps: [strip_article, fold_case, cut_form]
+        naming: longest_form
       definition: Any named country, region, city or town. Use a more specific type
         when one fits.
       evidence_weights:
@@ -694,44 +589,46 @@ ontology:
         type_signature:
           value: 0.5
           lineage: bootstrap
+        agentic: {value: 0.7, lineage: bootstrap}
+        sibling: {value: 0.5, lineage: bootstrap}
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
+      every_anchor: {position: leading, birth: true, birth_max_tokens: 4}
       anchors:
       - tokens:
         - city
         - cities
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - university
         - universities
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - recording studio
         - recording studios
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - country
         - countries
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       keywords: []
       stoplist:
-      - tokens:
-        - sutherland
-        case: insensitive
-        match: whole_surface
+        whole_surface:
+        - tokens:
+          - sutherland
+        compositional: []
+        last_word: []
       negation: []
       span_completion: enabled
+      surface_policy: whole
       confidence_floor: 0.5
       model_label: city or town
+      span_completion_max_extension_tokens: 4
+    keywords: []
+    anchors: []
+    negation: []
   PRODUCT:
-    stoplist: []
+    stoplist: {whole_surface: [], compositional: [], last_word: []}
     COMMERCIAL_OFFERING:
+      document_name_matching:
+        key_steps: [strip_article, fold_case, cut_form]
+        naming: longest_form
       definition: A named product or brand of goods that is made and sold.
       evidence_weights:
         anchor:
@@ -765,16 +662,28 @@ ontology:
         type_signature:
           value: 0.5
           lineage: bootstrap
+        agentic: {value: 0.7, lineage: bootstrap}
+        sibling: {value: 0.5, lineage: bootstrap}
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
       anchors: []
       keywords: []
-      stoplist: []
+      stoplist: {whole_surface: [], compositional: [], last_word: []}
       negation: []
       span_completion: enabled
+      surface_policy: maker_retaining
       confidence_floor: 0.5
       model_label: commercial offering
+      span_completion_max_extension_tokens: 4
+    keywords: []
+    anchors: []
+    negation: []
   FAC:
-    stoplist: []
+    stoplist: {whole_surface: [], compositional: [], last_word: []}
     NAMED_SITE:
+      document_name_matching:
+        key_steps: [strip_article, fold_case, cut_form]
+        naming: longest_form
       definition: A named building, camp, prison, cemetery, palace or other site.
       evidence_weights:
         anchor:
@@ -808,30 +717,40 @@ ontology:
         type_signature:
           value: 0.5
           lineage: bootstrap
+        agentic: {value: 0.7, lineage: bootstrap}
+        sibling: {value: 0.5, lineage: bootstrap}
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
+      every_anchor: {position: leading, birth: true, birth_max_tokens: 4}
       anchors:
       - tokens:
         - building
         - buildings
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       - tokens:
         - abbey
-        birth: true
-        birth_max_tokens: 4
-        position: leading
       keywords: []
       stoplist:
-      - tokens:
-        - sutherland
-        case: insensitive
-        match: whole_surface
+        whole_surface:
+        - tokens:
+          - sutherland
+        compositional: []
+        last_word: []
       negation: []
       span_completion: enabled
+      surface_policy: whole
       confidence_floor: 0.5
       model_label: named site
+      span_completion_max_extension_tokens: 4
+    keywords: []
+    anchors: []
+    negation: []
   suppress: []
 relationship_defaults:
+  precision:
+    generic_endpoint_sieve: {enabled: disabled}
+    licensing_cue: {enabled: disabled}
+    assertion: {enabled: disabled}
+    citation_shape_sieve: {enabled: disabled}
   seat_choice:
     list_member_seat: object
     lone_candidate_keeps_type: true
@@ -872,6 +791,14 @@ relationship_defaults:
         value: 0.4
       type_signature:
         value: 0.5
+      master_data: 0.0
+      subject_gate: 0.0
+      co_member: 0.0
+      sentence_distance: 0.0
+    anchor_complement_seat: none
+    anchor_attachment_seat: none
+    anchor_possessor_seat: none
+    sentence_window: {anchor: 0, cue_claim: 0, model_proposal: 0}
 relationships:
   directed_by:
     definition: When a work is directed by a person, that person directed it (a film,
@@ -908,8 +835,21 @@ relationships:
     confidence_floor:
       mass: 0.2
     anchors: []
-    negation: []
     model_label: directed by
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   produced_by:
     definition: When a work is produced by a person, that person was its producer.
     subject_types:
@@ -944,8 +884,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: produced by
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   has_nationality:
     definition: When a person, work or organisation has a nationality, it belongs
       to that nation or comes from it.
@@ -984,8 +937,21 @@ relationships:
     confidence_floor:
       mass: 0.2
     anchors: []
-    negation: []
     model_label: has nationality
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   composed_by:
     definition: When a work is composed by a person, that person wrote its music (a
       song, a score, an opera).
@@ -1021,8 +987,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: composed by
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   performed_by:
     definition: When a work is performed by a person or group, that person or group
       performs or recorded it.
@@ -1059,8 +1038,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: performed by
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   created_by:
     definition: When a work is created by a person, that person created or wrote it
       (a show, a book, a series).
@@ -1096,8 +1088,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: created by
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   published_by:
     definition: When a work is published by an organisation, that organisation published
       it.
@@ -1133,8 +1138,21 @@ relationships:
     confidence_floor:
       mass: 0.1
     anchors: []
-    negation: []
     model_label: published by
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   founded_by:
     definition: When an organization is founded by a person, it means that person
       was the primary creator or establisher of the organization.
@@ -1170,8 +1188,21 @@ relationships:
     confidence_floor:
       mass: 0.2
     anchors: []
-    negation: []
     model_label: founded by
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   educated_at:
     definition: When a person is educated at an institution, it means they received
       formal education or training there.
@@ -1207,8 +1238,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: educated at
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   born_in:
     definition: When a person was born in a place, that place (a city or a country)
       is the person's place of birth.
@@ -1244,8 +1288,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: born in
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   died_in:
     definition: When a person died in a place, that place is the person's place of
       death.
@@ -1282,8 +1339,21 @@ relationships:
     confidence_floor:
       mass: 0.2
     anchors: []
-    negation: []
     model_label: died in
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   sibling_of:
     definition: When a person is a sibling of another person, it means they share
       one or both parents.
@@ -1319,8 +1389,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: sibling of
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   child_of:
     definition: When a person is a child of another person, it means the object person
       is their biological or adoptive parent.
@@ -1356,8 +1439,21 @@ relationships:
     confidence_floor:
       mass: 0.05
     anchors: []
-    negation: []
     model_label: child of
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    reading_order_first_seat: subject
+    protagonist_role: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   spouse_of:
     definition: When a person is a spouse of another person, it means they are married
       to each other.
@@ -1396,8 +1492,21 @@ relationships:
     confidence_floor:
       mass: 0.2
     anchors: []
-    negation: []
     model_label: spouse of
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   received_award:
     definition: When a person, organisation or work received an award, that award
       was given to it.
@@ -1435,8 +1544,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: received award
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   member_of:
     definition: When a person is a member of an organization, it means they belong
       to or participate in that group.
@@ -1475,8 +1597,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: member of
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   employed_by:
     definition: When a person is employed by an organization, it means they work for
       that organization in a professional capacity.
@@ -1515,8 +1650,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: employed by
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   based_in:
     definition: When an organisation is based in a place, that place is where it is
       headquartered or operates from.
@@ -1555,8 +1703,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: based in
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   starred_in:
     definition: When a person starred in a work, that person played a leading role
       in it.
@@ -1592,8 +1753,21 @@ relationships:
     confidence_floor:
       mass: 0.2
     anchors: []
-    negation: []
     model_label: starred in
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   teacher_of:
     definition: When a person is a teacher of another person, it means they provided
       formal instruction or mentorship.
@@ -1629,8 +1803,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: teacher of
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    reading_order_first_seat: subject
+    protagonist_role: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   presented_by:
     definition: When a work is presented by a person, that person hosts or fronts
       it.
@@ -1669,8 +1856,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: presented by
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   edited_by:
     definition: When a work is edited by a person, that person is its editor.
     subject_types:
@@ -1705,8 +1905,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: edited by
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   manufactured_by:
     definition: When a product is manufactured by an organisation, that organisation
       makes it.
@@ -1745,8 +1958,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: manufactured by
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   died_of:
     definition: When a person died of a medical condition, that condition is the cause
       of the person's death.
@@ -1782,8 +2008,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: died of
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   buried_in:
     definition: When a person is buried in a place, that place holds the person's
       grave.
@@ -1820,8 +2059,21 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: buried in
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   detained_in:
     definition: When a person was detained in a site, the person was held there as
       a prisoner.
@@ -1860,39 +2112,67 @@ relationships:
     confidence_floor:
       mass: 0.3
     anchors: []
-    negation: []
     model_label: detained in
+    formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
+                subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
+                possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
+                type_signature: false, acquirer_clause_licence: false,
+                possessor_parent: false, structural_token_min_lower_occurrences: 3}
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    seat_choice: {passive_voice: swaps_seats}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
 protagonist:
   declared_name_min_chars: 2
+  self_reference:
+  - tokens:
+    - he
+    - she
+    - his
+    - her
+    - him
+    - the film
+    - the album
+    - the song
+    - the band
+    - the series
+    - the novel
+    - the company
 ner_models:
   merge: vote
-  models:
-  - name: en_core_web_sm
-    version: 3.8.0
-    artifact_sha256: 1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85
-    language: en
-    roles:
-    - syntax
-    - ner
-    load_overrides: {}
-    overrides_sha256: 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
-    label_map:
-      CARDINAL: drop
-      DATE: drop
-      EVENT: drop
-      FAC: FAC
-      GPE: GPE
-      LANGUAGE: drop
-      LAW: drop
-      LOC: drop
-      MONEY: drop
-      NORP: NORP
-      ORDINAL: drop
-      ORG: ORG
-      PERCENT: drop
-      PERSON: PERSON
-      PRODUCT: PRODUCT
-      QUANTITY: drop
-      TIME: drop
-      WORK_OF_ART: WORK_OF_ART
-gliner_label_mode: plain_set
+  label_map:
+    CARDINAL: drop
+    DATE: drop
+    EVENT: drop
+    FAC: FAC
+    GPE: GPE
+    LANGUAGE: drop
+    LAW: drop
+    LOC: drop
+    MONEY: drop
+    NORP: NORP
+    ORDINAL: drop
+    ORG: ORG
+    PERCENT: drop
+    PERSON: PERSON
+    PRODUCT: PRODUCT
+    QUANTITY: drop
+    TIME: drop
+    WORK_OF_ART: WORK_OF_ART
+identity_resolution:
+  null_prior:
+    arm: 'off'
+    signal_weights: {type_evidence: 1.0, name_case: 1.0, document_corroboration: 1.0, embedded_master: 1.0}
+    midpoint: 0.5
+list_vote:
+  min_margin: {value: 0.4, lineage: bootstrap}
+relation_model:
+  entity_threshold: 0.3
+  relation_threshold: null
+  labels_per_pair: {typed_pair: 1, anchor: 3}
+mentions_record: {enabled: false}

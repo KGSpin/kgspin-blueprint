@@ -1,0 +1,56 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM39",
+ "entities": [
+  {
+   "name": "Peter Adam Marrow",
+   "type": "CORPORATE_LEADER",
+   "aliases": [],
+   "passages": [
+    "NM39"
+   ]
+  },
+  {
+   "name": "Peter III",
+   "type": "CORPORATE_LEADER",
+   "aliases": [],
+   "passages": [
+    "NM39"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM39"
+   ]
+  },
+  {
+   "name": "Brask Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM39"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Peter Adam Marrow",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM39"
+   ]
+  },
+  {
+   "subject": "Peter III",
+   "predicate": "holds_position_at",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM39"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

@@ -1,6 +1,7 @@
 {
  "passage": "OF14",
  "fields": [
+  "relationships.offers.contradictors",
   "relationships.offers.confidence_floor.cue_claim",
   "relationships.offers.confidence_floor.model_proposal"
  ],

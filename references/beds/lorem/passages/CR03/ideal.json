@@ -1,0 +1,38 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CR03",
+ "entities": [
+  {
+   "name": "Trisken Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CR03"
+   ]
+  },
+  {
+   "name": "Trisken Corporation Kestrine Console",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "CR03"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Trisken Corporation",
+   "predicate": "offers",
+   "object": "Trisken Corporation Kestrine Console",
+   "passages": [
+    "CR03"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Kestrine Console",
+   "passages": [
+    "CR03"
+   ]
+  }
+ ]
+}

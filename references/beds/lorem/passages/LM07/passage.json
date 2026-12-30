@@ -1,0 +1,9 @@
+{
+ "passage": "LM07",
+ "fields": [
+  "entry_matching.stoplist.case",
+  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist.last_word"
+ ],
+ "bundle_variant": "last-word-types",
+ "note": "The last word is on the list in lower case. lorem_deep does not type the product beside it, with or without the entry."
+}

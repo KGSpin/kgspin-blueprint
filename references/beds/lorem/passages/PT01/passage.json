@@ -1,0 +1,9 @@
+{
+ "passage": "PT01",
+ "fields": [
+  "evidence_weights.CORPORATE_LEADER.seat_prior.value"
+ ],
+ "bundle_variant": "leader-seat-by-role",
+ "flow_variant": "lorem_rapid",
+ "note": "spaCy alone reads the name, and it knows only persons. The seat is typed by its role, a person may be a leader, and the seat's vote clears the floor. \"appointed\" states the position too, which this flow has no trigger for: a recorded miss."
+}

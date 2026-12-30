@@ -1,0 +1,47 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AS42",
+ "entities": [
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS42"
+   ]
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS42"
+   ]
+  },
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS42"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "acquired",
+   "object": "Pellam Corporation",
+   "passages": [
+    "AS42"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "divested",
+   "object": "Harvell Corporation",
+   "passages": [
+    "AS42"
+   ]
+  }
+ ]
+}

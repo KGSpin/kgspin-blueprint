@@ -1,0 +1,37 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AS25",
+ "entities": [
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS25"
+   ]
+  },
+  {
+   "name": "Sarnet Suite",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "AS25"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Harvell Corporation",
+   "predicate": "offers",
+   "object": "Sarnet Suite",
+   "passages": [
+    "AS25"
+   ],
+   "fields": [
+    {
+     "field": "tense",
+     "value": "future"
+    }
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

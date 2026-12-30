@@ -1,0 +1,22 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LM21",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LM21"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Harbour Vantry",
+   "passages": [
+    "LM21"
+   ]
+  }
+ ]
+}

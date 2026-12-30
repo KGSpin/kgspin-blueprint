@@ -1,0 +1,10 @@
+{
+ "passage": "LM11",
+ "fields": [
+  "ontology.suppress",
+  "entry_matching.suppress.match",
+  "entry_matching.suppress.case"
+ ],
+ "bundle_variant": "suppress-suite",
+ "note": "The whole name is on the list of names that are never an entity."
+}

@@ -1,0 +1,8 @@
+{
+ "passage": "CU01",
+ "fields": [
+  "relationship_defaults.precision.licensing_cue.inversion_cues"
+ ],
+ "bundle_variant": "contrast-without-off",
+ "note": "The variant takes the language pack's contrast phrases and switches \"without\" off, so the phrase denies nothing. On the shared bundle \"without\" introduces the relationship word and the bought company, the buyer stands outside, and the relationship is denied."
+}

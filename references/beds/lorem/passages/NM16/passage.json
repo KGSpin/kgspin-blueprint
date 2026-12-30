@@ -1,0 +1,11 @@
+{
+ "passage": "NM16",
+ "fields": [
+  "ontology.effective_lists.PERSON.document_name_matching.key_steps",
+  "ontology.effective_lists.PERSON.document_name_matching.naming",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.key_steps",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.naming"
+ ],
+ "bundle_variant": "names-people",
+ "note": "The same text as NM15, where the longest spelling names the entity."
+}

@@ -10,7 +10,7 @@ import yaml
 from scripts.compiler import compile, conformance, rel_mass
 
 ROOT = Path(__file__).resolve().parents[2]
-SCHEMA = ROOT / "references" / "schemas" / "v6.3.54.yaml"
+SCHEMA = ROOT / "references" / "schemas" / "v6.3.55.yaml"
 LOREM = ROOT / "references" / "beds" / "lorem" / "bundle"
 SHIPPED = [LOREM / "lorem.yaml", *sorted((ROOT / "examples").glob("*.yaml"))]
 #: The new producer -> the one that stood for it before.
@@ -33,7 +33,13 @@ def test_every_shipped_bundle_starts_the_two_producers_where_their_edges_stood(p
 
 
 def test_the_schemas_starting_values_are_those_of_the_producers_they_come_from():
-    schema = yaml.safe_load(SCHEMA.read_text(encoding="utf-8"))
+    # 6.3.55 lowered the relation model's floor and left the LLM's; the other starting values hold in both
+    schema = yaml.safe_load(SCHEMA.with_name("v6.3.54.yaml").read_text(encoding="utf-8"))
+    now = yaml.safe_load(SCHEMA.read_text(encoding="utf-8"))
+    assert now["relationship_floor_defaults"]["by_source"]["agentic_proposal"] | {"why": ""} == (
+        schema["relationship_floor_defaults"]["by_source"]["agentic_proposal"] | {"why": ""})
+    assert now["relationships"]["<REL_NAME>"]["evidence_weights"]["bootstrap"] == (
+        schema["relationships"]["<REL_NAME>"]["evidence_weights"]["bootstrap"])
     floors = schema["relationship_floor_defaults"]
     weights = schema["relationships"]["<REL_NAME>"]["evidence_weights"]["bootstrap"]
     for new, old in BEFORE.items():

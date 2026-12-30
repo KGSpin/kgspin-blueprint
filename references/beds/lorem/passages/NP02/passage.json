@@ -1,0 +1,8 @@
+{
+ "passage": "NP02",
+ "fields": [
+  "identity_resolution.null_prior.signal_weights.type_evidence"
+ ],
+ "bundle_variant": "null-prior-strict-seat",
+ "note": "The word opens the sentence and is a company on record. Its own evidence reads as a company, the one signal for the record, so the record's vote carries it onto the seat."
+}

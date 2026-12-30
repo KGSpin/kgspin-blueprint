@@ -74,13 +74,16 @@ from . import loader
 # map slot with a key domain `experimental: [key, ...]` marks those keys of the domain only. Metadata about the
 # field, so reserved; and reserved whatever its body (`ALWAYS_META` below), so no schema can declare a field
 # named `experimental` and no instance can write one (a bundle carries no experimental flag of its own).
+#
+# `required` joined in v6.3.55: a setting a bundle writes, always or under a condition. `scripts/compiler/required.py`
+# reads it. Metadata about the field, reserved whatever its body, as `experimental` is.
 RESERVED = frozenset(
     {"description", "value", "example", "example_key", "issued_only", "authored", "status",
      "surface", "surface_why", "surface_overrides", "bootstrap", "declared_since",
      "read_site", "read_events", "schema_default", "tuning_mode", "tuning_mode_why",
      "failure_modes",
      "entry_type", "read_by", "map_keys", "provenance_keys",
-     "map_entry_type", "experimental"}
+     "map_entry_type", "experimental", "required"}
 )
 
 # Dictionary header keys — file-level, not part of the instance skeleton.
@@ -114,11 +117,10 @@ RESERVED = frozenset(
 #: it and pass.
 #: `relationship_floor_defaults` joined in v6.3.9, on the same argument a fourth
 #: time. It is the BOOTSTRAP FLOOR for `relationships.<REL_NAME>.confidence_floor`
-#: — per rel-evidence SOURCE, with the per-PREDICATE exceptions — and it is a
-#: header rather than a `bootstrap:` on the slot because neither dimension fits
-#: there: the slot sits under a `<REL_NAME>` wildcard, so one declaration governs
-#: every predicate, and a per-predicate exception written on it would be a number
-#: for `holds_position_at` standing in the declaration for `acquired`. Not a
+#: — per rel-evidence SOURCE, with the per-PREDICATE exceptions of 6.3.54 and
+#: earlier, and from 6.3.55 the one summed floor — and it is a header rather than
+#: a `bootstrap:` on the slot because the slot takes three shapes and a
+#: `bootstrap:` is one number. Not a
 #: field any instance writes; left out of this set it would become a perfectly
 #: good group in the skeleton, and an instance that wrote
 #: `relationship_floor_defaults:` would walk into it and pass.
@@ -163,6 +165,9 @@ class Node:
     #: The slot's own `experimental: true` marker (schema v6.3.49). A slot under a marked slot is experimental too
     #: (`experimental_paths`); this flag is the slot's own marker only.
     experimental: bool = False
+    #: `None` is a value of this slot (schema v6.3.55: a `required:` row whose `bootstrap:` is null), so a null written
+    #: there stays.
+    null_is_a_value: bool = False
     #: The keys of a map slot's key domain that its `experimental: [key, ...]` marker names (schema v6.3.49).
     experimental_keys: tuple[str, ...] = ()
     # Populated on the root only: the quoting defects the loader had to repair.
@@ -304,6 +309,7 @@ def _build(name: str, path: tuple[str, ...], raw: object) -> Node:
         schema_default=_text(raw.get("schema_default")),
         experimental=_marker(path, raw) is True,
         experimental_keys=_marker_keys(path, raw),
+        null_is_a_value="required" in raw and "bootstrap" in raw and raw["bootstrap"] is None,
     )
     # A RESERVED name whose body is a MAPPING is a FIELD DECLARATION, not
     # metadata: metadata is always a scalar (`status: rc`, `value: float 0-1`,
@@ -332,7 +338,7 @@ def _build(name: str, path: tuple[str, ...], raw: object) -> Node:
     # defaults live in `relationship_floor_defaults:` because they vary per
     # predicate too — so this is fixed with a planted test rather than found by
     # the next author to try one.
-    ALWAYS_META = ("example", "bootstrap", "surface_overrides", "failure_modes", "experimental")
+    ALWAYS_META = ("example", "bootstrap", "surface_overrides", "failure_modes", "experimental", "required")
     for key, child in raw.items():
         if key in RESERVED and (key in ALWAYS_META or not isinstance(child, dict)):
             continue

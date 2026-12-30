@@ -1,0 +1,7 @@
+{
+ "passage": "AS50",
+ "fields": [
+  "relationship_defaults.precision.assertion.denial_words"
+ ],
+ "note": "A denial takes out the members it attaches to and no others."
+}

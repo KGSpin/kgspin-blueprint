@@ -1,67 +1,11 @@
-"""Two shapes kgspin-core checks when it loads a compiled bundle, checked here first so no bundle is compiled that
-the engine would refuse or silently skip. Both gates (`conformance` at lint, `compile`) call these.
+"""A shape kgspin-core reads when it loads a compiled bundle, checked here first so no bundle is compiled that the
+engine would silently skip part of. Both gates (`conformance` at lint, `compile`) call this.
 
-  gliner_label_aliases                    the map DOMAIN_TYPE -> label texts, as core's
-                                          `execution/gliner_label_aliases.py` checks it at load (core raises)
   sections.<name>.key_value_templates     the template records core's
                                           `execution/metadata_kv_blocks.build_kv_template_index` reads (core skips)
 """
 
 from __future__ import annotations
-
-# -- gliner_label_aliases: the shape core checks at load ---------------------------
-
-ALIAS_SLOT = "gliner_label_aliases"
-
-
-def declared_types(doc: dict) -> list[str]:
-    """The instance's extracted DOMAIN types (`ontology.<SPACY_TYPE>.<DOMAIN_TYPE>`)."""
-    return sorted(
-        name for body in (doc.get("ontology") or {}).values() if isinstance(body, dict)
-        for name, spec in body.items() if str(name).isupper() and isinstance(spec, dict))
-
-
-def alias_problems(doc: dict) -> list[str]:
-    """Every reason kgspin-core would refuse this instance's `gliner_label_aliases`
-    at load, plus the schema's own `list` shape. Empty when the key is absent."""
-    if ALIAS_SLOT not in doc:
-        return []
-    raw = doc[ALIAS_SLOT]
-    if not isinstance(raw, dict):
-        return [f"{ALIAS_SLOT} is {type(raw).__name__}; the schema declares a map "
-                "DOMAIN_TYPE -> list of label texts"]
-    types = declared_types(doc)
-    known = {t.casefold(): t for t in types}
-    problems: list[str] = []
-    claimed: dict[str, str] = {}
-    for type_id, labels in raw.items():
-        type_id = str(type_id)
-        where = f"{ALIAS_SLOT}.{type_id}"
-        if type_id not in types:
-            problems.append(f"{where}: {type_id!r} is not a declared extracted type of this "
-                            f"instance {types} — the type id is the world-graph join key "
-                            "and an alias must map back to one")
-        if not isinstance(labels, list) or not labels:
-            problems.append(f"{where} must be a non-empty list of label texts; got {labels!r}")
-            continue
-        for label in labels:
-            text = str(label).strip() if isinstance(label, str) else ""
-            if not text:
-                problems.append(f"{where} carries an empty or non-text label {label!r}")
-                continue
-            key = text.casefold()
-            prior = claimed.get(key)
-            if prior is not None and prior != type_id:
-                problems.append(f"{where}: label {text!r} is also claimed by {prior!r} — "
-                                "a label must map to exactly one type")
-            claimed.setdefault(key, type_id)
-            shadowed = known.get(key)
-            if shadowed is not None and shadowed != type_id:
-                problems.append(f"{where}: label {text!r} spells the distinct type id "
-                                f"{shadowed!r}")
-    return problems
-
-
 
 # -- sections.<SECTION_NAME>.key_value_templates (v6.3.14): core's parser's shape ---
 

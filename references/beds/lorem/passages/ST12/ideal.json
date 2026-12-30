@@ -1,0 +1,16 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "ST12",
+ "entities": [
+  {
+   "name": "Dorl Sax Case",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "ST12"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [],
+ "absent_relationships": []
+}

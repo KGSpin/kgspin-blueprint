@@ -1,0 +1,15 @@
+{
+ "passage": "NM43",
+ "fields": [
+  "ontology.effective_lists.PERSON.document_name_matching.key_steps",
+  "ontology.effective_lists.PERSON.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.PERSON.document_name_matching.min_full_words",
+  "ontology.effective_lists.PERSON.document_name_matching.naming",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.key_steps",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_full_words",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.naming"
+ ],
+ "bundle_variant": "names-people-without-split-initials",
+ "note": "The same text where `split_initials` is not listed: \"T.R.\" is one word, and stands for none."
+}

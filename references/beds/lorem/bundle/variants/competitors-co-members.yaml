@@ -9,6 +9,11 @@ relationships:
       co_member_pairs:
         COMPANY: cross
     seat_choice:
+      anchor_complement_seat: none
+      anchor_attachment_seat: none
+      lone_candidate_keeps_type: true
+      passive_voice: swaps_seats
+      sentence_window: {anchor: 0, cue_claim: 0}
       anchor_possessor_seat: either
       list_member_seat: object
       weights:
@@ -22,3 +27,20 @@ relationships:
           value: 0.3
         type:
           value: 0.4
+        role: {value: 0.0}
+        coordination: {value: 0.0}
+        aside: {value: 0.0}
+        possessive: {value: 0.0}
+        master_data: {value: 0.0}
+        filer_unwritten: {value: 0.0}
+        possessive_clitic: {value: 0.0}
+        attributive: {value: 0.0}
+        clause_licence: {value: 0.0}
+        subject_gate: {value: 0.0}
+        type_signature: {value: 0.0}
+        cue: {value: 0.0}
+        contradictor: {value: 0.0}
+        anchor_complement: {value: 0.0}
+        anchor_attachment: {value: 0.0}
+        birth_anchor: {value: 0.0}
+        sentence_distance: {value: 0.0}

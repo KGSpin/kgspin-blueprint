@@ -7,7 +7,8 @@ that nobody else should hold a second opinion about:
 
   THE BOOTSTRAP   what a generator WRITES into the slot, read from the schema's
                   `relationship_floor_defaults:` header — per source, with the
-                  per-PREDICATE exceptions. A number that lives in a generator
+                  per-PREDICATE exceptions (6.3.54 and earlier; 6.3.55 states
+                  none), and from 6.3.55 the one summed floor. A number that lives in a generator
                   is a calibration claim no bundle can be read against,
                   and this line has already paid for that
                   once: the rel floor moved 0.5 -> 0.3 within three hours of
@@ -29,9 +30,9 @@ A finance read of 2026-09-12 measured the cost — the H-module's real
 officer edges (0.30-0.35) and its junk (0.32-0.45) overlap, while a cue-claim
 edge carries 1.0, so no single number can admit the first and refuse the second.
 
-NOTHING IN THIS FILE NAMES A SOURCE OR A PREDICATE. The `holds_position_at`
-exception is a number in the SCHEMA; if its name appears here, the calibration
-has moved into code.
+NOTHING IN THIS FILE NAMES A SOURCE OR A PREDICATE. A predicate's exception is a
+number in the SCHEMA; if its name appears here, the calibration has moved into
+code.
 """
 
 from __future__ import annotations
@@ -52,6 +53,8 @@ HEADER_META = frozenset({"version", "surface", "slot", "ruling", "source_roster"
 #: `per_predicate` overrides a cell for one predicate and may override nothing
 #: else.
 BY_SOURCE, PER_PREDICATE = "by_source", "per_predicate"
+#: Schema v6.3.55: the one floor of the summed evidence, where a relationship declares weights and no floor.
+SUMMED = "mass"
 #: Schema v6.3.15: the cells a BOUND predicate cannot use — which source, the formation flag
 #: that restores it, the only legal cell, the refusal key. Read here; named nowhere in code.
 BOUND_UNREACHABLE = "bound_unreachable"
@@ -83,6 +86,8 @@ class Defaults:
     source_roster: str = ""
     by_source: dict = field(default_factory=dict)
     per_predicate: dict = field(default_factory=dict)
+    #: v6.3.55 `mass`, as a cell. Empty before 6.3.55.
+    summed: dict = field(default_factory=dict)
     #: v6.3.15 `bound_unreachable.rules`, as records. Empty before 6.3.15.
     bound_unreachable: tuple = ()
 
@@ -123,7 +128,7 @@ def defaults(root: dictionary.Node) -> Defaults:
     unknown = sorted(k for k in raw
                      if not str(k).startswith("_")
                      and k not in HEADER_META
-                     and k not in (BY_SOURCE, PER_PREDICATE, BOUND_UNREACHABLE))
+                     and k not in (BY_SOURCE, PER_PREDICATE, SUMMED, BOUND_UNREACHABLE))
     if unknown:
         raise FloorDefect(
             f"`relationship_floor_defaults:` declares {unknown}, which this "
@@ -183,6 +188,7 @@ def defaults(root: dictionary.Node) -> Defaults:
         source_roster=" ".join(str(raw.get("source_roster") or "").split()),
         by_source=by_source,
         per_predicate=per_predicate,
+        summed=_cell(SUMMED, raw[SUMMED]) if SUMMED in raw else {},
         bound_unreachable=_bound_rules(raw.get(BOUND_UNREACHABLE)),
     )
 
@@ -222,6 +228,20 @@ def _bound_rules(block: object) -> tuple:
             raise FloorDefect(f"`{BOUND_UNREACHABLE}.rules[{i}]` lacks {missing}")
         out.append({k: rule[k] for k in _BOUND_RULE_KEYS})
     return tuple(out)
+
+
+def starting(version: str, spec: dict) -> dict:
+    """The floor the bootstrap step writes for a predicate that declares none: the one summed floor where it declares
+    `evidence_weights`, else one cell per source, a source a BOUND predicate cannot produce at its only legal cell."""
+    declared = defaults_for(version)
+    if "evidence_weights" in spec:
+        return {SUMMED: declared.summed["value"]}
+    floor = {source: cell["value"] for source, cell in declared.by_source.items()}
+    if any(isinstance(a, dict) and a.get("bind") for a in (spec.get("anchors") or ())):
+        for rule in declared.bound_unreachable:
+            if not (spec.get("formation") or {}).get(rule["unless_formation"]):
+                floor[rule["source"]] = rule["required_cell"]
+    return floor
 
 
 def unreachable_on_bound(declared: Defaults, name: str, spec: dict) -> list[str]:

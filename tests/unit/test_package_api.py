@@ -63,7 +63,7 @@ def test_every_shipped_file_is_reachable_by_name() -> None:
     flows = sorted(p.name.removesuffix(".FLOW.yaml") for p in (REPO / "references/flows").glob("*.FLOW.yaml"))
     assert bp.genres() == genres and len(genres) == 10
     assert bp.flows() == flows and len(flows) == 8
-    assert bp.examples() == ["financial", "twowiki", "twowiki-sr"]
+    assert bp.examples() == ["financial", "twowiki"]
     assert len(bp.pipelines()) == 8
     for name in genres:
         assert bp.genre_path(name).is_file()
@@ -77,16 +77,17 @@ def test_every_shipped_file_is_reachable_by_name() -> None:
 
 
 def test_schema_archive() -> None:
-    assert bp.schema_versions() == ["6.3.54"]
-    assert bp.schema_path() == REPO / "references/schemas/v6.3.54.yaml"
+    assert bp.schema_versions() == ["6.3.54", "6.3.55"]
+    assert bp.schema_path() == bp.schema_path(bp.SCHEMA_VERSION) == REPO / "references/schemas/v6.3.55.yaml"
     assert bp.schema_path("v6.3.54") == bp.schema_path("6.3.54") == REPO / "references/schemas/v6.3.54.yaml"
-    # 6.3.54 is the schema floor: no older version is shipped
+    # 6.3.54 ships as history, below the floor: no older version is shipped
     with pytest.raises(bp.BlueprintDataError, match="no bundle schema v6.3.27"):
         bp.schema_path("6.3.27")
-    # the schema of record is the version every example declares
+    # the schema of record is the newest one, and every example declares one that ships
+    assert bp.SCHEMA_VERSION == bp.schema_versions()[-1]
     for name in bp.examples():
         doc = yaml.safe_load(bp.example_bundle(name, compiled=False).read_text(encoding="utf-8"))
-        assert doc["identity"]["bundle_schema_version"] == bp.SCHEMA_VERSION
+        assert doc["identity"]["bundle_schema_version"] in bp.schema_versions()
 
 
 @pytest.mark.parametrize("call, kind", [

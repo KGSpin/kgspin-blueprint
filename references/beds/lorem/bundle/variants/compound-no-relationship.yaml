@@ -1,0 +1,23 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# As compound-keeps-maker, with the trade marks a cue for ALPHA and none for a product: no declared relationship joins
+# a company to an ALPHA.
+compound_formation:
+  enabled: true
+  predicate: offers
+ontology:
+  NORP:
+    ALPHA:
+      anchors:
+      - tokens:
+        - ™
+        position: trailing
+        surface: strip
+        role: delimiter
+  PRODUCT:
+    COMMERCIAL_OFFERING:
+      anchors: []
+relationships:
+  offers:
+    embedded_master: "off"

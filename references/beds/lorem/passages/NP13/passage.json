@@ -1,0 +1,9 @@
+{
+ "passage": "NP13",
+ "fields": [
+  "identity_resolution.null_prior_by_genre.news_article.signal_weights.type_evidence"
+ ],
+ "bundle_variant": "null-prior-by-genre-strict-seat",
+ "genre": "news_article",
+ "note": "NP02 as a news article, whose own record of the prior counts no signal."
+}

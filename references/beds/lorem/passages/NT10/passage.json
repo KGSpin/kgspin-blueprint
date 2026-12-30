@@ -1,0 +1,8 @@
+{
+ "passage": "NT10",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.anchors"
+ ],
+ "flow_variant": "lorem_fan_out_rapid",
+ "note": "A title beside a name on a fan-out flow with no name detector, and a company in another sentence. The title types the name a leader; it states no company, so there is no relationship."
+}

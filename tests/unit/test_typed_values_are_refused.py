@@ -150,14 +150,8 @@ ENGINE_READS = [
     ("financial", SEAT, 0),
     ("financial", SEAT, 2.5),
     ("financial", SEAT, {"value": 0.5}),
-    ("financial", SEAT, None),
     ("financial", SEAT[:-1] + ("co_member",), -0.5),
     ("financial", WINDOW + ("anchor",), {"value": 0}),
-    ("financial", WINDOW + ("anchor",), None),
-    ("financial", WINDOW, None),
-    ("financial", ("relationships", "offers", "seat_choice"), None),
-    ("financial", ("relationship_defaults",), None),
-    ("financial", ("relationships", "competes_with", "formation"), None),
     ("financial", ("relationships", "acquired", "contradictors"), ["assets"]),
     ("financial", ("scenarios",), None),
     ("twowiki", REL_CELL, 1.0),
@@ -200,6 +194,17 @@ def _compiled(tmp_path: Path, doc: dict, name: str, tag: str) -> dict:
     return artifact
 
 
+#: A null under a setting every bundle writes is that setting not written.
+REQUIRED_NULLS = [SEAT, WINDOW + ("anchor",), WINDOW, ("relationships", "offers", "seat_choice"),
+                  ("relationships", "competes_with", "formation")]
+
+
+@pytest.mark.parametrize("path", REQUIRED_NULLS, ids=lambda p: ".".join(p[-2:]))
+def test_MUST_FAIL_a_null_under_a_required_setting_is_that_setting_missing(tmp_path, path):
+    for out in _both(tmp_path, _write(tmp_path, _set(_bundle("financial"), path, None))):
+        assert "is not written" in out and ".".join(path) in out
+
+
 @pytest.mark.parametrize("name, path, value", ENGINE_READS,
                          ids=[f"{n}:{'.'.join(p[-2:])}={v!r}" for n, p, v in ENGINE_READS])
 def test_the_declared_types_admit_what_the_engine_admits(tmp_path, name, path, value):
@@ -212,6 +217,44 @@ def test_the_declared_types_admit_what_the_engine_admits(tmp_path, name, path, v
     elif isinstance(value, dict) and None in value.values():
         stripped = {k: v for k, v in value.items() if v is not None}
         assert artifact == _compiled(tmp_path, _set(_bundle(name), path, stripped), name, "deleted")
+
+
+# -- what says that a common word is a name on record ----------------------------------------------------------------
+
+PRIOR = ("identity_resolution", "null_prior")
+GENRE = {"arm": "on", "weight_source": "declared", "weight": {"value": 0.5}, "midpoint": 0.5,
+         "signal_weights": dict.fromkeys(("type_evidence", "name_case", "document_corroboration", "embedded_master"), 1.0)}
+
+
+@pytest.mark.parametrize("name", ["type_evidence", "name_case", "document_corroboration", "embedded_master"])
+def test_MUST_FAIL_a_signal_with_no_written_weight_is_named(tmp_path, name):
+    path = PRIOR + ("signal_weights", name)
+    for out in _both(tmp_path, _write(tmp_path, _without(_bundle("financial"), path))):
+        assert ".".join(path) in out, out[-1500:]
+
+
+@pytest.mark.parametrize("path", [PRIOR + ("signal_weights",), PRIOR + ("midpoint",), CELL[:-1] + ("capitalization",),
+                                  CELL[:-1] + ("sentence_opening",)], ids=lambda p: p[-1])
+def test_MUST_FAIL_a_missing_name_setting_is_named(tmp_path, path):
+    for out in _both(tmp_path, _write(tmp_path, _without(_bundle("financial"), path))):
+        assert "is not written" in out and ".".join(path) in out, out[-1500:]
+
+
+@pytest.mark.parametrize("path, value", [(("midpoint",), 1.5), (("midpoint",), "half"),
+                                         (("signal_weights", "name_case"), -0.5), (("signal_weights", "ghost"), 1.0)],
+                         ids=["midpoint-above-one", "midpoint-word", "negative-weight", "unknown-signal"])
+def test_MUST_FAIL_a_signal_weight_or_midpoint_outside_its_range_is_refused(tmp_path, path, value):
+    for out in _both(tmp_path, _write(tmp_path, _set(_bundle("financial"), PRIOR + path, value))):
+        assert "null_prior" in out and path[-1] in out, out[-1500:]
+
+
+@pytest.mark.parametrize("left_out", ["signal_weights", "midpoint"])
+def test_MUST_FAIL_an_armed_genre_record_is_whole(tmp_path, left_out):
+    by_genre = ("identity_resolution", "null_prior_by_genre")
+    assert _compiled(tmp_path, _set(_bundle("lorem"), by_genre, {"news_article": GENRE}), "lorem", "whole")
+    record = {k: v for k, v in GENRE.items() if k != left_out}
+    for out in _both(tmp_path, _write(tmp_path, _set(_bundle("lorem"), by_genre, {"news_article": record}))):
+        assert f"null_prior_by_genre.news_article.{left_out}" in out, out[-1500:]
 
 
 # -- the later stages, and the carry assertions --------------------------------------------------------------------

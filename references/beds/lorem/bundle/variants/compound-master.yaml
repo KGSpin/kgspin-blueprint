@@ -1,0 +1,19 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# As compound-keeps-maker, with a company's floor above what one model vote gives and no null prior: only the
+# master-data vote takes the maker's name over its floor, and whether it counts is the flow's
+# `cut_name_master_min_families`.
+compound_formation:
+  enabled: true
+  predicate: offers
+identity_resolution:
+  null_prior:
+    arm: 'off'
+ontology:
+  ORG:
+    COMPANY:
+      confidence_floor: 0.9
+relationships:
+  offers:
+    embedded_master: "off"

@@ -1,0 +1,8 @@
+{
+ "passage": "CP02",
+ "fields": [
+  "evidence_weights.COMPANY.capitalization"
+ ],
+ "bundle_variant": "capital-opening-sentence",
+ "note": "CP01 where only a capital that opens a sentence votes."
+}

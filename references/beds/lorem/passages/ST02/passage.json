@@ -1,0 +1,8 @@
+{
+ "passage": "ST02",
+ "fields": [
+  "ontology.effective_lists.COMPANY.span_completion_max_extension_tokens"
+ ],
+ "bundle_variant": "completion-adds-one",
+ "note": "The same text where a completion may add one word. The form has two, so the name stays as the detectors read it."
+}

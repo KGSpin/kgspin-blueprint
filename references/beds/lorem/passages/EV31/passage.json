@@ -1,6 +1,7 @@
 {
  "passage": "EV31",
  "fields": [
+  "relationships.acquired.contradictors",
   "relationships.acquired.anchors"
  ],
  "bundle_variant": "contradictor-mass",

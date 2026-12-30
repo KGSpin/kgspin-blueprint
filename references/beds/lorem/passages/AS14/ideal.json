@@ -1,0 +1,41 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AS14",
+ "entities": [
+  {
+   "name": "Dana Quillon",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "AS14"
+   ]
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS14"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Dana Quillon",
+   "predicate": "holds_position_at",
+   "object": "Orvik Corporation",
+   "passages": [
+    "AS14"
+   ],
+   "fields": [
+    {
+     "field": "title",
+     "value": "chief executive officer"
+    },
+    {
+     "field": "tense",
+     "value": "past"
+    }
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

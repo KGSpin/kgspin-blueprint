@@ -1,0 +1,30 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "SG02",
+ "entities": [
+  {
+   "name": "Talbrin Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "SG02"
+   ]
+  },
+  {
+   "name": "Orvel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "SG02"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Talbrin Corporation",
+   "predicate": "acquired",
+   "object": "Orvel Corporation",
+   "passages": [
+    "SG02"
+   ]
+  }
+ ]
+}

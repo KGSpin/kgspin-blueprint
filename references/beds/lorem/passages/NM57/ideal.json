@@ -1,0 +1,42 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM57",
+ "entities": [
+  {
+   "name": "J. A. Marrow",
+   "type": "CORPORATE_LEADER",
+   "aliases": [
+    "John Adam Marrow"
+   ],
+   "passages": [
+    "NM57"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM57"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "J. A. Marrow",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM57"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "John Adam Marrow",
+   "passages": [
+    "NM57"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

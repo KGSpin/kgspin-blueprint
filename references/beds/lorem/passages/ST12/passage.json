@@ -1,0 +1,8 @@
+{
+ "passage": "ST12",
+ "fields": [
+  "ontology.PRODUCT.anchors[0].birth_max_tokens"
+ ],
+ "bundle_variant": "case-names-two-words",
+ "note": "The same text with two words at most."
+}

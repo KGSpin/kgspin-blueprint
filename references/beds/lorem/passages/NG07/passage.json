@@ -2,7 +2,7 @@
  "passage": "NG07",
  "fields": [
   "relationships.divested.anchors",
-  "relationships.divested.negation"
+  "relationship_defaults.precision.assertion.marker_links"
  ],
- "note": "The negated anchor stands after both mentions (a relative clause), with the later mention right before it and no other name after it in the sentence, so it governs the pair at admission and the edge is refused."
+ "note": "The denied verb stands behind both names, in a relative clause; the parse joins it to them."
 }

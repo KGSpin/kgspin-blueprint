@@ -1,8 +1,8 @@
 """An armed `formation.possessive_is_rel_marker` needs the seat its possessor takes, `formation.possessor_seat`.
 
 The marker says a possessor takes a seat of the relationship; `possessor_seat`, beside it, says which (`subject` or
-`object`). Absent, the possessive marks nothing, so the compiler and the linter refuse an armed marker without it,
-naming both fields, and refuse any other value. Declaring the seat arms no weighted seat choice. The old spelling,
+`object`), and `none` that it takes none. The compiler and the linter refuse an armed marker beside `none`, naming both
+fields, a seat that is not written, and any other value. Declaring the seat arms no weighted seat choice. The old spelling,
 `seat_choice.possessive_seat`, is refused as retired. kgspin-core refuses the same bundles when it loads them.
 """
 from __future__ import annotations
@@ -51,12 +51,13 @@ def test_a_declared_seat_is_not_flagged(seat):
     assert cues.possessor_seat_problems(_doc(seat)) == []
 
 
-def test_MUST_FAIL_an_armed_marker_with_no_seat_is_an_error_naming_both_fields():
-    problems = cues.possessor_seat_problems(_doc())
+@pytest.mark.parametrize("seat", ["none", ...], ids=["none", "not written"])
+def test_MUST_FAIL_an_armed_marker_with_no_seat_is_an_error_naming_both_fields(seat):
+    problems = cues.possessor_seat_problems(_doc(seat))
     assert [p.level for p in problems] == [cues.ERROR]
     msg = problems[0].message
     assert f"relationships.{REL}.formation.possessive_is_rel_marker" in msg
-    assert f"relationships.{REL}.formation.possessor_seat is absent" in msg
+    assert f"relationships.{REL}.formation.possessor_seat names no seat" in msg
 
 
 @pytest.mark.parametrize("where", ["defaults", "relationship"])
@@ -73,42 +74,45 @@ def test_MUST_FAIL_the_seat_choice_spelling_is_retired(tmp_path, capsys, where):
     assert rc != 0 and not target.exists()
 
 
-def test_MUST_FAIL_the_compiler_refuses_it_and_writes_nothing(tmp_path, capsys):
+@pytest.mark.parametrize("seat, said", [("none", "formation.possessor_seat names no seat"),
+                                        (..., "formation.possessor_seat is not written")], ids=["none", "not written"])
+def test_MUST_FAIL_the_compiler_refuses_it_and_writes_nothing(tmp_path, capsys, seat, said):
     target = tmp_path / "out" / "bundle.json"
-    rc = compile.main(["--instance", str(_write(tmp_path, _doc())), "--output", str(target)])
+    rc = compile.main(["--instance", str(_write(tmp_path, _doc(seat))), "--output", str(target)])
     out = capsys.readouterr().out
     assert rc != 0
-    assert "REFUSING to compile" in out and "formation.possessor_seat is absent" in out
+    assert "REFUSING to compile" in out and said in out
     assert not target.exists()
 
 
-def test_MUST_FAIL_the_linter_refuses_it(tmp_path, capsys):
-    assert conformance.main([str(_write(tmp_path, _doc()))]) == 1
-    assert "formation.possessor_seat is absent" in capsys.readouterr().out
+@pytest.mark.parametrize("seat, said", [("none", "formation.possessor_seat names no seat"),
+                                        (..., "formation.possessor_seat is not written")], ids=["none", "not written"])
+def test_MUST_FAIL_the_linter_refuses_it(tmp_path, capsys, seat, said):
+    assert conformance.main([str(_write(tmp_path, _doc(seat)))]) == 1
+    assert said in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("seat", ["subject", "object"])
 def test_a_declared_seat_needs_no_coreference_list_and_draws_no_warning(seat):
     # the example arms the marker with no `subject_coreference` list: the declared seat is the whole requirement
     doc = _doc(seat)
-    assert doc["relationships"][REL]["formation"].get("subject_coreference") is None
+    assert doc["relationships"][REL]["formation"]["subject_coreference"] == "disabled"
     assert [p for p in cues.formation_warnings(doc) if f"relationships.{REL}." in p.message] == []
 
 
 @pytest.mark.parametrize("seat", ["subject", "object"])
-def test_the_compiler_carries_the_declared_seat_and_no_seat_choice_from_it(tmp_path, capsys, seat):
+def test_the_compiler_carries_the_declared_seat_and_the_seat_choice_stays_as_written(tmp_path, capsys, seat):
     target = tmp_path / "out" / "bundle.json"
     doc = _doc(seat)
-    doc["relationships"][REL].pop("seat_choice", None)
     rc = compile.main(["--instance", str(_write(tmp_path, doc)), "--output", str(target)])
     capsys.readouterr()
     assert rc == 0
     compiled = json.loads(target.read_text(encoding="utf-8"))
     assert compiled["relationships"][REL]["formation"]["possessor_seat"] == seat
-    assert "seat_choice" not in compiled["relationships"][REL]
+    assert compiled["relationships"][REL]["seat_choice"] == doc["relationships"][REL]["seat_choice"]
 
 
-@pytest.mark.parametrize("value", ["either", "none"])
+@pytest.mark.parametrize("value", ["either", "both"])
 def test_MUST_FAIL_a_value_outside_the_legal_values_is_refused_naming_them(tmp_path, capsys, value):
     assert any(f"formation.possessor_seat is {value!r}, not a legal value" in p.message
                for p in cues.possessor_seat_problems(_doc(value)))

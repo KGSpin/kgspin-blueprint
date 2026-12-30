@@ -1,0 +1,60 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM40",
+ "entities": [
+  {
+   "name": "René Vennick",
+   "type": "CORPORATE_LEADER",
+   "also": [
+    "Rene Vennick"
+   ],
+   "aliases": [
+    "Rene Vennick"
+   ],
+   "passages": [
+    "NM40"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM40"
+   ]
+  },
+  {
+   "name": "Brask Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM40"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "René Vennick",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM40"
+   ]
+  },
+  {
+   "subject": "René Vennick",
+   "predicate": "holds_position_at",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM40"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Rene Vennick",
+   "passages": [
+    "NM40"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

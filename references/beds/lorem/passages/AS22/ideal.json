@@ -1,0 +1,37 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AS22",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS22"
+   ]
+  },
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS22"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Castrel Corporation",
+   "passages": [
+    "AS22"
+   ],
+   "fields": [
+    {
+     "field": "tense",
+     "value": "future"
+    }
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

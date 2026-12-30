@@ -1,0 +1,37 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AS17",
+ "entities": [
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS17"
+   ]
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS17"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Pellam Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Orvik Corporation",
+   "passages": [
+    "AS17"
+   ],
+   "fields": [
+    {
+     "field": "tense",
+     "value": "past"
+    }
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

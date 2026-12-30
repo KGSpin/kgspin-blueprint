@@ -1,0 +1,10 @@
+{
+ "passage": "LM17",
+ "fields": [
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.every_anchor.position",
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.every_anchor.birth",
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.every_anchor.birth_max_tokens"
+ ],
+ "bundle_variant": "every-kit",
+ "note": "ST07 where the list states once what each of its anchors does."
+}

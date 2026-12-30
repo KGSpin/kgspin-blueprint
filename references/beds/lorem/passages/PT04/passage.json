@@ -1,0 +1,9 @@
+{
+ "passage": "PT04",
+ "fields": [
+  "evidence_weights.CORPORATE_LEADER.seat_prior.value"
+ ],
+ "bundle_variant": "leader-seat-by-role",
+ "flow_variant": "lorem_rapid",
+ "note": "A company in the leader's seat stays a company: a company is no kind of leader, so the seat casts no vote on it."
+}

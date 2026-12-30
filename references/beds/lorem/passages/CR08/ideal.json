@@ -1,0 +1,45 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CR08",
+ "entities": [
+  {
+   "name": "Orchard",
+   "type": "COMPANY",
+   "passages": [
+    "CR08"
+   ]
+  },
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CR08"
+   ]
+  },
+  {
+   "name": "Orchard Murell Kit",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "CR08"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orchard",
+   "predicate": "acquired",
+   "object": "Harvell Corporation",
+   "passages": [
+    "CR08"
+   ]
+  },
+  {
+   "subject": "Orchard",
+   "predicate": "offers",
+   "object": "Orchard Murell Kit",
+   "passages": [
+    "CR08"
+   ]
+  }
+ ]
+}

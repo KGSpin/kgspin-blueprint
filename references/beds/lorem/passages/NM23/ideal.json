@@ -1,0 +1,33 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM23",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM23"
+   ]
+  },
+  {
+   "name": "Quellor Suite",
+   "type": "COMMERCIAL_OFFERING",
+   "aliases": [],
+   "passages": [
+    "NM23"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Quellor Suite",
+   "passages": [
+    "NM23"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

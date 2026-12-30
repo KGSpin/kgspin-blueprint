@@ -1,0 +1,26 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM58",
+ "entities": [
+  {
+   "name": "T. Quarle",
+   "type": "PERSON",
+   "aliases": [
+    "Thomas Quarle"
+   ],
+   "passages": [
+    "NM58"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Thomas Quarle",
+   "passages": [
+    "NM58"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

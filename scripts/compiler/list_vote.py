@@ -1,4 +1,4 @@
-"""Schema v6.3.42's `list_vote` — the list expected-type vote's bundle-level levers, refused and filled in one place.
+"""Schema v6.3.42's `list_vote` — the list expected-type vote's bundle-level levers, refused in one place.
 
 the list expected-type vote (2026-11-11).
 
@@ -10,10 +10,7 @@ ask this module, so an author is told one thing wherever they ask. From 6.3.42 i
 (`validator.list_vote.min_margin`) a cell that is not a number or `{value, lineage?}`, a value that is not a finite
 number in [0, 1), a lineage outside `bootstrap | universal_row | measured`, and an unknown child of `list_vote`.
 
-THE FILL (`compiled`). An instance that omits a child compiles WITH the child's `bootstrap:` as the dictionary at the
-instance's own version states it — read, never written here — so every compiled bundle carries
-`list_vote.min_margin = {value: 0.4, lineage: bootstrap}` unless it declares its own. The fill is at COMPILE and
-never in a migration: writing a calibration cell into an instance is what a migration may never do.
+A bundle that leaves `min_margin` out is refused by the required-settings check (`scripts/compiler/required.py`).
 """
 
 from __future__ import annotations
@@ -84,16 +81,3 @@ def problems(doc: dict) -> list[str]:
     if MIN_MARGIN in block:
         out.extend(_cell_problem(block[MIN_MARGIN], f"{SLOT}.{MIN_MARGIN}"))
     return out
-
-
-def compiled(doc: dict) -> dict | None:
-    """The `list_vote` key of the compiled artifact: the instance's cells verbatim, each omitted child filled at its
-    dictionary `bootstrap:`."""
-    declared = doc.get(SLOT) if isinstance(doc.get(SLOT), dict) else {}
-    out: dict = {}
-    for name, row in children(_version_text(doc)).items():
-        if name in declared:
-            out[name] = declared[name]
-        elif isinstance(row.get("bootstrap"), dict):
-            out[name] = dict(row["bootstrap"])
-    return out or None

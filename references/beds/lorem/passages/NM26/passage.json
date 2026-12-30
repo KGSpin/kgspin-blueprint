@@ -1,0 +1,8 @@
+{
+ "passage": "NM26",
+ "fields": [
+  "vocabulary.person_name_patterns"
+ ],
+ "bundle_variant": "person-name-patterns-none",
+ "note": "The bundle declares no written shape of a person's name, so no name is refused for its shape."
+}

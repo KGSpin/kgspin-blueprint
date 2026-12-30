@@ -1,0 +1,8 @@
+{
+ "passage": "NM21",
+ "fields": [
+  "ontology.effective_lists.COMPANY.document_name_matching.key_steps",
+  "ontology.effective_lists.COMPANY.document_name_matching.naming"
+ ],
+ "note": "Two legal forms on one name are two companies, and the name without one joins neither."
+}

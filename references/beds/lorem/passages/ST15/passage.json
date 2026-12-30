@@ -1,0 +1,8 @@
+{
+ "passage": "ST15",
+ "fields": [
+  "relationships.acquired.excludes"
+ ],
+ "bundle_variant": "divested-excludes-nothing",
+ "note": "CT07 where one of the two relationships names the other. One side is enough: no pair is both acquired and divested."
+}

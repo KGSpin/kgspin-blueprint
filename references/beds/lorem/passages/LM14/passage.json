@@ -1,0 +1,9 @@
+{
+ "passage": "LM14",
+ "fields": [
+  "entry_matching.self_reference.case"
+ ],
+ "main_entity": "SpinCo",
+ "bundle_variant": "self-reference-as-written",
+ "note": "The same text where the words are compared as written: \"We\" is not \"we\"."
+}

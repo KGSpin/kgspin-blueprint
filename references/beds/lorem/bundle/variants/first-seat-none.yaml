@@ -1,0 +1,8 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# `derives_from` takes no seat from reading order: nothing says which of two names on one side of the cue is the
+# subject.
+relationships:
+  derives_from:
+    reading_order_first_seat: none

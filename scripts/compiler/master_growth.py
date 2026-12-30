@@ -17,8 +17,9 @@ Per entity type, beside its `master_data`:
 
 THE SAME NAMES AND VALUE RULES AS THE GROWTH SETTINGS FILE. A record here is, key for key, one record of the growth
 settings file (`kgspin-growth-settings/1`) that kgspin-interface reads with `MasterGrowthSettings.from_source`, and
-these rules are that reader's rules. The compiled bundle carries both keys verbatim in
-`ontology.effective_lists.<TYPE>`, so `settings_file(compiled)` is exactly that file: `{"format", "types": {<TYPE>:
+these rules are that reader's rules, with one addition: from schema 6.3.55 a number may be left out, and
+`settings_file` writes the schema's default for it, because that reader requires every number. The compiled bundle
+carries both keys verbatim in `ontology.effective_lists.<TYPE>`, so `settings_file(compiled)` is that file: `{"format", "types": {<TYPE>:
 {"master_growth", "master_growth_by_genre"}}}`, which kgspin-interface's `growth_settings_types` and
 `resolve_master_growth` read. A test holds these refusals to that reader.
 
@@ -29,6 +30,7 @@ The walk of the schema already refuses an unknown key and a value outside an enu
 
 from __future__ import annotations
 
+import copy
 import math
 from decimal import Decimal, InvalidOperation
 from functools import cache
@@ -130,7 +132,8 @@ def record_problems(where: str, record: object) -> list[str]:
             if key in match and (problem := decimal_problem(match[key])):
                 out.append(f"{DECIMAL} {where}.match.{key}: {problem}; the schema declares a decimal in [0, 1] "
                            f"with at most {MAX_PLACES} decimal places")
-        if ("blend_weight" in match) != (match.get("ranking", "core") == "blend"):
+        blend = match.get("ranking", "core") == "blend"
+        if ("blend_weight" in match) != blend:
             out.append(f"{BLEND_WEIGHT} {where}.match.blend_weight is written exactly when `ranking` is 'blend' "
                        f"(ranking {match.get('ranking', 'core')!r})")
     admission = record.get("admission")
@@ -175,9 +178,9 @@ def problems(doc: dict, *, genres_dir: Path = GENRES) -> list[str]:
 
 def settings_file(compiled: dict) -> dict:
     """The growth settings file (`kgspin-growth-settings/1`) a compiled bundle's growth keys make: for each type
-    whose `ontology.effective_lists.<TYPE>` carries either key, those keys verbatim. A type with neither is `off`
+    whose `ontology.effective_lists.<TYPE>` carries either key, those keys as written. A type with neither is `off`
     and is left out, as the file leaves it out."""
     lists = ((compiled or {}).get("ontology") or {}).get("effective_lists") or {}
-    types = {name: {slot: block[slot] for slot in SLOTS if slot in block}
+    types = {name: {slot: copy.deepcopy(block[slot]) for slot in SLOTS if slot in block}
              for name, block in sorted(lists.items()) if isinstance(block, dict) and any(s in block for s in SLOTS)}
     return {"format": FORMAT, "types": types}

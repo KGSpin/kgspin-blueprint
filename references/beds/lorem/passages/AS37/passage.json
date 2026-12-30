@@ -1,0 +1,8 @@
+{
+ "passage": "AS37",
+ "fields": [
+  "relationship_defaults.precision.assertion.marker_links",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "A denial denied states the fact."
+}

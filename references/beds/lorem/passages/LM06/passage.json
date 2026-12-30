@@ -1,0 +1,8 @@
+{
+ "passage": "LM06",
+ "fields": [
+  "entry_matching.stoplist.case"
+ ],
+ "bundle_variant": "stoplist-as-written",
+ "note": "The same text where a stoplist word is compared as written: \"Voucher\" is not \"voucher\"."
+}

@@ -1,0 +1,8 @@
+{
+ "passage": "CP05",
+ "fields": [
+  "evidence_weights.COMPANY.sentence_opening"
+ ],
+ "bundle_variant": "capital-opening-sentence",
+ "note": "An ordinary word opening its sentence is capitalised whatever it is, so that capital votes for nothing."
+}

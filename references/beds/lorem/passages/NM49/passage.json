@@ -1,0 +1,16 @@
+{
+ "passage": "NM49",
+ "fields": [
+  "ontology.effective_lists.PERSON.document_name_matching_by_genre.news_article.key_steps",
+  "ontology.effective_lists.PERSON.document_name_matching_by_genre.news_article.min_matched_tokens",
+  "ontology.effective_lists.PERSON.document_name_matching_by_genre.news_article.min_full_words",
+  "ontology.effective_lists.PERSON.document_name_matching_by_genre.news_article.naming",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching_by_genre.news_article.key_steps",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching_by_genre.news_article.min_matched_tokens",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching_by_genre.news_article.min_full_words",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching_by_genre.news_article.naming"
+ ],
+ "bundle_variant": "names-people-by-genre",
+ "genre": "news_article",
+ "note": "The record of the genre replaces the base one: in a news article one word alone joins nobody."
+}

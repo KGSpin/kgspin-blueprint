@@ -1,0 +1,57 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM15",
+ "entities": [
+  {
+   "name": "O. Vennick",
+   "type": "CORPORATE_LEADER",
+   "aliases": [
+    "Orla Vennick"
+   ],
+   "passages": [
+    "NM15"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM15"
+   ]
+  },
+  {
+   "name": "Brask Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM15"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "O. Vennick",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM15"
+   ]
+  },
+  {
+   "subject": "O. Vennick",
+   "predicate": "holds_position_at",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM15"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Orla Vennick",
+   "passages": [
+    "NM15"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

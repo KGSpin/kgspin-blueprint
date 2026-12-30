@@ -1,0 +1,12 @@
+{
+ "passage": "NM67",
+ "fields": [
+  "ontology.effective_lists.COMPANY.document_name_matching.key_steps",
+  "ontology.effective_lists.COMPANY.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.COMPANY.document_name_matching.min_full_words",
+  "ontology.effective_lists.COMPANY.document_name_matching.naming"
+ ],
+ "bundle_variant": "names-company-ordered-tokens",
+ "flow_variant": "lorem_fan_out",
+ "note": "No type is tied to the rule: two organisations joined by a list word, with a company record that lists `ordered_tokens`. KNOWN LIMIT, scored as a miss: the first, written only at the head of the list, is no entity."
+}

@@ -1,0 +1,40 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CU04",
+ "entities": [
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CU04"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_relationships": [
+  {
+   "subject": "Harvell et al",
+   "predicate": "acquired",
+   "object": "Pellam Corporation",
+   "passages": [
+    "CU04"
+   ]
+  },
+  {
+   "subject": "Harvell et al.",
+   "predicate": "acquired",
+   "object": "Pellam Corporation",
+   "passages": [
+    "CU04"
+   ]
+  },
+  {
+   "subject": "Harvell",
+   "predicate": "acquired",
+   "object": "Pellam Corporation",
+   "passages": [
+    "CU04"
+   ]
+  }
+ ]
+}

@@ -4,7 +4,7 @@ name: discovery-rapid
 version: v1
 description: >
   Rapid Discovery — the lightest zero-token discovery path. spaCy NER
-  only; no greedy-harvester, no the relation model (relex by default; see relation_model) / NLI / pairwise. Fastest
+  only; no greedy-harvester, no the relation model (named by the flow) / NLI / pairwise. Fastest
   "who is in this document" question; lowest recall ceiling among the
   discovery family. ADR §6 canonical S/M/L matrix entry
   (discovery × rapid).

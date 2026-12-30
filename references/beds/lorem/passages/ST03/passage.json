@@ -1,0 +1,8 @@
+{
+ "passage": "ST03",
+ "fields": [
+  "relationship_defaults.precision.assertion.denial_weight"
+ ],
+ "bundle_variant": "denial-weight-zero",
+ "note": "A denial costs nothing here, so what the sentence denies is asserted. ST04 is the same text at the weight of lorem.yaml."
+}

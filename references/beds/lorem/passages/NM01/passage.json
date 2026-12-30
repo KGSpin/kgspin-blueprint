@@ -1,0 +1,7 @@
+{
+ "passage": "NM01",
+ "fields": [
+  "ontology.effective_lists.PERSON.document_name_matching.key_steps"
+ ],
+ "note": "No type of person declares which spellings are one: \"Orla Vennick\" and \"O. Vennick\" are two entities."
+}

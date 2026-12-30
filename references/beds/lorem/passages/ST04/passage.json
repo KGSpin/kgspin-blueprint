@@ -1,0 +1,7 @@
+{
+ "passage": "ST04",
+ "fields": [
+  "relationship_defaults.precision.assertion.denial_weight"
+ ],
+ "note": "The denial stands away from the verb it denies, which the parse reads."
+}

@@ -1,0 +1,11 @@
+{
+ "passage": "NP17",
+ "fields": [
+  "identity_resolution.null_prior_by_genre.news_article.arm",
+  "identity_resolution.null_prior_by_genre.news_article.weight.value",
+  "identity_resolution.null_prior_by_genre.news_article.midpoint"
+ ],
+ "bundle_variant": "null-prior-by-genre",
+ "genre": "news_article",
+ "note": "An even case in a news article, decided by the news record's own prior and midpoint."
+}

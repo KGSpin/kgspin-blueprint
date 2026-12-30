@@ -1,0 +1,18 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# `bound_leader` types its object seat by its role, behind the bed's own trigger "appointed" and no bound anchor, and a
+# seat's vote for a leader weighs more than the type's confidence floor.
+ontology:
+  PERSON:
+    CORPORATE_LEADER:
+      evidence_weights:
+        seat_prior:
+          value: 0.6
+relationships:
+  bound_leader:
+    anchors:
+    - tokens:
+      - appointed
+    formation:
+      object_typing_by_role: enabled

@@ -158,6 +158,12 @@ lists:
     - Bank
     - Company
     - Partners
+  contrast_markers:
+    type: words
+    entries:
+    - rather than
+    - instead of
+    - without
   copulas:
     type: words
     entries:
@@ -294,6 +300,22 @@ lists:
       - det
       verb_tags:
       - VERB
+      coordinator:
+      - cc
+      punctuation:
+      - punct
+      negation:
+      - neg
+      auxiliary:
+      - aux
+      - auxpass
+      - aux:pass
+      clause_opener:
+      - mark
+      statement_complement:
+      - xcomp
+      - ccomp
+      - csubj
       auxiliary_tags:
       - AUX
       pronoun_tags:
@@ -303,6 +325,9 @@ lists:
       noun_tags:
       - NOUN
       - PROPN
+  family_name_position:
+    type: single
+    value: last
   function_verbs:
     type: words
     entries:
@@ -369,6 +394,47 @@ lists:
     - 'no'
     - several
     - some
+  generation_suffixes:
+    type: words
+    entries:
+    - Jr.
+    - Sr.
+    - Jnr.
+    - Snr.
+    - Junior
+    - Senior
+    - I
+    - II
+    - III
+    - IV
+    - V
+    - VI
+    - VII
+    - VIII
+    - IX
+    - X
+    - XI
+    - XII
+    - XIII
+    - XIV
+    - XV
+    - XVI
+    - XVII
+    - XVIII
+    - XIX
+    - XX
+    - XXI
+    - XXII
+    - XXIII
+    - XXIV
+    - XXV
+  initial_patterns:
+    type: pattern
+    entries:
+    - key: initial
+      pattern: ^\p{Lu}\.$
+      meaning: A single capital and its full stop stands for a given name.
+      enabled: true
   interrogatives:
     type: words
     entries:
@@ -381,6 +447,13 @@ lists:
     - whom
     - whose
     - why
+  joined_initials_patterns:
+    type: pattern
+    entries:
+    - key: joined_initials
+      pattern: ^(?:\p{Lu}\.){2,}$
+      meaning: Two or more capitals, each with its full stop, written with no space between them.
+      enabled: true
   list_delimiters:
     type: words
     entries:
@@ -420,6 +493,34 @@ lists:
     - ter
     - van
     - von
+  name_titles:
+    type: words
+    entries:
+    - Mr.
+    - Mrs.
+    - Ms.
+    - Miss
+    - Mx.
+    - Dr.
+    - Prof.
+    - Rev.
+    - Hon.
+    - Sir
+    - Dame
+    - Lord
+    - Lady
+    - Madam
+    - Ma'am
+    - Adm.
+    - Capt.
+    - Cmdr.
+    - Col.
+    - Cpl.
+    - Gen.
+    - Lt.
+    - Maj.
+    - Pvt.
+    - Sgt.
   name_token_patterns:
     type: pattern
     entries:
@@ -431,13 +532,14 @@ lists:
   negation_markers:
     type: words
     entries:
-    - not
-    - no longer
-    - formerly
-    - former
-    - previously
-    - ceased to
-    - ceased
+    - 'no'
+    - neither
+    - at no time
+    - fail to
+    - failed to
+    - declined to
+    - denied
+    - abandoned
   non_terminal_period_patterns:
     type: pattern
     entries:
@@ -485,6 +587,18 @@ lists:
       - Past
       VerbForm:
       - Part
+  person_name_patterns:
+    type: pattern
+    entries:
+    - key: capitalised_run
+      pattern: '^(?:\p{Lu}[.,]*|\p{Lu}(?!\p{Lu})(?=\S*\p{Ll})\S+)(?:(?: (?:\p{Lu}[.,]*|\p{Lu}(?!\p{Lu})(?=\S*\p{Ll})\S+|[.,]*\p{Ll}{1,3}[.,]*))* (?:\p{Lu}[.,]*|\p{Lu}(?!\p{Lu})(?=\S*\p{Ll})\S+|[.,]*[IVX]+[.,]*))?$'
+      meaning: One or more words, each an initial or a capital followed by lower-case letters. Inside the name a word of
+        one to three lower-case letters may stand ("van", "de"). The last word may be a roman numeral.
+      enabled: true
+    - key: capitals_run
+      pattern: '^(?:(?!\S*\p{Ll})\S*\p{Lu}\S*|[.,]*\p{L}[.,]*)(?: (?:(?!\S*\p{Ll})\S*\p{Lu}\S*|[.,]*\p{L}[.,]*))+$'
+      meaning: Two or more words written wholly in capitals, as on a signature line. One word in capitals does not match.
+      enabled: true
   possessive_clitics:
     type: words
     entries:
@@ -511,6 +625,14 @@ lists:
     entries:
       PronType:
       - Rel
+  speculation_markers:
+    type: words
+    entries:
+    - may
+    - could
+    - would
+    - considering
+    - if
   statute_terms:
     type: words
     entries:

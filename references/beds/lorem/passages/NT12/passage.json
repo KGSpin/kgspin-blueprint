@@ -1,0 +1,8 @@
+{
+ "passage": "NT12",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.anchors"
+ ],
+ "flow_variant": "lorem_fan_out_rapid",
+ "note": "The position is at the company after \"of\", not at the one that sued. No name detector runs here, and the title, the name and the company are read as one name: no person and no position. A recorded miss."
+}

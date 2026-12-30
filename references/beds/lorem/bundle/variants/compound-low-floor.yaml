@@ -1,0 +1,18 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# As compound-keeps-maker, and a product stands at 0.25 or more, so one detector's reading of a name is enough.
+ontology:
+  PRODUCT:
+    COMMERCIAL_OFFERING:
+      confidence_floor: 0.25
+compound_formation:
+  enabled: true
+  predicate: offers
+relationships:
+  offers:
+    embedded_master: "off"
+    seats:
+      object:
+        confidence_floor:
+          COMMERCIAL_OFFERING: 0.25

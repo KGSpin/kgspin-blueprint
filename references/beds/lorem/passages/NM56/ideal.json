@@ -1,0 +1,57 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM56",
+ "entities": [
+  {
+   "name": "Orla van Marrow",
+   "type": "CORPORATE_LEADER",
+   "aliases": [
+    "van Marrow"
+   ],
+   "passages": [
+    "NM56"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM56"
+   ]
+  },
+  {
+   "name": "Brask Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM56"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orla van Marrow",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM56"
+   ]
+  },
+  {
+   "subject": "Orla van Marrow",
+   "predicate": "holds_position_at",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM56"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "van Marrow",
+   "passages": [
+    "NM56"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

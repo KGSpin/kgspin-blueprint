@@ -1,0 +1,22 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LM09",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LM09"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Class D Badge",
+   "passages": [
+    "LM09"
+   ]
+  }
+ ]
+}

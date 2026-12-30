@@ -1,0 +1,22 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LM14",
+ "entities": [
+  {
+   "name": "SpinCo",
+   "type": "COMPANY",
+   "passages": [
+    "LM14"
+   ]
+  },
+  {
+   "name": "Kalvory Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LM14"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": []
+}

@@ -1,0 +1,8 @@
+{
+ "passage": "NP18",
+ "fields": [
+  "identity_resolution.null_prior.signal_weights.name_case"
+ ],
+ "bundle_variant": "null-prior-by-genre",
+ "note": "NP14's text and bundle outside a news article: lorem.yaml's own record of the prior decides, and the capital counts."
+}

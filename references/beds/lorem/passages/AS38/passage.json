@@ -1,0 +1,8 @@
+{
+ "passage": "AS38",
+ "fields": [
+  "relationship_defaults.precision.assertion.marker_links",
+  "relationship_defaults.precision.assertion.statement_links"
+ ],
+ "note": "Known limit, recorded as a miss: \"untrue\" is no listed denial, so one \"not\" is read alone."
+}

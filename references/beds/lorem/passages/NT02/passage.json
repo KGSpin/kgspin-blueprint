@@ -1,0 +1,7 @@
+{
+ "passage": "NT02",
+ "fields": [
+  "relationships.acquired.formation.structural_token_endpoint"
+ ],
+ "note": "A real fragment of a title, where the name detector runs: \"Pharmaceuticals\" is the end of the title, so it acquires nothing. The two pieces are still admitted as names, a recorded miss."
+}

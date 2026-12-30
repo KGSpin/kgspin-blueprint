@@ -1,0 +1,8 @@
+{
+ "passage": "NT08",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "The sentence of NT07 where the name detector runs: its own reading of the name is the evidence."
+}

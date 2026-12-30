@@ -1,0 +1,8 @@
+{
+ "passage": "NM28",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.document_name_matching.key_steps",
+  "ontology.effective_lists.COMMERCIAL_OFFERING.document_name_matching.naming"
+ ],
+ "note": "The article is set aside, and the spelling with it is an alias. On the deep flow no detector reads the name with its article: a recorded miss there."
+}

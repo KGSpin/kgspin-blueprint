@@ -1,0 +1,57 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM42",
+ "entities": [
+  {
+   "name": "Tobin Rell Quarle",
+   "type": "CORPORATE_LEADER",
+   "aliases": [
+    "T.R. Quarle"
+   ],
+   "passages": [
+    "NM42"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM42"
+   ]
+  },
+  {
+   "name": "Brask Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM42"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Tobin Rell Quarle",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM42"
+   ]
+  },
+  {
+   "subject": "Tobin Rell Quarle",
+   "predicate": "holds_position_at",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM42"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "T.R. Quarle",
+   "passages": [
+    "NM42"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

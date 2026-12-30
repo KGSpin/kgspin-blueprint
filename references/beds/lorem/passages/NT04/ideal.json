@@ -1,0 +1,38 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NT04",
+ "entities": [
+  {
+   "name": "Jessa Marrow",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NT04"
+   ]
+  },
+  {
+   "name": "Kellmont Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NT04"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Jessa Marrow",
+   "predicate": "holds_position_at",
+   "object": "Kellmont Corporation",
+   "passages": [
+    "NT04"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Dr. Jessa Marrow",
+   "passages": [
+    "NT04"
+   ]
+  }
+ ]
+}

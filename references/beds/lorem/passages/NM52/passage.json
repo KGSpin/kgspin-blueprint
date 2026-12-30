@@ -1,0 +1,15 @@
+{
+ "passage": "NM52",
+ "fields": [
+  "ontology.effective_lists.PERSON.document_name_matching.key_steps",
+  "ontology.effective_lists.PERSON.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.PERSON.document_name_matching.min_full_words",
+  "ontology.effective_lists.PERSON.document_name_matching.naming",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.key_steps",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_full_words",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.naming"
+ ],
+ "bundle_variant": "names-people",
+ "note": "KNOWN LIMIT: two people with one name are one entity."
+}

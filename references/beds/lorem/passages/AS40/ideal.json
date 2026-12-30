@@ -1,0 +1,31 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AS40",
+ "entities": [
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS40"
+   ]
+  },
+  {
+   "name": "Quellor Suite",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "AS40"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Harvell Corporation",
+   "predicate": "offers",
+   "object": "Quellor Suite",
+   "passages": [
+    "AS40"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

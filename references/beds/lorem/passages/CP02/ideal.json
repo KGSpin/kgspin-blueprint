@@ -1,0 +1,15 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CP02",
+ "entities": [],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Brassvane",
+   "passages": [
+    "CP02"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

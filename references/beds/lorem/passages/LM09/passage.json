@@ -1,0 +1,8 @@
+{
+ "passage": "LM09",
+ "fields": [
+  "ontology.PRODUCT.stoplist.last_word"
+ ],
+ "bundle_variant": "last-word-of-every-product",
+ "note": "NW01 for a last word every kind of product shares."
+}

@@ -1,0 +1,8 @@
+{
+ "passage": "CU03",
+ "fields": [
+  "relationships.divested.precision.licensing_cue.inversion_cues"
+ ],
+ "bundle_variant": "contrast-own-list",
+ "note": "`divested` writes its own list, \"rather than\" alone. It replaces the bundle-wide list for that relationship, so \"without\" no longer denies the first sentence; `acquired` still reads the bundle-wide list, and \"without\" denies the second."
+}

@@ -314,6 +314,32 @@ lists:
     - formerly
     - previously
     - ex
+    - used to
+    - ceased to
+    - ceased
+    - resigned
+    - stepped down
+    - discontinued
+  end_markers:
+    type: words
+    meaning: A word that says when a statement stopped holding ("was a member of X until the merger"). Read only where it
+      attaches to the relationship and the verb is written in a past form; "serves until 2027" still holds.
+    entries:
+    - until
+  infinitive_markers:
+    type: words
+    meaning: The word written before an infinitive ("plans to acquire").
+    entries:
+    - to
+  realised_infinitives:
+    type: words
+    meaning: A verb whose infinitive has happened or is happening ("continues to offer", "did not fail to offer"), so it says nothing of the future.
+      Any other verb that takes an infinitive puts it in the future ("plans to offer", "has agreed to acquire").
+    entries:
+    - continues
+    - began
+    - fail
+    - chose
   tense_morphology:
     type: map
     of: map
@@ -325,6 +351,13 @@ lists:
         - Past
         present:
         - Pres
+  infinitive_morphology:
+    type: map
+    of: words
+    meaning: The parser's morphology that marks an infinitive (spaCy's VerbForm feature).
+    entries:
+      VerbForm:
+      - Inf
   finite_morphology:
     type: map
     of: words

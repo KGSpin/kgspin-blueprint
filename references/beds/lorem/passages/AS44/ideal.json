@@ -1,0 +1,31 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AS44",
+ "entities": [
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS44"
+   ]
+  },
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS44"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Harvell Corporation",
+   "predicate": "acquired",
+   "object": "Castrel Corporation",
+   "passages": [
+    "AS44"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

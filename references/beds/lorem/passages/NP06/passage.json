@@ -1,0 +1,8 @@
+{
+ "passage": "NP06",
+ "fields": [
+  "identity_resolution.null_prior.signal_weights.document_corroboration"
+ ],
+ "bundle_variant": "null-prior-high-floor",
+ "note": "The text also writes another name of the same record, the one signal for it."
+}

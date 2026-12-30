@@ -1,0 +1,15 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LM17",
+ "entities": [
+  {
+   "name": "Brim Dorl Sax Kit",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "LM17"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": []
+}

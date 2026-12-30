@@ -1,0 +1,19 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "UD05",
+ "entities": [],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Velmora Banking Commission",
+   "passages": [
+    "UD05"
+   ]
+  }
+ ],
+ "no_other_relationships": {
+  "passages": [
+   "UD05"
+  ]
+ }
+}

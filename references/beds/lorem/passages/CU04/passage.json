@@ -1,0 +1,8 @@
+{
+ "passage": "CU04",
+ "fields": [
+  "relationship_defaults.precision.citation_shape_sieve.enabled",
+  "relationship_defaults.precision.citation_shape_sieve.reject_pattern"
+ ],
+ "note": "\"et al.\" after a name is a citation, not a party: the reading is refused."
+}

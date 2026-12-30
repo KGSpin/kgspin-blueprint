@@ -1,0 +1,57 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM64",
+ "entities": [
+  {
+   "name": "Anna Lorre",
+   "type": "PERSON",
+   "aliases": [
+    "A. Lorre"
+   ],
+   "passages": [
+    "NM64"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM64"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Anna Lorre",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM64"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Boris Tannek and Anna Lorre",
+   "passages": [
+    "NM64"
+   ]
+  },
+  {
+   "name": "A. Lorre",
+   "passages": [
+    "NM64"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Boris Tannek and Anna Lorre",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM64"
+   ]
+  }
+ ]
+}

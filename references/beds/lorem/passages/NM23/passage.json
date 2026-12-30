@@ -1,0 +1,9 @@
+{
+ "passage": "NM23",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.document_name_matching.key_steps",
+  "ontology.effective_lists.COMMERCIAL_OFFERING.document_name_matching.naming"
+ ],
+ "bundle_variant": "names-offering-article-kept",
+ "note": "The offering type does not list `strip_article`: the name with the article is no alias of the name without it."
+}

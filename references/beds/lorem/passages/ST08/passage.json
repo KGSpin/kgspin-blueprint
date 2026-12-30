@@ -1,0 +1,8 @@
+{
+ "passage": "ST08",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.anchors[0].birth_max_tokens"
+ ],
+ "bundle_variant": "kit-names-two-words",
+ "note": "The same text where the anchor may propose two words: the run is cut to the nearest two."
+}

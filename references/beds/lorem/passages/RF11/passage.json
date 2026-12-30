@@ -1,6 +1,7 @@
 {
  "passage": "RF11",
  "fields": [
+  "relationships.bound_offering.formation.object_typing_by_role",
   "relationships.offers.fields.version",
   "relationships.offers.fields.tense"
  ],

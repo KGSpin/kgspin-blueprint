@@ -11,14 +11,7 @@
    "predicate": "offers",
    "object": "Opal Engine",
    "reason": "compound_formation"
-  },
-  {
-   "flow": "lorem_fan_out",
-   "subject": "Orchard",
-   "predicate": "offers",
-   "object": "Opal Engine",
-   "reason": "compound_formation"
   }
  ],
- "note": "A product written after its maker's name: the compound itself states the offer."
+ "note": "A product written after its maker's name: the compound itself states the offer. On the fan-out and rapid flows the maker has one weak vote or none (its master record is a common word, so it casts no vote alone): it clears no floor, the whole stands and no offer is stated."
 }

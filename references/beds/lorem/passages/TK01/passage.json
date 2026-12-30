@@ -1,0 +1,9 @@
+{
+ "passage": "TK01",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.surface_policy",
+  "ontology.effective_lists.PERSON.surface_policy"
+ ],
+ "bundle_variant": "titles-kept",
+ "note": "Both person types declare `whole`, so the name is written with its title. NT03 is the same shape under `core`."
+}

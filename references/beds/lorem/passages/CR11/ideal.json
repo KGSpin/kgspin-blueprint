@@ -1,0 +1,42 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CR11",
+ "entities": [
+  {
+   "name": "Ombrel Corporation",
+   "type": "COMPANY",
+   "aliases": [
+    "Ombrel"
+   ],
+   "passages": [
+    "CR11"
+   ]
+  },
+  {
+   "name": "Ombrel Murell Kit",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "CR11"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Ombrel Corporation",
+   "predicate": "offers",
+   "object": "Ombrel Murell Kit",
+   "passages": [
+    "CR11"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Murell Kit",
+   "passages": [
+    "CR11"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

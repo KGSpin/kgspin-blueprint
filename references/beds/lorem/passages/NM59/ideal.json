@@ -1,0 +1,21 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM59",
+ "entities": [],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "J. A. Marrow",
+   "passages": [
+    "NM59"
+   ]
+  },
+  {
+   "name": "John Adam Marrow",
+   "passages": [
+    "NM59"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

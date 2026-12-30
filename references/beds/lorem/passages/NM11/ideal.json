@@ -1,0 +1,33 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM11",
+ "entities": [
+  {
+   "name": "Orla Vennick",
+   "type": "CORPORATE_LEADER",
+   "aliases": [],
+   "passages": [
+    "NM11"
+   ]
+  },
+  {
+   "name": "Vennick Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM11"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orla Vennick",
+   "predicate": "holds_position_at",
+   "object": "Vennick Corporation",
+   "passages": [
+    "NM11"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

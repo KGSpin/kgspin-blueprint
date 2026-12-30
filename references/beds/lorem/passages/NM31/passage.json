@@ -1,0 +1,12 @@
+{
+ "passage": "NM31",
+ "fields": [
+  "ontology.effective_lists.PERSON.document_name_matching.key_steps",
+  "ontology.effective_lists.PERSON.document_name_matching.naming",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.key_steps",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.naming"
+ ],
+ "bundle_variant": "names-people-main-entity",
+ "main_entity": "O. Vennick",
+ "note": "The declared main entity keeps its declared name, though a longer spelling joins it."
+}

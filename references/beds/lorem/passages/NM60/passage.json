@@ -1,0 +1,16 @@
+{
+ "passage": "NM60",
+ "fields": [
+  "ontology.effective_lists.PERSON.document_name_matching.key_steps",
+  "ontology.effective_lists.PERSON.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.PERSON.document_name_matching.min_full_words",
+  "ontology.effective_lists.PERSON.document_name_matching.naming",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.key_steps",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_full_words",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.naming"
+ ],
+ "bundle_variant": "names-people",
+ "flow_variant": "lorem_fan_out",
+ "note": "Two people joined by a list word (`list_delimiters`) are not one: neither is a short form of the run that holds both, so what is said of the second alone is not said of the run. KNOWN LIMIT, scored as a miss: the first, written only at the head of the list, is no entity."
+}

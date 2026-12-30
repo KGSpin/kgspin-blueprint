@@ -1,0 +1,53 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM69",
+ "entities": [
+  {
+   "name": "Osmund and Lisette",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "NM69"
+   ]
+  },
+  {
+   "name": "Anna Lorre",
+   "type": "CORPORATE_LEADER",
+   "aliases": [],
+   "passages": [
+    "NM69"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM69"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Anna Lorre",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM69"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Osmund",
+   "passages": [
+    "NM69"
+   ]
+  },
+  {
+   "name": "Lisette",
+   "passages": [
+    "NM69"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

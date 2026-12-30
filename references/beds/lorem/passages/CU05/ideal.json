@@ -1,0 +1,40 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CU05",
+ "entities": [
+  {
+   "name": "Met Alloy Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CU05"
+   ]
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CU05"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Met Alloy Corporation",
+   "predicate": "acquired",
+   "object": "Pellam Corporation",
+   "passages": [
+    "CU05"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Pellam Corporation",
+   "predicate": "acquired",
+   "object": "Met Alloy Corporation",
+   "passages": [
+    "CU05"
+   ]
+  }
+ ]
+}

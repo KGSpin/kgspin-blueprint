@@ -1,0 +1,37 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AS21",
+ "entities": [
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS21"
+   ]
+  },
+  {
+   "name": "Vessal Kit",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "AS21"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Harvell Corporation",
+   "predicate": "offers",
+   "object": "Vessal Kit",
+   "passages": [
+    "AS21"
+   ],
+   "fields": [
+    {
+     "field": "tense",
+     "value": "past"
+    }
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

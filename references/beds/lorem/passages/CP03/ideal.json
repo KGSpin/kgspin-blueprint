@@ -1,0 +1,16 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CP03",
+ "entities": [
+  {
+   "name": "Brassvane",
+   "type": "COMPANY",
+   "passages": [
+    "CP03"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [],
+ "absent_relationships": []
+}

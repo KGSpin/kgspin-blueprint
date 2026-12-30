@@ -1,7 +1,6 @@
 # ============================================================================
-# REGISTERED NER MODELS — the models a bundle's `ner_models` (schema v6.3.29)
-# and a genre's `ner_models_override` may pin, and the closed PARENT VOCABULARY
-# a model label may map to.
+# REGISTERED NER MODELS — the spaCy models the flows here name, and the closed
+# PARENT VOCABULARY a bundle's `ner_models.label_map` may map a label to.
 #
 #
 #
@@ -13,7 +12,7 @@
 #
 #
 # en_ner_bc5cdr_md is held until its corpus licence is reviewed. A model runs
-# only when a bundle declares it, so leaving it out of a bundle is the switch.
+# only when a flow names it, so leaving it out of a flow is the switch.
 # ============================================================================
 registry_schema: 1
 owner: kgspin-blueprint; consumer kgspin-core NerModelRegistry

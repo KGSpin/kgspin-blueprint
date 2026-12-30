@@ -1,0 +1,9 @@
+{
+ "passage": "PT03",
+ "fields": [
+  "evidence_weights.CORPORATE_LEADER.seat_prior.value"
+ ],
+ "bundle_variant": "leader-seat-by-role",
+ "flow_variant": "lorem_rapid",
+ "note": "A person outside the seat is no leader. She is not admitted as a person either, since spaCy alone does not clear the floor: a recorded miss, as is the position (PT01)."
+}

@@ -1,0 +1,8 @@
+{
+ "passage": "LM22",
+ "fields": [
+  "entry_matching.stoplist.case"
+ ],
+ "bundle_variant": "weak-word-as-written",
+ "note": "The same text where a stoplist word is compared as written: nothing speaks against the name."
+}

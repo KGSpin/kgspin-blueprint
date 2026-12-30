@@ -2,7 +2,7 @@
  "passage": "NG16",
  "fields": [
   "relationships.acquired.anchors",
-  "relationships.acquired.negation"
+  "relationship_defaults.precision.assertion.marker_links"
  ],
  "note": "A sentence that denies the relationship does not cancel a later one that states it: a relationship the model proposes from both stands on its best evidence."
 }

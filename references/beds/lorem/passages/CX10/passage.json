@@ -1,8 +1,11 @@
 {
  "passage": "CX10",
  "fields": [
-  "relationships.acquired.precision.licensing_cue.inversion_cues",
-  "relationships.divested.precision.licensing_cue.inversion_cues"
+  "relationships.acquired.formation.acquirer_clause_licence",
+  "relationships.divested.formation.acquirer_clause_licence",
+  "relationships.acquired.seats.subject.dominance_ratio",
+  "relationships.divested.seats.subject.dominance_ratio",
+  "relationship_defaults.precision.licensing_cue.inversion_cues"
  ],
  "note": "True statements that the parse may hang on the phrase."
 }

@@ -1,0 +1,144 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CR02",
+ "entities": [
+  {
+   "name": "Velquor",
+   "type": "COMPANY",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "name": "Trisken",
+   "type": "COMPANY",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "name": "Ombrel",
+   "type": "COMPANY",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "name": "Dravane",
+   "type": "COMPANY",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "name": "Velquor Solvane",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "name": "Trisken Kestrine",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "name": "Ombrel Murell",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "name": "Dravane Tovrin",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "CR02"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Velquor",
+   "predicate": "offers",
+   "object": "Velquor Solvane",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "subject": "Trisken",
+   "predicate": "offers",
+   "object": "Trisken Kestrine",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "subject": "Ombrel",
+   "predicate": "offers",
+   "object": "Ombrel Murell",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "subject": "Dravane",
+   "predicate": "offers",
+   "object": "Dravane Tovrin",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "subject": "Dravane",
+   "predicate": "competes_with",
+   "object": "Ombrel",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "subject": "Dravane",
+   "predicate": "competes_with",
+   "object": "Trisken",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "subject": "Dravane",
+   "predicate": "competes_with",
+   "object": "Velquor",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "subject": "Ombrel",
+   "predicate": "competes_with",
+   "object": "Trisken",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "subject": "Ombrel",
+   "predicate": "competes_with",
+   "object": "Velquor",
+   "passages": [
+    "CR02"
+   ]
+  },
+  {
+   "subject": "Trisken",
+   "predicate": "competes_with",
+   "object": "Velquor",
+   "passages": [
+    "CR02"
+   ]
+  }
+ ]
+}

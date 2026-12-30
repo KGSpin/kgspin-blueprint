@@ -1,6 +1,10 @@
 {
  "passage": "E021",
  "fields": [
+  "relationships.bound_subsidiary.anchors[0].bind.subject",
+  "relationships.bound_subsidiary.anchors[1].bind.subject",
+  "relationships.bound_subsidiary.anchors[0].bind.object",
+  "relationships.bound_subsidiary.anchors[1].bind.object",
   "relationships.is_subsidiary_of.confidence_floor.anchor",
   "relationships.is_subsidiary_of.confidence_floor.cue_claim",
   "relationships.is_subsidiary_of.confidence_floor.model_proposal",

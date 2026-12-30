@@ -1,0 +1,63 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NT11",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NT11"
+   ]
+  },
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NT11"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Quellor Suite",
+   "passages": [
+    "NT11"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Quellor Suite",
+   "predicate": "holds_position_at",
+   "object": "Orvik Corporation",
+   "passages": [
+    "NT11"
+   ]
+  },
+  {
+   "subject": "Quellor Suite",
+   "predicate": "holds_position_at",
+   "object": "Castrel Corporation",
+   "passages": [
+    "NT11"
+   ]
+  },
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "bound_leader",
+   "object": "Quellor Suite",
+   "passages": [
+    "NT11"
+   ]
+  },
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "bound_leader",
+   "object": "Quellor Suite",
+   "passages": [
+    "NT11"
+   ]
+  }
+ ]
+}

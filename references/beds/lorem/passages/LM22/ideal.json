@@ -1,0 +1,31 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LM22",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LM22"
+   ]
+  },
+  {
+   "name": "Harbour Vantry",
+   "type": "COMPANY",
+   "passages": [
+    "LM22"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Harbour Vantry",
+   "passages": [
+    "LM22"
+   ]
+  }
+ ],
+ "absent_entities": []
+}

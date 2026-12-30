@@ -1,0 +1,10 @@
+{
+ "passage": "AS79",
+ "fields": [
+  "relationships.acquired.precision.assertion.enabled",
+  "relationships.acquired.precision.assertion.denial_weight",
+  "relationships.acquired.precision.assertion.marker_links"
+ ],
+ "bundle_variant": "assertion-of-one-relationship",
+ "note": "One relationship asks what the sentence says; the other does not."
+}

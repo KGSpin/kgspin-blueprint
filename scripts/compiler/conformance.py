@@ -40,6 +40,7 @@ from . import adornments, bind as bind_mod, dictionary, loader
 from . import cues as cues_mod, roles as roles_mod
 from . import load_rules as load_rules_mod
 from . import schema_floor
+from . import required as required_mod
 from . import shapes
 from . import model_labels as model_labels_mod
 from . import co_member as co_member_mod
@@ -49,11 +50,11 @@ from . import cue_reach as cue_reach_mod
 from . import embedded_master as embedded_master_mod
 from . import list_vote as list_vote_mod
 from . import rel_mass as rel_mass_mod
-from . import zero_determiner as zero_determiner_mod
-from . import self_reference_case as self_reference_case_mod
+from . import every_entry as every_entry_mod
 from . import anchor_birth as anchor_birth_mod
 from . import master_ref as master_ref_mod
 from . import null_prior as null_prior_mod
+from . import document_name_matching as document_name_matching_mod
 from . import master_growth as master_growth_mod
 from . import mentions_record as mentions_record_mod
 from . import direction as direction_mod
@@ -62,6 +63,7 @@ from . import timeline as timeline_mod
 from . import subtype_prior as subtype_prior_mod
 from . import per_type_maps as per_type_maps_mod
 from . import ner_models as ner_models_mod
+from . import tuned_with as tuned_with_mod
 from . import surface_policy as surface_policy_mod
 from . import uri as uri_mod
 
@@ -85,9 +87,9 @@ VALUE_INVALID = "value.invalid"
 #: (`InternalError`), so a user never reads a traceback.
 INTERNAL = "internal.error"
 
-#: The entry construct's own keys (the schema's "THE ENTRY CONSTRUCT": the tokens, and the `use:` discriminator);
-#: every other key of a list entry is an adornment, and the schema's `entry_adornments:` header lists those per sugar.
-ENTRY_CONSTRUCT = ("tokens", "use")
+#: The entry construct's own key; every other key of a list entry is declared per kind of list in the schema's
+#: `entry_adornments:` header.
+ENTRY_CONSTRUCT = ("tokens",)
 
 #: The canonical serialisation the FROZEN CUE VECTOR is digested over, stated
 #: once here and quoted verbatim wherever a sha is reported, so a reader in
@@ -166,20 +168,13 @@ def cue_vector_digest(doc: dict, rel: str) -> str:
 #
 # The parent tier is the vocabulary in references/ner_models.yaml, read by
 # `ner_models.parent_vocabulary` — these 18 plus the reserved OTHER — and any
-# parent a declared NER model derives (`ner_models.declared_model_parents`).
+# parent the bundle's label map derives (`ner_models.declared_model_parents`).
 # This constant stays the base set, which must equal the registry's base.
 SPACY_LABELS = frozenset({
     "PERSON", "NORP", "FAC", "ORG", "GPE", "LOC", "PRODUCT", "EVENT",
     "WORK_OF_ART", "LAW", "LANGUAGE", "DATE", "TIME", "PERCENT", "MONEY",
     "QUANTITY", "ORDINAL", "CARDINAL",
 })
-
-# `suppress` joined in schema v6.3.2: `ontology.suppress`, the
-# type-less veto list. It is a sugar like the rest — entries are anchor
-# objects — so it must be walked by `_entries`, or its refs and adornments
-# would be checked by the scalar shape rule and every entry would pass.
-SUGAR_FIELDS = ("anchors", "keywords", "stoplist", "self_reference", "negation",
-                "suppress")
 
 # KEY DOMAINS. A wildcard slot is not "any key": the dictionary declares what the
 # keys may be ("KEY DOMAIN - uppercase, unique across the ontology"), and a gate
@@ -404,9 +399,16 @@ class Conformance:
             # with these findings, so both refuse with the same text.
             self.findings.extend(out)
             return out
-        out.extend(self._aliases(result.data, name))
+        out.extend(self._every_entry(result.data, name))
+        if any(f.level == ERROR for f in out[len(walked):] if f.where.endswith("/every_entry")):
+            self.findings.extend(out)
+            return out                                       # which of two values an entry has is not known
+        result.data = every_entry_mod.expanded(result.data)
+        out.extend(self._required(result.data, name))
+        out.extend(self._kv_templates(result.data, name))
         out.extend(self._two_tier(result.data, name))
         out.extend(self._bind_token_conflicts(result.data, name))
+        out.extend(self._precision_refs(result.data, name))
         out.extend(self._cues(result.data, name))
         out.extend(self._subject_coreference(result.data, name))
         out.extend(self._compound_formation(result.data, name))
@@ -417,12 +419,12 @@ class Conformance:
         out.extend(self._embedded_master(result.data, name))
         out.extend(self._list_vote(result.data, name))
         out.extend(self._rel_mass(result.data, name))
-        out.extend(self._zero_determiner(result.data, name))
-        out.extend(self._self_reference_case(result.data, name))
+        out.extend(self._token_entries(result.data, name))
         out.extend(self._anchor_birth(result.data, name))
         out.extend(self._master_ref(result.data, name))
         out.extend(self._null_prior(result.data, name))
         out.extend(self._master_growth(result.data, name))
+        out.extend(self._document_name_matching(result.data, name))
         out.extend(self._mentions_record(result.data, name))
         out.extend(self._direction(result.data, name))
         out.extend(self._hierarchy(result.data, name))
@@ -436,8 +438,8 @@ class Conformance:
 
     def _prepare(self, data: object, name: str) -> None:
         """Per-document state the walk reads: the parent vocabulary."""
-        # a parent beyond the static vocabulary is legal when this instance's declared models derive it (a registered
-        # label its label_map targets), the compile's rule.
+        # a parent beyond the static vocabulary is legal when this instance's label map derives it (a registered
+        # model's label that the map names and targets), the compile's rule.
         derived = ner_models_mod.declared_model_parents(data) if isinstance(data, dict) else frozenset()
         self._doc_parent_vocabulary = self.parent_vocabulary | derived
 
@@ -489,7 +491,9 @@ class Conformance:
             child = spec.children.get(key)
             if child is not None:
                 if value is None:
-                    continue                                    # a key the schema declares by name: optional
+                    if child.null_is_a_value:
+                        out[raw_key] = None
+                    continue                                    # a key the schema declares by name: no value
             else:
                 child = spec.wildcard_child()
                 if child is None:
@@ -589,8 +593,9 @@ class Conformance:
                     out.extend(self._record_shapes(child.value, value, where))
                 if shapes.untyped_record_list(child.value) and isinstance(value, list):
                     out.extend(self._example_shapes(child.example, value, where))
-            if key in SUGAR_FIELDS and isinstance(value, list):
-                out.extend(self._undeclared_entry_keys(value, key, where))
+            kind = adornments.kind_of(path[1:] + (key,)) if isinstance(value, list) else None
+            if kind:
+                out.extend(self._undeclared_entry_keys(value, kind, where))
             if child.issued_only:
                 out.append(Finding(
                     ERROR, where,
@@ -606,8 +611,13 @@ class Conformance:
                     "instance may not write it (schema v6.3.15).",
                 ))
                 continue
-            if key in SUGAR_FIELDS and isinstance(value, list):
-                out.extend(self._entries(value, key, where))
+            if kind:
+                out.extend(self._entries(value, where))
+            elif key == "contradictors" and isinstance(value, list):
+                for i, entry in enumerate(value):
+                    if (problem := adornments.token_problem(entry)) is not None:
+                        out.append(Finding(ERROR, f"{where}[{i}]", problem))
+                    out.extend(self._tokens(adornments.normalise_entry(entry)[0], f"{where}[{i}]"))
                 continue
             if child.children and isinstance(value, dict):
                 out.extend(self._walk(value, child, path + (key,)))
@@ -763,16 +773,17 @@ class Conformance:
             out.append(self._shape(where, shapes.SCALAR_KIND, value))
         return out
 
-    def _aliases(self, data: object, name: str) -> list[Finding]:
-        """`gliner_label_aliases` (v6.3.13) in a shape kgspin-core refuses at load, and
-        `sections.<name>.key_value_templates` (v6.3.14): the rules `compile` refuses on, so both gates agree."""
+    def _required(self, data: object, name: str) -> list[Finding]:
+        """Every setting the schema marks `required:` and the bundle leaves out (`scripts/compiler/required.py`)."""
         if not isinstance(data, dict):
             return []
-        out = [Finding(ERROR, f"{name}/{load_rules_mod.ALIAS_SLOT}", problem)
-               for problem in load_rules_mod.alias_problems(data)]
-        out.extend(Finding(ERROR, f"{name}/sections", problem)
-                   for problem in load_rules_mod.kv_template_problems(data))
-        return out
+        return [Finding(ERROR, f"{name}/required", problem) for problem in required_mod.problems(data)]
+
+    def _kv_templates(self, data: object, name: str) -> list[Finding]:
+        """`sections.<name>.key_value_templates` (v6.3.14): the rules `compile` refuses on, so both gates agree."""
+        if not isinstance(data, dict):
+            return []
+        return [Finding(ERROR, f"{name}/sections", problem) for problem in load_rules_mod.kv_template_problems(data)]
 
     def _undeclared(self, where: str, hint: str = "") -> Finding:
         """THE ONE REFUSAL for a key the schema does not declare, lint and compile alike.
@@ -793,9 +804,8 @@ class Conformance:
         return Finding(ERROR, where, f"{message} — {hint}" if hint else message)
 
     def _undeclared_entry_keys(self, entries: list, sugar: str, where: str) -> list[Finding]:
-        """The keys of each entry of a `<sugar>` list: the entry construct's own `tokens` and `use`, plus the
-        adornments the schema's `entry_adornments.sugars.<sugar>` header declares. A dictionary that declares
-        no adornments for the sugar is not judged here."""
+        """The keys of each entry of a list of this kind: `tokens`, and what the schema's
+        `entry_adornments.sugars.<kind>` header declares for it."""
         declared = (self.root.entry_adornments.get("sugars") or {}).get(sugar)
         if not isinstance(declared, dict):
             return []
@@ -804,16 +814,15 @@ class Conformance:
                 for i, entry in enumerate(entries) if isinstance(entry, dict)
                 for k in entry if str(k) not in admitted]
 
-    def _entries(self, entries: list, sugar: str, where: str) -> list[Finding]:
+    def _entries(self, entries: list, where: str) -> list[Finding]:
         out: list[Finding] = []
         for i, entry in enumerate(entries):
             spot = f"{where}[{i}]"
-            effective = adornments.render(entry, sugar)
-            for problem in effective.problems:
+            if (problem := adornments.token_problem(entry)) is not None:
                 out.append(Finding(ERROR, spot, problem))
-            out.extend(self._tokens(effective.tokens, spot))
+            out.extend(self._tokens(adornments.normalise_entry(entry)[0], spot))
             # The `bind` adornment (schema v6.3.6). `adornments.py` ADMITS it on
-            # the `anchors` sugar and declares no legal values, deliberately: the
+            # a relationship's anchors and declares no legal values, deliberately: the
             # legal values are two CLOSED vocabularies in the dictionary's own
             # `bind_contract:` header, and a copy of them in the adornment table
             # would be a second opinion about which kinds exist. So the kinds are
@@ -829,8 +838,6 @@ class Conformance:
             # The path is what separates a DOMAIN-TYPE anchor (where the shape
             # is legal) from the parent tier and the relationship tier.
             out.extend(self._roles(entry, spot))
-        for message in adornments.a17_violations(entries, sugar):
-            out.append(Finding(WARN, where, message))
         return out
 
     def _bind(self, entry: object, where: str) -> list[Finding]:
@@ -895,8 +902,8 @@ class Conformance:
     def _model_labels(self, data: dict, name: str) -> list[Finding]:
         """Schema v6.3.25's model labels, checked against the document.
 
-        DOCUMENT-LEVEL for the reason `_compound_formation` is: `plain_set` needs every TYPE to
-        carry a label, and the predicate labels are all-or-nothing across `relationships:` —
+        DOCUMENT-LEVEL for the reason `_compound_formation` is: a label is unique across
+        `ontology:`, and the predicate labels are all-or-nothing across `relationships:` —
         `_walk` sees one block at a time.
         """
         if not isinstance(data, dict):
@@ -973,24 +980,18 @@ class Conformance:
             return []
         return [Finding(ERROR, f"{name}/{anchor_birth_mod.KEY}", problem) for problem in anchor_birth_mod.problems(data)]
 
-    def _self_reference_case(self, data: dict, name: str) -> list[Finding]:
-        """`protagonist.self_reference[].case` from 6.3.48: `positional` is not legal (`scripts/compiler/self_reference_case.py`,
-        the one reader both gates call)."""
+    def _every_entry(self, data: dict, name: str) -> list[Finding]:
+        """What a type writes once for every entry of a list (`scripts/compiler/every_entry.py`)."""
         if not isinstance(data, dict):
             return []
-        return [Finding(ERROR, f"{name}/protagonist/self_reference", problem)
-                for problem in self_reference_case_mod.problems(data)]
+        return [Finding(ERROR, f"{name}/every_entry", problem) for problem in every_entry_mod.problems(data)]
 
-    def _zero_determiner(self, data: dict, name: str) -> list[Finding]:
-        """Schema v6.3.36's zero-determiner sieve, checked against the document.
-
-        `scripts/compiler/zero_determiner.py` states the refusals once for both gates: without `case:
-        positional`, not a boolean, or on any list but a domain type's stoplist.
-        """
+    def _token_entries(self, data: dict, name: str) -> list[Finding]:
+        """The entries of the token lists and the `entry_matching` block, read with core's own rule
+        (`scripts/compiler/adornments.py`, which compile also calls)."""
         if not isinstance(data, dict):
             return []
-        return [Finding(ERROR, f"{name}/{zero_determiner_mod.KEY}", problem)
-                for problem in zero_determiner_mod.problems(data)]
+        return [Finding(ERROR, f"{name}/entries", problem) for problem in adornments.problems(data)]
 
     def _master_ref(self, data: dict, name: str) -> list[Finding]:
         """Schema v6.3.32's master reference by snapshot hash, checked against the document.
@@ -1018,6 +1019,13 @@ class Conformance:
         if not isinstance(data, dict):
             return []
         return [Finding(ERROR, f"{name}/ontology", problem) for problem in master_growth_mod.problems(data)]
+
+    def _document_name_matching(self, data: dict, name: str) -> list[Finding]:
+        """Schema v6.3.55's in-document name matching; `scripts/compiler/document_name_matching.py` states the refusals
+        once for both gates."""
+        if not isinstance(data, dict):
+            return []
+        return [Finding(ERROR, f"{name}/ontology", problem) for problem in document_name_matching_mod.problems(data)]
 
     def _mentions_record(self, data: dict, name: str) -> list[Finding]:
         """Schema v6.3.49's mentions record switch (experimental); `scripts/compiler/mentions_record.py` states the
@@ -1087,14 +1095,12 @@ class Conformance:
                 for problem in cues_mod.subject_coreference_problems(data)]
 
     def _ner_models(self, data: dict, name: str) -> list[Finding]:
-        """Schema v6.3.29's declared NER models and reserved parent, through the reader
-        `compile` uses (`scripts/compiler/ner_models.py`), so both gates refuse with one text.
-        A GENRE's `ner_models_override` is judged without a domain (the dangling-parent check
-        is each domain compile's); a BUNDLE's `ner_models` and OTHER rules."""
+        """The bundle's `ner_models`, the reserved parent and the tuning tool's record, through the readers
+        `compile` uses, so both gates refuse with one text."""
         if not isinstance(data, dict):
             return []
         return [Finding(ERROR, f"{name}:{ner_models_mod.SLOT}", p)
-                for p in ner_models_mod.bundle_problems(data)]
+                for p in ner_models_mod.bundle_problems(data) + tuned_with_mod.problems(data)]
 
     def _declared_provenance_stamps(self, data: dict, name: str) -> list[Finding]:
         """The `session` and `ported_leaves` provenance stamps. The walk shape-checks the declared slots only as a
@@ -1129,6 +1135,23 @@ class Conformance:
         """
         return [Finding(ERROR, f"{name}:relationships", p.message)
                 for p in bind_mod.duplicate_token_conflicts(data)]
+
+    def _precision_refs(self, data: dict, name: str) -> list[Finding]:
+        """The `{ref: ...}` entries of the lists a precision lever reads, at either level it is written."""
+        if not isinstance(data, dict):
+            return []
+        spots = {"relationship_defaults": data.get("relationship_defaults")}
+        rels = data.get("relationships")
+        spots |= {f"relationships/{rel}": body for rel, body in rels.items()} if isinstance(rels, dict) else {}
+        out: list[Finding] = []
+        for at, body in spots.items():
+            block = body.get("precision") if isinstance(body, dict) else None
+            for lever, says in block.items() if isinstance(block, dict) else ():
+                for key, value in says.items() if isinstance(says, dict) else ():
+                    for i, entry in enumerate(value if isinstance(value, list) else ()):
+                        if isinstance(entry, dict) and "ref" in entry:
+                            out.extend(self._tokens(entry, f"{name}:{at}/precision/{lever}/{key}[{i}]"))
+        return out
 
     def _tokens(self, tokens: object, where: str) -> list[Finding]:
         """An entry's `{ref: ...}`: from schema 6.3.47 a reference is `<file>@<X.Y.Z>#<list>`, which the compiler

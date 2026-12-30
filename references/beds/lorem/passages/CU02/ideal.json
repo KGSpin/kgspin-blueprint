@@ -1,0 +1,40 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CU02",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CU02"
+   ]
+  },
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CU02"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "divested",
+   "object": "Harvell Corporation",
+   "passages": [
+    "CU02"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Harvell Corporation",
+   "passages": [
+    "CU02"
+   ]
+  }
+ ]
+}

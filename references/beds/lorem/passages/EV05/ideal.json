@@ -39,6 +39,20 @@
    "passages": [
     "EV05"
    ]
+  },
+  {
+   "subject": "Pellam Corporation",
+   "predicate": "offers",
+   "object": "Vessal Kit",
+   "passages": [
+    "EV05"
+   ],
+   "fields": [
+    {
+     "field": "tense",
+     "value": "past"
+    }
+   ]
   }
  ],
  "absent_relationships": [
@@ -46,14 +60,6 @@
    "subject": "Orvik Corporation",
    "predicate": "competes_with",
    "object": "Pellam Corporation",
-   "passages": [
-    "EV05"
-   ]
-  },
-  {
-   "subject": "Pellam Corporation",
-   "predicate": "offers",
-   "object": "Vessal Kit",
    "passages": [
     "EV05"
    ]

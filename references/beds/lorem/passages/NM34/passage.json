@@ -1,0 +1,15 @@
+{
+ "passage": "NM34",
+ "fields": [
+  "ontology.effective_lists.PERSON.document_name_matching.key_steps",
+  "ontology.effective_lists.PERSON.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.PERSON.document_name_matching.min_full_words",
+  "ontology.effective_lists.PERSON.document_name_matching.naming",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.key_steps",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_full_words",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.naming"
+ ],
+ "bundle_variant": "names-people-one-word-matches",
+ "note": "With `min_matched_tokens: 1` one word is enough for `ordered_tokens`; NM09 has the same text and the minimum 2: two entities."
+}

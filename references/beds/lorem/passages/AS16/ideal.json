@@ -1,0 +1,41 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AS16",
+ "entities": [
+  {
+   "name": "Tove Arland",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "AS16"
+   ]
+  },
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS16"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Tove Arland",
+   "predicate": "holds_position_at",
+   "object": "Castrel Corporation",
+   "passages": [
+    "AS16"
+   ],
+   "fields": [
+    {
+     "field": "title",
+     "value": "chief financial officer"
+    },
+    {
+     "field": "tense",
+     "value": "past"
+    }
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

@@ -1,8 +1,8 @@
 {
  "artifact": "bed_master_data",
- "generator": "maintained by hand; no script in this repository regenerates it. The 5 made-up records are the ones the passage texts name (see each record's `passages` under provenance)",
+ "generator": "maintained by hand; no script in this repository regenerates it. The 6 made-up records are the ones the passage texts name (see each record's `passages` under provenance)",
  "bundle": "lorem",
- "n_records": 5,
+ "n_records": 6,
  "records": {
   "quorrel meridian": {
    "id": "lorem:ALPHA:Quorrel Meridian",
@@ -28,6 +28,14 @@
    "surface": "Orchard",
    "common": true,
    "null_prior_weight": 0.3
+  },
+  "trelvik holdings": {
+   "id": "lorem:COMPANY:Orchard Trelvik Group",
+   "type": "COMPANY",
+   "source": "lorem-bed",
+   "confidence": 1.0,
+   "surface": "Trelvik Holdings",
+   "common": false
   },
   "quillon works alpha": {
    "id": "lorem:ALPHA:Quillon Works Alpha",
@@ -67,6 +75,14 @@
     "E577"
    ],
    "common_reason": "whole alias is an ordinary noun lemma (orchard)"
+  },
+  "trelvik holdings": {
+   "passages": [
+    "NP06",
+    "NP07",
+    "NP15"
+   ],
+   "common_reason": "invented name; no lexicon lemma"
   },
   "quillon works alpha": {
    "passages": [

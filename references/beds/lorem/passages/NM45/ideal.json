@@ -1,0 +1,57 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM45",
+ "entities": [
+  {
+   "name": "Tobin Rell",
+   "type": "CORPORATE_LEADER",
+   "aliases": [
+    "T. R."
+   ],
+   "passages": [
+    "NM45"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM45"
+   ]
+  },
+  {
+   "name": "Brask Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM45"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Tobin Rell",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM45"
+   ]
+  },
+  {
+   "subject": "Tobin Rell",
+   "predicate": "holds_position_at",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM45"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "T. R.",
+   "passages": [
+    "NM45"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

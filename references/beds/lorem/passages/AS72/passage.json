@@ -1,0 +1,8 @@
+{
+ "passage": "AS72",
+ "fields": [
+  "relationship_defaults.precision.assertion.denial_words"
+ ],
+ "bundle_variant": "denial-words-none",
+ "note": "AS07 where no word is listed as a denial."
+}

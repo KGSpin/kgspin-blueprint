@@ -19,6 +19,10 @@ relationships:
         stem: true
         weight: 0.5
     seat_choice:
+      lone_candidate_keeps_type: true
+      passive_voice: swaps_seats
+      sentence_window: {anchor: 0, cue_claim: 0}
+      list_member_seat: object
       anchor_attachment_seat: subject
       anchor_complement_seat: object
       anchor_possessor_seat: subject
@@ -49,3 +53,12 @@ relationships:
           value: 0.4
         type_signature:
           value: 0.5
+        aside: {value: 0.0}
+        master_data: {value: 0.0}
+        filer_unwritten: {value: 0.0}
+        attributive: {value: 0.0}
+        clause_licence: {value: 0.0}
+        subject_gate: {value: 0.0}
+        contradictor: {value: 0.0}
+        birth_anchor: {value: 0.0}
+        sentence_distance: {value: 0.0}

@@ -1,0 +1,10 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# The offering type keeps the article: a name with one and the name without it are two.
+ontology:
+  PRODUCT:
+    COMMERCIAL_OFFERING:
+      document_name_matching:
+        key_steps: [fold_case, cut_form]
+        naming: longest_form

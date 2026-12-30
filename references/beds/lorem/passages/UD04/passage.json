@@ -1,0 +1,8 @@
+{
+ "passage": "UD04",
+ "fields": [
+  "relationships.acquired.seat_choice.list_member_seat"
+ ],
+ "bundle_variant": "member-seat-none",
+ "note": "The list says nothing about a seat here; the buyer stands before the verb and the three companies after it."
+}

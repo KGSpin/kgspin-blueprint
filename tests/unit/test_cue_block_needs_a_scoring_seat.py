@@ -17,19 +17,26 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from scripts.compiler import compile, conformance, cue_reach  # noqa: E402
 
-EXAMPLE = ROOT / "examples" / "twowiki-sr.yaml"
-SHIPPED = ("twowiki.yaml", "twowiki-sr.yaml", "financial.yaml")
+EXAMPLE = ROOT / "examples" / "twowiki.yaml"
+SHIPPED = ("twowiki.yaml", "financial.yaml")
 
 #: The walkthrough edit, verbatim: one `married` cue, weight 1.0, threshold 1.0, under `relationships.spouse_of`.
 MARRIED = "\n  spouse_of:\n    cues:\n      threshold: 1.0\n      tokens:\n      - token: married\n        weight: 1.0\n"
 
 
-def _married(tmp_path: Path, formation: str = "") -> Path:
+def _married(tmp_path: Path) -> Path:
     text = EXAMPLE.read_text(encoding="utf-8")
     assert text.count("\n  spouse_of:\n") == 1
     out = tmp_path / "married.yaml"
-    out.write_text(text.replace("\n  spouse_of:\n", MARRIED + formation, 1), encoding="utf-8")
+    out.write_text(text.replace("\n  spouse_of:\n", MARRIED, 1), encoding="utf-8")
     return out
+
+
+def _married_with(tmp_path: Path, formation: str) -> dict:
+    """The edited bundle, with one key of the relationship's `formation` set."""
+    doc = yaml.safe_load(_married(tmp_path).read_text(encoding="utf-8"))
+    doc["relationships"]["spouse_of"]["formation"].update(yaml.safe_load(formation))
+    return doc
 
 
 def test_MUST_FAIL_the_married_edit_is_a_linter_error(tmp_path, capsys):
@@ -49,11 +56,9 @@ def test_MUST_FAIL_the_married_edit_is_refused_by_the_compiler_and_nothing_is_wr
 
 
 @pytest.mark.parametrize("formation", ["type_signature: true", "object_seat: typed_offerings_in_span",
-                                       "type_signature:\n        enabled: true"])
+                                       "type_signature:\n  enabled: true"])
 def test_the_same_edit_with_a_scoring_seat_armed_is_not_flagged(tmp_path, formation):
-    block = "    formation:\n      " + formation + "\n"
-    doc = yaml.safe_load(_married(tmp_path, block).read_text(encoding="utf-8"))
-    assert doc["relationships"]["spouse_of"]["formation"]
+    doc = _married_with(tmp_path, formation)
     assert cue_reach.unscored_cue_blocks(doc) == []
     assert cue_reach.messages(doc) == []
 
@@ -61,8 +66,7 @@ def test_the_same_edit_with_a_scoring_seat_armed_is_not_flagged(tmp_path, format
 @pytest.mark.parametrize("formation", ["type_signature: false", "object_seat: first_typed_after_trigger",
                                        "enumeration: enabled"])
 def test_MUST_FAIL_a_switch_that_arms_no_scoring_seat_does_not_count(tmp_path, formation):
-    block = "    formation:\n      " + formation + "\n"
-    doc = yaml.safe_load(_married(tmp_path, block).read_text(encoding="utf-8"))
+    doc = _married_with(tmp_path, formation)
     assert cue_reach.unscored_cue_blocks(doc) == [("spouse_of", ["married"])]
 
 

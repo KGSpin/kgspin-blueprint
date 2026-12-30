@@ -1,0 +1,86 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AS53",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS53"
+   ]
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS53"
+   ]
+  },
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS53"
+   ]
+  },
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS53"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "competes_with",
+   "object": "Pellam Corporation",
+   "passages": [
+    "AS53"
+   ]
+  },
+  {
+   "subject": "Harvell Corporation",
+   "predicate": "competes_with",
+   "object": "Orvik Corporation",
+   "passages": [
+    "AS53"
+   ]
+  },
+  {
+   "subject": "Harvell Corporation",
+   "predicate": "competes_with",
+   "object": "Pellam Corporation",
+   "passages": [
+    "AS53"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "competes_with",
+   "object": "Orvik Corporation",
+   "passages": [
+    "AS53"
+   ]
+  },
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "competes_with",
+   "object": "Pellam Corporation",
+   "passages": [
+    "AS53"
+   ]
+  },
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "competes_with",
+   "object": "Harvell Corporation",
+   "passages": [
+    "AS53"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "passage": "NT11",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.anchors"
+ ],
+ "flow_variant": "lorem_fan_out_rapid",
+ "note": "The sentence of NT09 where no name detector runs. spaCy's wrong reading of the room as a person is name evidence there, so the title types it a leader with a position: a recorded miss, the known cost of the rule."
+}

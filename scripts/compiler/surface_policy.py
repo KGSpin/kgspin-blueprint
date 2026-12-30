@@ -1,6 +1,6 @@
-"""Schema v6.3.24's two compound-mention slots — the refusals both gates share.
+"""The two compound-name slots — the refusals both gates share.
 
-  ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.surface_policy   maker_retaining | core | whole
+  ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.surface_policy   maker_retaining | core | whole (required)
   compound_formation   {predicate, from: lead, to: remainder, enabled}
 
 ONE READER FOR BOTH GATES, in the form `roles.unresolved_predicates` set:

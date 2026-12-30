@@ -2,6 +2,6 @@
  "passage": "NG01",
  "fields": [
   "relationships.acquired.anchors",
-  "relationships.acquired.negation"
+  "relationship_defaults.precision.assertion.marker_links"
  ]
 }

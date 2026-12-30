@@ -23,11 +23,9 @@ REFUSED at validate and compile, from 6.3.27:
   * a ROW — the children of one parent — whose priors sum above 1 (a spaCy hit
     never asserts more mass than today's one vote), with tolerance 1e-9 for float summation.
 
-ABSENCE IS NOT REFUSED. A child with no prior receives no spaCy share, and a parent row with no prior
-at all is read by core as the legacy projection — `partial_rows` reports the
-first case as a warning, because it is legal and is also exactly what a dropped cell looks like.
+A CHILD WITH NO PRIOR IS REFUSED, by the required-settings check (`scripts/compiler/required.py`).
 
-THE BOOTSTRAP is the legacy projection written as priors (`bootstrap_rows`): per parent, 1.0 for the
+THE BOOTSTRAP is the legacy projection written as priors (`starting`): per parent, 1.0 for the
 only child or the child sharing the parent's name, 0.0 for every other child, all `lineage:
 bootstrap` — kgspin-core's `OntologyView.label_projection` rule (e78e5002f flow/native_bundle.py),
 so a bootstrapped bundle is byte-identical in behaviour to today. Never a uniform 1/k.
@@ -53,7 +51,6 @@ NOT_A_PRIOR = "validator.evidence_weights.subtype_prior.shape"
 BAD_VALUE = "validator.evidence_weights.subtype_prior.value"
 BAD_LINEAGE = "validator.evidence_weights.subtype_prior.lineage"
 ROW_SUM = "validator.evidence_weights.subtype_prior.row_sum"
-PARTIAL_ROW = "compile.evidence_weights.subtype_prior.partial_row"
 
 
 def _version_text(doc: dict) -> str:
@@ -161,20 +158,9 @@ def legacy_projection(doc: dict) -> dict[str, dict[str, float]]:
     return out
 
 
-def partial_rows(doc: dict) -> list[str]:
-    """A parent row where SOME children carry a prior and others do not — legal (the silent child gets
-    no spaCy share), and reported because it is also what a dropped cell looks like."""
-    written = {(p, t) for p, t, _, _ in priors(doc)}
-    if not written:
-        return []
-    out = []
-    for parent, row in legacy_projection(doc).items():
-        have = [k for k in row if (parent, k) in written]
-        if have and len(have) != len(row):
-            missing = [k for k in row if (parent, k) not in written]
-            out.append(f"{PARTIAL_ROW} ontology.{parent}: {', '.join(missing)} carr"
-                       f"{'ies' if len(missing) == 1 else 'y'} no `{MEMBER}` while {', '.join(have)} "
-                       f"do{'es' if len(have) == 1 else ''}; a child with no prior receives NO spaCy "
-                       f"share ({ADR})")
-    return out
-
+def starting(doc: dict, parent: str, name: str) -> dict:
+    """The prior the bootstrap step writes for one child: `legacy_projection`'s. A child of a reserved parent has 0.0,
+    because no model types into it."""
+    from . import ner_models as ner_models_mod
+    reserved = parent in ner_models_mod.reserved_parents()
+    return {"value": 0.0 if reserved else legacy_projection(doc)[parent][name], "lineage": BOOTSTRAP_LINEAGE}

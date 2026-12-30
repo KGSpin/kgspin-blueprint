@@ -1,0 +1,8 @@
+{
+ "passage": "CP04",
+ "fields": [
+  "evidence_weights.COMPANY.sentence_opening"
+ ],
+ "bundle_variant": "capital-inside-sentence",
+ "note": "CP03 where only a capital inside a sentence votes."
+}

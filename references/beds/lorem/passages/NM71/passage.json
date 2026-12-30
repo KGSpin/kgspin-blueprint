@@ -1,0 +1,12 @@
+{
+ "passage": "NM71",
+ "fields": [
+  "ontology.effective_lists.COMPANY.document_name_matching.key_steps",
+  "ontology.effective_lists.COMPANY.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.COMPANY.document_name_matching.min_full_words",
+  "ontology.effective_lists.COMPANY.document_name_matching.naming"
+ ],
+ "bundle_variant": "names-company-ordered-tokens",
+ "flow_variant": "lorem_fan_out",
+ "note": "KNOWN LIMIT: a shorter form that leaves the list word out is a second name, as nothing in the words says whether one company or two are written."
+}

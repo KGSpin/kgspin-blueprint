@@ -1,0 +1,16 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "ST08",
+ "entities": [
+  {
+   "name": "Dorl Sax Kit",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "ST08"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [],
+ "absent_relationships": []
+}

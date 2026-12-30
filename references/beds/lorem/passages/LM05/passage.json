@@ -1,0 +1,8 @@
+{
+ "passage": "LM05",
+ "fields": [
+  "entry_matching.stoplist.case",
+  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist.whole_surface"
+ ],
+ "note": "The whole name is a stoplist word: it is no offering."
+}

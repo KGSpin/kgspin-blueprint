@@ -1,0 +1,9 @@
+{
+ "passage": "CR07",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.surface_policy",
+  "ontology.effective_lists.ALPHA.anchors"
+ ],
+ "bundle_variant": "compound-no-relationship",
+ "note": "CR03 with the rest an ALPHA: both parts clear a floor of their own, and no declared relationship joins the two types, so the whole stands."
+}

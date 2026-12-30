@@ -1,0 +1,71 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AS48",
+ "entities": [
+  {
+   "name": "Dana Quillon",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "AS48"
+   ]
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS48"
+   ]
+  },
+  {
+   "name": "Tove Arland",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "AS48"
+   ]
+  },
+  {
+   "name": "Lorne Baskett",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "AS48"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Dana Quillon",
+   "predicate": "holds_position_at",
+   "object": "Orvik Corporation",
+   "passages": [
+    "AS48"
+   ],
+   "fields": [
+    {
+     "field": "title",
+     "value": "director"
+    },
+    {
+     "field": "tense",
+     "value": "past"
+    }
+   ]
+  },
+  {
+   "subject": "Tove Arland",
+   "predicate": "holds_position_at",
+   "object": "Orvik Corporation",
+   "passages": [
+    "AS48"
+   ]
+  },
+  {
+   "subject": "Lorne Baskett",
+   "predicate": "holds_position_at",
+   "object": "Orvik Corporation",
+   "passages": [
+    "AS48"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

@@ -1,0 +1,13 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# `acquired` weighs a subject that stands outside the trigger's clause against its seat (`clause_licence`), and lets four
+# words stand between the subject and the trigger.
+relationships:
+  acquired:
+    formation:
+      subject_clause_gap_tokens: 4
+    seat_choice:
+      weights:
+        clause_licence:
+          value: 1.0

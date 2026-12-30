@@ -1,0 +1,32 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM29",
+ "entities": [
+  {
+   "name": "VENNICK",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NM29"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM29"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "VENNICK",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM29"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

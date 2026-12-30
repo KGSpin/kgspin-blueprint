@@ -3,28 +3,28 @@
  "generator": "maintained by hand; no script in this repository regenerates it. A changed flow gets its new sha256 here in the same change; tests/test_declared_hashes.py checks every flow against it.",
  "files": {
   "agentic_analyst.FLOW.yaml": {
-   "sha256": "c29e8c617c3c629453a991f2cca5a0127efb75941e586a39628c2bfc10720a27"
+   "sha256": "4c0810f233eb2e394c3a0f9ec653a4fd0834ab419e7dbe052cf2720ee09af1ae"
   },
   "agentic_flash.FLOW.yaml": {
-   "sha256": "fc557568a3d42ec436a609512fdcc292e0c6fb0ae9c5e5953bce8df3c70d03fa"
+   "sha256": "967a7c3b0424d2179adf733e11226a5461a03e8fe2b5ef88fbbf74c6ccb1e57e"
   },
   "discovery_balanced.FLOW.yaml": {
-   "sha256": "7173933a4a236f7cbb996c5faa5dbd671d5261a7802fc51bb9d7248dab63d954"
+   "sha256": "6b1f7b49599a047fc7980339e76f502770e04ea9a339ff65b00fc02d89687653"
   },
   "discovery_deep.FLOW.yaml": {
-   "sha256": "09f2d88d5299066c465c2f998dcb1906e56b5806aae058773a99d95956f04736"
+   "sha256": "10d21eed5bc0c82150d04d4066444fbd6c74dec618ab02869a0ae01d539ce63a"
   },
   "discovery_rapid.FLOW.yaml": {
-   "sha256": "3122e20606d39e06cd520ce3066d492d21145a3d2434199e63cb68cf8760e15e"
+   "sha256": "b06540ff7599274b89af8c8822893d820ca9aa1c69bcd5dc9d3280cfeec2ae40"
   },
   "fan_out_balanced.FLOW.yaml": {
-   "sha256": "773cedf7245a033fc8549ca293465eea57d2684856f2ca6207b58b375113d5f3"
+   "sha256": "5d91f31ebfb2f8814fb6ac86510d615fcdddfaf971e3da6037f5d78aa4bb1e51"
   },
   "fan_out_deep.FLOW.yaml": {
-   "sha256": "116476bffb281cd015b9bb7ad12c48964b9390f545ec041d420148ca97aea747"
+   "sha256": "a509f2a3a706f30cfa0f2f8acf78d1fc27576f519bcf24b79f8ef522b7e51603"
   },
   "fan_out_rapid.FLOW.yaml": {
-   "sha256": "7cba12faee0a4a760000414cea6dc1e0d6042a8a1df5f54f816fa44815eec7a2"
+   "sha256": "b9b0db0030f8cb1d46f2d7a68cb6a0b01d095778accd9ad854e40bdccd00f9b1"
   }
  }
 }

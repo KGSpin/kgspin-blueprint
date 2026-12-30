@@ -1,0 +1,84 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NT05",
+ "entities": [
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NT05"
+   ]
+  },
+  {
+   "name": "Orla Vennick",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NT05"
+   ]
+  },
+  {
+   "name": "Pell Strandor",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NT05"
+   ]
+  },
+  {
+   "name": "Mirel Cadwin",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NT05"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orla Vennick",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NT05"
+   ]
+  },
+  {
+   "subject": "Pell Strandor",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NT05"
+   ]
+  },
+  {
+   "subject": "Mirel Cadwin",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NT05"
+   ]
+  },
+  {
+   "subject": "Quorral Corporation",
+   "predicate": "bound_leader",
+   "object": "Orla Vennick",
+   "passages": [
+    "NT05"
+   ]
+  },
+  {
+   "subject": "Quorral Corporation",
+   "predicate": "bound_leader",
+   "object": "Pell Strandor",
+   "passages": [
+    "NT05"
+   ]
+  },
+  {
+   "subject": "Quorral Corporation",
+   "predicate": "bound_leader",
+   "object": "Mirel Cadwin",
+   "passages": [
+    "NT05"
+   ]
+  }
+ ]
+}

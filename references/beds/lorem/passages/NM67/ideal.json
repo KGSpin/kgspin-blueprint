@@ -1,0 +1,56 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM67",
+ "entities": [
+  {
+   "name": "Halden Works",
+   "type": "COMPANY",
+   "passages": [
+    "NM67"
+   ]
+  },
+  {
+   "name": "Morvane Mills",
+   "type": "COMPANY",
+   "aliases": [],
+   "passages": [
+    "NM67"
+   ]
+  },
+  {
+   "name": "Brask Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM67"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Morvane Mills",
+   "predicate": "acquired",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM67"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Halden Works and Morvane Mills",
+   "passages": [
+    "NM67"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Halden Works and Morvane Mills",
+   "predicate": "acquired",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM67"
+   ]
+  }
+ ]
+}

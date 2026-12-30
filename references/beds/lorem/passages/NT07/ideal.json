@@ -1,0 +1,38 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NT07",
+ "entities": [
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NT07"
+   ]
+  },
+  {
+   "name": "Orla Vennick",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NT07"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orla Vennick",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NT07"
+   ]
+  },
+  {
+   "subject": "Quorral Corporation",
+   "predicate": "bound_leader",
+   "object": "Orla Vennick",
+   "passages": [
+    "NT07"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "passage": "NP12",
+ "fields": [
+  "identity_resolution.null_prior.midpoint"
+ ],
+ "bundle_variant": "null-prior-midpoint-up",
+ "note": "NP11 with the midpoint above the word's prior: an even case goes to the record."
+}

@@ -1,0 +1,46 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM70",
+ "entities": [
+  {
+   "name": "Halden Foundry and Steel Works",
+   "type": "COMPANY",
+   "aliases": [],
+   "passages": [
+    "NM70"
+   ]
+  },
+  {
+   "name": "Brask Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM70"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Halden Foundry and Steel Works",
+   "predicate": "acquired",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM70"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Halden Foundry",
+   "passages": [
+    "NM70"
+   ]
+  },
+  {
+   "name": "Steel Works",
+   "passages": [
+    "NM70"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

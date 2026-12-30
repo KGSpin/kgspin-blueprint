@@ -1,14 +1,13 @@
 """Schema v6.3.28's three relationship levers — the refusals both gates share.
 
   relationships.<REL_NAME>.seat_prior_seeding_floor.{subject,object}   float >= 0 per seat, no upper
-        bound, each optional; compared against SUMMED AGREEING mass (each family's strongest vote,
+        bound, or `any`; compared against SUMMED AGREEING mass (each family's strongest vote,
         mass-only excluded, summed over agreeing families — it can exceed 1);
-        absent = today's guard (any positive mass), 0.0 = cast onto every candidate in scope, cast
+        `any` = any positive mass, 0.0 = cast onto every candidate in scope, cast
         when `mass >= floor`
-  relationships.<REL_NAME>.formation.subject_typing_by_role            enum enabled | disabled;
-        absent = the subject-typing-by-role arm does not run
-  relationships.<REL_NAME>.reading_order_first_seat                    enum subject | object;
-        absent = subject (today's reading-order fallback); IGNORED on an undirected predicate and
+  relationships.<REL_NAME>.formation.subject_typing_by_role            enum enabled | disabled
+  relationships.<REL_NAME>.reading_order_first_seat                    enum subject | object | none;
+        IGNORED on an undirected predicate and
         inert where the seat types differ
 
 ONE READER FOR BOTH GATES, in the form `co_member` set: `Conformance` (validate) and `compile`
@@ -22,7 +21,7 @@ ONE READER FOR BOTH GATES, in the form `co_member` set: `Conformance` (validate)
     floor above every reachable mass does not). There is NO upper bound;
   * a `subject_typing_by_role` outside `enabled | disabled` (kgspin-core refuses it at load,
     `execution/_native_formation.py`) — exact words, no coercion: the arm ADDS edges;
-  * a `reading_order_first_seat` outside `subject | object`.
+  * a `reading_order_first_seat` outside `subject | object | none`.
 
 WARNED, not refused (`notes`): a `reading_order_first_seat` on an undirected predicate, or on one
 whose subject and object types differ. The plan r3 rationale says the field is IGNORED there — the
@@ -41,7 +40,11 @@ SEATS = ("subject", "object")
 SUBJECT_ARM = "subject_typing_by_role"
 ARM_VALUES = ("enabled", "disabled")
 FIRST_SEAT = "reading_order_first_seat"
-FIRST_SEAT_VALUES = ("subject", "object")
+#: the values that name a seat, and all the schema admits: `none` = nothing says which candidate is the subject
+FIRST_SEATS = ("subject", "object")
+FIRST_SEAT_VALUES = (*FIRST_SEATS, "none")
+#: a seat's floor that is no number: cast onto a candidate carrying any positive agreeing mass
+ANY_MASS = "any"
 RULING = "relationship levers: seat-prior seeding floor, subject typing by role, first seat in reading order"
 
 NOT_A_MAP = "validator.seat_prior_seeding_floor.not_a_map"
@@ -62,21 +65,22 @@ def _is_number(value: object) -> bool:
 def _floor_problems(rel: str, floor: object) -> list[str]:
     where = f"relationships.{rel}.{FLOOR}"
     if not isinstance(floor, dict):
-        return [f"{NOT_A_MAP} {where} is {floor!r}; the schema declares a map with the optional keys "
+        return [f"{NOT_A_MAP} {where} is {floor!r}; the schema declares a map with the keys "
                 f"{list(SEATS)}, each a finite number >= 0 (the scalar form was withdrawn at plan r2)"]
     if not floor:
-        return [f"{EMPTY} {where} is empty: it moves no seat (absent already means today's guard). "
-                "Write the seat(s) the floor is for, or delete the block"]
+        return [f"{EMPTY} {where} is empty: it moves no seat. Write both seats"]
     out = []
     for seat, value in floor.items():
         if seat not in SEATS:
             out.append(f"{BAD_SEAT} {where} names {seat!r}; the keys are exactly {list(SEATS)} "
                        "(one floor per seat of the predicate)")
             continue
+        if value == ANY_MASS:
+            continue
         if not _is_number(value) or not math.isfinite(float(value)) or float(value) < 0.0:
             out.append(f"{BAD_FLOOR} {where}.{seat} is {value!r}; the schema declares a finite number "
                        ">= 0, no upper bound — summed agreeing mass can exceed 1 (0.0 = cast onto every "
-                       "candidate in scope; absent = any positive mass). A boolean is not a number")
+                       f"candidate in scope) or {ANY_MASS!r} (any positive mass). A boolean is not a number")
     return out
 
 
@@ -91,13 +95,13 @@ def problems(doc: dict) -> list[str]:
             value = formation[SUBJECT_ARM]
             if not (isinstance(value, str) and value in ARM_VALUES):
                 out.append(f"{BAD_ARM} relationships.{rel}.formation.{SUBJECT_ARM} is {value!r}; the "
-                           f"schema declares exactly {list(ARM_VALUES)} (absent = the arm does not run). "
+                           f"schema declares exactly {list(ARM_VALUES)}. "
                            "kgspin-core refuses any other value at load")
         if FIRST_SEAT in spec:
             value = spec[FIRST_SEAT]
             if not (isinstance(value, str) and value in FIRST_SEAT_VALUES):
                 out.append(f"{BAD_FIRST_SEAT} relationships.{rel}.{FIRST_SEAT} is {value!r}; the schema "
-                           f"declares exactly {list(FIRST_SEAT_VALUES)} (absent = subject)")
+                           f"declares exactly {list(FIRST_SEAT_VALUES)}")
     return out
 
 
@@ -106,7 +110,7 @@ def notes(doc: dict) -> list[str]:
     out = []
     for rel, spec in model_labels_mod.relationships(doc):
         value = spec.get(FIRST_SEAT)
-        if value not in FIRST_SEAT_VALUES:
+        if value not in FIRST_SEATS:
             continue
         if spec.get("direction") == "undirected":
             out.append(f"{FIRST_SEAT_IGNORED} relationships.{rel}.{FIRST_SEAT} = {value!r} is IGNORED: "

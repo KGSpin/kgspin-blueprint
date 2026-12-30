@@ -1,34 +1,27 @@
-"""Declared, pinned NER models (schema v6.3.29) — the one reader both gates share.
+"""What a bundle says about NER models' labels (`ner_models`), the model registry, and the reserved parent `OTHER`.
 
-THREE THINGS, one module, so `Conformance` (validate) and `compile` (compile) are told one thing
-wherever an author asks (the `seeding_floor` / `co_member` form):
+The FLOW names the models a run uses (`dependencies.syntax_model`, a step's `models`). The bundle names none: it says
+what the labels mean for its own types. One module, so `Conformance` (validate) and `compile` (compile) are told one
+thing wherever an author asks (the `seeding_floor` / `co_member` form):
 
-  1. THE REGISTRY, `references/ner_models.yaml` (the `references/normalizers.yaml` precedent): the
-     models a bundle or genre may pin, each with its artifact hash, language, permitted roles, the
-     label set read from the model itself, its load overrides and their hash, and its licence and
-     attribution notice. `registry_problems` refuses an entry that is not fully pinned, and above all
-     one with no `license` or no `attribution_notice` (every model the registry names must carry its licence terms).
+  1. THE REGISTRY, `references/ner_models.yaml` (the `references/normalizers.yaml` precedent): the models this
+     repository's flows name, each with its artifact hash, language, permitted roles, the label set read from the model
+     itself, its load overrides and their hash, and its licence and attribution notice. `entry_problems` refuses an
+     entry that is not fully pinned, and above all one with no `license` or no `attribution_notice` (every model the
+     registry names must carry its licence terms).
 
-  2. THE DECLARATION — the bundle's top-level `ner_models` and a genre's `ner_models_override`, the
-     same shape: `{merge: vote | priority, models: [entry, ...]}`. `declaration_problems` refuses:
+  2. THE BLOCK — the bundle's top-level `ner_models`, `{label_map, merge, dependency_roles}`. `declaration_problems`
+     refuses:
 
-       ner_models.unregistered          `name@version` is not in the registry
-       ner_models.version_unpinned      a range, `latest`, `3.8` — not MAJOR.MINOR.PATCH
-       ner_models.artifact_sha256       missing, or not the registry entry's
-       ner_models.language              not the registry entry's
-       ner_models.roles                 not a non-empty subset of [syntax, ner] AND of the entry's roles
-       ner_models.load_overrides        not the registry entry's (value, or an override it does not list)
-       ner_models.overrides_sha256      missing, or not the registry entry's
-       ner_models.registry_entry        the pinned registry entry is itself defective (no licence ...)
-       ner_models.label_map             incomplete; an unknown model label; a target outside the parent
-                                        vocabulary that the model does not register; a
-                                        target `OTHER`; a map on an entry with no `ner` role
+       ner_models.shape                 not a mapping, or an unknown key; `models` is refused saying the flow names them
+       ner_models.label_map             absent or not a mapping; a label no registered model emits; some but not all
+                                        labels of a model; a target outside the parent vocabulary that no registered
+                                        model emits; a target `OTHER`
        ner_models.dangling_parent       a target that is not a parent of the domain's ontology
-       ner_models.syntax                zero, or two or more, `syntax` models for one language
-       ner_models.merge                 absent with two or more `ner` models, or not vote | priority
-       ner_models.duplicate             one model declared twice
-       ner_models.missing               a v6.3.29+ bundle with no `ner_models` (kgspin-core refuses an
-                                        artifact without the block: there is no in-code default model)
+       ner_models.merge                 not vote | priority (kgspin-core refuses a run whose step names two or more
+                                        models when the bundle writes no `merge`)
+       ner_models.missing               a bundle with no `ner_models` (kgspin-core refuses a detector's labels it has
+                                        no map for)
 
   3. THE RESERVED PARENT `OTHER` — no NER model may type into it, so every sub-type must name a
      non-NER typing mechanism. `other_problems` refuses:
@@ -36,21 +29,18 @@ wherever an author asks (the `seeding_floor` / `co_member` form):
        ontology.OTHER.no_typing_mechanism   a sub-type with none of: anchors (own or the OTHER
                                             parent's), `structured_fields`, a relationship seat
                                             (`subject_types` / `object_types`), `agentic_only: true`
-       ontology.OTHER.gliner_alias          a `gliner_label_aliases` key that is an OTHER sub-type
-                                            (GLiNER is NER)
        ontology.OTHER.model_label           a `model_label` on an OTHER sub-type (the plain_set
                                             analogue of the alias; `model_labels` exempts OTHER
                                             sub-types from plain_set's every-type-has-a-label rule)
        ontology.<P>.<T>.<slot>.outside_other   `agentic_only` / `structured_fields` on a type that is
                                             not under OTHER (a declaration that moves nothing)
 
-THE PARENT VOCABULARY IS READ FROM THE REGISTRY: the 18 en_core_web_sm labels, the reserved `OTHER`, and
-any `ruled` row (none today). This module names no parent and no model: which exist is registry content.
+THE PARENT VOCABULARY IS READ FROM THE REGISTRY: the 18 base labels, the reserved `OTHER`, and any `ruled` row (none
+today). This module names no parent and no model: which exist is registry content.
 
-MODEL PARENTS ARE DERIVED, NEVER WRITTEN: a parent beyond that static set is
-legal only when a declared `ner` model REGISTERS the label (its registry `labels`) and the declaration's
-`label_map` targets it — `model_parents`, over the domain set and every eligible genre override. `OTHER`
-and `drop` are never derived. A bundle that declares no such model admits no such parent.
+MODEL PARENTS ARE DERIVED, NEVER WRITTEN: a parent beyond that static set is legal only when a registered `ner` model
+emits the label and the bundle's `label_map` names it and maps to it — `declared_model_parents`. `OTHER` and `drop` are
+never derived. A bundle whose map names no such label admits no such parent.
 """
 
 from __future__ import annotations
@@ -68,7 +58,6 @@ REGISTRY = REPO / "references" / "ner_models.yaml"
 GENRES = REPO / "references" / "genres"
 
 SLOT = "ner_models"
-GENRE_SLOT = "ner_models_override"
 OTHER = "OTHER"
 DROP = "drop"
 ROLES = ("syntax", "ner")
@@ -82,30 +71,14 @@ PINNED = re.compile(r"^\d+\.\d+\.\d+$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 NAME = re.compile(r"^[a-z][a-z0-9_]*$")
 LANGUAGE = re.compile(r"^[a-z]{2}$")
-#: The fields a DECLARATION entry may carry. Licence and notice are the REGISTRY's, copied by the
-#: compiler — an instance never restates them, so it can never disagree with them.
-ENTRY_FIELDS = ("name", "version", "artifact_sha256", "language", "roles", "load_overrides",
-                "overrides_sha256", "label_map")
-#: The keys of a declaration block (bundle `ner_models`, genre `ner_models_override`).
-DECLARATION_KEYS = ("merge", "models", "dependency_roles")
-REQUIRED_FIELDS = ("name", "version", "artifact_sha256", "language", "roles", "load_overrides",
-                   "overrides_sha256")
-#: The registry fields copied into the compiled artifact, after the declaration's own, each when the registry
-#: entry has it. `label_kinds`: {label: {kind: entity | metadata, definition}} over every label of the model.
-CARRIED_REGISTRY_FIELDS = ("artifact_url", "artifact_kind", "labels", "license", "attribution_notice",
-                           "attribution_notice_sha256", "label_kinds")
+#: The keys of a bundle's `ner_models`.
+DECLARATION_KEYS = ("label_map", "merge", "dependency_roles")
 
 
 def overrides_sha256(overrides: object) -> str:
     """The digest the registry header names; kgspin-core's loader computes the same one."""
     return hashlib.sha256(json.dumps(overrides, sort_keys=True, separators=(",", ":"),
                                      ensure_ascii=False).encode("utf-8")).hexdigest()
-
-
-def canonical_digest(block: object) -> str:
-    return hashlib.sha256(json.dumps(block, sort_keys=True, separators=(",", ":"),
-                                     ensure_ascii=False).encode("utf-8")).hexdigest()
-
 
 
 # ---------------------------------------------------------------------------------------------
@@ -140,55 +113,28 @@ def reserved_parents(path: Path | str = REGISTRY) -> frozenset[str]:
     return frozenset(str(r.get("parent")) for r in vocab.get("reserved") or [])
 
 
-def _model_parents(labels: object, label_map: object) -> set[str]:
-    """The parents ONE `ner` entry derives — the targets of its `label_map` that are labels the
-    model itself registers. `drop` and `OTHER` (the reserved parent) are never derived."""
-    own = {str(x) for x in labels or []} if isinstance(labels, list) else set()
+def label_sets(path: Path | str = REGISTRY) -> dict[str, tuple[str, ...]]:
+    """`{name@version: its labels}` for every registered `ner` model."""
+    return {f"{name}@{version}": tuple(str(x) for x in e.get("labels") or [])
+            for (name, version), e in entries(path).items() if "ner" in (e.get("roles") or [])}
+
+
+def declared_model_parents(doc: dict, *, registry_path: Path | str = REGISTRY) -> frozenset[str]:
+    """The parents a bundle's `label_map` derives: its targets that a registered model emits, that the map itself
+    names, and that the static vocabulary (base, ruled, reserved) lacks. Read WITHOUT validating the block —
+    `declaration_problems` still refuses a malformed one."""
+    block = doc.get(SLOT) if isinstance(doc, dict) else None
+    label_map = block.get("label_map") if isinstance(block, dict) else None
     if not isinstance(label_map, dict):
-        return set()
-    return {str(t) for t in label_map.values() if str(t) not in (DROP, OTHER) and str(t) in own}
-
-
-def model_parents(block: object, *, registry_path: Path | str = REGISTRY) -> frozenset[str]:
-    """Every parent a `ner_models` declaration (or a compiled block with `by_genre`) derives, read WITHOUT
-    validating it — `declaration_problems` still refuses a malformed block. Labels are the REGISTRY's for
-    the pinned `name@version`; an unregistered entry derives nothing. Absent block: none. A target already
-    in the static vocabulary (base, ruled, reserved) is not a derived parent (core's `_model_parents`)."""
-    if not isinstance(block, dict):
         return frozenset()
-    known = entries(registry_path)
-    static = parent_vocabulary(registry_path)
-    by_genre = block.get("by_genre") if isinstance(block.get("by_genre"), dict) else {}
-    sets = [block] + [g for g in by_genre.values() if isinstance(g, dict)]
-    out: set[str] = set()
-    for one in sets:
-        for entry in one.get("models") or []:
-            if not (isinstance(entry, dict) and "ner" in (entry.get("roles") or [])):
-                continue
-            reg = known.get((str(entry.get("name")), str(entry.get("version"))))
-            if reg is not None:
-                out |= _model_parents(reg.get("labels"), entry.get("label_map"))
-    return frozenset(out - static)
-
-
-def declared_model_parents(doc: dict, *, registry_path: Path | str = REGISTRY,
-                           genres_dir: Path = GENRES) -> frozenset[str]:
-    """The parents a BUNDLE's declared models derive: its own `ner_models` and the
-    `ner_models_override` of every genre of record that lists its domain (each replaces the domain
-    set for that genre's documents, so its models are this bundle's models too)."""
-    if not isinstance(doc, dict):
-        return frozenset()
-    out = set(model_parents(doc.get(SLOT), registry_path=registry_path))
-    identity = doc.get("identity") if isinstance(doc.get("identity"), dict) else {}
-    domain = str(identity.get("domain") or identity.get("name") or "")
-    if domain:
-        for _name, _path, gdoc in eligible_overrides(domain, genres_dir):
-            out |= model_parents(gdoc.get(GENRE_SLOT), registry_path=registry_path)
-    return frozenset(out)
+    emitted = {label for labels in label_sets(registry_path).values() for label in labels}
+    named = {str(label) for label in label_map}
+    return frozenset({str(t) for t in label_map.values() if str(t) in emitted and str(t) in named}
+                     - {DROP, OTHER} - parent_vocabulary(registry_path))
 
 
 def entry_problems(entry: dict) -> list[str]:
-    """Every defect of ONE registry entry (refused at the registry and at every bundle pinning it)."""
+    """Every defect of ONE registry entry."""
     who = f"{entry.get('name')}@{entry.get('version')}"
     out: list[str] = []
     if not NAME.match(str(entry.get("name") or "")):
@@ -227,7 +173,7 @@ def entry_problems(entry: dict) -> list[str]:
 
 
 # ---------------------------------------------------------------------------------------------
-# 2. the declaration (bundle `ner_models`, genre `ner_models_override`)
+# 2. the bundle's `ner_models`
 # ---------------------------------------------------------------------------------------------
 
 
@@ -236,129 +182,53 @@ def ontology_parents(doc: dict) -> set[str]:
             if str(k).isupper() and isinstance(v, dict)}
 
 
-def declaration_problems(block: object, *, where: str,
-                         parents: set[str] | None = None,
+def declaration_problems(block: object, *, where: str = SLOT, parents: set[str] | None = None,
                          registry_path: Path | str = REGISTRY) -> list[str]:
-    """Every refusal for one declaration. `parents` = the domain ontology's parents, for the
-    dangling-parent check (None for a genre judged without a domain)."""
+    """Every refusal for one block. `parents` = the domain ontology's parents, for the dangling-parent check."""
     if not isinstance(block, dict):
-        return [f"ner_models.shape {where} is {type(block).__name__}; the schema declares "
-                f"{{merge: {' | '.join(MERGES)}, models: [model records]}}"]
+        return [f"ner_models.shape {where} is {type(block).__name__}; the schema declares a map of "
+                f"{list(DECLARATION_KEYS)}"]
     out: list[str] = []
-    keys = DECLARATION_KEYS
     for key in block:
-        if key not in keys:
-            out.append(f"ner_models.shape {where}.{key}: unknown key ({' | '.join(keys)})")
-    models = block.get("models")
-    if not (isinstance(models, list) and models):
-        return out + [f"ner_models.shape {where}.models must be a non-empty list of model records"]
-    known = entries(registry_path)
-    vocab = parent_vocabulary(registry_path)
-    reserved = reserved_parents(registry_path)
-    syntax_by_language: dict[str, list[str]] = {}
-    ner_count = 0
-    seen: set[str] = set()
-    for i, entry in enumerate(models):
-        at_ = f"{where}.models[{i}]"
-        if not isinstance(entry, dict):
-            out.append(f"ner_models.shape {at_} is not a mapping")
-            continue
-        name, ver = str(entry.get("name") or ""), str(entry.get("version") or "")
-        who = f"{at_} ({name}@{ver})"
-        for key in entry:
-            if key not in ENTRY_FIELDS:
-                out.append(f"ner_models.shape {who}: unknown field `{key}` — licence and notice are "
-                           "the registry's, copied by the compiler")
-        missing = [f for f in REQUIRED_FIELDS if f not in entry]
-        if missing:
-            out.append(f"ner_models.shape {who}: missing {missing} — every pin is explicit")
-        if name in seen:
-            out.append(f"ner_models.duplicate {who}: declared twice")
-        seen.add(name)
-        if not PINNED.match(ver):
-            out.append(f"ner_models.version_unpinned {who}: version {ver!r} is not pinned "
-                       "(MAJOR.MINOR.PATCH; never a range or `latest`)")
-            continue
-        reg = known.get((name, ver))
-        if reg is None:
-            out.append(f"ner_models.unregistered {who}: not in {Path(registry_path).name} — "
-                       f"registered: {sorted(f'{n}@{v}' for n, v in known)}")
-            continue
-        for defect in entry_problems(reg):
-            out.append(f"ner_models.registry_entry {who}: {defect}")
-        if entry.get("artifact_sha256") != reg.get("artifact_sha256"):
-            out.append(f"ner_models.artifact_sha256 {who}: {entry.get('artifact_sha256')!r} is not the "
-                       f"registry's {reg.get('artifact_sha256')!r}")
-        if entry.get("language") != reg.get("language"):
-            out.append(f"ner_models.language {who}: {entry.get('language')!r} is not the registry's "
-                       f"{reg.get('language')!r}")
-        roles = entry.get("roles")
-        if not (isinstance(roles, list) and roles and len(set(roles)) == len(roles)
-                and set(roles) <= set(ROLES) and set(roles) <= set(reg.get("roles") or [])):
-            out.append(f"ner_models.roles {who}: {roles!r} is not a non-empty subset of {list(ROLES)} "
-                       f"and of the registry's {reg.get('roles')!r}")
-            roles = [r for r in roles or [] if r in ROLES] if isinstance(roles, list) else []
-        overrides = entry.get("load_overrides")
-        if overrides != reg.get("load_overrides"):
-            extra = sorted(set(overrides or {}) - set(reg.get("load_overrides") or {})) \
-                if isinstance(overrides, dict) else []
-            out.append(f"ner_models.load_overrides {who}: {overrides!r} is not the registry's "
-                       f"{reg.get('load_overrides')!r}"
-                       + (f" (not listed by the registry: {extra})" if extra else ""))
-        if entry.get("overrides_sha256") != reg.get("overrides_sha256"):
-            out.append(f"ner_models.overrides_sha256 {who}: {entry.get('overrides_sha256')!r} is not the "
-                       f"registry's {reg.get('overrides_sha256')!r}")
-        if "syntax" in roles:
-            syntax_by_language.setdefault(str(entry.get("language")), []).append(name)
-        label_map = entry.get("label_map")
-        if "ner" not in roles:
-            if label_map:
-                out.append(f"ner_models.label_map {who}: an entry without the `ner` role carries no "
-                           "label_map (it emits no labels)")
-            continue
-        ner_count += 1
-        if not isinstance(label_map, dict):
-            out.append(f"ner_models.label_map {who}: a `ner` entry declares a label_map naming every "
-                       f"label of the model {reg.get('labels')!r} (map a label to `drop` to drop it)")
-            continue
-        labels = list(reg.get("labels") or [])
-        absent = [x for x in labels if x not in label_map]
-        unknown = sorted(str(x) for x in label_map if x not in labels)
-        if absent:
-            out.append(f"ner_models.label_map {who}: incomplete — {absent} not mapped. Every label of "
-                       "the model appears; dropping one is explicit (`drop`), never a silent default")
-        if unknown:
-            out.append(f"ner_models.label_map {who}: {unknown} are not labels of {name}@{ver} "
-                       f"(registered labels {labels})")
-        for label, target in label_map.items():
-            target = str(target)
-            if target == DROP:
-                continue
-            if target in reserved:
-                out.append(f"ner_models.label_map {who}: {label} -> {target} — `{target}` is the "
-                           "reserved parent no NER model may type into")
-            elif target not in vocab and target not in labels:
-                out.append(f"ner_models.label_map {who}: {label} -> {target} — not in the closed parent "
-                           f"vocabulary at this schema version {sorted(vocab)} and not a label {name}@{ver} "
-                           "registers")
-            elif parents is not None and target not in parents:
-                out.append(f"ner_models.dangling_parent {who}: {label} -> {target} — the domain's "
-                           f"ontology declares no `{target}` parent {sorted(parents)}; map it to `drop` "
-                           "or declare the parent")
-    for language, names in sorted(syntax_by_language.items()):
-        if len(names) != 1:
-            out.append(f"ner_models.syntax {where}: language {language!r} has {len(names)} `syntax` "
-                       f"models {names}; exactly one owns tokenization, sentences and the dep parse")
-    languages = {str(e.get("language")) for e in models if isinstance(e, dict)}
-    for language in sorted(languages - set(syntax_by_language)):
-        out.append(f"ner_models.syntax {where}: language {language!r} has no `syntax` model; exactly "
-                   "one is declared per language")
+        if key == "models":
+            out.append(f"ner_models.shape {where}.models: a bundle names no model; the flow does "
+                       "(`dependencies.syntax_model`, and `models` on the detection step)")
+        elif key not in DECLARATION_KEYS:
+            out.append(f"ner_models.shape {where}.{key}: unknown key ({' | '.join(DECLARATION_KEYS)})")
     merge = block.get("merge")
-    if merge is None and ner_count >= 2:
-        out.append(f"ner_models.merge {where}: {ner_count} `ner` models and no `merge` — declare "
-                   f"{' | '.join(MERGES)}")
-    elif merge is not None and merge not in MERGES:
+    if merge is not None and merge not in MERGES:
         out.append(f"ner_models.merge {where}: {merge!r} is not {' | '.join(MERGES)}")
+    label_map = block.get("label_map")
+    if not (isinstance(label_map, dict) and label_map):
+        return out + [f"ner_models.label_map {where}.label_map: a map of every label the detectors give to a parent "
+                      "of this ontology, or to `drop`"]
+    sets = label_sets(registry_path)
+    emitted = {label for labels in sets.values() for label in labels}
+    vocab, reserved = parent_vocabulary(registry_path), reserved_parents(registry_path)
+    unknown = sorted(str(x) for x in label_map if x not in emitted)
+    if unknown:
+        out.append(f"ner_models.label_map {where}.label_map: {unknown} are not labels of any model in "
+                   f"{Path(registry_path).name}")
+    for model, labels in sorted(sets.items()):
+        absent = [x for x in labels if x not in label_map]
+        if absent and len(absent) < len(labels):
+            out.append(f"ner_models.label_map {where}.label_map: incomplete for {model} — {absent} not mapped. Every "
+                       "label of a model appears; dropping one is explicit (`drop`), never a silent default")
+    for label, target in label_map.items():
+        target = str(target)
+        if target == DROP:
+            continue
+        if target in reserved:
+            out.append(f"ner_models.label_map {where}.label_map: {label} -> {target} — `{target}` is the "
+                       "reserved parent no NER model may type into")
+        elif target not in vocab and not (target in emitted and target in label_map):
+            out.append(f"ner_models.label_map {where}.label_map: {label} -> {target} — not in the closed parent "
+                       f"vocabulary at this schema version {sorted(vocab)} and not a label of this map that a "
+                       "registered model emits")
+        elif parents is not None and target not in parents:
+            out.append(f"ner_models.dangling_parent {where}.label_map: {label} -> {target} — the domain's "
+                       f"ontology declares no `{target}` parent {sorted(parents)}; map it to `drop` "
+                       "or declare the parent")
     return out
 
 
@@ -366,9 +236,8 @@ def bundle_problems(doc: dict, *, registry_path: Path | str = REGISTRY) -> list[
     """The bundle's `ner_models` (REQUIRED) and the OTHER rules."""
     out: list[str] = []
     if SLOT not in doc:
-        out.append("ner_models.missing a bundle declares `ner_models` — "
-                   "kgspin-core refuses an artifact without the block (no in-code default model). The "
-                   "back-compat shape is en_core_web_sm with roles [syntax, ner] and merge: vote")
+        out.append("ner_models.missing a bundle writes `ner_models.label_map`: what each label the flow's detectors "
+                   "give means for its types")
     else:
         out.extend(declaration_problems(doc[SLOT], where=SLOT, parents=ontology_parents(doc),
                                         registry_path=registry_path))
@@ -414,7 +283,7 @@ def other_problems(doc: dict, *, registry_path: Path | str = REGISTRY) -> list[s
             if "model_label" in spec:
                 out.append(f"ontology.OTHER.model_label {where}.model_label: GLiNER is NER, and `{name}` sits "
                            f"under the reserved parent `{parent}` — it is never asked of GLiNER, so it carries "
-                           "no model_label (plain_set does not require one here)")
+                           "no model_label")
             agentic = spec.get(AGENTIC_ONLY)
             if AGENTIC_ONLY in spec and not isinstance(agentic, bool):
                 out.append(f"{where}.{AGENTIC_ONLY}: {agentic!r} is not a boolean")
@@ -435,11 +304,6 @@ def other_problems(doc: dict, *, registry_path: Path | str = REGISTRY) -> list[s
                     f"`{STRUCTURED_FIELDS}` (a genre record field that seats the type); (3) an ent/rel "
                     "rule — the type in a relationship's `subject_types` or `object_types`; (4) "
                     f"`{AGENTIC_ONLY}: true`")
-    aliases = (doc or {}).get("gliner_label_aliases")
-    if isinstance(aliases, dict):
-        for type_id in sorted(set(map(str, aliases)) & other_types):
-            out.append(f"ontology.OTHER.gliner_alias gliner_label_aliases.{type_id}: GLiNER is NER, and "
-                       f"`{type_id}` sits under the reserved parent (refused)")
     return out
 
 
@@ -458,95 +322,24 @@ def _structured_field_problems(fields: object, where: str) -> list[str]:
 
 
 # ---------------------------------------------------------------------------------------------
-# genres and the effective set
+# the compiled block
 # ---------------------------------------------------------------------------------------------
 
-def genre_problems(genre_doc: dict, *, parents: set[str] | None = None,
-                   registry_path: Path | str = REGISTRY) -> list[str]:
-    """A genre's `ner_models_override`. `parents` None judges it without a domain; a domain compile passes
-    its own parents, so a dangling parent is refused there. Absent = nothing to check."""
-    if not isinstance(genre_doc, dict) or GENRE_SLOT not in genre_doc:
-        return []
-    out = declaration_problems(genre_doc[GENRE_SLOT], where=GENRE_SLOT, parents=parents,
-                               registry_path=registry_path)
-    block = genre_doc[GENRE_SLOT]
-    if isinstance(block, dict) and "merge" not in block:
-        out.append(f"ner_models.merge {GENRE_SLOT}: an override declares its own `merge`")
-    if not str(((genre_doc.get("identity") or {}).get("version")) or "").strip():
-        out.append(f"ner_models.genre_version {GENRE_SLOT}: a genre that declares an override declares "
-                   "`identity.version` — changing the override is a genre version bump")
-    return out
-
-
-def _resolve(block: dict, registry_path: Path | str) -> dict:
-    known = entries(registry_path)
-    carried = CARRIED_REGISTRY_FIELDS
-    models = []
-    for entry in block.get("models") or []:
-        reg = known[(str(entry["name"]), str(entry["version"]))]
-        resolved = {k: entry[k] for k in ENTRY_FIELDS if k in entry}
-        resolved.setdefault("label_map", {})
-        resolved.update({k: reg[k] for k in carried if k in reg})
-        models.append(resolved)
-    out: dict = {"models": models}
-    if "merge" in block:
-        out["merge"] = block["merge"]
-    return out
-
-
-def eligible_overrides(domain: str, genres_dir: Path = GENRES) -> list[tuple[str, Path, dict]]:
-    """(genre name, path, document) for every genre of record that lists `domain` as eligible and
-    declares an override. Candidates (`genres/candidates/`) are not of record."""
-    out = []
-    for path in sorted(genres_dir.glob("*.GENRE.yaml")):
-        doc = loader.parse(path.read_text(encoding="utf-8")) or {}
-        if GENRE_SLOT in doc and domain in (doc.get("eligible_domains") or []):
-            out.append((str((doc.get("identity") or {}).get("name") or path.name.split(".")[0]), path, doc))
-    return out
-
-
-def parent_problems(doc: dict, *, registry_path: Path | str = REGISTRY,
-                    genres_dir: Path = GENRES) -> list[str]:
+def parent_problems(doc: dict, *, registry_path: Path | str = REGISTRY) -> list[str]:
     """The parent tier's key domain, for the COMPILE (validate reports it as the key-domain check of the
     walk, so `Conformance` does not call this — one finding per defect)."""
     vocab = parent_vocabulary(registry_path)
-    derived = declared_model_parents(doc, registry_path=registry_path, genres_dir=genres_dir)
+    derived = declared_model_parents(doc, registry_path=registry_path)
     return [f"ontology.parent_vocabulary ontology.{p}: not a parent of the closed vocabulary at this schema "
-            f"version {sorted(vocab)} (references/ner_models.yaml) and no declared NER model derives it "
+            f"version {sorted(vocab)} (references/ner_models.yaml) and no label of `ner_models.label_map` derives it "
             f"(derived: {sorted(derived)}) — a new parent is a registry change or a registered model's label"
             for p in sorted(ontology_parents(doc) - vocab - derived)]
 
 
-def effective(doc: dict, *, registry_path: Path | str = REGISTRY,
-              genres_dir: Path = GENRES) -> tuple[dict | None, list[str]]:
-    """The compiled `ner_models` block and every refusal on the way.
-
-    `{merge, models: [resolved], by_genre: {genre: {merge, models, genre_version, genre_sha256}},
-    digest}`. `models` is the DOMAIN set, used for every document whose bound genre declares no
-    override (an unlisted domain/genre pair runs, so the domain set is the default, not a fallback
-    from a failed lookup). `by_genre` carries only genres that override it, each REPLACING the domain
-    set wholesale (no entry-by-entry merge across two files). `digest` is sha256 over
-    the canonical JSON of the other three keys — the bundle digest covers it by construction."""
-    problems = (parent_problems(doc, registry_path=registry_path, genres_dir=genres_dir)
-                + bundle_problems(doc, registry_path=registry_path))
+def effective(doc: dict, *, registry_path: Path | str = REGISTRY) -> tuple[dict | None, list[str]]:
+    """The compiled `ner_models` block, `{label_map, merge}` as written, and every refusal on the way. Core's list
+    layer adds `dependency_roles`."""
+    problems = parent_problems(doc, registry_path=registry_path) + bundle_problems(doc, registry_path=registry_path)
     if SLOT not in doc or problems:
         return None, problems
-    block = _resolve(doc[SLOT], registry_path)
-    domain = str((doc.get("identity") or {}).get("domain") or (doc.get("identity") or {}).get("name"))
-    parents = ontology_parents(doc)
-    by_genre: dict[str, dict] = {}
-    for name, path, gdoc in eligible_overrides(domain, genres_dir):
-        where = f"genre {name} ({path.name}) {GENRE_SLOT}"
-        found = genre_problems(gdoc, parents=parents, registry_path=registry_path)
-        if found:
-            problems.extend(f"{where}: {p}" for p in found)
-            continue
-        resolved = _resolve(gdoc[GENRE_SLOT], registry_path)
-        resolved["genre_version"] = str((gdoc.get("identity") or {}).get("version"))
-        resolved["genre_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
-        by_genre[name] = resolved
-    if problems:
-        return None, problems
-    block["by_genre"] = by_genre
-    block["digest"] = canonical_digest({k: block[k] for k in ("merge", "models", "by_genre") if k in block})
-    return block, []
+    return {k: doc[SLOT][k] for k in ("label_map", "merge") if k in doc[SLOT]}, []

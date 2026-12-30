@@ -1,0 +1,28 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CR06",
+ "entities": [
+  {
+   "name": "Basalt Kestrine Engine",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "CR06"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Kestrine Engine",
+   "passages": [
+    "CR06"
+   ]
+  },
+  {
+   "name": "Basalt",
+   "passages": [
+    "CR06"
+   ]
+  }
+ ]
+}

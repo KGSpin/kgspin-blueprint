@@ -1,0 +1,8 @@
+{
+ "passage": "LM10",
+ "fields": [
+  "ontology.PRODUCT.stoplist.whole_surface"
+ ],
+ "bundle_variant": "whole-name-of-every-product",
+ "note": "LM05 for a whole name every kind of product shares."
+}

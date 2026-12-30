@@ -1,0 +1,8 @@
+{
+ "passage": "SG01",
+ "fields": [
+  "relationships.acquired.formation.subject_clause_gap_tokens"
+ ],
+ "bundle_variant": "subject-gap-four",
+ "note": "Five words stand between the subject and the trigger, one more than the variant allows. The acquisition is true, so losing it is the known cost of a short reach."
+}

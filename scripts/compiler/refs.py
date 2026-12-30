@@ -60,5 +60,4 @@ PROTAGONIST_SUGARS = ("self_reference",)
 #: `ontology.<PARENT>.suppress` and `ontology.<PARENT>.<TYPE>.suppress`,
 #: which the schema does not declare. `ontology.suppress` (v6.3.2).
 ONTOLOGY_LEVEL_SUGARS = ("suppress",)
-SUGAR_FIELDS = ONTOLOGY_SUGARS + PROTAGONIST_SUGARS + ONTOLOGY_LEVEL_SUGARS
 

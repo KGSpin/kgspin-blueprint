@@ -1,7 +1,7 @@
 # Authoring a bundle
 
 A bundle is one YAML file, an *instance* of the bundle schema. This guide covers the shape of an instance at schema
-6.3.54 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.54.yaml`, which
+6.3.55 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.55.yaml`, which
 carries the full documentation of every field.
 
 Start from the example, `examples/twowiki.yaml`, and change it.
@@ -12,7 +12,7 @@ Start from the example, `examples/twowiki.yaml`, and change it.
 include:
 - include: linguistic/en-defaults@1.1.0     # the word lists the bundle reads, by reference to a language pack
 identity:
-  bundle_schema_version: 6.3.54             # the schema the file conforms to
+  bundle_schema_version: 6.3.55             # the schema the file conforms to
   name: <bundle name>
   domain: <domain>
   domain_version: 1.0.0
@@ -23,7 +23,7 @@ ontology:                                   # entity types, by NER parent label,
       definition: <what counts as one>
       evidence_weights: {...}               # how much each kind of evidence counts for this type
 relationships: {...}                        # the relationships you extract, with the types they connect
-ner_models: {...}                           # the NER model the bundle is written for, and its label set
+ner_models: {...}                           # what the NER models' labels mean for these types
 protagonist: {...}
 ```
 
@@ -32,28 +32,91 @@ protagonist: {...}
   into `global@1.0.0` and `en@7.0.0`.
 - **`identity`** names the bundle and the schema version it conforms to. `bundle_schema_version` selects the schema
   the compiler validates against.
-- **`ontology`** is a tree: each top-level key is a parent label of the declared NER model, and each child is a type
+- **`ontology`** is a tree: each top-level key is a parent label of the NER models, and each child is a type
   of yours with its `definition` and the weights of the evidence that can type a mention as it. A value's
   `lineage` says where it came from (`bootstrap` for a starting value).
-- **`relationships`** declares each relationship with its subject and object types.
-- **`ner_models`** declares the model and its labels. The compiler refuses a kept label without a declared parent.
+- **`document_name_matching`**, on a type, says which spellings of a name are one entity inside one document. Without it
+  every spelling is its own entity: "O. Vennick" and "Orla Vennick" are two. `key_steps` lists what is set aside before two names
+  are compared, and `naming` how the merged entity is named; its other spellings become its aliases:
 
-Every field, its allowed values and its default are in the schema. Fields the schema marks deprecated are refused.
+  ```yaml
+  document_name_matching:
+    key_steps: [strip_titles, fold_accents, fold_case, split_initials, ordered_tokens, lone_token]
+    min_matched_tokens: 2
+    min_full_words: 1
+    naming: fullest_tokens
+  ```
+
+  Names with the same words after the first four steps are one. With `ordered_tokens` a shorter name joins the one entity
+  whose name holds its words in the same order: "T. R. Quarle" and "Tobin Quarle" join "Tobin Rell Quarle". At least
+  `min_matched_tokens` words must match, and `min_full_words` of them must be whole words, not initials. With `lone_token` a
+  word alone joins the one name in the document that carries it. A name that fits two joins neither, and a closing "Jr." or
+  "III" must agree. Neither step reaches across a word of `list_delimiters`: "Anna Lorre" is no short form of "Boris Tannek
+  and Anna Lorre". `fullest_tokens` names the entity by the fullest word seen at each place, which can be a name the
+  document never writes; `longest_form`, `first_mention` and `most_frequent` pick a written one. Two people whose names fit
+  each other are joined: see kgspin-core's `KNOWN_LIMITATIONS.md`.
+
+  `document_name_matching_by_genre` replaces the record for one genre; `key_steps: []` turns it off there. The words come
+  from the bundle's lists (`name_titles`, `corporate_legal_forms`, ...).
+- **`relationships`** declares each relationship with its subject and object types.
+- **`ner_models`** says what the models' labels mean: `label_map` gives each label a declared parent or `drop`, and
+  `merge` says how two models' hits on one span combine. The flow names the models (below), never the bundle or a genre.
+  The compiler refuses a kept label without a declared parent.
+- **`tuned_with`** is not yours to write: a tuning tool records there the models that ran while it tuned the bundle. The
+  compiler copies it, and a run reports where its own models differ.
+
+Every field, its allowed values and its starting value are in the schema. Fields the schema marks deprecated are refused.
+
+## The models are the flow's
+
+A flow (`references/flows/`) names each local model it uses as `name@revision`:
+
+```yaml
+dependencies:
+  syntax_model: en_core_web_sm@3.8.0          # the parser every step shares
+  model_archives:                             # for a model installed as a package: its archive
+    en_core_web_sm@3.8.0: {url: https://..., sha256: ...}
+flow:
+  - step: detect_entities
+    models: {spacy: [en_core_web_sm@3.8.0], gliner: [<repository>@<commit>]}
+  - step: extract_relationships_hmodule
+    model: <repository>@<commit>
+```
+
+A step that uses a model and names none is refused when the flow loads. To run another model, edit the flow. The LLM of
+an agentic flow is named by the run (`--provider`, `--model`). Every run writes the models that answered into its output.
+
+## Every setting is written
+
+A field the schema marks `required:` is written in the bundle; one that is missing stops the compile, which names it
+(`relationships.<REL_NAME>.signal_strength`). Nothing is filled in for you, by the compiler or by the engine, so what a bundle
+does can be read from the bundle. A mechanism that is off is written off: `false`, `off`, `none`, or `0.0` for a weight.
+A list is written too: `[]` where there is nothing in it. The `vocabulary` lists may come from an `include`.
+
+`bootstrap:` in the schema is the value to start from. To write the missing ones into a source:
+
+```bash
+python -m scripts.compiler.fill my-bundle.yaml          # writes them, and prints each one
+python -m scripts.compiler.fill my-bundle.yaml --check  # writes nothing; exit 1 when one is missing
+```
+
+It inserts lines and changes nothing that is there. It does the same for a flow, whose steps write their settings too
+(this needs kgspin-core installed: the engine declares a step's settings). A value you write is obeyed, whatever it is.
 
 ## Experimental fields
 
 The schema marks a field experimental on the field's own definition, with one key beside its documentation:
 
 ```yaml
-    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.54.yaml
+    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.55.yaml
       experimental: true
       value: boolean
 ```
 
 A slot is experimental when it, or a slot above it, carries the marker. A map slot whose keys come from a key domain
 may carry `experimental: [key, ...]` instead, which marks only those keys (`seat_choice.weights` marks
-`sentence_distance` this way). An experimental field is optional like any
-other: a bundle uses it or leaves it out, and a bundle that leaves it out compiles as if it did not exist. It may
+`sentence_distance` this way). An experimental field that is a switch or a number is written like any other; one that
+is a block of its own (a timeline) is used or left out. It may
 change or be removed in a later schema version, and it graduates by losing its marker. There is one schema file:
 experimental fields sit beside the stable ones, because a new field can change how existing ones behave. A bundle
 carries no experimental flag of its own; a key `experimental` where the schema declares none is refused
@@ -62,12 +125,12 @@ message.
 
 The compiled bundle lists the experimental fields a bundle writes, as dotted paths, under `experimental_fields`
 (absent when it writes none), and each compiled relationship field carries the marker, `{experimental: true}`, so
-the engine can stamp it on the values it writes. `references/schemas/v6.3.54.surface.json` lists every experimental
-field under `experimental`. At 6.3.54 they are (added in 6.3.49 unless
+the engine can stamp it on the values it writes. `references/schemas/v6.3.55.surface.json` lists every experimental
+field under `experimental`. At 6.3.55 they are (added in 6.3.49 unless
 stated):
 
 - **The sentence window**, `seat_choice.sentence_window` (in `relationship_defaults` and per relationship), and the
-  `sentence_distance` weight that prices it, a key of `seat_choice.weights`. Off by default and not yet measured on
+  `sentence_distance` weight that prices it, a key of `seat_choice.weights`. Off at its starting value and not yet measured on
   real documents; the schema text lists its known limits.
 
 - **Relationship fields**, `relationships.<REL_NAME>.fields`: one boolean per field a relationship of that predicate
@@ -75,12 +138,11 @@ stated):
   stated beside the name), `amount` (a money amount), `title` (a position title, as written). Each field has its own
   marker, so each graduates alone. A field is filled only when the sentence states it, and no field decides whether an
   edge exists. The value shapes are kgspin-interface's relationship-field shapes.
-- **The mentions record**, `mentions_record: {enabled, labels}`: off when absent. When on, flows that already run the
+- **The mentions record**, `mentions_record: {enabled, labels}`: off at its starting value. When on, flows that already run the
   spaCy model write a record beside the extract of each labelled span the detector found (kept labels only), and
   of the verb of each sentence that carries a relationship. It is raw material, never graph data.
 - **Master growth**, `ontology.<SPACY_TYPE>.<TYPE>.master_growth` and `master_growth_by_genre`: what the master
-  binder does with a name of that type the curated ladder left unbound. `mode` is `grow`, `snap_only` or `off`
-  (absent = `off`); `match` holds `threshold`, `ranking` (`core`, `source` or `blend`), `blend_weight` (under `blend`
+  binder does with a name of that type the curated ladder left unbound. `mode` is `grow`, `snap_only` or `off`; `match` holds `threshold`, `ranking` (`core`, `source` or `blend`), `blend_weight` (under `blend`
   only) and `maker_must_agree`; `admission` (under `grow` only) holds `min_documents`, `min_genres` and
   `min_same_maker_documents`. A genre record replaces the base record for documents of that genre. Refused on a type
   under a parent `key_lists.master_growth_refused_parents` names (`PERSON`). `mode`, `ranking` and
@@ -95,24 +157,75 @@ stated):
   become integer parts per million there (`0.85` is 850000).
 
 - **The timeline**, `relationships.<REL_NAME>.timeline` (added in 6.3.51): see the next section.
-- **The licensing window's settings**, `relationships.<REL_NAME>.precision.licensing_cue` (added in 6.3.52; the engine
-  read them before a schema declared them). `refuse_cross_clause` and `require_cue_in_clause`, both true when absent,
+- **The licensing window's settings**, `relationship_defaults.precision.licensing_cue` (added in 6.3.52; the engine
+  read them before a schema declared them). `refuse_cross_clause` and `require_cue_in_clause`, both true to start from,
   switch off one check each: that the two names stand in one clause, and that the trigger word stands in it too. `clause_separators` lists words that open a new clause beside `;`, `:` and a dash;
   `bare_and_is_a_boundary` lets a comma or a list word ("and", "or") written there count, which also cuts a list of
   objects apart. All four act only where `licensing_cue.enabled` is on.
-- **The contrast phrases**, `relationships.<REL_NAME>.precision.licensing_cue.inversion_cues` ("rather than", "instead
-  of", "without"). A phrase denies the words it introduces and nothing else, read from the sentence's parse. "Orvik
+- **The contrast phrases**, `relationship_defaults.precision.licensing_cue.inversion_cues`. The English pack lists three
+  (`linguistic/en@7.0.0#contrast_markers`: "rather than", "instead of", "without"). A phrase denies the words it introduces and nothing else, read from the sentence's parse. "Orvik
   Corporation acquired Harvell Corporation rather than Pellam Corporation" keeps the first purchase and denies the
   second, whichever way the engine came to it; "divested, instead of acquired, Harvell Corporation" denies `acquired`
   and keeps `divested`. A fact stated wholly inside the contrast stands. Declare phrases that come before what they set
-  aside: one that comes after it ("is almost absent") introduces nothing and denies nothing. A flow that does not parse
-  (the LLM flows) reads no contrast and says so in its ledger. `cue_window_tokens` has no part in it.
+  aside: one that comes after it ("is nowhere to be seen") introduces nothing and denies nothing. A flow that does not parse
+  (the LLM flows) reads no contrast and says so in its ledger. `cue_window_tokens` has no part in it. `licensing_cue.contrast_weight` is what a
+  reading loses to it: 1 denies the reading, 0 lets it stand.
+- **What the sentence says of its own statement**, `relationship_defaults.precision.assertion` (added in 6.3.55, in place
+  of `relationships.<REL_NAME>.negation`, a word list with a window of tokens). Read from the parse, one sentence at a time:
+  - *denied*: the parser's own mark of negation ("not", "never"), or one of `denial_words` ("failed to", "no", "neither").
+    A reading loses `denial_weight`: 1 leaves no fact, 0 costs nothing. "Not" before a name denies that name alone: in
+    "competes with Harvell Corporation and Pellam Corporation, but not Castrel Corporation" two facts stand;
+  - *supposed*: one of `speculation_words` ("may", "would", "if"). A reading loses `speculation_weight`;
+  - `marker_links` is how many links of the parse a marker may stand from a word of the statement, and `statement_links`
+    how many steps the statement is followed up to the verb it completes ("it is not true that ..."). At 0 a marker must be a word
+    of the statement itself, and the statement is read alone.
+  A relationship that is over or still to come is **kept**: its `tense` field reads "former", "used to" and "until" as
+  past, and "will" and "plans to" as future. Those words are the relationship-field data's (`past_markers`, `end_markers`,
+  `future_auxiliaries`, `infinitive_markers`), so put none of them in `denial_words`: the fact would be refused before its
+  tense is read. Declare `fields.tense` on a relationship to have the mark. A type's own `negation` list is another
+  thing and is as it was.
 - **What a lost licence costs**, two weights (added in 6.3.53):
-  `relationships.<REL_NAME>.precision.licensing_cue.weight` for a reading whose trigger word does not license it, and
+  `relationship_defaults.precision.licensing_cue.weight` for a reading whose trigger word does not license it, and
   `relationships.<REL_NAME>.formation.clause_licence_weight` for a reading whose subject or object the sentence's own
   clause gives to another statement (armed by `acquirer_clause_licence`). Each is what the reading loses, a number of 0
-  or more. Absent, the reading is worth 0. A relationship stands on its other readings either way: each reading is
+  or more, or `refuse`: the reading is worth 0. A relationship stands on its other readings either way: each reading is
   judged on its own evidence.
+
+## The precision levers: written once, and where one relationship differs
+
+Three checks refuse or weaken a relationship: the generic-word sieve, the licensing window and the citation sieve. Their
+settings are the `precision` block. Write it once, in `relationship_defaults.precision`. A relationship writes, in its own
+`precision`, only the keys in which it differs:
+
+```yaml
+relationship_defaults:
+  precision:
+    generic_endpoint_sieve: {enabled: enabled, generic_noun_lexicon: [bandwidth, latency]}
+    licensing_cue:
+      enabled: enabled
+      inversion_cues: [{ref: linguistic/en@7.0.0#contrast_markers}]
+      weight: refuse
+      # ... the other keys
+    citation_shape_sieve:
+      enabled: enabled
+      reject_pattern: [{ref: linguistic/global@1.0.0#citation_patterns}]
+relationships:
+  acquired:
+    precision:
+      licensing_cue: {weight: 1.0}     # every other key is the shared one
+```
+
+- A key a relationship writes takes the place of the shared key, for that relationship. A list is one key: a list written
+  on a relationship **replaces** the shared list and adds nothing to it. To add a word for one relationship, write the
+  reference again and the word after it.
+- A key the engine reads that stands at neither level is refused, at compile and at load, by the relationship's name and
+  the key's. Nothing is filled in. A key of a lever that is switched off is not read and may be left out.
+- The three lists (`generic_noun_lexicon`, `inversion_cues`, `reject_pattern`) take a language pack's list by `{ref}`.
+  `{not: <entry>}` after it switches one entry off, by its word or its pattern's `key`, without a copy of the list:
+  `inversion_cues: [{ref: linguistic/en@7.0.0#contrast_markers}, {not: without}]`. A `not` that matches nothing is
+  refused. `references/common/domain/` holds lists of a field of work, taken the same way:
+  `generic_noun_lexicon: [{ref: domain/computing@1.0.0#generic_nouns}, bandwidth]`.
+- An entry of `reject_pattern` is a pattern record, `{key, pattern, meaning}`.
 
 ## What a statement says over time
 
@@ -166,15 +279,39 @@ timelines = {name: rel["timeline"] for name, rel in bundle["relationships"].item
 - **Class vocabulary only in lists.** Keyword lists, stoplists and anchors carry words that describe a class
   ("company", "manufacturer"), never the name of one instance ("Apple Inc.", a ticker or a registry id).
 - **Lowercase self-reference tokens.** `self_reference` entries are written in lowercase ASCII ("the company").
-- **`case: sensitive` is read wherever the entry is.** On a type's anchor, keyword or stoplist entry and on a
-  suppress entry the token matches only as it is written, inside a name and beside it (`position: adjacent`, the
-  line under the name, its table row); a legal form always ignores case.
-- **The last word of a name says what it names.** A stoplist entry with `match: last_word` (added in 6.3.54) refuses its
+- **How a list's words are compared with the text is written once per kind of list**, in the block `entry_matching`,
+  every line required:
+
+  ```yaml
+  entry_matching:
+    type_anchors: {match: word_boundary, case: insensitive}
+    keywords: {match: word_boundary, case: insensitive}
+    stoplist: {case: insensitive}
+    suppress: {match: whole_surface, case: insensitive}
+    self_reference: {case: insensitive}
+    negation: {position: preceding}
+  ```
+
+  No entry writes `match` or `case`, and no negation cue `position`: one that does is refused by name. `case: sensitive`
+  compares every word of that kind of list as it is written, in a name, beside it (`position: adjacent`, the line under
+  the name, its table row) and in the text; a legal form always ignores case. `case: positional` lets a capital count
+  only in mid-sentence: there an anchor or a keyword must have one, and a stoplisted or suppressed word that has one is
+  let through. A relationship's anchors have no line here: the relationship's `cue_fold` says how its phrases are compared, and an entry
+  of theirs writes its `tokens` and, if it needs one, its `bind`.
+- **A stoplist is three lists.** `whole_surface`: the name is one of the words, and the type is refused to it.
+  `compositional`: a word stands inside the name; it counts against the type and can be outvoted. `last_word`: the next
+  rule. Each is written, `[]` where it is empty, and a type also has the entries of its parent label.
+- **What a whole list has in common is written once.** Beside a type's `anchors`, `every_anchor` states `position`, `birth`
+  or `birth_max_tokens` for every entry; beside its `negation`, `every_negation` states the `window`. A value stands there
+  or on the entries: written in both places it is refused, and so is the block beside an empty list. The compiler puts it
+  on the entries, so the compiled bundle has entries only. A type's block speaks for its own entries, not for those of its
+  parent label.
+- **The last word of a name says what it names.** An entry of a stoplist's `last_word` list refuses its
   type to every name that ends in one of its words: with `badge` and `badges` on a product type, "Class D Badge" and
   "Velmar Badges" are not products, and "Badge Ledger Pro" still can be. The name may take another type: "Tarvane
   Badges" stays a company. List a word only where no product you want ends in it, since a product sold as "Quellor
   Badges" cannot be told from a badge by its last word, and a brand mark after the word does not save it.
-- **A misspelled setting is refused.** An unknown key or value on an entry (`match`, `case`, `position`, ...), a negation
+- **A misspelled setting is refused.** An unknown key or value on an entry or in `entry_matching`, a negation
   cue that is empty or longer than its `window`, and a `confidence_floor` written as text stop the bundle at load.
 - **No environment interpolation.** What the YAML says is what the engine reads.
 - **An armed possessive marker declares the possessor's seat.** `formation.possessive_is_rel_marker: true` makes a

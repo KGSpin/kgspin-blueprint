@@ -1,0 +1,31 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AS55",
+ "entities": [
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS55"
+   ]
+  },
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS55"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_relationships": [
+  {
+   "subject": "Pellam Corporation",
+   "predicate": "acquired",
+   "object": "Castrel Corporation",
+   "passages": [
+    "AS55"
+   ]
+  }
+ ]
+}

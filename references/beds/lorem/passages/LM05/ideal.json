@@ -1,0 +1,22 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LM05",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LM05"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Voucher",
+   "passages": [
+    "LM05"
+   ]
+  }
+ ]
+}

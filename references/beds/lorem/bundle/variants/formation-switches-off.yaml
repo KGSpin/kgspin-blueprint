@@ -1,0 +1,15 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# The three formation switches of `acquired` and `is_subsidiary_of` are off.
+relationships:
+  acquired:
+    formation:
+      acquirer_clause_licence: false
+      possessor_parent: false
+      structural_token_endpoint: false
+  is_subsidiary_of:
+    formation:
+      acquirer_clause_licence: false
+      possessor_parent: false
+      structural_token_endpoint: false

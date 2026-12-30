@@ -1,0 +1,56 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM12",
+ "entities": [
+  {
+   "name": "Don Vennick",
+   "type": "CORPORATE_LEADER",
+   "aliases": [],
+   "passages": [
+    "NM12"
+   ]
+  },
+  {
+   "name": "Betty Vennick",
+   "type": "CORPORATE_LEADER",
+   "aliases": [],
+   "passages": [
+    "NM12"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM12"
+   ]
+  },
+  {
+   "name": "Brask Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM12"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Don Vennick",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM12"
+   ]
+  },
+  {
+   "subject": "Betty Vennick",
+   "predicate": "holds_position_at",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM12"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

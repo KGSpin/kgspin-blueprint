@@ -1,0 +1,16 @@
+{
+ "passage": "NM39",
+ "fields": [
+  "ontology.effective_lists.PERSON.document_name_matching.key_steps",
+  "ontology.effective_lists.PERSON.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.PERSON.document_name_matching.min_full_words",
+  "ontology.effective_lists.PERSON.document_name_matching.naming",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.key_steps",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_full_words",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.naming",
+  "vocabulary.generation_suffixes"
+ ],
+ "bundle_variant": "names-people",
+ "note": "One word and a generation word is no short form of a name without it, though the word has one carrier."
+}

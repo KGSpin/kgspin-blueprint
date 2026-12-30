@@ -1,0 +1,23 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NP08",
+ "entities": [
+  {
+   "name": "Orchard Trelvik Group",
+   "type": "COMPANY",
+   "passages": [
+    "NP08"
+   ]
+  },
+  {
+   "name": "Orchard",
+   "type": "COMPANY",
+   "passages": [
+    "NP08"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [],
+ "absent_relationships": []
+}

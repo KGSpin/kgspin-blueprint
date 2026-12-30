@@ -1,0 +1,10 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# The cue that says a name is no offering yet reaches eight tokens, where lorem.yaml lets it reach two.
+ontology:
+  PRODUCT:
+    COMMERCIAL_OFFERING:
+      negation:
+      - tokens: prototype
+        window: 8

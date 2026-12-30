@@ -7,11 +7,12 @@ ontology:
   PRODUCT:
     COMMERCIAL_OFFERING:
       stoplist:
-      - tokens:
-        - badge
-        - badges
-        - token
-        match: last_word
-      - tokens:
-        - voucher
-        match: whole_surface
+        whole_surface:
+        - tokens:
+          - voucher
+        compositional: []
+        last_word:
+        - tokens:
+          - badge
+          - badges
+          - token

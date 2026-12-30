@@ -12,4 +12,4 @@ ontology:
       surface_policy: core
 relationships:
   offers:
-    embedded_master: null
+    embedded_master: "off"

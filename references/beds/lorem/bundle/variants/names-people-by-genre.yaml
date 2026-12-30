@@ -1,0 +1,31 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# As names-people, and in a news article one word alone joins nobody: the record of that genre leaves out
+# `lone_token`.
+ontology:
+  PERSON:
+    CORPORATE_LEADER:
+      document_name_matching:
+        key_steps: [strip_titles, fold_accents, fold_case, split_initials, ordered_tokens, lone_token]
+        min_matched_tokens: 2
+        min_full_words: 1
+        naming: longest_form
+      document_name_matching_by_genre:
+        news_article:
+          key_steps: [strip_titles, fold_accents, fold_case, split_initials, ordered_tokens]
+          min_matched_tokens: 2
+          min_full_words: 1
+          naming: longest_form
+    PERSON:
+      document_name_matching:
+        key_steps: [strip_titles, fold_accents, fold_case, split_initials, ordered_tokens, lone_token]
+        min_matched_tokens: 2
+        min_full_words: 1
+        naming: longest_form
+      document_name_matching_by_genre:
+        news_article:
+          key_steps: [strip_titles, fold_accents, fold_case, split_initials, ordered_tokens]
+          min_matched_tokens: 2
+          min_full_words: 1
+          naming: longest_form

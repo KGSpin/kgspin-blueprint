@@ -1,0 +1,8 @@
+{
+ "passage": "LM12",
+ "fields": [
+  "entry_matching.suppress.case"
+ ],
+ "bundle_variant": "suppress-suite-as-written",
+ "note": "The same text where that list is compared as written: the name stays."
+}

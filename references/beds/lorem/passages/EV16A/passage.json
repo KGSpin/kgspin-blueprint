@@ -2,7 +2,7 @@
  "passage": "EV16A",
  "fields": [
   "relationships.acquired.anchors",
-  "relationships.acquired.precision.licensing_cue.inversion_cues"
+  "relationship_defaults.precision.licensing_cue.inversion_cues"
  ],
  "note": "The contrast covers the trigger word itself and names nobody, so it denies the relationship between the parties of the main verb."
 }

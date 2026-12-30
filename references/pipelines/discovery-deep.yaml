@@ -4,7 +4,7 @@ name: discovery-deep
 version: v1
 description: >
   Deep Discovery — the full deterministic stack, zero tokens. GLiNER
-  plus the relation model (relex by default; see relation_model) plus NLI entailment rescore plus a pairwise rescan catch
+  plus the relation model (named by the flow) plus NLI entailment rescore plus a pairwise rescan catch
   edges the rapid path skips. Slower than Rapid Discovery but richer
   relationship coverage, with every head gated on its own threshold.
 

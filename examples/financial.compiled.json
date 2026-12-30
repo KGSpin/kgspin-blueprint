@@ -1,14 +1,37 @@
 {
   "artifact": "compiled_domain_bundle",
-  "artifact_format": 4,
-  "bundle_schema_version": "6.3.54",
+  "artifact_format": 5,
+  "bundle_schema_version": "6.3.55",
   "identity": {
-    "bundle_schema_version": "6.3.54",
+    "bundle_schema_version": "6.3.55",
     "name": "financial",
     "domain": "financial",
-    "domain_version": "6.3.54",
+    "domain_version": "6.3.55",
     "description": "Finance: companies, offerings, leadership, and their relations.",
     "analyst_persona": "a financial analyst of companies, the people who lead them, the offerings they sell and the transactions between them"
+  },
+  "entry_matching": {
+    "type_anchors": {
+      "match": "word_boundary",
+      "case": "insensitive"
+    },
+    "keywords": {
+      "match": "word_boundary",
+      "case": "insensitive"
+    },
+    "stoplist": {
+      "case": "insensitive"
+    },
+    "suppress": {
+      "match": "whole_surface",
+      "case": "insensitive"
+    },
+    "self_reference": {
+      "case": "insensitive"
+    },
+    "negation": {
+      "position": "preceding"
+    }
   },
   "ontology": {
     "children_by_parent": {
@@ -3975,8 +3998,7 @@
               "Partners"
             ],
             "source": "linguistic/vocabulary/company_cue_words",
-            "position": "trailing",
-            "surface": "keep"
+            "position": "trailing"
           }
         ],
         "keywords": [
@@ -4047,51 +4069,80 @@
             "source": "literal"
           }
         ],
-        "stoplist": [
-          {
-            "tokens": [
-              "Act",
-              "Statute",
-              "Regulation",
-              "Directive",
-              "Ordinance"
-            ],
-            "source": "linguistic/vocabulary/statute_terms",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "company",
-              "firm",
-              "registrant"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "company"
-            ],
-            "source": "literal",
-            "match": "compositional"
-          },
-          {
-            "tokens": [
-              "committee"
-            ],
-            "source": "literal",
-            "match": "compositional"
-          },
-          {
-            "tokens": [
-              "board"
-            ],
-            "source": "literal",
-            "match": "compositional"
-          }
-        ],
+        "stoplist": {
+          "whole_surface": [
+            {
+              "tokens": [
+                "Act",
+                "Statute",
+                "Regulation",
+                "Directive",
+                "Ordinance"
+              ],
+              "source": "linguistic/vocabulary/statute_terms"
+            },
+            {
+              "tokens": [
+                "company",
+                "firm",
+                "registrant"
+              ],
+              "source": "literal"
+            }
+          ],
+          "compositional": [
+            {
+              "tokens": [
+                "company"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "committee"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "board"
+              ],
+              "source": "literal"
+            }
+          ],
+          "last_word": [],
+          "whole_surface__origins": [
+            {
+              "source": "linguistic/en@7.0.0#statute_terms",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            }
+          ],
+          "whole_surface__removed": [],
+          "last_word__origins": [],
+          "last_word__removed": [],
+          "compositional__origins": [
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            }
+          ],
+          "compositional__removed": []
+        },
         "negation": [],
         "span_completion": "enabled",
+        "span_completion_max_extension_tokens": 4,
         "confidence_floor": 0.5,
         "definition": "A named business entity, including publicly traded corporations, private companies, and their significant operating subsidiaries or divisions.",
         "positive_examples": [
@@ -4106,6 +4157,16 @@
         ],
         "surface_policy": "core",
         "model_label": "company",
+        "document_name_matching": {
+          "key_steps": [
+            "strip_article",
+            "strip_legal_suffix",
+            "fold_case",
+            "defined_term",
+            "cut_form"
+          ],
+          "naming": "longest_form"
+        },
         "anchors__origins": [
           {
             "source": "linguistic/global@1.0.0#corporate_legal_forms",
@@ -4176,29 +4237,6 @@
           }
         ],
         "keywords__removed": [],
-        "stoplist__origins": [
-          {
-            "source": "linguistic/en@7.0.0#statute_terms",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          }
-        ],
-        "stoplist__removed": [],
         "negation__origins": [],
         "negation__removed": [],
         "positive_examples__origins": [
@@ -4276,24 +4314,42 @@
             "source": "literal"
           }
         ],
-        "stoplist": [
-          {
-            "tokens": [
-              "committee"
-            ],
-            "source": "literal",
-            "match": "compositional"
-          },
-          {
-            "tokens": [
-              "board"
-            ],
-            "source": "literal",
-            "match": "compositional"
-          }
-        ],
+        "stoplist": {
+          "whole_surface": [],
+          "compositional": [
+            {
+              "tokens": [
+                "committee"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "board"
+              ],
+              "source": "literal"
+            }
+          ],
+          "last_word": [],
+          "whole_surface__origins": [],
+          "whole_surface__removed": [],
+          "last_word__origins": [],
+          "last_word__removed": [],
+          "compositional__origins": [
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            }
+          ],
+          "compositional__removed": []
+        },
         "negation": [],
         "span_completion": "enabled",
+        "span_completion_max_extension_tokens": 4,
         "confidence_floor": 0.5,
         "definition": "An individual who holds or held an executive, officer, or board member position within a company.",
         "positive_examples": [
@@ -4307,6 +4363,20 @@
         ],
         "surface_policy": "core",
         "model_label": "executive",
+        "document_name_matching": {
+          "key_steps": [
+            "strip_titles",
+            "fold_accents",
+            "fold_case",
+            "split_initials",
+            "ordered_tokens",
+            "lone_token",
+            "cut_form"
+          ],
+          "min_matched_tokens": 2,
+          "min_full_words": 1,
+          "naming": "fullest_tokens"
+        },
         "anchors__origins": [
           {
             "source": "linguistic/en@7.0.0#office_titles",
@@ -4325,17 +4395,6 @@
           }
         ],
         "keywords__removed": [],
-        "stoplist__origins": [
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          }
-        ],
-        "stoplist__removed": [],
         "negation__origins": [],
         "negation__removed": [],
         "positive_examples__origins": [
@@ -4654,13 +4713,38 @@
           }
         ],
         "keywords": [],
-        "stoplist": [],
+        "stoplist": {
+          "whole_surface": [],
+          "compositional": [],
+          "last_word": [],
+          "whole_surface__origins": [],
+          "whole_surface__removed": [],
+          "last_word__origins": [],
+          "last_word__removed": [],
+          "compositional__origins": [],
+          "compositional__removed": []
+        },
         "negation": [],
         "span_completion": "enabled",
+        "span_completion_max_extension_tokens": 4,
         "confidence_floor": 0.5,
         "definition": "A named individual appearing in the domain's texts, identified as a person without any claim about an office they hold.",
         "surface_policy": "core",
         "model_label": "person",
+        "document_name_matching": {
+          "key_steps": [
+            "strip_titles",
+            "fold_accents",
+            "fold_case",
+            "split_initials",
+            "ordered_tokens",
+            "lone_token",
+            "cut_form"
+          ],
+          "min_matched_tokens": 2,
+          "min_full_words": 1,
+          "naming": "fullest_tokens"
+        },
         "anchors__origins": [
           {
             "source": "linguistic/global@1.0.0#honorifics.titles",
@@ -4674,8 +4758,6 @@
         "anchors__removed": [],
         "keywords__origins": [],
         "keywords__removed": [],
-        "stoplist__origins": [],
-        "stoplist__removed": [],
         "negation__origins": [],
         "negation__removed": []
       },
@@ -4711,189 +4793,276 @@
             "source": "literal"
           }
         ],
-        "stoplist": [
-          {
-            "tokens": [
-              "Act",
-              "Statute",
-              "Regulation",
-              "Directive",
-              "Ordinance"
-            ],
-            "source": "linguistic/vocabulary/statute_terms",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "acquisition"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "agreement"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "cost of sales"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "definitive proxy statement"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "eua"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "graphics"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "home lending"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "ipo"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "products"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "revenue contracts"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "revolving credit agreement"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "selling"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "trademarks"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "commercial"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "commercials"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "includes"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "trademarks of"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "trademark of"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "server products"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "server product"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "features"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "feature"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "types"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "type"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          }
-        ],
+        "stoplist": {
+          "whole_surface": [
+            {
+              "tokens": [
+                "Act",
+                "Statute",
+                "Regulation",
+                "Directive",
+                "Ordinance"
+              ],
+              "source": "linguistic/vocabulary/statute_terms"
+            },
+            {
+              "tokens": [
+                "acquisition"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "agreement"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "cost of sales"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "definitive proxy statement"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "eua"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "graphics"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "home lending"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "ipo"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "products"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "revenue contracts"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "revolving credit agreement"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "selling"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "trademarks"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "commercial"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "commercials"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "includes"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "trademarks of"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "trademark of"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "server products"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "server product"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "features"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "feature"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "types"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "type"
+              ],
+              "source": "literal"
+            }
+          ],
+          "compositional": [],
+          "last_word": [],
+          "whole_surface__origins": [
+            {
+              "source": "linguistic/en@7.0.0#statute_terms",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            }
+          ],
+          "whole_surface__removed": [],
+          "last_word__origins": [],
+          "last_word__removed": [],
+          "compositional__origins": [],
+          "compositional__removed": []
+        },
         "negation": [],
         "span_completion": "enabled",
+        "span_completion_max_extension_tokens": 4,
         "confidence_floor": 0.5,
         "definition": "A named product or service that a company offers or offered commercially, including hardware, software applications, operating systems, drugs, medical devices, and financial services; one in development or not yet released is included.",
         "positive_examples": [
@@ -4908,6 +5077,14 @@
         ],
         "surface_policy": "maker_retaining",
         "model_label": "product",
+        "document_name_matching": {
+          "key_steps": [
+            "strip_article",
+            "fold_case",
+            "cut_form"
+          ],
+          "naming": "longest_form"
+        },
         "anchors__origins": [
           {
             "source": "linguistic/en@7.0.0#brand_symbols",
@@ -4926,109 +5103,6 @@
           }
         ],
         "keywords__removed": [],
-        "stoplist__origins": [
-          {
-            "source": "linguistic/en@7.0.0#statute_terms",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          }
-        ],
-        "stoplist__removed": [],
         "negation__origins": [],
         "negation__removed": [],
         "positive_examples__origins": [
@@ -5088,8 +5162,7 @@
           "senior vice president",
           "vice president"
         ],
-        "source": "linguistic/vocabulary/office_titles",
-        "use": "suppress"
+        "source": "linguistic/vocabulary/office_titles"
       }
     ],
     "suppress__origins": [
@@ -5133,7 +5206,11 @@
       "spacy": {
         "value": 0.7,
         "lineage": "bootstrap",
-        "normalization": 0.5
+        "normalization": 0.5,
+        "subtype_prior": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        }
       },
       "type_signature": {
         "value": 0.5,
@@ -5141,6 +5218,18 @@
       },
       "embedded_master": {
         "value": 0.5,
+        "lineage": "bootstrap"
+      },
+      "sibling": {
+        "value": 0.5,
+        "lineage": "bootstrap"
+      },
+      "capitalization": {
+        "value": 0.0,
+        "lineage": "bootstrap"
+      },
+      "sentence_opening": {
+        "value": 0.0,
         "lineage": "bootstrap"
       }
     },
@@ -5176,7 +5265,11 @@
       "spacy": {
         "value": 0.7,
         "lineage": "bootstrap",
-        "normalization": 0.5
+        "normalization": 0.5,
+        "subtype_prior": {
+          "value": 0.0,
+          "lineage": "bootstrap"
+        }
       },
       "type_signature": {
         "value": 0.5,
@@ -5184,6 +5277,18 @@
       },
       "embedded_master": {
         "value": 0.5,
+        "lineage": "bootstrap"
+      },
+      "sibling": {
+        "value": 0.5,
+        "lineage": "bootstrap"
+      },
+      "capitalization": {
+        "value": 0.0,
+        "lineage": "bootstrap"
+      },
+      "sentence_opening": {
+        "value": 0.0,
         "lineage": "bootstrap"
       }
     },
@@ -5219,7 +5324,11 @@
       "spacy": {
         "value": 0.7,
         "lineage": "bootstrap",
-        "normalization": 0.5
+        "normalization": 0.5,
+        "subtype_prior": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        }
       },
       "type_signature": {
         "value": 0.5,
@@ -5227,6 +5336,18 @@
       },
       "embedded_master": {
         "value": 0.5,
+        "lineage": "bootstrap"
+      },
+      "sibling": {
+        "value": 0.5,
+        "lineage": "bootstrap"
+      },
+      "capitalization": {
+        "value": 0.0,
+        "lineage": "bootstrap"
+      },
+      "sentence_opening": {
+        "value": 0.0,
         "lineage": "bootstrap"
       }
     },
@@ -5262,7 +5383,11 @@
       "spacy": {
         "value": 0.7,
         "lineage": "bootstrap",
-        "normalization": 0.5
+        "normalization": 0.5,
+        "subtype_prior": {
+          "value": 1.0,
+          "lineage": "bootstrap"
+        }
       },
       "type_signature": {
         "value": 0.5,
@@ -5270,6 +5395,18 @@
       },
       "embedded_master": {
         "value": 0.5,
+        "lineage": "bootstrap"
+      },
+      "sibling": {
+        "value": 0.5,
+        "lineage": "bootstrap"
+      },
+      "capitalization": {
+        "value": 0.0,
+        "lineage": "bootstrap"
+      },
+      "sentence_opening": {
+        "value": 0.0,
         "lineage": "bootstrap"
       }
     }
@@ -5311,63 +5448,27 @@
           "source": "literal"
         }
       ],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "linguistic/vocabulary/negation_markers"
-        }
-      ],
       "timeline": {
         "family": "acquisition",
         "marks": "start"
       },
-      "precision": {
-        "generic_endpoint_sieve": {
-          "enabled": "enabled",
-          "generic_noun_lexicon": [
-            "gpu",
-            "llm",
-            "latency",
-            "task",
-            "input",
-            "workload",
-            "memory",
-            "model",
-            "ai",
-            "kernel",
-            "inference"
-          ]
-        },
-        "licensing_cue": {
-          "enabled": "enabled",
-          "cue_window_tokens": 4,
-          "inversion_cues": [
-            "rather than",
-            "instead of",
-            "is almost absent",
-            "without"
-          ]
-        },
-        "citation_shape_sieve": {
-          "enabled": "enabled",
-          "reject_pattern": [
-            "\\bet\\s+al\\b\\.?"
-          ]
-        }
-      },
+      "self_loop": "refuse",
       "formation": {
         "acquirer_clause_licence": true,
         "structural_token_endpoint": true,
         "subject_clause_gap_tokens": 3,
-        "enumeration": "enabled"
+        "enumeration": "enabled",
+        "subject_gate": "disabled",
+        "subject_coreference": "disabled",
+        "object_typing_by_role": "bound_anchor",
+        "subject_typing_by_role": "disabled",
+        "possessive_is_rel_marker": false,
+        "possessor_seat": "none",
+        "object_seat": "first_typed_after_trigger",
+        "type_signature": false,
+        "clause_licence_weight": "refuse",
+        "possessor_parent": false,
+        "structural_token_min_lower_occurrences": 3
       },
       "confidence_floor": {
         "anchor": 0.3,
@@ -5399,10 +5500,18 @@
         }
       ],
       "model_label": "acquired",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "none",
+      "cue_fold": [],
+      "embedded_master": "off",
       "seat_choice": {
         "anchor_attachment_seat": "object",
         "anchor_complement_seat": "none",
-        "anchor_possessor_seat": "subject"
+        "anchor_possessor_seat": "subject",
+        "passive_voice": "swaps_seats"
       },
       "contradictors": [
         {
@@ -5453,13 +5562,6 @@
         }
       ],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "linguistic/en@7.0.0#negation_markers",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": [],
       "positive_examples__origins": [
         {
           "source": "inline",
@@ -5474,6 +5576,8 @@
         }
       ],
       "negative_examples__removed": [],
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
       "contradictors__origins": [
         {
           "source": "inline",
@@ -5492,7 +5596,7 @@
       ],
       "symmetric": true,
       "direction": "undirected",
-      "protagonist_role": null,
+      "protagonist_role": "none",
       "relation_kind": "cross_hub",
       "signal_strength": 0.3,
       "excludes": [],
@@ -5550,57 +5654,9 @@
           "source": "literal"
         }
       ],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "linguistic/vocabulary/negation_markers"
-        }
-      ],
       "timeline": {
         "family": "competition",
         "marks": "state"
-      },
-      "precision": {
-        "generic_endpoint_sieve": {
-          "enabled": "enabled",
-          "generic_noun_lexicon": [
-            "gpu",
-            "llm",
-            "latency",
-            "task",
-            "input",
-            "workload",
-            "memory",
-            "model",
-            "ai",
-            "kernel",
-            "inference"
-          ]
-        },
-        "licensing_cue": {
-          "enabled": "enabled",
-          "cue_window_tokens": 4,
-          "inversion_cues": [
-            "rather than",
-            "instead of",
-            "is almost absent",
-            "without"
-          ]
-        },
-        "citation_shape_sieve": {
-          "enabled": "enabled",
-          "reject_pattern": [
-            "\\bet\\s+al\\b\\.?"
-          ]
-        }
       },
       "self_loop": "refuse",
       "formation": {
@@ -5608,7 +5664,18 @@
         "enumeration": "enabled",
         "co_member_pairs": {
           "COMPANY": "cross"
-        }
+        },
+        "subject_gate": "disabled",
+        "subject_coreference": "disabled",
+        "object_typing_by_role": "bound_anchor",
+        "subject_typing_by_role": "disabled",
+        "possessive_is_rel_marker": false,
+        "possessor_seat": "none",
+        "object_seat": "first_typed_after_trigger",
+        "type_signature": false,
+        "acquirer_clause_licence": false,
+        "possessor_parent": false,
+        "structural_token_min_lower_occurrences": 3
       },
       "confidence_floor": {
         "anchor": 0.3,
@@ -5645,6 +5712,13 @@
         }
       ],
       "model_label": "competes with",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "none",
+      "cue_fold": [],
+      "embedded_master": "off",
       "seat_choice": {
         "anchor_attachment_seat": "either",
         "anchor_complement_seat": "either",
@@ -5653,8 +5727,10 @@
           "co_member": {
             "value": 0.5
           }
-        }
+        },
+        "passive_voice": "swaps_seats"
       },
+      "contradictors": [],
       "fields": {
         "when": {
           "experimental": true
@@ -5706,13 +5782,6 @@
       "object_types__removed": [],
       "excludes__origins": [],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "linguistic/en@7.0.0#negation_markers",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": [],
       "positive_examples__origins": [
         {
           "source": "inline",
@@ -5730,7 +5799,11 @@
           "removed_by_not": false
         }
       ],
-      "negative_examples__removed": []
+      "negative_examples__removed": [],
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "divested": {
       "definition": "When a Company sells, spins off or otherwise disposes of a Company, a business or a stake it owns; a spin-off is a divestiture, and so is a sale of control. A stake sale is a divestiture by the seller whatever the stake's size: a buyer that acquires a stake in a company from a seller states that the seller divested it. The relation holds whether the transaction is announced, agreed, pending or completed: its timing is not part of the relation; it is metadata on the evidence. Polarity is part of the relation: an explicit negation, or a transaction stated as terminated, abandoned or called off, is a negated event and does not state it.",
@@ -5771,62 +5844,27 @@
           "source": "literal"
         }
       ],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "linguistic/vocabulary/negation_markers"
-        }
-      ],
       "timeline": {
         "family": "acquisition",
         "marks": "end"
       },
-      "precision": {
-        "generic_endpoint_sieve": {
-          "enabled": "enabled",
-          "generic_noun_lexicon": [
-            "gpu",
-            "llm",
-            "latency",
-            "task",
-            "input",
-            "workload",
-            "memory",
-            "model",
-            "ai",
-            "kernel",
-            "inference"
-          ]
-        },
-        "licensing_cue": {
-          "enabled": "enabled",
-          "cue_window_tokens": 4,
-          "inversion_cues": [
-            "rather than",
-            "instead of",
-            "is almost absent",
-            "without"
-          ]
-        },
-        "citation_shape_sieve": {
-          "enabled": "enabled",
-          "reject_pattern": [
-            "\\bet\\s+al\\b\\.?"
-          ]
-        }
-      },
+      "self_loop": "refuse",
       "formation": {
         "acquirer_clause_licence": true,
         "structural_token_endpoint": true,
-        "subject_clause_gap_tokens": 3
+        "subject_clause_gap_tokens": 3,
+        "enumeration": "disabled",
+        "subject_gate": "disabled",
+        "subject_coreference": "disabled",
+        "object_typing_by_role": "bound_anchor",
+        "subject_typing_by_role": "disabled",
+        "possessive_is_rel_marker": false,
+        "possessor_seat": "none",
+        "object_seat": "first_typed_after_trigger",
+        "type_signature": false,
+        "clause_licence_weight": "refuse",
+        "possessor_parent": false,
+        "structural_token_min_lower_occurrences": 3
       },
       "confidence_floor": {
         "anchor": 0.3,
@@ -5856,10 +5894,19 @@
         }
       ],
       "model_label": "divested",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "none",
+      "cue_fold": [],
+      "embedded_master": "off",
       "seat_choice": {
         "anchor_attachment_seat": "object",
-        "anchor_possessor_seat": "subject"
+        "anchor_possessor_seat": "subject",
+        "passive_voice": "swaps_seats"
       },
+      "contradictors": [],
       "fields": {
         "when": {
           "experimental": true
@@ -5900,13 +5947,6 @@
         }
       ],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "linguistic/en@7.0.0#negation_markers",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": [],
       "positive_examples__origins": [
         {
           "source": "inline",
@@ -5917,7 +5957,11 @@
           "removed_by_not": false
         }
       ],
-      "positive_examples__removed": []
+      "positive_examples__removed": [],
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "holds_position_at": {
       "definition": "When a named person holds or held a stated role at a Company: an executive, officer, board or other named position, current or past, including an author's affiliation line. A title with no named person does not state this relation.",
@@ -6012,68 +6056,25 @@
           "source": "literal"
         }
       ],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "linguistic/vocabulary/negation_markers"
-        },
-        {
-          "tokens": [
-            "resigned",
-            "stepped down"
-          ],
-          "source": "literal"
-        }
-      ],
       "timeline": {
         "family": "position",
         "marks": "state"
       },
-      "precision": {
-        "generic_endpoint_sieve": {
-          "enabled": "enabled",
-          "generic_noun_lexicon": [
-            "gpu",
-            "llm",
-            "latency",
-            "task",
-            "input",
-            "workload",
-            "memory",
-            "model",
-            "ai",
-            "kernel",
-            "inference"
-          ]
-        },
-        "licensing_cue": {
-          "enabled": "enabled",
-          "cue_window_tokens": 4,
-          "inversion_cues": [
-            "rather than",
-            "instead of",
-            "is almost absent",
-            "without"
-          ]
-        },
-        "citation_shape_sieve": {
-          "enabled": "enabled",
-          "reject_pattern": [
-            "\\bet\\s+al\\b\\.?"
-          ]
-        }
-      },
+      "self_loop": "refuse",
       "formation": {
         "structural_token_endpoint": true,
-        "enumeration": "enabled"
+        "enumeration": "enabled",
+        "subject_gate": "disabled",
+        "subject_coreference": "disabled",
+        "object_typing_by_role": "bound_anchor",
+        "subject_typing_by_role": "disabled",
+        "possessive_is_rel_marker": false,
+        "possessor_seat": "none",
+        "object_seat": "first_typed_after_trigger",
+        "type_signature": false,
+        "acquirer_clause_licence": false,
+        "possessor_parent": false,
+        "structural_token_min_lower_occurrences": 3
       },
       "confidence_floor": {
         "anchor": 0.3,
@@ -6108,11 +6109,20 @@
         }
       ],
       "model_label": "holds position at",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "none",
+      "cue_fold": [],
+      "embedded_master": "off",
       "seat_choice": {
         "anchor_attachment_seat": "object",
         "anchor_complement_seat": "subject",
-        "anchor_possessor_seat": "object"
+        "anchor_possessor_seat": "object",
+        "passive_voice": "swaps_seats"
       },
+      "contradictors": [],
       "fields": {
         "when": {
           "experimental": true
@@ -6176,17 +6186,6 @@
       "object_types__removed": [],
       "excludes__origins": [],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "linguistic/en@7.0.0#negation_markers",
-          "removed_by_not": false
-        },
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": [],
       "positive_examples__origins": [
         {
           "source": "inline",
@@ -6201,7 +6200,11 @@
           "removed_by_not": false
         }
       ],
-      "positive_examples__removed": []
+      "positive_examples__removed": [],
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "is_subsidiary_of": {
       "definition": "When the text states that one legal entity is or was owned or controlled by another Company, its parent, including ownership that is agreed and pending: whether the ownership is current, past or pending is timing, not part of the relation; it is metadata on the evidence. Not a subsidiary by this relation: a brand (a named brand in an owner's list of brands is an offering of the owner, not a subsidiary), a fund the company manages, a joint venture, or entities listed alongside each other (siblings in a list are not subsidiaries of one another).",
@@ -6288,18 +6291,9 @@
           "bind": {
             "object": [
               "appos_right"
-            ]
+            ],
+            "subject": []
           }
-        }
-      ],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "literal"
         }
       ],
       "hierarchy": {
@@ -6309,44 +6303,21 @@
         "family": "subsidiary",
         "marks": "state"
       },
-      "precision": {
-        "generic_endpoint_sieve": {
-          "enabled": "enabled",
-          "generic_noun_lexicon": [
-            "gpu",
-            "llm",
-            "latency",
-            "task",
-            "input",
-            "workload",
-            "memory",
-            "model",
-            "ai",
-            "kernel",
-            "inference"
-          ]
-        },
-        "licensing_cue": {
-          "enabled": "enabled",
-          "cue_window_tokens": 4,
-          "inversion_cues": [
-            "rather than",
-            "instead of",
-            "is almost absent",
-            "without"
-          ]
-        },
-        "citation_shape_sieve": {
-          "enabled": "enabled",
-          "reject_pattern": [
-            "\\bet\\s+al\\b\\.?"
-          ]
-        }
-      },
+      "self_loop": "refuse",
       "formation": {
         "possessor_parent": true,
         "possessor_seat": "object",
-        "structural_token_endpoint": true
+        "structural_token_endpoint": true,
+        "enumeration": "disabled",
+        "subject_gate": "disabled",
+        "subject_coreference": "disabled",
+        "object_typing_by_role": "bound_anchor",
+        "subject_typing_by_role": "disabled",
+        "possessive_is_rel_marker": false,
+        "object_seat": "first_typed_after_trigger",
+        "type_signature": false,
+        "acquirer_clause_licence": false,
+        "structural_token_min_lower_occurrences": 3
       },
       "confidence_floor": {
         "anchor": 0.3,
@@ -6388,11 +6359,20 @@
         }
       ],
       "model_label": "is a subsidiary of",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "subject",
+      "cue_fold": [],
+      "embedded_master": "off",
       "seat_choice": {
         "anchor_attachment_seat": "object",
         "anchor_complement_seat": "subject",
-        "anchor_possessor_seat": "object"
+        "anchor_possessor_seat": "object",
+        "passive_voice": "swaps_seats"
       },
+      "contradictors": [],
       "fields": {
         "when": {
           "experimental": true
@@ -6460,13 +6440,6 @@
       "object_types__removed": [],
       "excludes__origins": [],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": [],
       "positive_examples__origins": [
         {
           "source": "inline",
@@ -6488,7 +6461,11 @@
           "removed_by_not": false
         }
       ],
-      "negative_examples__removed": []
+      "negative_examples__removed": [],
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "offers": {
       "definition": "When a Company makes, sells, markets or develops a named product, service, brand, platform, model or program, including one in development or not yet released, one it offered in the past, and one it co-markets with another organisation. A trademark notice states that the owner of the named mark offers it. Not an offering: a generic product category, the company's own securities or stock, a business segment, or a customer group.",
@@ -6506,26 +6483,6 @@
       "excludes": [],
       "extraction_hints": {},
       "anchors": [],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "linguistic/vocabulary/negation_markers"
-        },
-        {
-          "tokens": [
-            "discontinued"
-          ],
-          "source": "literal"
-        }
-      ],
       "hierarchy": {
         "parent_seat": "subject"
       },
@@ -6533,46 +6490,21 @@
         "family": "offering",
         "marks": "state"
       },
-      "precision": {
-        "generic_endpoint_sieve": {
-          "enabled": "enabled",
-          "generic_noun_lexicon": [
-            "gpu",
-            "llm",
-            "latency",
-            "task",
-            "input",
-            "workload",
-            "memory",
-            "model",
-            "ai",
-            "kernel",
-            "inference"
-          ]
-        },
-        "licensing_cue": {
-          "enabled": "enabled",
-          "cue_window_tokens": 4,
-          "inversion_cues": [
-            "rather than",
-            "instead of",
-            "is almost absent",
-            "without"
-          ]
-        },
-        "citation_shape_sieve": {
-          "enabled": "enabled",
-          "reject_pattern": [
-            "\\bet\\s+al\\b\\.?"
-          ]
-        }
-      },
+      "self_loop": "refuse",
       "formation": {
         "possessive_is_rel_marker": true,
         "possessor_seat": "subject",
         "object_seat": "typed_offerings_in_span",
         "type_signature": true,
-        "structural_token_endpoint": true
+        "structural_token_endpoint": true,
+        "enumeration": "disabled",
+        "subject_gate": "disabled",
+        "subject_coreference": "disabled",
+        "object_typing_by_role": "bound_anchor",
+        "subject_typing_by_role": "disabled",
+        "acquirer_clause_licence": false,
+        "possessor_parent": false,
+        "structural_token_min_lower_occurrences": 3
       },
       "cues": {
         "threshold": 0.9,
@@ -6741,6 +6673,13 @@
         }
       ],
       "model_label": "offers",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "none",
+      "cue_fold": [],
+      "embedded_master": "off",
       "seat_choice": {
         "anchor_attachment_seat": "subject",
         "anchor_complement_seat": "object",
@@ -6752,8 +6691,10 @@
           "possessive": {
             "value": 0.0
           }
-        }
+        },
+        "passive_voice": "swaps_seats"
       },
+      "contradictors": [],
       "fields": {
         "when": {
           "experimental": true
@@ -6780,17 +6721,6 @@
       "object_types__removed": [],
       "excludes__origins": [],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "linguistic/en@7.0.0#negation_markers",
-          "removed_by_not": false
-        },
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": [],
       "positive_examples__origins": [
         {
           "source": "inline",
@@ -6816,7 +6746,11 @@
           "removed_by_not": false
         }
       ],
-      "negative_examples__removed": []
+      "negative_examples__removed": [],
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     }
   },
   "protagonist": {
@@ -6833,12 +6767,10 @@
           "registrant",
           "we"
         ],
-        "source": "literal",
-        "use": "resolve",
-        "referent": "protagonist",
-        "match": "whole_surface"
+        "source": "literal"
       }
     ],
+    "declared_name_min_chars": 2,
     "self_reference__origins": [
       {
         "source": "inline",
@@ -6848,6 +6780,18 @@
     "self_reference__removed": []
   },
   "sections": {},
+  "identity_resolution": {
+    "null_prior": {
+      "arm": "off",
+      "signal_weights": {
+        "type_evidence": 1.0,
+        "name_case": 1.0,
+        "document_corroboration": 1.0,
+        "embedded_master": 1.0
+      },
+      "midpoint": 0.5
+    }
+  },
   "scenarios": {
     "questions": [
       {
@@ -6882,146 +6826,30 @@
     "predicate": "offers",
     "from": "lead",
     "to": "remainder",
-    "enabled": false
+    "enabled": true
   },
-  "gliner_label_mode": "plain_set",
   "ner_models": {
-    "models": [
-      {
-        "name": "en_core_web_sm",
-        "version": "3.8.0",
-        "artifact_sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
-        "language": "en",
-        "roles": [
-          "syntax",
-          "ner"
-        ],
-        "load_overrides": {},
-        "overrides_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-        "label_map": {
-          "CARDINAL": "drop",
-          "DATE": "drop",
-          "EVENT": "drop",
-          "FAC": "drop",
-          "GPE": "drop",
-          "LANGUAGE": "drop",
-          "LAW": "drop",
-          "LOC": "drop",
-          "MONEY": "drop",
-          "NORP": "drop",
-          "ORDINAL": "drop",
-          "ORG": "ORG",
-          "PERCENT": "drop",
-          "PERSON": "PERSON",
-          "PRODUCT": "PRODUCT",
-          "QUANTITY": "drop",
-          "TIME": "drop",
-          "WORK_OF_ART": "drop"
-        },
-        "artifact_url": "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
-        "artifact_kind": "wheel",
-        "labels": [
-          "CARDINAL",
-          "DATE",
-          "EVENT",
-          "FAC",
-          "GPE",
-          "LANGUAGE",
-          "LAW",
-          "LOC",
-          "MONEY",
-          "NORP",
-          "ORDINAL",
-          "ORG",
-          "PERCENT",
-          "PERSON",
-          "PRODUCT",
-          "QUANTITY",
-          "TIME",
-          "WORK_OF_ART"
-        ],
-        "license": "MIT",
-        "attribution_notice": "Copyright 2021 ExplosionAI GmbH\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n# OntoNotes 5\n\n* Author: Ralph Weischedel, Martha Palmer, Mitchell Marcus, Eduard Hovy, Sameer Pradhan, Lance Ramshaw, Nianwen Xue, Ann Taylor, Jeff Kaufman, Michelle Franchini, Mohammed El-Bachouti, Robert Belvin, Ann Houston\n* URL: https://catalog.ldc.upenn.edu/LDC2013T19\n* License: commercial (licensed by Explosion)\n\n```\n```\n\n\n\n\n# ClearNLP Constituent-to-Dependency Conversion\n\n* Author: Emory University\n* URL: https://github.com/clir/clearnlp-guidelines/blob/master/md/components/dependency_conversion.md\n* License: Citation provided for reference, no code packaged with model\n\n```\n```\n\n\n\n\n# WordNet 3.0\n\n* Author: Princeton University\n* URL: https://wordnet.princeton.edu/\n* License: WordNet 3.0 License\n\n```\nWordNet Release 3.0\n\nThis software and database is being provided to you, the LICENSEE, by  \nPrinceton University under the following license.  By obtaining, using  \nand/or copying this software and database, you agree that you have  \nread, understood, and will comply with these terms and conditions.:  \n  \nPermission to use, copy, modify and distribute this software and  \ndatabase and its documentation for any purpose and without fee or  \nroyalty is hereby granted, provided that you agree to comply with  \nthe following copyright notice and statements, including the disclaimer,  \nand that the same appear on ALL copies of the software, database and  \ndocumentation, including modifications that you make for internal  \nuse or for distribution.  \n  \nWordNet 3.0 Copyright 2006 by Princeton University.  All rights reserved.  \n  \nTHIS SOFTWARE AND DATABASE IS PROVIDED \"AS IS\" AND PRINCETON  \nUNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR  \nIMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, PRINCETON  \nUNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES OF MERCHANT-  \nABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE  \nOF THE LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT  \nINFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR  \nOTHER RIGHTS.  \n  \nThe name of Princeton University or Princeton may not be used in  \nadvertising or publicity pertaining to distribution of the software  \nand/or database.  Title to copyright in this software, database and  \nany associated documentation shall at all times remain with  \nPrinceton University and LICENSEE agrees to preserve same.```\n\n\n\n\n",
-        "attribution_notice_sha256": "085067d66372d9603f82df861bb69b8dbbf2f82e1696fa7e328702b235fc1d61",
-        "label_kinds": {
-          "CARDINAL": {
-            "kind": "metadata",
-            "definition": "Numerals that do not fall under another type"
-          },
-          "DATE": {
-            "kind": "metadata",
-            "definition": "Absolute or relative dates or periods"
-          },
-          "EVENT": {
-            "kind": "entity",
-            "definition": "Named hurricanes, battles, wars, sports events, etc."
-          },
-          "FAC": {
-            "kind": "entity",
-            "definition": "Buildings, airports, highways, bridges, etc."
-          },
-          "GPE": {
-            "kind": "entity",
-            "definition": "Countries, cities, states"
-          },
-          "LANGUAGE": {
-            "kind": "entity",
-            "definition": "Any named language"
-          },
-          "LAW": {
-            "kind": "entity",
-            "definition": "Named documents made into laws."
-          },
-          "LOC": {
-            "kind": "entity",
-            "definition": "Non-GPE locations, mountain ranges, bodies of water"
-          },
-          "MONEY": {
-            "kind": "metadata",
-            "definition": "Monetary values, including unit"
-          },
-          "NORP": {
-            "kind": "entity",
-            "definition": "Nationalities or religious or political groups"
-          },
-          "ORDINAL": {
-            "kind": "metadata",
-            "definition": "\"first\", \"second\", etc."
-          },
-          "ORG": {
-            "kind": "entity",
-            "definition": "Companies, agencies, institutions, etc."
-          },
-          "PERCENT": {
-            "kind": "metadata",
-            "definition": "Percentage, including \"%\""
-          },
-          "PERSON": {
-            "kind": "entity",
-            "definition": "People, including fictional"
-          },
-          "PRODUCT": {
-            "kind": "entity",
-            "definition": "Objects, vehicles, foods, etc. (not services)"
-          },
-          "QUANTITY": {
-            "kind": "metadata",
-            "definition": "Measurements, as of weight or distance"
-          },
-          "TIME": {
-            "kind": "metadata",
-            "definition": "Times smaller than a day"
-          },
-          "WORK_OF_ART": {
-            "kind": "entity",
-            "definition": "Titles of books, songs, etc."
-          }
-        }
-      }
-    ],
+    "label_map": {
+      "CARDINAL": "drop",
+      "DATE": "drop",
+      "EVENT": "drop",
+      "FAC": "drop",
+      "GPE": "drop",
+      "LANGUAGE": "drop",
+      "LAW": "drop",
+      "LOC": "drop",
+      "MONEY": "drop",
+      "NORP": "drop",
+      "ORDINAL": "drop",
+      "ORG": "ORG",
+      "PERCENT": "drop",
+      "PERSON": "PERSON",
+      "PRODUCT": "PRODUCT",
+      "QUANTITY": "drop",
+      "TIME": "drop",
+      "WORK_OF_ART": "drop"
+    },
     "merge": "vote",
-    "by_genre": {},
-    "digest": "c97f6bc053d83426f76dd66c132548b18ae0ea9c700c545ea6701423e64117bc",
     "dependency_roles": {
       "subject": [
         "nsubj",
@@ -7123,6 +6951,28 @@
       ],
       "verb_tags": [
         "VERB"
+      ],
+      "coordinator": [
+        "cc"
+      ],
+      "punctuation": [
+        "punct"
+      ],
+      "negation": [
+        "neg"
+      ],
+      "auxiliary": [
+        "aux",
+        "auxpass",
+        "aux:pass"
+      ],
+      "clause_opener": [
+        "mark"
+      ],
+      "statement_complement": [
+        "xcomp",
+        "ccomp",
+        "csubj"
       ],
       "auxiliary_tags": [
         "AUX"
@@ -7405,6 +7255,58 @@
           "removed_by_not": false
         }
       ],
+      "coordinator": [
+        {
+          "source": "linguistic/en@7.0.0#dependency_roles",
+          "removed_by_not": false
+        }
+      ],
+      "punctuation": [
+        {
+          "source": "linguistic/en@7.0.0#dependency_roles",
+          "removed_by_not": false
+        }
+      ],
+      "negation": [
+        {
+          "source": "linguistic/en@7.0.0#dependency_roles",
+          "removed_by_not": false
+        }
+      ],
+      "auxiliary": [
+        {
+          "source": "linguistic/en@7.0.0#dependency_roles",
+          "removed_by_not": false
+        },
+        {
+          "source": "linguistic/en@7.0.0#dependency_roles",
+          "removed_by_not": false
+        },
+        {
+          "source": "linguistic/en@7.0.0#dependency_roles",
+          "removed_by_not": false
+        }
+      ],
+      "clause_opener": [
+        {
+          "source": "linguistic/en@7.0.0#dependency_roles",
+          "removed_by_not": false
+        }
+      ],
+      "statement_complement": [
+        {
+          "source": "linguistic/en@7.0.0#dependency_roles",
+          "removed_by_not": false
+        },
+        {
+          "source": "linguistic/en@7.0.0#dependency_roles",
+          "removed_by_not": false
+        },
+        {
+          "source": "linguistic/en@7.0.0#dependency_roles",
+          "removed_by_not": false
+        }
+      ],
       "auxiliary_tags": [
         {
           "source": "linguistic/en@7.0.0#dependency_roles",
@@ -7458,6 +7360,12 @@
       "name_part": [],
       "determiner": [],
       "verb_tags": [],
+      "coordinator": [],
+      "punctuation": [],
+      "negation": [],
+      "auxiliary": [],
+      "clause_opener": [],
+      "statement_complement": [],
       "auxiliary_tags": [],
       "pronoun_tags": [],
       "adposition_tags": [],
@@ -7471,6 +7379,201 @@
     }
   },
   "relationship_defaults": {
+    "precision": {
+      "generic_endpoint_sieve": {
+        "enabled": "enabled",
+        "generic_noun_lexicon": [
+          "gpu",
+          "llm",
+          "latency",
+          "task",
+          "input",
+          "workload",
+          "memory",
+          "model",
+          "ai",
+          "kernel",
+          "inference"
+        ],
+        "generic_noun_lexicon__origins": [
+          {
+            "source": "domain/computing@1.0.0#generic_nouns",
+            "removed_by_not": false
+          },
+          {
+            "source": "domain/computing@1.0.0#generic_nouns",
+            "removed_by_not": false
+          },
+          {
+            "source": "domain/computing@1.0.0#generic_nouns",
+            "removed_by_not": false
+          },
+          {
+            "source": "domain/computing@1.0.0#generic_nouns",
+            "removed_by_not": false
+          },
+          {
+            "source": "domain/computing@1.0.0#generic_nouns",
+            "removed_by_not": false
+          },
+          {
+            "source": "domain/computing@1.0.0#generic_nouns",
+            "removed_by_not": false
+          },
+          {
+            "source": "domain/computing@1.0.0#generic_nouns",
+            "removed_by_not": false
+          },
+          {
+            "source": "domain/computing@1.0.0#generic_nouns",
+            "removed_by_not": false
+          },
+          {
+            "source": "domain/computing@1.0.0#generic_nouns",
+            "removed_by_not": false
+          },
+          {
+            "source": "domain/computing@1.0.0#generic_nouns",
+            "removed_by_not": false
+          },
+          {
+            "source": "domain/computing@1.0.0#generic_nouns",
+            "removed_by_not": false
+          }
+        ],
+        "generic_noun_lexicon__removed": []
+      },
+      "licensing_cue": {
+        "enabled": "enabled",
+        "cue_window_tokens": 4,
+        "inversion_cues": [
+          "rather than",
+          "instead of",
+          "without"
+        ],
+        "contrast_weight": 1.0,
+        "weight": "refuse",
+        "refuse_cross_clause": true,
+        "require_cue_in_clause": true,
+        "clause_separators": [],
+        "bare_and_is_a_boundary": false,
+        "inversion_cues__origins": [
+          {
+            "source": "linguistic/en@7.0.0#contrast_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#contrast_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#contrast_markers",
+            "removed_by_not": false
+          }
+        ],
+        "inversion_cues__removed": []
+      },
+      "assertion": {
+        "enabled": "enabled",
+        "denial_words": [
+          "no",
+          "neither",
+          "at no time",
+          "fail to",
+          "failed to",
+          "declined to",
+          "denied",
+          "abandoned"
+        ],
+        "denial_weight": 1.0,
+        "speculation_words": [
+          "may",
+          "could",
+          "would",
+          "considering",
+          "if"
+        ],
+        "speculation_weight": 1.0,
+        "marker_links": 1,
+        "statement_links": 1,
+        "denial_words__origins": [
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          }
+        ],
+        "denial_words__removed": [],
+        "speculation_words__origins": [
+          {
+            "source": "linguistic/en@7.0.0#speculation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#speculation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#speculation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#speculation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#speculation_markers",
+            "removed_by_not": false
+          }
+        ],
+        "speculation_words__removed": []
+      },
+      "citation_shape_sieve": {
+        "enabled": "enabled",
+        "reject_pattern": [
+          {
+            "key": "et_al",
+            "pattern": "\\bet\\s+al\\b\\.?",
+            "meaning": "\"et al.\" after a name cites a work by its first author; the Latin words are written in papers of many languages.",
+            "enabled": true
+          }
+        ],
+        "reject_pattern__origins": [
+          {
+            "source": "linguistic/global@1.0.0#citation_patterns",
+            "removed_by_not": false
+          }
+        ],
+        "reject_pattern__removed": []
+      }
+    },
     "seat_choice": {
       "list_member_seat": "object",
       "lone_candidate_keeps_type": true,
@@ -7536,9 +7639,26 @@
         },
         "type_signature": {
           "value": 0.5
-        }
-      }
+        },
+        "subject_gate": 0.0,
+        "co_member": 0.0,
+        "sentence_distance": 0.0
+      },
+      "anchor_complement_seat": "none",
+      "anchor_attachment_seat": "none",
+      "anchor_possessor_seat": "none"
     }
+  },
+  "relation_model": {
+    "entity_threshold": 0.3,
+    "relation_threshold": null,
+    "labels_per_pair": {
+      "typed_pair": 1,
+      "anchor": 3
+    }
+  },
+  "mentions_record": {
+    "enabled": false
   },
   "entry_effects": {
     "version": "v1",
@@ -7547,8 +7667,7 @@
         "kind": "anchors",
         "paths": [
           "ontology.<SPACY_TYPE>.anchors",
-          "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.anchors",
-          "relationships.<REL_NAME>.anchors"
+          "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.anchors"
         ],
         "effect": "votes",
         "removes_when": [
@@ -7559,6 +7678,13 @@
             "surface": "strip"
           }
         ]
+      },
+      {
+        "kind": "relationship_anchors",
+        "paths": [
+          "relationships.<REL_NAME>.anchors"
+        ],
+        "effect": "votes"
       },
       {
         "kind": "keywords",
@@ -7578,13 +7704,20 @@
       {
         "kind": "stoplist",
         "paths": [
-          "ontology.<SPACY_TYPE>.stoplist",
-          "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.stoplist"
+          "ontology.<SPACY_TYPE>.stoplist.whole_surface",
+          "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.stoplist.whole_surface",
+          "ontology.<SPACY_TYPE>.stoplist.last_word",
+          "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.stoplist.last_word"
         ],
-        "effect": "removes",
-        "applies_when": {
-          "match": "whole_surface"
-        }
+        "effect": "removes"
+      },
+      {
+        "kind": "stoplist_evidence",
+        "paths": [
+          "ontology.<SPACY_TYPE>.stoplist.compositional",
+          "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.stoplist.compositional"
+        ],
+        "effect": "votes"
       },
       {
         "kind": "suppress",
@@ -7603,41 +7736,72 @@
     ]
   },
   "experimental_fields": [
+    "mentions_record",
+    "relationship_defaults.precision.licensing_cue.bare_and_is_a_boundary",
+    "relationship_defaults.precision.licensing_cue.clause_separators",
+    "relationship_defaults.precision.licensing_cue.refuse_cross_clause",
+    "relationship_defaults.precision.licensing_cue.require_cue_in_clause",
+    "relationship_defaults.precision.licensing_cue.weight",
     "relationship_defaults.seat_choice.sentence_window",
+    "relationship_defaults.seat_choice.weights.sentence_distance",
+    "relationships.acquired.fields.amount",
     "relationships.acquired.fields.tense",
+    "relationships.acquired.fields.title",
+    "relationships.acquired.fields.version",
     "relationships.acquired.fields.when",
+    "relationships.acquired.formation.clause_licence_weight",
     "relationships.acquired.timeline",
+    "relationships.competes_with.fields.amount",
     "relationships.competes_with.fields.tense",
+    "relationships.competes_with.fields.title",
+    "relationships.competes_with.fields.version",
     "relationships.competes_with.fields.when",
     "relationships.competes_with.timeline",
+    "relationships.divested.fields.amount",
     "relationships.divested.fields.tense",
+    "relationships.divested.fields.title",
+    "relationships.divested.fields.version",
     "relationships.divested.fields.when",
+    "relationships.divested.formation.clause_licence_weight",
     "relationships.divested.timeline",
+    "relationships.holds_position_at.fields.amount",
     "relationships.holds_position_at.fields.tense",
+    "relationships.holds_position_at.fields.title",
+    "relationships.holds_position_at.fields.version",
     "relationships.holds_position_at.fields.when",
     "relationships.holds_position_at.timeline",
+    "relationships.is_subsidiary_of.fields.amount",
     "relationships.is_subsidiary_of.fields.tense",
+    "relationships.is_subsidiary_of.fields.title",
+    "relationships.is_subsidiary_of.fields.version",
     "relationships.is_subsidiary_of.fields.when",
     "relationships.is_subsidiary_of.timeline",
+    "relationships.offers.fields.amount",
     "relationships.offers.fields.tense",
+    "relationships.offers.fields.title",
+    "relationships.offers.fields.version",
     "relationships.offers.fields.when",
     "relationships.offers.timeline"
   ],
   "compile_provenance": {
-    "source_digest": "f73f812666943ce8",
+    "source_digest": "104569fc5f947084",
     "list_fields": {
       "files": {
+        "domain/computing@1.0.0": {
+          "path": "domain/computing@1.0.0.yaml",
+          "sha256": "0caba8e88c86ea46d7f80c34aef0267c65d436abb2c3d0da3cbcf5a7ff934c49"
+        },
         "linguistic/en-defaults@1.1.0": {
           "path": "linguistic/en-defaults@1.1.0.yaml",
-          "sha256": "7a3e0da4fd2f66ed2ae14392021e9e02fbf7eae06fe6955153611c9a842154ec"
+          "sha256": "21b9d51b6a507a62ad0eb03172b6d5443ba886a4a6be299103cb8f6389227893"
         },
         "linguistic/en@7.0.0": {
           "path": "linguistic/en@7.0.0.yaml",
-          "sha256": "f1e8fd94a1bf61ec040945b99e3fb87d2b22b5b62d6bb39c0679c7c872dbedde"
+          "sha256": "92c63a002badc9bb0e0d68112ae421014112fb788acad9729ddaf9965eb11c98"
         },
         "linguistic/global@1.0.0": {
           "path": "linguistic/global@1.0.0.yaml",
-          "sha256": "e952b81da7af2e85b97ef9b7dee9dab94c1ef9abe95cadc22b18f8301859f1c2"
+          "sha256": "c66c2c33fbe5e08e6f4d1b9cf99a0e8140055adafcf5cde617d972d56956ec8f"
         }
       },
       "includes": [
@@ -90065,6 +90229,176 @@
       }
     ],
     "indefinite_determiners__removed": [],
+    "determiners": [
+      "her",
+      "his",
+      "its",
+      "my",
+      "our",
+      "that",
+      "the",
+      "their",
+      "these",
+      "this",
+      "those",
+      "whose",
+      "your",
+      "a",
+      "an",
+      "another",
+      "any",
+      "each",
+      "either",
+      "enough",
+      "every",
+      "few",
+      "fewer",
+      "less",
+      "little",
+      "many",
+      "more",
+      "most",
+      "much",
+      "neither",
+      "no",
+      "several",
+      "some"
+    ],
+    "determiners__origins": [
+      {
+        "source": "linguistic/en@7.0.0#definite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#definite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#definite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#definite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#definite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#definite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#definite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#definite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#definite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#definite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#definite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#definite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#definite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#indefinite_determiners",
+        "removed_by_not": false
+      }
+    ],
+    "determiners__removed": [],
     "abbreviations": [
       "Assn",
       "D.D.S",
@@ -91585,6 +91919,9 @@
       }
     ],
     "list_delimiters__removed": [],
+    "list_introducers": [],
+    "list_introducers__origins": [],
+    "list_introducers__removed": [],
     "name_connectives": [
       "and",
       "for",
@@ -91937,6 +92274,356 @@
     },
     "relative_pronoun__removed": {
       "PronType": []
+    },
+    "name_titles": [
+      "Mr.",
+      "Mrs.",
+      "Ms.",
+      "Miss",
+      "Mx.",
+      "Dr.",
+      "Prof.",
+      "Rev.",
+      "Hon.",
+      "Sir",
+      "Dame",
+      "Lord",
+      "Lady",
+      "Madam",
+      "Ma'am",
+      "Adm.",
+      "Capt.",
+      "Cmdr.",
+      "Col.",
+      "Cpl.",
+      "Gen.",
+      "Lt.",
+      "Maj.",
+      "Pvt.",
+      "Sgt."
+    ],
+    "name_titles__origins": [
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#name_titles",
+        "removed_by_not": false
+      }
+    ],
+    "name_titles__removed": [],
+    "person_name_patterns": [
+      {
+        "key": "capitalised_run",
+        "pattern": "^(?:\\p{Lu}[.,]*|\\p{Lu}(?!\\p{Lu})(?=\\S*\\p{Ll})\\S+)(?:(?: (?:\\p{Lu}[.,]*|\\p{Lu}(?!\\p{Lu})(?=\\S*\\p{Ll})\\S+|[.,]*\\p{Ll}{1,3}[.,]*))* (?:\\p{Lu}[.,]*|\\p{Lu}(?!\\p{Lu})(?=\\S*\\p{Ll})\\S+|[.,]*[IVX]+[.,]*))?$",
+        "meaning": "One or more words, each an initial or a capital followed by lower-case letters. Inside the name a word of one to three lower-case letters may stand (\"van\", \"de\"). The last word may be a roman numeral.",
+        "enabled": true
+      },
+      {
+        "key": "capitals_run",
+        "pattern": "^(?:(?!\\S*\\p{Ll})\\S*\\p{Lu}\\S*|[.,]*\\p{L}[.,]*)(?: (?:(?!\\S*\\p{Ll})\\S*\\p{Lu}\\S*|[.,]*\\p{L}[.,]*))+$",
+        "meaning": "Two or more words written wholly in capitals, as on a signature line. One word in capitals does not match.",
+        "enabled": true
+      }
+    ],
+    "person_name_patterns__origins": [
+      {
+        "source": "linguistic/en@7.0.0#person_name_patterns",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#person_name_patterns",
+        "removed_by_not": false
+      }
+    ],
+    "person_name_patterns__removed": [],
+    "initial_patterns": [
+      {
+        "key": "initial",
+        "pattern": "^\\p{Lu}\\.$",
+        "meaning": "A single capital and its full stop stands for a given name.",
+        "enabled": true
+      }
+    ],
+    "initial_patterns__origins": [
+      {
+        "source": "linguistic/en@7.0.0#initial_patterns",
+        "removed_by_not": false
+      }
+    ],
+    "initial_patterns__removed": [],
+    "joined_initials_patterns": [
+      {
+        "key": "joined_initials",
+        "pattern": "^(?:\\p{Lu}\\.){2,}$",
+        "meaning": "Two or more capitals, each with its full stop, written with no space between them.",
+        "enabled": true
+      }
+    ],
+    "joined_initials_patterns__origins": [
+      {
+        "source": "linguistic/en@7.0.0#joined_initials_patterns",
+        "removed_by_not": false
+      }
+    ],
+    "joined_initials_patterns__removed": [],
+    "generation_suffixes": [
+      "Jr.",
+      "Sr.",
+      "Jnr.",
+      "Snr.",
+      "Junior",
+      "Senior",
+      "I",
+      "II",
+      "III",
+      "IV",
+      "V",
+      "VI",
+      "VII",
+      "VIII",
+      "IX",
+      "X",
+      "XI",
+      "XII",
+      "XIII",
+      "XIV",
+      "XV",
+      "XVI",
+      "XVII",
+      "XVIII",
+      "XIX",
+      "XX",
+      "XXI",
+      "XXII",
+      "XXIII",
+      "XXIV",
+      "XXV"
+    ],
+    "generation_suffixes__origins": [
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      },
+      {
+        "source": "linguistic/en@7.0.0#generation_suffixes",
+        "removed_by_not": false
+      }
+    ],
+    "generation_suffixes__removed": [],
+    "family_name_position": "last",
+    "family_name_position__origins": {
+      "source": "linguistic/en@7.0.0#family_name_position",
+      "removed_by_not": false
     }
   }
 }

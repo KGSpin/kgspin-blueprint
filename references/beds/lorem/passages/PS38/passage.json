@@ -1,7 +1,7 @@
 {
  "passage": "PS38",
  "fields": [
-  "relationships.is_subsidiary_of.negation"
+  "relationships.is_subsidiary_of.fields.tense"
  ],
  "bundle_variant": "parent-anchor",
  "note": "PS36's reading at another anchor (\"wholly owned subsidiary\") and another word: the relationship held and is over."

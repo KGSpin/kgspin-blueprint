@@ -1,0 +1,46 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "TK01",
+ "entities": [
+  {
+   "name": "Belcot Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "TK01"
+   ]
+  },
+  {
+   "name": "Chairman Jessa Marrow",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "TK01"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Chairman Jessa Marrow",
+   "predicate": "holds_position_at",
+   "object": "Belcot Corporation",
+   "passages": [
+    "TK01"
+   ]
+  },
+  {
+   "subject": "Belcot Corporation",
+   "predicate": "bound_leader",
+   "object": "Chairman Jessa Marrow",
+   "passages": [
+    "TK01"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Jessa Marrow",
+   "passages": [
+    "TK01"
+   ]
+  }
+ ]
+}

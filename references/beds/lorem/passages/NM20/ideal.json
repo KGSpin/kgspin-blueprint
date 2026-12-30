@@ -1,0 +1,56 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM20",
+ "entities": [
+  {
+   "name": "Orvane Corporation",
+   "type": "COMPANY",
+   "aliases": [],
+   "passages": [
+    "NM20"
+   ]
+  },
+  {
+   "name": "ORVANE",
+   "type": "COMPANY",
+   "aliases": [],
+   "passages": [
+    "NM20"
+   ]
+  },
+  {
+   "name": "Tellmark Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM20"
+   ]
+  },
+  {
+   "name": "Quillon Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM20"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvane Corporation",
+   "predicate": "acquired",
+   "object": "Tellmark Corporation",
+   "passages": [
+    "NM20"
+   ]
+  },
+  {
+   "subject": "ORVANE",
+   "predicate": "acquired",
+   "object": "Quillon Corporation",
+   "passages": [
+    "NM20"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

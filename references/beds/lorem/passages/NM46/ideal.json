@@ -1,0 +1,64 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM46",
+ "entities": [
+  {
+   "name": "Thomas Adam Quarle",
+   "type": "CORPORATE_LEADER",
+   "aliases": [
+    "T. Adam Quarle",
+    "Thomas A. Quarle"
+   ],
+   "passages": [
+    "NM46"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM46"
+   ]
+  },
+  {
+   "name": "Brask Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM46"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Thomas Adam Quarle",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM46"
+   ]
+  },
+  {
+   "subject": "Thomas Adam Quarle",
+   "predicate": "holds_position_at",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM46"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "T. Adam Quarle",
+   "passages": [
+    "NM46"
+   ]
+  },
+  {
+   "name": "Thomas A. Quarle",
+   "passages": [
+    "NM46"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

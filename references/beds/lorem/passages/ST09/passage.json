@@ -1,0 +1,8 @@
+{
+ "passage": "ST09",
+ "fields": [
+  "ontology.PRODUCT.negation[0].window"
+ ],
+ "bundle_variant": "mock-up-reaches-two",
+ "note": "ST05 for a cue every kind of product shares, with a window of two tokens."
+}

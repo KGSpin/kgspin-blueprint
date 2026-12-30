@@ -1,0 +1,8 @@
+{
+ "passage": "NP04",
+ "fields": [
+  "identity_resolution.null_prior.signal_weights.name_case"
+ ],
+ "bundle_variant": "null-prior-high-floor",
+ "note": "A capital inside a sentence is the one signal for the record."
+}

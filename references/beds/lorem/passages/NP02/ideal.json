@@ -1,0 +1,32 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NP02",
+ "entities": [
+  {
+   "name": "Orchard",
+   "type": "COMPANY",
+   "passages": [
+    "NP02"
+   ]
+  },
+  {
+   "name": "Dana Quillon",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NP02"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Dana Quillon",
+   "predicate": "holds_position_at",
+   "object": "Orchard",
+   "passages": [
+    "NP02"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

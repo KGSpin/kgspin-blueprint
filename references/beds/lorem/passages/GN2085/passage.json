@@ -1,7 +1,7 @@
 {
  "passage": "GN2085",
  "fields": [
-  "ontology.effective_lists.COMPANY.stoplist",
+  "ontology.effective_lists.COMPANY.stoplist.whole_surface",
   "protagonist.declaration_type",
   "protagonist.self_reference",
   "relationships.offers.formation.subject_coreference",

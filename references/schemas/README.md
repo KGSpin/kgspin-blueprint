@@ -2,21 +2,44 @@
 
 | File | What |
 |---|---|
-| `v6.3.54.yaml` | The bundle schema, version 6.3.54: every field a bundle may declare, its type, default, allowed values and documentation, and which fields are experimental. A bundle names it with `identity.bundle_schema_version: 6.3.54`. |
-| `v6.3.54.surface.json` | The same fields as a flat list, one record per field path, with the field's surface (what kind of value it is and who sets it); `experimental` lists the experimental fields, and each one's record says so. |
-| `v6.3.54.entry-grammar.json` | The grammar of list entries, `{ref}` references and includes, and the reference lists each pack contributes. |
-| `PUBLIC-CHECKSUMS.json` | The sha256 of each of the three files above and of `ea-sidecar-v1.json`. |
+| `v6.3.55.yaml` | The bundle schema, version 6.3.55: every field a bundle may declare, its type, default, allowed values and documentation, and which fields are experimental. A bundle names it with `identity.bundle_schema_version: 6.3.55`. |
+| `v6.3.55.surface.json` | The same fields as a flat list, one record per field path, with the field's surface (what kind of value it is and who sets it); `experimental` lists the experimental fields, and each one's record says so. |
+| `v6.3.55.entry-grammar.json` | The grammar of list entries, `{ref}` references and includes, and the reference lists each pack contributes. |
+| `v6.3.54.yaml`, `v6.3.54.surface.json`, `v6.3.54.entry-grammar.json` | The same three files at version 6.3.54, the schema floor. |
+| `PUBLIC-CHECKSUMS.json` | The sha256 of each of the schema files above and of `ea-sidecar-v1.json`. |
 | `ea-sidecar-v1.json` | Not a bundle schema: the JSON Schema of the per-run usage sidecar a consumer may write beside a run. It is outside the bundle and outside its hash. |
 
-These files are the schema of record. Changes are made here by pull request, and the three schema files are changed
+These files are the schema of record. Changes are made here by pull request, and the three files of a version are changed
 together so they agree. `PUBLIC-CHECKSUMS.json` lets a reader verify the files.
 
-**Versions.** 6.3.54 is the current schema. It adds one value to 6.3.53: `match: last_word` on an entry of a type's
+**Versions.** 6.3.55 is the current schema. Every setting the engine reads is marked `required` and stands
+in the bundle: one that is left out is refused at compile and at load, by its path. `bootstrap` states the value to
+start from, which `python -m scripts.compiler.fill` writes. A list is written too, `[]` where there is nothing in it, and
+so are three numbers the engine once held: the `window` of a type's negation entry, the `birth_max_tokens` of an anchor with
+`birth: true`, and `span_completion_max_extension_tokens`. Three starting values moved: the floor for a relation model's
+proposal (0.5 to 0.4, for every relationship alike), the weight of the `gliner` family (0.7 to 0.8) and the summed floor
+`confidence_floor.mass` (0.3 to 0.2). The bundle no longer names a model: `ner_models` keeps `label_map`, `merge` and
+`dependency_roles`, `relation_model` loses `backend`, `model` and `revision`, and the flow names both. `tuned_with` is new:
+a tuning tool's record of the models that ran, and of the models those read. `document_name_matching` is new on an entity type: which spellings of its
+names are one entity inside one document, how much of a shorter name must match (`min_matched_tokens`, `min_full_words`),
+and what that entity is named; a type without it merges nothing. Six `vocabulary` fields are new with it: `name_titles`,
+`initial_patterns`, `joined_initials_patterns` and `generation_suffixes`, which its steps read, and `person_name_patterns` and
+`family_name_position`, which other readers of a person's name do. And
+`ner_models.dependency_roles` gains `coordinator` and `punctuation`. `relationship_defaults.precision` is new: the precision
+levers written once for the bundle, where a relationship's own `precision` writes only the keys in which it differs; their
+three lists take a language pack's list by `{ref}`, and an entry of `reject_pattern` is a pattern record. `entry_matching` is
+new: how the words of each kind of token list are compared with the text (`match`, `case`, the side of a negation cue), one
+required line per kind; no entry writes these. A type's `stoplist` is three lists, `whole_surface`, `compositional` and
+`last_word`, and `every_anchor` and `every_negation` state once what every entry of a list has. The entry keys that nothing
+read are gone. 6.3.54 remains the schema floor. A
+6.3.54 bundle moves to 6.3.55 by its version line and `fill`, its stoplists regrouped and the entry keys above taken out by hand.
+
+6.3.54 added one value to 6.3.53: `match: last_word` on an entry of a type's
 stoplist, which refuses that type to a name ending in one of the entry's words ("Class D Badge", where `badge` is
 listed) and says nothing of a name that holds the word elsewhere. The name may still take another type. It also
-corrects the `failure_modes` of eleven fields, which named the wrong direction (raising a penalty cures a false
+corrected the `failure_modes` of eleven fields, which named the wrong direction (raising a penalty cures a false
 relationship, not a missing one). The descriptions of `relationships.<REL>.contradictors` and of an anchor's
-`case: sensitive` now say what the engine does. No field is added or removed and no default changed; a bundle moves to
+`case: sensitive` now say what the engine does. No field was added or removed and no default changed; a bundle moved to
 6.3.54 by its version line.
 
 6.3.53 added two optional experimental weights to 6.3.52:
@@ -33,7 +56,7 @@ map each name every producer, so a 6.3.51 bundle adds the two cells: `constructi
 `relationships.<REL>.precision.licensing_cue` the engine already read (`refuse_cross_clause`, `require_cue_in_clause`,
 `clause_separators`, `bare_and_is_a_boundary`), all optional and experimental. No other field, type or default changed.
 A bundle moved to 6.3.52 by its version line and the two cells. The compiler and the linter refuse a bundle older than
-the current schema.
+the schema floor.
 
 6.3.51 added one experimental field to 6.3.50, the timeline:
 `relationships.<REL>.timeline: {family, marks}` says which thing a relationship speaks of and whether stating it means

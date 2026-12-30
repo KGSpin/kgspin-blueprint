@@ -1,0 +1,12 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# The company type's record with `ordered_tokens` beside its steps: a shorter name that fits one longer name is that name.
+ontology:
+  ORG:
+    COMPANY:
+      document_name_matching:
+        key_steps: [strip_article, strip_legal_suffix, fold_case, ordered_tokens, defined_term, cut_form]
+        min_matched_tokens: 2
+        min_full_words: 1
+        naming: longest_form

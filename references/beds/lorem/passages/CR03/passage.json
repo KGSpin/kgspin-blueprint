@@ -1,0 +1,24 @@
+{
+ "passage": "CR03",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.surface_policy"
+ ],
+ "bundle_variant": "compound-keeps-maker",
+ "readings": [
+  {
+   "flow": "lorem_deep",
+   "subject": "Trisken Corporation",
+   "predicate": "offers",
+   "object": "Trisken Corporation Kestrine Console",
+   "reason": "compound_formation"
+  },
+  {
+   "flow": "lorem_fan_out",
+   "subject": "Trisken Corporation",
+   "predicate": "offers",
+   "object": "Trisken Corporation Kestrine Console",
+   "reason": "compound_formation"
+  }
+ ],
+ "note": "The maker is written nowhere but inside the product's name. `maker_retaining`: the product keeps the whole name and the maker is an entity of its own."
+}

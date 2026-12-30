@@ -1,0 +1,9 @@
+{
+ "passage": "NT01",
+ "fields": [
+  "relationships.advises.formation.possessive_is_rel_marker",
+  "relationships.advises.formation.structural_token_endpoint"
+ ],
+ "flow_variant": "lorem_rapid",
+ "note": "A person beside a title on a flow that runs no name detector. That no detector named the person says nothing there, so the name is no fragment of the title and keeps its relationship. The flow reads persons by spaCy alone: its reading is the name evidence the title needs to type the name a leader. The run also states that he leads Quintar Corporation, which the sentence does not say: a recorded extra edge."
+}

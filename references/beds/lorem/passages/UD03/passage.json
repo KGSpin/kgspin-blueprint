@@ -1,0 +1,8 @@
+{
+ "passage": "UD03",
+ "fields": [
+  "relationships.is_subsidiary_of.formation.possessor_parent"
+ ],
+ "bundle_variant": "formation-switches-off",
+ "note": "The possessor rule is off, so it seats nobody; the sentence still states who the parent is."
+}

@@ -67,17 +67,18 @@ from . import bind as bind_mod
 from . import co_member as co_member_mod
 from . import seeding_floor as seeding_floor_mod
 from . import ner_models as ner_models_mod
+from . import tuned_with as tuned_with_mod
 from . import cue_fold as cue_fold_mod
 from . import cue_reach as cue_reach_mod
 from . import embedded_master as embedded_master_mod
 from . import adornments as adornments_mod
 from . import list_vote as list_vote_mod
 from . import rel_mass as rel_mass_mod
-from . import zero_determiner as zero_determiner_mod
-from . import self_reference_case as self_reference_case_mod
+from . import every_entry as every_entry_mod
 from . import anchor_birth as anchor_birth_mod
 from . import master_ref as master_ref_mod
 from . import null_prior as null_prior_mod
+from . import document_name_matching as document_name_matching_mod
 from . import master_growth as master_growth_mod
 from . import mentions_record as mentions_record_mod
 from . import rel_fields as rel_fields_mod
@@ -90,6 +91,7 @@ from . import cues as cues_mod
 from . import load_rules as load_rules_mod
 from . import evidence_families
 from . import rel_floors as rel_floors_mod
+from . import required as required_mod
 
 from . import hierarchy as hierarchy_mod
 from . import timeline as timeline_mod
@@ -105,7 +107,7 @@ SUGAR_FIELDS = refs.ONTOLOGY_SUGARS
 #: The v6.3.2 SCALAR levers on a domain type (the entity-side levers).
 #: Carried into `ontology.effective_lists[<TYPE>]`, which is the block core's
 #: `NativeBundle._type_block` reads.
-TYPE_LEVERS = ("span_completion", "confidence_floor")
+TYPE_LEVERS = ("span_completion", "span_completion_max_extension_tokens", "confidence_floor")
 
 #: The DOMAIN PROSE on a type — the semantic definitions, and the worked
 #: examples beside them. Carried into `ontology.effective_lists[<TYPE>]`, the
@@ -124,12 +126,8 @@ TYPE_LEVERS = ("span_completion", "confidence_floor")
 #: every instance has declared `ontology.<T>.definition` for several schema hops
 #: and the compiler emitted it ONLY for relationships, so no compiled artifact
 #: in the archive carried a type definition and no read site in kgspin-core
-#: could reach one. Core's `execution/_gliner_labels.label_plan` now takes
-#: GLiNER's zero-shot labels from exactly this key and degrades to the bare type
-#: names without it — "a bare `COMMERCIAL_OFFERING` is a token the model has
-#: never seen, and 'a named product, service, platform or model offered by an
-#: organization' is a sentence it has seen many of". The reader shipped inert;
-#: this is the half that arms it.
+#: could reach one. Core's `execution/_gliner_labels.label_plan`
+#: reports which types declare one.
 #:
 #: VERBATIM, and with the same ABSENT-STAYS-ABSENT rule the levers carry: a type
 #: that declares no definition gets no key, because `definition: ""` would make
@@ -191,12 +189,14 @@ REL_V638_BLOCKS = ("confidence_floor", "status")
 #: 40 000-line artifact.
 #:
 #: They are also the reason `precision` may no longer be copied blind: a list
-#: entry may be a `{ref: ...}`, and an unexpanded ref reaching the engine is a
-#: sieve with nothing in it — the same class of loss `ontology.suppress` was
-#: given `refs.py` expansion for in 6.3.2.
+#: entry may be a `{ref: ...}` or a `{not: ...}`, which core's list layer
+#: resolves, and an unexpanded one reaching the engine is a sieve with nothing in
+#: it.
 PRECISION_CONTENT_LISTS = (
     ("generic_endpoint_sieve", "generic_noun_lexicon"),
     ("licensing_cue", "inversion_cues"),
+    ("assertion", "denial_words"),
+    ("assertion", "speculation_words"),
     ("citation_shape_sieve", "reject_pattern"),
 )
 
@@ -301,17 +301,25 @@ def _import_engine() -> Path | None:
     return src
 
 
-def _list_field_types(version: str, inc):
+def _list_field_types(version: str, inc, doc: dict):
     """The schema's field table for core's resolver, read from the ARCHIVED dictionary the instance declares: every
-    `vocabulary.<field>` and `ner_models.dependency_roles`, each with its `entry_type`, `map_keys`, `map_entry_type`
-    and `provenance_keys`. Schema data, not compile logic."""
+    row with an `entry_type`, by its path, with its `map_keys`, `map_entry_type` and `provenance_keys`. A row under
+    `relationships.<REL_NAME>` stands once for each relationship `doc` declares. Schema data, not compile logic."""
     d = loader.parse((Path(__file__).resolve().parents[2] / "references" / "schemas" / f"v{version}.yaml")
                        .read_text(encoding="utf-8"))
-    nodes = {f"vocabulary.{k}": n for k, n in (d.get("vocabulary") or {}).items()
-             if isinstance(n, dict) and "entry_type" in n}
-    dep = (d.get("ner_models") or {}).get("dependency_roles")
-    if isinstance(dep, dict) and "entry_type" in dep:
-        nodes["ner_models.dependency_roles"] = dep
+    nodes: dict[str, dict] = {}
+
+    def walk(rows: dict, at: tuple[str, ...]) -> None:
+        for key, row in rows.items():
+            if not isinstance(row, dict):
+                continue
+            for name in (doc.get("relationships") or {}) if key == "<REL_NAME>" else (key,):
+                if "entry_type" in row:
+                    nodes[".".join((*at, str(name)))] = row
+                else:
+                    walk(row, (*at, str(name)))
+
+    walk(d, ())
     out = {}
     for name, n in nodes.items():
         kind = n["entry_type"]
@@ -366,10 +374,14 @@ def _core_list_layer(doc: dict, artifact: dict) -> dict:
     from kgspin_core.compile import list_layer
     try:
         compiled = list_layer.build_list_layer(doc, artifact, root=LIST_ROOT,
-                                               field_types=_list_field_types(_declared_version(doc), inc),
+                                               field_types=_list_field_types(_declared_version(doc), inc, doc),
                                                cross_checks=inc.CrossChecks())
     except (list_layer.ListLayerRefused, inc.IncludeRefused) as exc:
         raise CompileError(f"core's list layer refused this bundle: {exc}") from exc
+    from kgspin_core.flow import list_fields
+    if absent := list_fields.unwritten(compiled):
+        raise CompileError("every list the engine reads is written, empty where the language has none:\n  " + "\n  ".join(
+            f"{required_mod.MISSING} {'.'.join(path)} is not written, here or in an `include`" for path in absent))
     if src is None:
         compiled["compile_provenance"][ENGINE_KEY] = _engine_stamp()
     return compiled
@@ -388,32 +400,28 @@ REL_V6319_BLOCKS = ("seats",)
 #: examples in `relationships.<REL>` beside the predicate definition, the question set as the
 #: top-level `scenarios` block. kgspin-core reads none of them and its loader ignores what it does
 #: not read, so this is not a `compiled_shape` row; new members of existing maps and an optional
-#: top-level key (the `gliner_label_aliases` precedent): `ARTIFACT_FORMAT` does not move.
+#: top-level key: `ARTIFACT_FORMAT` does not move.
 TYPE_V6322_EXAMPLES = ("positive_examples", "negative_examples")
 REL_V6322_EXAMPLES = ("positive_examples", "negative_examples")
 SCENARIOS_SLOT = "scenarios"
 #: `surface_policy` is a per-type scalar and rides in
 #: `ontology.effective_lists.<TYPE>` beside `span_completion`; `compound_formation` is the
-#: top-level block, carried verbatim (compiled_shape v4 row, `core_status: pending`). Both only
-#: when declared.
+#: top-level block, carried verbatim when declared (compiled_shape v4 row, `core_status: pending`).
 TYPE_V6324_POLICY = (surface_policy_mod.SLOT,)
 COMPOUND_FORMATION_SLOT = surface_policy_mod.FORMATION_SLOT
 #: SCHEMA v6.3.25 — the model labels (the fields core's feature wire-up reads).
 #: The type's `model_label` rides in
 #: `ontology.effective_lists.<TYPE>` beside `definition`; the predicate's in `relationships.<REL>`
-#: beside its definition; `gliner_label_mode` is a top-level scalar. All three only when declared.
+#: beside its definition; both only when declared.
 TYPE_V6325_LABEL = (model_labels_mod.SLOT,)
 REL_V6325_LABEL = (model_labels_mod.SLOT,)
-GLINER_LABEL_MODE_SLOT = model_labels_mod.MODE_SLOT
 #: SCHEMA v6.3.28 — the per-seat seat-prior seeding floor and the reading-order first seat
 #: (2026-10-13). Both ride in
 #: `relationships.<REL>`, verbatim, only when declared. `formation.subject_typing_by_role` needs no entry:
 #: it rides inside `formation`, already carried verbatim and compared whole by `_assert_carried`.
 REL_V6328_BLOCKS = (seeding_floor_mod.FLOOR, seeding_floor_mod.FIRST_SEAT)
-#: SCHEMA v6.3.29 — declared, pinned NER models (2026-10-21).
-#: `ner_models` is REQUIRED and carried RESOLVED as a top-level key (compiled_shape v6 row,
-#: `core_status: pending`): each model record gains the registry's label set, licence and notice, the block
-#: gains `by_genre` and a `digest` (`scripts/compiler/ner_models.py::effective`). The two OTHER mechanisms ride in
+#: `ner_models`, what the detectors' labels mean for the domain, is REQUIRED and carried as a top-level key
+#: (`scripts/compiler/ner_models.py::effective`); the flow names the models. The two OTHER mechanisms ride in
 #: `ontology.effective_lists.<TYPE>` beside `definition`.
 NER_MODELS_SLOT = ner_models_mod.SLOT
 TYPE_V6329_TYPING = (ner_models_mod.AGENTIC_ONLY, ner_models_mod.STRUCTURED_FIELDS)
@@ -426,19 +434,21 @@ TYPE_V6331_MASTER = (embedded_master_mod.MASTER_SLOT,)
 EMBEDDED_MASTER_FACTORS_SLOT = embedded_master_mod.FACTORS_SLOT
 #: SCHEMA v6.3.42 — the list expected-type vote's bundle-level levers.
 #: A top-level key (compiled_shape v9 row `list_vote`, `core_status: pending`),
-#: carried verbatim when declared and FILLED at the dictionary's `bootstrap:` when omitted.
+#: carried verbatim.
 LIST_VOTE_SLOT = list_vote_mod.SLOT
 #: `compile_provenance.master_snapshots`, one entry per declaring type, written only
 #: when a type declares master data. Every reference pins its snapshot by hash, so a landed artifact
 #: reproduces under the hash it recorded (`scripts/compiler/master_ref.py`).
 #: `identity_resolution.null_prior` and `.null_prior_by_genre`). Both ride inside the verbatim
-#: `identity_resolution` carry (6.3.19), ONLY WHEN SOMETHING IS ARMED: absent and `arm: off` are one state and compile to one set of bytes
-#: (`scripts/compiler/null_prior.py::carried`). compiled_shape v8 row `identity_resolution.null_prior`, pending.
+#: `identity_resolution` carry (6.3.19). compiled_shape v8 row `identity_resolution.null_prior`, pending.
 REL_V6335_BLOCKS = (rel_mass_mod.SLOT,)
 REL_V6345_BLOCKS = ("seat_choice", "contradictors")
 #: SCHEMA v6.3.49 (EXPERIMENTAL) — the type's master growth settings and their per-genre overrides, carried verbatim
 #: into `ontology.effective_lists.<TYPE>`, only when declared (`scripts/compiler/master_growth.py`).
 TYPE_V6349_GROWTH = master_growth_mod.SLOTS
+#: SCHEMA v6.3.55 — the type's in-document name matching and its per-genre overrides, carried the same way
+#: (`scripts/compiler/document_name_matching.py`).
+TYPE_V6355_NAMES = document_name_matching_mod.SLOTS
 #: SCHEMA v6.3.49 (EXPERIMENTAL) — the mentions record switch and its kept labels, a top-level block carried
 #: verbatim, only when declared (`scripts/compiler/mentions_record.py`).
 MENTIONS_RECORD_SLOT = mentions_record_mod.SLOT
@@ -446,10 +456,13 @@ MENTIONS_RECORD_SLOT = mentions_record_mod.SLOT
 #: present only when it writes one, so a bundle that uses no experimental field compiles as before.
 EXPERIMENTAL_FIELDS_SLOT = "experimental_fields"
 RELATIONSHIP_DEFAULTS_SLOT = "relationship_defaults"
-#: SCHEMA v6.3.48 (amended in place, additive and optional) — the relation model's declaration (backend, model,
-#: revision set once; entity_threshold, relation_threshold, labels_per_pair tunable), carried VERBATIM, every leaf as
+#: SCHEMA v6.3.48 (amended in place, additive and optional) — the relation model's thresholds
+#: (entity_threshold, relation_threshold, labels_per_pair; the flow names the model), carried VERBATIM, every leaf as
 #: written (a plain value or a `{value, lineage}` cell), only when declared. kgspin-core's NativeBundle reads it from the compiled bundle when present.
 RELATION_MODEL_SLOT = "relation_model"
+#: The agentic path's guardrail prose (`agentic.pre_prompt`, `agentic.post_prompt`), carried VERBATIM, only when
+#: declared: kgspin-core's NativeBundle puts it at the prompt's two template positions; undeclared = both empty.
+AGENTIC_SLOT = "agentic"
 #: THE TOP-LEVEL SECTIONS A 6.3.48+ INSTANCE MAY DECLARE THAT DO NOT REACH THE BUNDLE, each with its reason (the
 #: fixed-key-list lesson: a block the emit list does not name is dropped silently, so every section either reaches the
 #: artifact or is named here; `_section_carry_problems` refuses anything else at compile).
@@ -458,7 +471,7 @@ NOT_CARRIED_SECTIONS: dict[str, str] = {
                   "`compile_provenance.list_fields`); the source block is not emitted",
     "include": "bundle includes: resolved at compile into `list_fields`, recorded at `compile_provenance.list_fields`; a "
                "run never opens an included file",
-    "agentic": "not carried, a known gap (recorded in the dictionary's `agentic` node): core's fallback applies",
+    tuned_with_mod.SLOT: "the tuning tool's record of the models that ran: copied to `compile_provenance.tuned_with`",
 }
 
 #: The v6.3.2 TYPE-LESS veto list, at `ontology.suppress` in the
@@ -470,7 +483,7 @@ ONTOLOGY_LEVEL_SUGARS = refs.ONTOLOGY_LEVEL_SUGARS
 
 #: The compiled artifact's envelope format (`artifact_format`). Any change to the artifact's KEYS, or to the SHAPE OF
 #: A VALUE, increments it: a consumer comparing a value to a float breaks on a dict as hard as on a missing key.
-ARTIFACT_FORMAT = 4
+ARTIFACT_FORMAT = 5
 
 
 
@@ -553,23 +566,6 @@ def _refuse_bad_bind(doc: dict, *, archive_dir=None) -> None:
         f"{detail}")
 
 
-def _refuse_bad_aliases(doc: dict) -> None:
-    """`gliner_label_aliases` (schema v6.3.13) that kgspin-core would refuse at load.
-
-    Core raises at plan construction on a key that is not a declared type, an
-    empty list or label, one label claimed by two types, or a label spelling
-    another type's id (`execution/gliner_label_aliases.py`, f148f29). Refused
-    HERE so no artifact exists that core cannot load. The rules are
-    `load_rules.alias_problems`, which `Conformance` also reads.
-    """
-    problems = load_rules_mod.alias_problems(doc)
-    if problems:
-        raise CompileError(
-            f"this instance carries {len(problems)} unusable `gliner_label_aliases` "
-            "declaration(s); kgspin-core refuses each of these at load:\n  "
-            + "\n  ".join(problems))
-
-
 def _refuse_bad_kv_templates(doc: dict) -> None:
     """`sections.<name>.key_value_templates` (schema v6.3.14) that kgspin-core's
     parser (`execution/metadata_kv_blocks.build_kv_template_index`) would SKIP.
@@ -604,15 +600,14 @@ def _refuse_bad_surface_policy(doc: dict, *, archive_dir=None) -> None:
 def _refuse_bad_model_labels(doc: dict) -> None:
     """Schema v6.3.25's model labels that the schema refuses.
 
-    `plain_set` with a type lacking a label, a partial set of predicate labels, a label that is
-    not plain language, a shared label, a type label spelling another type's id, and
-    `gliner_label_aliases` beside `plain_set`. The rules are `model_labels.problems` — shared
+    A partial set of predicate labels, a label that is not plain language, a shared label, and a
+    type label spelling another type's id. The rules are `model_labels.problems` — shared
     with `Conformance` — so both gates refuse with one text.
     """
     problems = model_labels_mod.problems(doc)
     if problems:
         raise CompileError(
-            f"this instance carries {len(problems)} refused `model_label` / `gliner_label_mode` "
+            f"this instance carries {len(problems)} refused `model_label` "
             "declaration(s) (schema v6.3.25):\n  " + "\n  ".join(problems))
 
 
@@ -699,26 +694,6 @@ def _refuse_bad_rel_mass(doc: dict) -> None:
             f"({rel_mass_mod.RULING}):\n  " + "\n  ".join(problems))
 
 
-def _refuse_bad_self_reference_case(doc: dict) -> None:
-    """From schema 6.3.48 a self_reference entry's `case` is `sensitive | insensitive` (`scripts/compiler/self_reference_case.py`,
-    which `Conformance` also reads): kgspin-core main 7bad1ff7 refuses `positional` at load."""
-    problems = self_reference_case_mod.problems(doc)
-    if problems:
-        raise CompileError(f"this instance carries {len(problems)} refused self_reference case value(s) "
-                           f"({self_reference_case_mod.RULING}):\n  " + "\n  ".join(problems))
-
-
-def _refuse_bad_zero_determiner(doc: dict) -> None:
-    """Schema v6.3.36's zero-determiner sieve that compile refuses (`scripts/compiler/zero_determiner.py`, which
-    `Conformance` also reads): the adornment below 6.3.36, without `case: positional`, not a boolean, or on any list
-    but a domain type's stoplist."""
-    problems = zero_determiner_mod.problems(doc)
-    if problems:
-        raise CompileError(
-            f"this instance carries {len(problems)} refused schema-v6.3.36 declaration(s) "
-            f"({zero_determiner_mod.RULING}):\n  " + "\n  ".join(problems))
-
-
 def _refuse_bad_master_ref(doc: dict, **content_root) -> None:
     """Schema v6.3.32's master reference by snapshot hash, refused at compile exactly as at validate (one
     reader, `scripts/compiler/master_ref.py`): a URI not `master/<domain>/<set>@<tag>`, a tag that is not
@@ -751,17 +726,26 @@ def _refuse_bad_v6349(doc: dict) -> None:
                                + "\n  ".join(problems))
 
 
+def _refuse_bad_document_name_matching(doc: dict) -> None:
+    """Schema v6.3.55's in-document name matching, refused at compile exactly as at validate (one reader:
+    `scripts/compiler/document_name_matching.py`)."""
+    problems = document_name_matching_mod.problems(doc)
+    if problems:
+        raise CompileError(f"this instance carries {len(problems)} refused declaration(s) "
+                           f"({document_name_matching_mod.RULING}):\n  " + "\n  ".join(problems))
+
+
 def _refuse_bad_ner_models(doc: dict) -> dict | None:
-    """Schema v6.3.29's declared NER models and reserved parent, refused at compile exactly as at
-    validate — one reader, `scripts/compiler/ner_models.py`, which `Conformance` also reads. Returns the
-    RESOLVED block the artifact carries. kgspin-core refuses an artifact without
-    the block and refuses at load a pin the installed model does not match, so an artifact that names
-    an unregistered model, a wrong hash or a dangling parent must never be produced."""
+    """The bundle's `ner_models` and the reserved parent, refused at compile exactly as at validate — one reader,
+    `scripts/compiler/ner_models.py`, which `Conformance` also reads. Returns the block the artifact carries, and
+    refuses a `tuned_with` of another shape than kgspin-core compares."""
+    if stamp_problems := tuned_with_mod.problems(doc):
+        raise CompileError("`tuned_with` is refused:\n  " + "\n  ".join(stamp_problems))
     block, problems = ner_models_mod.effective(doc)
     if problems:
         raise CompileError(
-            "`ner_models` / the reserved parent: the declaration is refused (schema v6.3.29, "
-            f"{ner_models_mod.RULING}):\n  " + "\n  ".join(problems))
+            "`ner_models` / the reserved parent: the block is refused "
+            f"({ner_models_mod.RULING}):\n  " + "\n  ".join(problems))
     return block
 
 
@@ -1020,6 +1004,9 @@ def _refuse_missing_families(doc: dict) -> None:
     bootstrap emits no weight for it and an instance that omits the cell is
     complete. An instance that DECLARES one still compiles, and its cell is still checked for `normalization`,
     because a declared cell is read by the engine whether or not it is required.
+
+    The schema's `required:` row is checked first (`scripts/compiler/required.py`);
+    this holds the same roster against the engine's own receipt.
     """
     frozen = evidence_families.load()
     required = tuple(evidence_families.bootstrap_family_names(frozen))
@@ -1299,6 +1286,13 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
     """The compile's stages after the check: each refusal below is one `lint` reports as well (`stage_refusals`)."""
     instance_text = Path(instance_path).read_text(encoding="utf-8")
 
+    # What a type writes once for every entry of a list is put on the entries before any stage reads one.
+    problems = every_entry_mod.problems(doc)
+    if problems:
+        raise CompileError(f"this instance carries {len(problems)} refused every-entry declaration(s):\n  "
+                           + "\n  ".join(problems))
+    doc = every_entry_mod.expanded(doc)
+
     # Every bundle this package compiles is at schema >= 6.3.47 (the floor above refuses anything older), so the
     # compile reads no linguistic pack and no pack-block receipt: core's list layer resolves the lists
     # (`_core_list_layer` below).
@@ -1322,7 +1316,7 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
     _refuse_bad_declared_name_floor(doc)
     # Same position, same argument, for the three v6.3.28 relationship levers.
     _refuse_bad_seeding_floor(doc)
-    # Same position, same argument, for the v6.3.29 NER models and the reserved OTHER parent.
+    # Same position, same argument, for the NER labels, the reserved OTHER parent and the tuning record.
     ner_models = _refuse_bad_ner_models(doc)
     # Same position, same argument, for the v6.3.30 per-predicate cue fold.
     _refuse_bad_cue_fold(doc)
@@ -1341,10 +1335,10 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
     _refuse_bad_null_prior(doc)
     # Same position, same argument, for the v6.3.49 master growth settings and mentions record switch.
     _refuse_bad_v6349(doc)
+    _refuse_bad_document_name_matching(doc)
     # Same position, same argument, for every per-type map on a relation: a cell keyed by a type
     # outside its seat set must not reach compiled bytes.
     _refuse_per_type_maps_outside_seats(doc)
-    _refuse_bad_aliases(doc)
     _refuse_bad_kv_templates(doc)
     # Same position, same argument, for the two v6.3.7 slots: a role that claims
     # nothing and a cue set that can never fire must not reach the point where
@@ -1361,14 +1355,12 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
     _refuse_bad_relationship_floors(doc)
     # SCHEMA v6.3.35: the relationship collapse's weights and its one mass floor, same position.
     _refuse_bad_rel_mass(doc)
-    # SCHEMA v6.3.36: the zero-determiner sieve's stoplist adornment, same position.
-    _refuse_bad_zero_determiner(doc)
-    _refuse_bad_self_reference_case(doc)
-    # The reader-refused adornment VALUES, same position: an entry core refuses at load must not
-    # reach compiled bytes (until then only validate checked them).
-    problems = adornments_mod.compile_refusals(doc)
+    # The entries of the token lists and the `entry_matching` block, same position: what core refuses at load must not
+    # reach compiled bytes.
+    problems = adornments_mod.problems(doc)
     if problems:
-        raise CompileError(f"this instance carries {len(problems)} adornment value(s) the reader refuses at load:\n  " + "\n  ".join(problems))
+        raise CompileError(f"this instance carries {len(problems)} token-list entries or settings the reader refuses at "
+                           "load:\n  " + "\n  ".join(problems))
     # SCHEMA v6.3.37: anchor birth's two adornments, same position.
     problems = anchor_birth_mod.problems(doc)
     if problems:
@@ -1389,6 +1381,8 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
 
     # The `bind` findings that are warnings rather than refusals (v6.3.6). The
     # refusals already fired above, before any bytes existed.
+    if stamp_warning := tuned_with_mod.warning(doc):
+        result.warnings.append(stamp_warning)
     for message in _bind_warnings(doc):
         result.warnings.append(message)
 
@@ -1405,10 +1399,7 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
     for parent, body in sorted(ontology.items()):
         if not isinstance(body, dict):
             continue
-        parent_lists = {
-            sugar: _resolve_list(body.get(sugar), pack_index)
-            for sugar in SUGAR_FIELDS
-        }
+        parent_lists = _resolve_lists(body, pack_index)
         children: list[str] = []
         for name, spec in sorted(body.items()):
             if not (name.isupper() and isinstance(spec, dict)):
@@ -1428,11 +1419,7 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
             # Parent lists flow DOWN and the child appends its own: "union
             # across parent -> child", computed once here so no read site has
             # to remember to do it.
-            effective_lists[name] = {
-                sugar: parent_lists[sugar]
-                + _resolve_list(spec.get(sugar), pack_index)
-                for sugar in SUGAR_FIELDS
-            }
+            effective_lists[name] = _joined_lists(parent_lists, _resolve_lists(spec, pack_index))
             # SCHEMA v6.3.2 — the per-type SCALAR levers ride in the same block,
             # because that is the block core's `NativeBundle._type_block` reads
             # (`ontology.effective_lists[<TYPE>]`). Carried only when the
@@ -1470,86 +1457,14 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
                 if slot in spec:
                     effective_lists[name][slot] = spec[slot]
             # SCHEMA v6.3.49 — the type's master growth settings, beside its master declaration.
-            for slot in TYPE_V6349_GROWTH:
+            for slot in TYPE_V6349_GROWTH + TYPE_V6355_NAMES:
                 if slot in spec:
                     effective_lists[name][slot] = spec[slot]
         children_by_parent[parent] = children
 
-    # ---- the `role` evidence family (schema v6.3.6) ------------------------
-    #
-    # THE DEFAULT LIVES IN THE SCHEMA, and the compiler fills it. Not in
-    # kgspin-core: a weight is a CALIBRATION CLAIM, and a claim that lives in the
-    # engine is one no bundle can be read against. Core is handed a filled cell
-    # in `bundle.json` or it is handed nothing, and a reader of the artifact can
-    # always see what weight a vote actually carried.
-    #
-    # FILLED ONLY WHERE THE FAMILY CAN VOTE — for a type that is an
-    # `object_types` member of a relationship carrying `bind.role_types: true`
-    # alongside a non-empty `bind.object`. That is the v6.3.2 placement rule
-    # ("an absent lever must stay ABSENT and not become `disabled`/`0.0`, or 'the
-    # domain turned it off' becomes indistinguishable from 'the domain said
-    # nothing'") applied to an evidence cell: a `role` row on a type nothing
-    # votes for in that family is a calibration row nobody authored. It is also
-    # what keeps a version hop content-free — financial-v6.3.6 declares no
-    # binding, so it gains no cell, so its compiled artifact moves only in its
-    # version and provenance leaves.
-    #
-    # AN AUTHORED CELL WINS. The default is what the compiler writes when the
-    # instance is silent, never something it writes over the top of a measured
-    # calibration.
-    #
-    # The dict is COPIED before the fill. `evidence_weights[name]` is the very
-    # object the loaded instance holds, and mutating it would edit the source
-    # document under the digest that is taken over the source's own bytes.
-    role_filled: dict[str, dict] = {}
-    family_defaults = bind_mod.defaults_for(_declared_version(doc))
-    # SCHEMA v6.3.8 — `scope:`. A family declared `every_type` is the
-    # BOOTSTRAP GENERATOR'S to emit and this compile fills NONE of it: an
-    # instance that omits it is refused by `_refuse_missing_families` below,
-    # by name, rather than quietly acquiring a cell no author wrote. A cell
-    # the author can see beats a cell the compiler supplied — the whole
-    # reason `lineage:` exists is that a reader must be able to tell a number
-    # somebody chose from a number a tool filled in.
-    #
-    # AN ABSENT `scope:` MEANS `role_typed`, which is what v6.3.6 and v6.3.7
-    # mean: those dictionaries declare no scope and their one family is the
-    # role-typed one. That default is what keeps financial-v6.3.10's artifact
-    # reproducible from its own version after this change.
-    family_defaults = {
-        family: default for family, default in family_defaults.items()
-        if str(default.get("scope") or "role_typed") == "role_typed"
-    }
-    role_typed = bind_mod.role_typed_predicates(doc)
-    wants_role = {t for types in role_typed.values() for t in types}
-    for family, default in sorted(family_defaults.items()):
-        cell = {k: v for k, v in default.items()
-                if k in ("value", "lineage")}
-        for type_name in sorted(wants_role):
-            row = evidence_weights.get(type_name)
-            if row is None or family in row:
-                continue
-            row = dict(row)
-            row[family] = dict(cell)
-            evidence_weights[type_name] = row
-            role_filled.setdefault(family, {})[type_name] = dict(cell)
-    for family, filled in sorted(role_filled.items()):
-        result.warnings.append(
-            f"evidence family {family!r} was FILLED from the schema default "
-            f"{family_defaults[family].get('value')!r} (lineage "
-            f"{family_defaults[family].get('lineage')!r}) for "
-            f"{len(filled)} type(s): {', '.join(sorted(filled))}. The "
-            f"instance calibrates none of them, so a result depending on "
-            f"these cells is measuring the bootstrap."
-        )
-
-    # A spaCy prior row that some children carry and others do not: legal (a silent child gets no share), and what a
-    # dropped cell looks like, so the author is told.
-    result.warnings.extend(subtype_prior_mod.partial_rows(doc))
     # SCHEMA v6.3.28 — a `reading_order_first_seat` the engine ignores (undirected, or seat types that
     # differ) is legal and moves nothing; the author is told so.
     result.warnings.extend(seeding_floor_mod.notes(doc))
-    # SCHEMA v6.3.30 — a `cue_fold` is read only under flow `surface: v2`; the author is told so.
-    result.warnings.extend(cue_fold_mod.notes(doc))
     result.warnings.extend(rel_mass_mod.superseded(doc))
     # SCHEMA v6.3.51 — a timeline family that may join two opposite directions; the author is told so.
     result.warnings.extend(timeline_mod.notes(doc))
@@ -1561,16 +1476,15 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
         compiled_direction, compiled_symmetric = direction_mod.compiled(spec)
         relationships[name] = {
             "definition": spec.get("definition"),
-            "subject_types": spec.get("subject_types") or [],
-            "object_types": spec.get("object_types") or [],
+            "subject_types": spec["subject_types"],
+            "object_types": spec["object_types"],
             "symmetric": compiled_symmetric,
             "protagonist_role": spec.get("protagonist_role"),
             "relation_kind": spec.get("relation_kind"),
             "signal_strength": spec.get("signal_strength"),
-            "excludes": spec.get("excludes") or [],
+            "excludes": spec["excludes"],
             "extraction_hints": spec.get("extraction_hints") or {},
             "anchors": _resolve_list(spec.get("anchors"), pack_index),
-            "negation": _resolve_list(spec.get("negation"), pack_index),
         }
         if compiled_direction is not None:
             block, keys = relationships[name], list(relationships[name])
@@ -1781,9 +1695,7 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
     # SCHEMA v6.3.19 — carried verbatim, only when declared.
     identity_resolution = (dict(doc["identity_resolution"])
                            if isinstance(doc.get("identity_resolution"), dict) else {})
-    # SCHEMA v6.3.33 — the null prior rides inside it only when something is armed (`null_prior.carried`).
-    identity_resolution = null_prior_mod.carried(doc, identity_resolution)
-    list_vote = list_vote_mod.compiled(doc)
+    list_vote = doc.get(LIST_VOTE_SLOT)
     entry_effects = _entry_effects(_declared_version(doc))
     experimental_fields = dictionary.experimental_in_use(doc, schema)
     result.artifact = {
@@ -1791,18 +1703,15 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
         "artifact_format": ARTIFACT_FORMAT,
         "bundle_schema_version": identity.get("bundle_schema_version"),
         "identity": identity,
+        # how each kind of token list is compared with the text, as written
+        adornments_mod.MATCHING: {kind: dict(lines) for kind, lines in doc[adornments_mod.MATCHING].items()},
         "ontology": {
             # `parent_of` is deliberately NOT emitted: OntologyEligibility
             # derives it, and a compiled copy that disagreed with its own
             # parent map would be a defect this shape need not be able to hold.
             "children_by_parent": children_by_parent,
             "effective_lists": effective_lists,
-            # SCHEMA v6.3.2 — the type-less veto list, resolved. Always
-            # present as a key (empty when the instance declares none), because
-            # the read site iterates it and a missing key would make "no veto
-            # list" and "an old artifact that predates the field" the same
-            # thing to a reader. Its ABSENCE from the instance is what is
-            # recorded by the list being empty.
+            # SCHEMA v6.3.2 — the type-less veto list, resolved.
             **ontology_level,
         },
         "evidence_weights": evidence_weights,
@@ -1813,14 +1722,6 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
         # VERBATIM (2026-09-03: the block was dropped here, so
         # sections.<name>.features never reached the engine). Absent = {}.
         "sections": dict(doc.get("sections") or {}),
-        # Schema v6.3.13 `gliner_label_aliases` — TYPE_ID -> zero-shot label texts,
-        # carried VERBATIM and ONLY WHEN DECLARED, so an instance that declares
-        # none compiles to the bytes the v6.3.12 compiler made of it (core serves
-        # an absent key as an empty map).
-        **({load_rules_mod.ALIAS_SLOT: {
-            str(t): list(labels)
-            for t, labels in doc[load_rules_mod.ALIAS_SLOT].items()}}
-           if load_rules_mod.ALIAS_SLOT in doc else {}),
         **({"identity_resolution": identity_resolution} if identity_resolution else {}),
         # SCHEMA v6.3.22 — the domain's demo question set, verbatim, only when declared.
         **({SCENARIOS_SLOT: dict(doc[SCENARIOS_SLOT])}
@@ -1828,11 +1729,7 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
         # SCHEMA v6.3.24 — the compound-formation switch, verbatim, only when declared.
         **({COMPOUND_FORMATION_SLOT: dict(doc[COMPOUND_FORMATION_SLOT])}
            if isinstance(doc.get(COMPOUND_FORMATION_SLOT), dict) else {}),
-        # SCHEMA v6.3.25 — how GLiNER is asked for the types, verbatim, only when declared.
-        **({GLINER_LABEL_MODE_SLOT: doc[GLINER_LABEL_MODE_SLOT]}
-           if GLINER_LABEL_MODE_SLOT in doc else {}),
-        # SCHEMA v6.3.29 — the declared NER models, RESOLVED (registry labels, licence, notice; the
-        # per-genre sets; the digest). Present on every artifact (required).
+        # what the detectors' labels mean, as written. Present on every artifact (required).
         **({NER_MODELS_SLOT: ner_models} if ner_models is not None else {}),
         # SCHEMA v6.3.31 — the embedded-master factors, verbatim, only when declared.
         **({EMBEDDED_MASTER_FACTORS_SLOT: doc[EMBEDDED_MASTER_FACTORS_SLOT]}
@@ -1843,9 +1740,11 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
         # SCHEMA v6.3.45 — the relationship defaults (the seat-choice defaults every predicate inherits), verbatim.
         **({RELATIONSHIP_DEFAULTS_SLOT: doc[RELATIONSHIP_DEFAULTS_SLOT]}
            if RELATIONSHIP_DEFAULTS_SLOT in doc else {}),
-        # SCHEMA v6.3.48 — the relation model's declaration, verbatim, only when declared (see RELATION_MODEL_SLOT).
+        # SCHEMA v6.3.48 — the relation model's thresholds, verbatim, only when declared (see RELATION_MODEL_SLOT).
         **({RELATION_MODEL_SLOT: doc[RELATION_MODEL_SLOT]}
            if RELATION_MODEL_SLOT in doc else {}),
+        # the agentic path's guardrail prose, verbatim, only when declared (see AGENTIC_SLOT).
+        **({AGENTIC_SLOT: doc[AGENTIC_SLOT]} if AGENTIC_SLOT in doc else {}),
         # SCHEMA v6.3.49 — the mentions record switch, verbatim, only when declared (see MENTIONS_RECORD_SLOT).
         **({MENTIONS_RECORD_SLOT: doc[MENTIONS_RECORD_SLOT]}
            if MENTIONS_RECORD_SLOT in doc else {}),
@@ -1864,6 +1763,8 @@ def _compile_checked(instance_path: str | Path, doc: dict) -> CompileResult:
             # THE MASTER SNAPSHOTS: declared URI, resolved snapshot id, how it was resolved. Absent when no type
             # declares master data.
             **({master_ref_mod.PROVENANCE_KEY: master_snapshots} if master_snapshots else {}),
+            # the tuning tool's record of the models that ran, as written; absent when the instance has none
+            **({tuned_with_mod.SLOT: doc[tuned_with_mod.SLOT]} if tuned_with_mod.SLOT in doc else {}),
         },
     }
     result.artifact = _core_list_layer(doc, result.artifact)
@@ -1945,10 +1846,6 @@ def _model_label_carry_problems(artifact: dict, source: dict) -> list[str]:
     for name, spec in (source.get("relationships") or {}).items():
         if isinstance(spec, dict):
             check(f"relationships.{name}", spec, (artifact.get("relationships") or {}).get(name) or {})
-    if GLINER_LABEL_MODE_SLOT in source and artifact.get(GLINER_LABEL_MODE_SLOT) != source[GLINER_LABEL_MODE_SLOT]:
-        problems.append(f"{GLINER_LABEL_MODE_SLOT} declared in the instance, not carried verbatim (v6.3.25)")
-    elif GLINER_LABEL_MODE_SLOT not in source and GLINER_LABEL_MODE_SLOT in artifact:
-        problems.append(f"{GLINER_LABEL_MODE_SLOT} is in the artifact and the instance declares none")
     return problems
 
 
@@ -1961,15 +1858,16 @@ def _without_list_layer(block, source: dict):
 
 
 def _ner_models_carry_problems(artifact: dict, source: dict) -> list[str]:
-    """Schema v6.3.29: the artifact carries EXACTLY the resolved block the instance declares (recomputed
-    here, so a carry that dropped a record, a label or the licence is named); the two OTHER mechanisms are
-    carried verbatim or not at all."""
+    """The artifact carries EXACTLY the block the instance writes, and the tuning tool's record; the two OTHER
+    mechanisms are carried verbatim or not at all."""
     problems: list[str] = []
     expected, refusals = ner_models_mod.effective(source)
     if refusals:
         return [f"ner_models: {p}" for p in refusals]
     if _without_list_layer(artifact.get(NER_MODELS_SLOT), source) != expected:
-        problems.append(f"{NER_MODELS_SLOT} is not the resolved block the instance declares (v6.3.29)")
+        problems.append(f"{NER_MODELS_SLOT} is not the block the instance writes")
+    if (artifact.get("compile_provenance") or {}).get(tuned_with_mod.SLOT) != source.get(tuned_with_mod.SLOT):
+        problems.append(f"compile_provenance.{tuned_with_mod.SLOT} is not the record the instance carries")
     lists = (artifact.get("ontology") or {}).get("effective_lists") or {}
     for parent, body in (source.get("ontology") or {}).items():
         if not isinstance(body, dict):
@@ -2034,24 +1932,24 @@ def _section_carry_problems(artifact: dict, source: dict) -> list[str]:
 
 
 def _list_vote_carry_problems(artifact: dict, source: dict) -> list[str]:
-    """Schema v6.3.42's `list_vote`: exactly `list_vote_mod.compiled(source)`."""
-    want = list_vote_mod.compiled(source)
-    got = artifact.get(LIST_VOTE_SLOT)
-    if got != want:
-        return [f"{LIST_VOTE_SLOT} is {got!r} in the artifact; the instance and the dictionary's bootstrap make {want!r}"]
+    """Schema v6.3.42's `list_vote`: verbatim."""
+    if artifact.get(LIST_VOTE_SLOT) != source.get(LIST_VOTE_SLOT):
+        return [f"{LIST_VOTE_SLOT} is {artifact.get(LIST_VOTE_SLOT)!r} in the artifact and "
+                f"{source.get(LIST_VOTE_SLOT)!r} in the instance"]
     return []
 
 
 def _v6349_carry_problems(artifact: dict, source: dict) -> list[str]:
-    """Schema v6.3.49 (experimental): each type's growth keys and the mentions record verbatim or not at all (both
-    ways), each predicate's `fields` as `rel_fields.compiled` makes it, and `experimental_fields` as the schema's
+    """Schema v6.3.49 (experimental): each type's growth keys (6.3.55: and its name matching) and the mentions record
+    verbatim or not at all (both ways), each predicate's `fields` as `rel_fields.compiled` makes it, and `experimental_fields` as the schema's
     markers make it."""
     schema = dictionary.load(schema_floor.archive_for(_declared_version(source)))
     problems: list[str] = []
     lists = (artifact.get("ontology") or {}).get("effective_lists") or {}
-    declared = {name: spec for _, name, spec in master_growth_mod.declared(source)}
+    declared = {name: spec for _, name, spec in [*master_growth_mod.declared(source),
+                                                 *document_name_matching_mod.declared(source)]}
     for name, block in lists.items():
-        for slot in TYPE_V6349_GROWTH:
+        for slot in TYPE_V6349_GROWTH + TYPE_V6355_NAMES:
             if (declared.get(name) or {}).get(slot) != block.get(slot):
                 problems.append(f"ontology.effective_lists.{name}.{slot} differs from the instance's declaration")
     if source.get(MENTIONS_RECORD_SLOT) != artifact.get(MENTIONS_RECORD_SLOT):
@@ -2093,6 +1991,54 @@ def _rel_mass_carry_problems(artifact: dict, source: dict) -> list[str]:
     return problems
 
 
+def _without_precision_lists(block):
+    """A `relationships.<REL>` or `relationship_defaults` block with the content lists of its `precision` set aside:
+    core's list layer writes those, and `_precision_list_problems` checks each by name."""
+    precision = block.get("precision") if isinstance(block, dict) else None
+    if not isinstance(precision, dict):
+        return block
+    return {**block, "precision": {
+        lever: {k: v for k, v in body.items() if (lever, str(k).rsplit("__", 1)[0]) not in PRECISION_CONTENT_LISTS}
+        if isinstance(body, dict) else body for lever, body in precision.items()}}
+
+
+def _precision_list_problems(where: str, declared: dict, compiled: dict) -> list[str]:
+    """Each content list of the `precision` block at `where`, one lever at a time: it is in the artifact when the
+    instance writes it and only then, every entry written inline is in it, and no record is left unresolved. A DROP
+    is named by its lever because the sieve has then stopped sieving."""
+    problems: list[str] = []
+
+    def identity(entry):
+        return entry.get("key") if isinstance(entry, dict) else entry
+
+    for lever, list_field in PRECISION_CONTENT_LISTS:
+        written = _precision_list((declared or {}).get("precision"), lever, list_field)
+        carried = _precision_list((compiled or {}).get("precision"), lever, list_field)
+        at = f"{where}.precision.{lever}.{list_field}"
+        if written is None:
+            if carried is not None:
+                problems.append(f"{at} is in the artifact and NOT in the instance — a lexicon nobody authored reads "
+                                "downstream as a domain decision, and the domain made none")
+            continue
+        if carried is None:
+            problems.append(f"{at} declared in the instance and DROPPED from the artifact (v6.3.3 lever content) — an "
+                            "enabled sieve with no content admits everything, which is the exact ACTS-ADMITS defect "
+                            "this field was added to close")
+            continue
+        records = [e for e in written if isinstance(e, dict) and set(e) in ({"ref"}, {"not"})]
+        removed = {e["not"] for e in records if "not" in e}
+        inline = list(dict.fromkeys(identity(e) for e in written if e not in records and identity(e) not in removed))
+        got = [identity(e) for e in carried]
+        lost = [e for e in inline if e not in got]
+        added = [] if records else [e for e in got if e not in inline]
+        if lost or added:
+            problems.append(f"{at} CHANGED in the artifact: {len(written)} entries declared, {len(carried)} carried; "
+                            f"lost {lost}, added {added}")
+        problems += [f"{at}[{i}] is an unresolved record {entry!r}: it matches nothing and says nothing"
+                     for i, entry in enumerate(carried) if isinstance(entry, dict) and set(entry) in ({"ref"}, {"not"})]
+    return problems
+
+
 def _seat_choice_carry_problems(artifact: dict, source: dict) -> list[str]:
     """Schema v6.3.45's seat choice: `relationships.<REL>.seat_choice` / `.contradictors` and the top-level
     `relationship_defaults`, carried verbatim or not at all (both ways). On the artifact side core's list carriers are
@@ -2111,8 +2057,8 @@ def _seat_choice_carry_problems(artifact: dict, source: dict) -> list[str]:
             elif slot not in spec and slot in carried:
                 problems.append(f"relationships.{name}.{slot} is in the artifact and the instance declares none at "
                                 "6.3.45+")
-    want = source.get(RELATIONSHIP_DEFAULTS_SLOT)
-    got = artifact.get(RELATIONSHIP_DEFAULTS_SLOT)
+    want = _without_precision_lists(source.get(RELATIONSHIP_DEFAULTS_SLOT))
+    got = _without_precision_lists(artifact.get(RELATIONSHIP_DEFAULTS_SLOT))
     if want is not None and not same(got, want):
         problems.append(f"{RELATIONSHIP_DEFAULTS_SLOT} declared in the instance, not carried verbatim (v6.3.45)")
     elif want is None and got is not None:
@@ -2139,6 +2085,20 @@ def _precision_list(precision: object, lever: str, list_field: str) -> list | No
         return None            # bare-enum spelling, or the lever is absent
     value = block.get(list_field)
     return value if isinstance(value, list) else None
+
+
+def _resolve_lists(body: dict, pack_index: uri_mod.PackIndex) -> dict[str, Any]:
+    """The token lists of a parent label or a type: one list each, and the stoplist's three groups."""
+    stoplist = body.get(adornments_mod.STOPLIST) or {}
+    return {sugar: {group: _resolve_list(stoplist.get(group), pack_index) for group in adornments_mod.STOPLIST_GROUPS}
+            if sugar == adornments_mod.STOPLIST else _resolve_list(body.get(sugar), pack_index)
+            for sugar in SUGAR_FIELDS}
+
+
+def _joined_lists(parent: dict[str, Any], own: dict[str, Any]) -> dict[str, Any]:
+    """A type's lists: its parent label's entries, then its own, list by list and group by group."""
+    return {name: _joined_lists(entries, own[name]) if isinstance(entries, dict) else entries + own[name]
+            for name, entries in parent.items()}
 
 
 def _resolve_list(raw, pack_index: uri_mod.PackIndex) -> list[dict]:
@@ -2251,22 +2211,10 @@ def _assert_carried(artifact: dict, source: dict) -> list[str]:
     if set(source.get("relationships") or {}) != set(artifact.get("relationships") or {}):
         problems.append("relationship set differs between instance and artifact")
 
-    # `gliner_label_aliases` (schema v6.3.13) — asserted on the artifact AS
-    # WRITTEN, because this compile's key list is fixed and a dropped block reads
-    # exactly like one nobody wrote (the defect v6.3.13 exists to end).
-    alias = load_rules_mod.ALIAS_SLOT
-    if alias in source and artifact.get(alias) != source[alias]:
-        problems.append(f"{alias} declared in the instance, not carried verbatim")
-    if alias not in source and alias in artifact:
-        problems.append(f"{alias} is in the artifact and the instance declares none")
     # Schema v6.3.19 — `identity_resolution` and `relationships.<REL>.seats`, asserted on the
     # artifact AS WRITTEN both ways, for the same fixed-key-list reason.
     if "identity_resolution" in source:
-        if artifact.get("identity_resolution") != (
-                (null_prior_mod.carried(source, dict(source["identity_resolution"])) or None)
-                if null_prior_mod.declares(source) else source["identity_resolution"]):
-            # Verbatim, except the v6.3.33 null prior, elided when nothing is armed (an instance whose block holds
-            # only an unarmed null prior carries no block at all, exactly as one that declares none).
+        if artifact.get("identity_resolution") != source["identity_resolution"]:
             problems.append("identity_resolution declared in the instance, not carried verbatim")
     elif "identity_resolution" in artifact:
         problems.append("identity_resolution is in the artifact and the instance declares none")
@@ -2457,10 +2405,6 @@ def _assert_carried(artifact: dict, source: dict) -> list[str]:
                 problems.append(
                     f"ontology.suppress[{i}] carries no tokens — a veto "
                     "entry whose ref did not expand suppresses nothing")
-            if str(entry.get("use", "suppress")).lower() != "suppress":
-                problems.append(
-                    f"ontology.suppress[{i}] has use={entry.get('use')!r}; "
-                    "every entry in the type-less block is a veto")
 
     # SCHEMA v6.3.7 — the CUE SET and the two ROLE SUB-BLOCKS, on the artifact
     # AS WRITTEN. Same argument as the `bind` assertion above, and the same
@@ -2559,7 +2503,10 @@ def _assert_carried(artifact: dict, source: dict) -> list[str]:
             if rel_block == "formation":
                 compiled_block = _compiled_formation(source, name)
                 expected_block = expected_block if compiled_block is None else compiled_block
-            if rel_block in spec and compiled_rel.get(rel_block) != expected_block:
+            carried_block = compiled_rel.get(rel_block)
+            if rel_block == "precision":            # its three lists are checked by name below
+                expected_block, carried_block = (_without_precision_lists(b).get(rel_block) for b in (spec, compiled_rel))
+            if rel_block in spec and carried_block != expected_block:
                 problems.append(
                     f"relationships.{name}.{rel_block} declared in the instance "
                     f"and {'DROPPED from' if rel_block not in compiled_rel else 'CHANGED in'}"
@@ -2569,44 +2516,11 @@ def _assert_carried(artifact: dict, source: dict) -> list[str]:
                     f"relationships.{name}.{rel_block} is in the artifact and "
                     "not in the instance")
 
-        # SCHEMA v6.3.3 — the three lever CONTENT lists, checked one lever at a
-        # time. The block above already compares `precision` whole, so a DROP is
-        # caught twice; that is deliberate. The message is what differs: "the
-        # precision block changed" sends a reader to diff two nested maps, and
-        # "acquired.generic_endpoint_sieve.generic_noun_lexicon lost 12 of 12
-        # tokens" names the sieve that has stopped sieving.
-        declared_precision = spec.get("precision")
-        compiled_precision = compiled_rel.get("precision")
-        for lever, list_field in PRECISION_CONTENT_LISTS:
-            declared_list = _precision_list(declared_precision, lever, list_field)
-            compiled_list = _precision_list(compiled_precision, lever, list_field)
-            where = f"relationships.{name}.precision.{lever}.{list_field}"
-            if declared_list is None:
-                if compiled_list is not None:
-                    problems.append(
-                        f"{where} is in the artifact and NOT in the instance — a "
-                        "lexicon nobody authored reads downstream as a domain "
-                        "decision, and the domain made none")
-                continue
-            if compiled_list is None:
-                problems.append(
-                    f"{where} declared in the instance and DROPPED from the "
-                    "artifact (v6.3.3 lever content) — an enabled sieve with "
-                    "no content admits everything, which is the exact ACTS-ADMITS "
-                    "defect this field was added to close")
-                continue
-            if compiled_list != declared_list:
-                problems.append(
-                    f"{where} CHANGED in the artifact: {len(declared_list)} "
-                    f"entries declared, {len(compiled_list)} carried")
-            for i, token in enumerate(compiled_list):
-                if not isinstance(token, str):
-                    problems.append(
-                        f"{where}[{i}] is {type(token).__name__}, not a string. "
-                        "The dictionary declares `list of strings`; a `{ref: ...}` "
-                        "that reached the engine unexpanded matches nothing and "
-                        "says nothing (the ontology.suppress lesson)")
+        # SCHEMA v6.3.3 — the three lever CONTENT lists, checked one lever at a time.
+        problems += _precision_list_problems(f"relationships.{name}", spec, compiled_rel)
 
+    problems += _precision_list_problems(RELATIONSHIP_DEFAULTS_SLOT, source.get(RELATIONSHIP_DEFAULTS_SLOT) or {},
+                                         artifact.get(RELATIONSHIP_DEFAULTS_SLOT) or {})
     return problems
 
 def _carry_problems(result: CompileResult, instance_path: str | Path) -> tuple[dict, dict, list[str]]:
@@ -2715,8 +2629,10 @@ def _report(args, result: CompileResult, artifact: dict, source: dict) -> int:
     # cells, because the list they consult was empty. A run that prints
     # `generic_noun_lexicon 6/6 rels, 66 tokens` says the thing that was missing;
     # `precision 6/6` said only that a block arrived.
+    from kgspin_core.capabilities.relationship_precision import of_relationship
+
     def _lists(lever, field):
-        found = [_precision_list(r.get("precision"), lever, field) for r in rels.values()]
+        found = [_precision_list(of_relationship(artifact, r), lever, field) for r in rels]
         carried = [x for x in found if x is not None]
         return len(carried), sum(len(x) for x in carried)
     print("         lever content " + " · ".join(

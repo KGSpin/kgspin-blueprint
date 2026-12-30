@@ -1,0 +1,54 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PT03",
+ "entities": [
+  {
+   "name": "Darvale Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PT03"
+   ]
+  },
+  {
+   "name": "Lorne Baskett",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "PT03"
+   ]
+  },
+  {
+   "name": "Wenna Strake",
+   "type": "PERSON",
+   "passages": [
+    "PT03"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Darvale Corporation",
+   "predicate": "bound_leader",
+   "object": "Lorne Baskett",
+   "passages": [
+    "PT03"
+   ]
+  },
+  {
+   "subject": "Lorne Baskett",
+   "predicate": "holds_position_at",
+   "object": "Darvale Corporation",
+   "passages": [
+    "PT03"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Wenna Strake",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "PT03"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "passage": "CR01",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.surface_policy",
+  "relationships.competes_with.formation.co_member_pairs.COMPANY"
+ ],
+ "bundle_variant": "compound-rivals",
+ "note": "Every maker is written only inside its product's name. Each name is a maker and a product, so each states its offer, and the makers are the rivals."
+}

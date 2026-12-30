@@ -1,0 +1,9 @@
+{
+ "passage": "CR02",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.surface_policy",
+  "relationships.competes_with.formation.co_member_pairs.COMPANY"
+ ],
+ "bundle_variant": "compound-rivals",
+ "note": "CR01 with nothing in the names to say what they are: no legal form and no trade mark. Records what the detectors alone can carry: a vote that the whole is a product counts for the rest of the name, and a name still stands whole where no detector gives its maker evidence of its own."
+}

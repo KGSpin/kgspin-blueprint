@@ -1,0 +1,9 @@
+{
+ "passage": "TK02",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.surface_policy",
+  "ontology.effective_lists.PERSON.surface_policy"
+ ],
+ "bundle_variant": "titles-kept-for-leaders",
+ "note": "CORPORATE_LEADER declares `whole` and PERSON `core`: the title is a leader's, so the name keeps it."
+}

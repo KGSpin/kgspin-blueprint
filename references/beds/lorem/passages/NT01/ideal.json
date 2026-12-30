@@ -1,0 +1,30 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NT01",
+ "entities": [
+  {
+   "name": "Dana Quillon",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NT01"
+   ]
+  },
+  {
+   "name": "Quintar Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NT01"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Dana Quillon",
+   "predicate": "advises",
+   "object": "Quintar Corporation",
+   "passages": [
+    "NT01"
+   ]
+  }
+ ]
+}

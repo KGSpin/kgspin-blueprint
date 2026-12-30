@@ -8,7 +8,7 @@
 # The passages are made-up text, each with a hand-written ideal graph. Every list value is declared inline, so no
 # pack release can change what this bundle sets.
 identity:
-  bundle_schema_version: 6.3.54
+  bundle_schema_version: 6.3.55
   name: lorem
   domain: lorem
   domain_version: 6.3.54.0-test.1
@@ -19,17 +19,30 @@ identity:
     bootstrap_edit: 'The lorem test bundle at schema 6.3.54: no include and no reference; every list field carries its
       values inline, so a pack release cannot move what the engine-contract tests read.'
   kind: conformance_bed
+# How the words of each kind of list below are compared with the text: one line per kind, for every entry of it.
+entry_matching:
+  type_anchors: {match: word_boundary, case: insensitive}
+  keywords: {match: word_boundary, case: insensitive}
+  stoplist: {case: insensitive}
+  suppress: {match: whole_surface, case: insensitive}
+  self_reference: {case: insensitive}
+  negation: {position: preceding}
 ontology:
   ORG:
     stoplist:
-    - tokens:
-      - Act
-      - Statute
-      - Regulation
-      - Directive
-      - Ordinance
-      match: whole_surface
+      whole_surface:
+      - tokens:
+        - Act
+        - Statute
+        - Regulation
+        - Directive
+        - Ordinance
+      compositional: []
+      last_word: []
     COMPANY:
+      document_name_matching:
+        key_steps: [strip_article, strip_legal_suffix, fold_case, defined_term, cut_form]
+        naming: longest_form
       definition: A named business entity, including publicly traded corporations, private companies,
         and their significant operating subsidiaries or divisions.
       anchors:
@@ -3987,19 +4000,17 @@ ontology:
         - Company
         - Partners
         position: trailing
-        surface: keep
       stoplist:
-      - tokens:
-        - company
-        - firm
-        - registrant
-        match: whole_surface
-      - tokens: company
-        match: compositional
-      - tokens: committee
-        match: compositional
-      - tokens: board
-        match: compositional
+        whole_surface:
+        - tokens:
+          - company
+          - firm
+          - registrant
+        compositional:
+        - tokens: company
+        - tokens: committee
+        - tokens: board
+        last_word: []
       evidence_weights:
         agentic:
           value: 0.7
@@ -4038,6 +4049,8 @@ ontology:
         embedded_master:
           value: 0.5
           lineage: bootstrap
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
       span_completion: enabled
       confidence_floor: 0.5
       keywords:
@@ -4049,20 +4062,18 @@ ontology:
         - Solutions
         - Global
         - Biopharma
-        require_proper_modifier: true
       negation:
       - tokens: defunct
         window: 2
       master_data: master/lorem/company@sha256-bb8840565fa302f279a54395e45620cfd6810a47d5914d0fafac3b2be466494a
       model_label: company
       surface_policy: core
+      span_completion_max_extension_tokens: 4
     keywords:
     - tokens: Group
-      require_proper_modifier: true
     anchors:
     - tokens: Consortium
       position: trailing
-      surface: keep
     negation:
     - tokens:
       - not
@@ -4072,6 +4083,7 @@ ontology:
       - previously
       - ceased to
       - ceased
+      window: 3
   PERSON:
     PERSON:
       definition: A named individual appearing in the domain's texts, identified as a person without any
@@ -4176,6 +4188,8 @@ ontology:
         embedded_master:
           value: 0.5
           lineage: bootstrap
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
       span_completion: enabled
       confidence_floor: 0.5
       keywords:
@@ -4184,11 +4198,14 @@ ontology:
       - tokens: fictitious
         window: 2
       stoplist:
-      - tokens:
-        - beneficiary
-        match: whole_surface
+        whole_surface:
+        - tokens:
+          - beneficiary
+        compositional: []
+        last_word: []
       model_label: person
       surface_policy: core
+      span_completion_max_extension_tokens: 4
     CORPORATE_LEADER:
       definition: An individual holding an executive, officer, or board member position within a company.
       anchors:
@@ -4216,10 +4233,11 @@ ontology:
         - vice president
         position: adjacent
       stoplist:
-      - tokens: committee
-        match: compositional
-      - tokens: board
-        match: compositional
+        whole_surface: []
+        compositional:
+        - tokens: committee
+        - tokens: board
+        last_word: []
       evidence_weights:
         agentic:
           value: 0.7
@@ -4258,6 +4276,8 @@ ontology:
         embedded_master:
           value: 0.5
           lineage: bootstrap
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
       span_completion: enabled
       confidence_floor: 0.5
       keywords:
@@ -4267,21 +4287,32 @@ ontology:
         window: 2
       model_label: executive
       surface_policy: core
+      span_completion_max_extension_tokens: 4
+    stoplist: {whole_surface: [], compositional: [], last_word: []}
+    keywords: []
+    anchors: []
+    negation: []
   PRODUCT:
     stoplist:
-    - tokens:
-      - Act
-      - Statute
-      - Regulation
-      - Directive
-      - Ordinance
-      match: whole_surface
+      whole_surface:
+      - tokens:
+        - Act
+        - Statute
+        - Regulation
+        - Directive
+        - Ordinance
+      compositional: []
+      last_word: []
     COMMERCIAL_OFFERING:
+      document_name_matching:
+        key_steps: [strip_article, fold_case, cut_form]
+        naming: longest_form
       master_growth:
         mode: snap_only
         match:
           threshold: 0.85
           maker_must_agree: true
+          ranking: core
       master_growth_by_genre:
         news_article:
           mode: grow
@@ -4346,6 +4377,8 @@ ontology:
         embedded_master:
           value: 0.5
           lineage: bootstrap
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
       span_completion: enabled
       confidence_floor: 0.5
       keywords:
@@ -4355,11 +4388,17 @@ ontology:
       - tokens: prototype
         window: 2
       stoplist:
-      - tokens:
-        - voucher
-        match: whole_surface
+        whole_surface:
+        - tokens:
+          - voucher
+        compositional: []
+        last_word: []
       model_label: offering
-      surface_policy: core
+      surface_policy: maker_retaining
+      span_completion_max_extension_tokens: 4
+    keywords: []
+    anchors: []
+    negation: []
   suppress:
   - tokens:
     - CEO
@@ -4383,7 +4422,6 @@ ontology:
     - principal executive officer
     - senior vice president
     - vice president
-    use: suppress
   EVENT:
     GAMMA:
       definition: Contrived type seated by no predicate. It may be admitted as an entity and can never
@@ -4423,10 +4461,22 @@ ontology:
         embedded_master:
           value: 0.5
           lineage: bootstrap
+        sibling: {value: 0.5, lineage: bootstrap}
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
       span_completion: enabled
       confidence_floor: 0.5
       model_label: gamma event
       surface_policy: core
+      anchors: []
+      keywords: []
+      stoplist: {whole_surface: [], compositional: [], last_word: []}
+      negation: []
+      span_completion_max_extension_tokens: 4
+    stoplist: {whole_surface: [], compositional: [], last_word: []}
+    keywords: []
+    anchors: []
+    negation: []
   NORP:
     ALPHA:
       definition: 'Contrived organisation subtype A, declared under the NORP tier (not ORG) so that spaCy''s
@@ -4467,17 +4517,21 @@ ontology:
         embedded_master:
           value: 0.5
           lineage: bootstrap
+        sibling: {value: 0.5, lineage: bootstrap}
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
       span_completion: enabled
       confidence_floor: 0.5
       model_label: alpha organization
       anchors:
       - tokens: Consortium
         position: trailing
-        surface: keep
       keywords:
       - tokens: Group
-        require_proper_modifier: true
       surface_policy: core
+      stoplist: {whole_surface: [], compositional: [], last_word: []}
+      negation: []
+      span_completion_max_extension_tokens: 4
     BETA:
       definition: Contrived organisation subtype B, the twin of ALPHA under the NORP tier.
       evidence_weights:
@@ -4515,23 +4569,74 @@ ontology:
         embedded_master:
           value: 0.5
           lineage: bootstrap
+        sibling: {value: 0.5, lineage: bootstrap}
+        capitalization: {value: 0.0, lineage: bootstrap}
+        sentence_opening: {value: 0.0, lineage: bootstrap}
       span_completion: enabled
       confidence_floor: 0.5
       model_label: beta organization
       anchors:
       - tokens: Consortium
         position: trailing
-        surface: keep
       keywords:
       - tokens: Group
-        require_proper_modifier: true
       surface_policy: core
+      stoplist: {whole_surface: [], compositional: [], last_word: []}
+      negation: []
+      span_completion_max_extension_tokens: 4
+    stoplist: {whole_surface: [], compositional: [], last_word: []}
+    keywords: []
+    anchors: []
+    negation: []
+relationship_defaults:
+  precision:
+    generic_endpoint_sieve:
+      enabled: enabled
+      generic_noun_lexicon:
+      - gpu
+      - llm
+      - latency
+      - task
+      - input
+      - workload
+      - memory
+      - model
+      - ai
+      - kernel
+      - inference
+    licensing_cue:
+      enabled: enabled
+      cue_window_tokens: 4
+      inversion_cues:
+      - ref: linguistic/en@7.0.0#contrast_markers
+      contrast_weight: 1.0
+      weight: refuse
+      refuse_cross_clause: true
+      require_cue_in_clause: true
+      clause_separators: []
+      bare_and_is_a_boundary: false
+    assertion:
+      enabled: enabled
+      denial_words:
+      - ref: linguistic/en@7.0.0#negation_markers
+      denial_weight: 1.0
+      speculation_words:
+      - ref: linguistic/en@7.0.0#speculation_markers
+      speculation_weight: 1.0
+      marker_links: 1
+      statement_links: 1
+    citation_shape_sieve:
+      enabled: enabled
+      reject_pattern:
+      - ref: linguistic/global@1.0.0#citation_patterns
 relationships:
   holds_position_at:
     fields:
       when: true
       tense: true
       title: true
+      version: false
+      amount: false
     definition: When a Corporate_Leader holds a specific executive, officer, or board member position
       at a Company.
     subject_types:
@@ -4571,46 +4676,6 @@ relationships:
       - principal executive officer
       - senior vice president
       - vice president
-    negation:
-    - tokens:
-      - not
-      - no longer
-      - formerly
-      - former
-      - previously
-      - ceased to
-      - ceased
-    - tokens:
-      - resigned
-      - stepped down
-    precision:
-      generic_endpoint_sieve:
-        enabled: enabled
-        generic_noun_lexicon:
-        - gpu
-        - llm
-        - latency
-        - task
-        - input
-        - workload
-        - memory
-        - model
-        - ai
-        - kernel
-        - inference
-      licensing_cue:
-        enabled: enabled
-        cue_window_tokens: 4
-        inversion_cues:
-        - rather than
-        - instead of
-        - is almost absent
-        - without
-        require_cue_in_clause: true
-      citation_shape_sieve:
-        enabled: enabled
-        reject_pattern:
-        - \bet\s+al\b\.?
     confidence_floor:
       anchor: 0.0
       cue_claim: 0.3
@@ -4630,6 +4695,8 @@ relationships:
       structural_token_endpoint: true
       subject_clause_gap_tokens: 4
       structural_token_min_lower_occurrences: 3
+      subject_typing_by_role: disabled
+      possessor_seat: none
     excludes: []
     model_label: holds position at
     seats:
@@ -4645,7 +4712,19 @@ relationships:
     timeline:
       family: position
       marks: state
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    self_loop: refuse
+    cue_fold: []
+    contradictors: []
   is_subsidiary_of:
+    fields:
+      when: false
+      tense: true
+      title: false
+      version: false
+      amount: false
     definition: When a Company is a subsidiary or unit of another Company.
     subject_types:
     - COMPANY
@@ -4665,42 +4744,6 @@ relationships:
     - tokens:
       - -owned
       - -controlled
-    negation:
-    - tokens:
-      - not
-      - no longer
-      - formerly
-      - former
-      - previously
-      - ceased to
-      - ceased
-    precision:
-      generic_endpoint_sieve:
-        enabled: enabled
-        generic_noun_lexicon:
-        - gpu
-        - llm
-        - latency
-        - task
-        - input
-        - workload
-        - memory
-        - model
-        - ai
-        - kernel
-        - inference
-      licensing_cue:
-        enabled: enabled
-        cue_window_tokens: 4
-        inversion_cues:
-        - rather than
-        - instead of
-        - is almost absent
-        - without
-      citation_shape_sieve:
-        enabled: enabled
-        reject_pattern:
-        - \bet\s+al\b\.?
     confidence_floor:
       anchor: 0.0
       cue_claim: 0.3
@@ -4725,6 +4768,7 @@ relationships:
     excludes: []
     model_label: is a subsidiary of
     seat_choice:
+      list_member_seat: object
       anchor_complement_seat: subject
       anchor_possessor_seat: object
       weights:
@@ -4744,8 +4788,26 @@ relationships:
           value: 0.5
         sentence_distance:
           value: 2.0
+        coordination: 0.0
+        aside: 0.0
+        list_member: 0.0
+        master_data: 0.0
+        filer_unwritten: 0.0
+        possessive_clitic: 0.0
+        attributive: 0.0
+        clause_licence: 0.0
+        subject_gate: 0.0
+        type_signature: 0.0
+        co_member: 0.0
+        contradictor: 0.0
+        anchor_attachment: 0.0
+        birth_anchor: 0.0
       sentence_window:
         anchor: 1
+        cue_claim: 0
+      anchor_attachment_seat: none
+      lone_candidate_keeps_type: true
+      passive_voice: swaps_seats
     seats:
       subject:
         dominance_ratio: 1.25
@@ -4760,11 +4822,18 @@ relationships:
       family: subsidiary
       marks: state
     reading_order_first_seat: subject
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    self_loop: refuse
+    cue_fold: []
+    contradictors: []
   acquired:
     fields:
       when: true
       tense: true
       amount: true
+      version: false
+      title: false
     definition: When a Company gains ownership or control of another Company through an acquisition.
     subject_types:
     - COMPANY
@@ -4784,43 +4853,8 @@ relationships:
       - purchased
     - tokens:
       - -acquired
-    negation:
-    - tokens:
-      - not
-      - no longer
-      - formerly
-      - former
-      - previously
-      - ceased to
-      - ceased
     precision:
-      generic_endpoint_sieve:
-        enabled: enabled
-        generic_noun_lexicon:
-        - gpu
-        - llm
-        - latency
-        - task
-        - input
-        - workload
-        - memory
-        - model
-        - ai
-        - kernel
-        - inference
-      licensing_cue:
-        enabled: enabled
-        weight: 1.0
-        cue_window_tokens: 4
-        inversion_cues:
-        - rather than
-        - instead of
-        - is almost absent
-        - without
-      citation_shape_sieve:
-        enabled: enabled
-        reject_pattern:
-        - \bet\s+al\b\.?
+      licensing_cue: {weight: 1.0}
     confidence_floor:
       anchor: 0.0
       cue_claim: 0.3
@@ -4848,8 +4882,10 @@ relationships:
       subject_clause_gap_tokens: 4
       structural_token_min_lower_occurrences: 3
       subject_typing_by_role: disabled
+      possessor_seat: none
     model_label: acquired
     seat_choice:
+      list_member_seat: object
       weights:
         position:
           value: 0.3
@@ -4861,8 +4897,31 @@ relationships:
           value: 0.5
         sentence_distance:
           value: 0.1
+        coordination: 0.0
+        aside: 0.0
+        possessive: 0.0
+        list_member: 0.0
+        master_data: 0.0
+        filer_unwritten: 0.0
+        possessive_clitic: 0.0
+        attributive: 0.0
+        clause_licence: 0.0
+        subject_gate: 0.0
+        type_signature: 0.0
+        co_member: 0.0
+        contradictor: 0.0
+        anchor_complement: 0.0
+        anchor_attachment: 0.0
+        anchor_possessor: 0.0
+        birth_anchor: 0.0
       sentence_window:
         anchor: 1
+        cue_claim: 0
+      anchor_complement_seat: none
+      anchor_attachment_seat: none
+      anchor_possessor_seat: none
+      lone_candidate_keeps_type: true
+      passive_voice: swaps_seats
     seats:
       subject:
         dominance_ratio: 1.25
@@ -4877,10 +4936,18 @@ relationships:
       family: acquisition
       marks: start
     reading_order_first_seat: subject
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    self_loop: refuse
+    cue_fold: []
+    contradictors: []
   divested:
     fields:
       when: true
       amount: true
+      tense: true
+      version: false
+      title: false
     definition: When a Company sells off or spins off another Company or a significant business unit.
     subject_types:
     - COMPANY
@@ -4899,42 +4966,6 @@ relationships:
       - disposed of
       - spun off
       - sold its stake in
-    negation:
-    - tokens:
-      - not
-      - no longer
-      - formerly
-      - former
-      - previously
-      - ceased to
-      - ceased
-    precision:
-      generic_endpoint_sieve:
-        enabled: enabled
-        generic_noun_lexicon:
-        - gpu
-        - llm
-        - latency
-        - task
-        - input
-        - workload
-        - memory
-        - model
-        - ai
-        - kernel
-        - inference
-      licensing_cue:
-        enabled: enabled
-        cue_window_tokens: 4
-        inversion_cues:
-        - rather than
-        - instead of
-        - is almost absent
-        - without
-      citation_shape_sieve:
-        enabled: enabled
-        reject_pattern:
-        - \bet\s+al\b\.?
     confidence_floor:
       anchor: 0.0
       cue_claim: 0.3
@@ -4955,8 +4986,11 @@ relationships:
       subject_clause_gap_tokens: 4
       structural_token_min_lower_occurrences: 3
       subject_typing_by_role: disabled
+      possessor_seat: none
+      clause_licence_weight: refuse
     model_label: divested
     seat_choice:
+      list_member_seat: object
       weights:
         position:
           value: 0.3
@@ -4968,8 +5002,31 @@ relationships:
           value: 0.5
         sentence_distance:
           value: 0.1
+        coordination: 0.0
+        aside: 0.0
+        possessive: 0.0
+        list_member: 0.0
+        master_data: 0.0
+        filer_unwritten: 0.0
+        possessive_clitic: 0.0
+        attributive: 0.0
+        clause_licence: 0.0
+        subject_gate: 0.0
+        type_signature: 0.0
+        co_member: 0.0
+        contradictor: 0.0
+        anchor_complement: 0.0
+        anchor_attachment: 0.0
+        anchor_possessor: 0.0
+        birth_anchor: 0.0
       sentence_window:
         anchor: 3
+        cue_claim: 0
+      anchor_complement_seat: none
+      anchor_attachment_seat: none
+      anchor_possessor_seat: none
+      lone_candidate_keeps_type: true
+      passive_voice: swaps_seats
     seats:
       subject:
         dominance_ratio: 1.25
@@ -4984,10 +5041,18 @@ relationships:
       family: acquisition
       marks: end
     reading_order_first_seat: subject
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    self_loop: refuse
+    cue_fold: []
+    contradictors: []
   offers:
     fields:
       version: true
       tense: true
+      when: false
+      amount: false
+      title: false
     definition: When a Company provides, sells, markets, or develops a commercial product or service.
     subject_types:
     - COMPANY
@@ -4997,47 +5062,6 @@ relationships:
     protagonist_role: subject
     signal_strength: 0.3
     anchors: []
-    negation:
-    - tokens:
-      - not
-      - no longer
-      - formerly
-      - former
-      - previously
-      - ceased to
-      - ceased
-    - tokens:
-      - discontinued
-    precision:
-      generic_endpoint_sieve:
-        enabled: enabled
-        generic_noun_lexicon:
-        - gpu
-        - llm
-        - latency
-        - task
-        - input
-        - workload
-        - memory
-        - model
-        - ai
-        - kernel
-        - inference
-      licensing_cue:
-        enabled: enabled
-        cue_window_tokens: 4
-        inversion_cues:
-        - rather than
-        - instead of
-        - is almost absent
-        - without
-        refuse_cross_clause: true
-        clause_separators: []
-        bare_and_is_a_boundary: false
-      citation_shape_sieve:
-        enabled: enabled
-        reject_pattern:
-        - \bet\s+al\b\.?
     formation:
       subject_coreference: COMPANY
       possessive_is_rel_marker: true
@@ -5052,6 +5076,7 @@ relationships:
       structural_token_endpoint: true
       subject_clause_gap_tokens: 4
       structural_token_min_lower_occurrences: 3
+      subject_typing_by_role: disabled
     cues:
       threshold: 1.0
       tokens:
@@ -5095,7 +5120,18 @@ relationships:
     embedded_master: subj
     hierarchy:
       parent_seat: subject
+    reading_order_first_seat: none
+    seat_prior_seeding_floor: {subject: any, object: any}
+    self_loop: refuse
+    cue_fold: []
+    contradictors: []
   competes_with:
+    fields:
+      when: false
+      tense: true
+      title: false
+      version: false
+      amount: false
     definition: When two Companies are rivals in the same market or industry.
     subject_types:
     - COMPANY
@@ -5110,42 +5146,6 @@ relationships:
       - is a competitor to
       - competitors include
       - rivals
-    negation:
-    - tokens:
-      - not
-      - no longer
-      - formerly
-      - former
-      - previously
-      - ceased to
-      - ceased
-    precision:
-      generic_endpoint_sieve:
-        enabled: enabled
-        generic_noun_lexicon:
-        - gpu
-        - llm
-        - latency
-        - task
-        - input
-        - workload
-        - memory
-        - model
-        - ai
-        - kernel
-        - inference
-      licensing_cue:
-        enabled: enabled
-        cue_window_tokens: 4
-        inversion_cues:
-        - rather than
-        - instead of
-        - is almost absent
-        - without
-      citation_shape_sieve:
-        enabled: enabled
-        reject_pattern:
-        - \bet\s+al\b\.?
     self_loop: refuse
     confidence_floor:
       anchor: 0.0
@@ -5168,6 +5168,8 @@ relationships:
       structural_token_min_lower_occurrences: 3
       co_member_pairs:
         COMPANY: refuse
+      subject_typing_by_role: disabled
+      possessor_seat: none
     excludes: []
     model_label: competes with
     seats:
@@ -5183,6 +5185,12 @@ relationships:
     timeline:
       family: competition
       marks: state
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    cue_fold: []
+    contradictors: []
   advises:
     definition: When a Person gives counsel to a Company. It seats PERSON as a subject so the person weights
       are readable through a relationship.
@@ -5195,15 +5203,6 @@ relationships:
     protagonist_role: object
     signal_strength: 0.3
     anchors: []
-    negation:
-    - tokens:
-      - not
-      - no longer
-      - formerly
-      - former
-      - previously
-      - ceased to
-      - ceased
     confidence_floor:
       model_proposal: 0.5
       cue_claim: 0.3
@@ -5219,6 +5218,12 @@ relationships:
       structural_token_endpoint: true
       subject_clause_gap_tokens: 4
       structural_token_min_lower_occurrences: 3
+      enumeration: disabled
+      subject_gate: disabled
+      object_typing_by_role: bound_anchor
+      subject_typing_by_role: disabled
+      object_seat: first_typed_after_trigger
+      type_signature: false
     model_label: advises
     seats:
       subject:
@@ -5234,6 +5239,17 @@ relationships:
     timeline:
       family: advice
       marks: state
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    precision:
+      generic_endpoint_sieve: {enabled: disabled}
+      licensing_cue: {enabled: disabled}
+      citation_shape_sieve: {enabled: disabled}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   overlap_floor_low:
     definition: Contrived predicate from ALPHA to BETA. It shares its only cue with overlap_floor_high
       and keeps the bootstrap floor.
@@ -5246,15 +5262,6 @@ relationships:
     - overlap_floor_high
     signal_strength: 0.3
     anchors: []
-    negation:
-    - tokens:
-      - not
-      - no longer
-      - formerly
-      - former
-      - previously
-      - ceased to
-      - ceased
     confidence_floor:
       model_proposal: 0.5
       cue_claim: 0.3
@@ -5268,6 +5275,15 @@ relationships:
       structural_token_endpoint: true
       subject_clause_gap_tokens: 4
       structural_token_min_lower_occurrences: 3
+      enumeration: disabled
+      subject_gate: disabled
+      subject_coreference: disabled
+      object_typing_by_role: bound_anchor
+      subject_typing_by_role: disabled
+      possessive_is_rel_marker: false
+      possessor_seat: none
+      object_seat: first_typed_after_trigger
+      type_signature: false
     seats:
       subject:
         dominance_ratio: 1.25
@@ -5278,6 +5294,17 @@ relationships:
         confidence_floor:
           BETA: 0.5
     direction: directed
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    precision:
+      generic_endpoint_sieve: {enabled: disabled}
+      licensing_cue: {enabled: disabled}
+      citation_shape_sieve: {enabled: disabled}
+    self_loop: refuse
+    cue_fold: []
+    contradictors: []
   overlap_floor_high:
     definition: Contrived predicate from ALPHA to BETA. It shares its only cue with overlap_floor_low
       and carries the highest legal floor for that source.
@@ -5290,15 +5317,6 @@ relationships:
     - overlap_floor_low
     signal_strength: 0.3
     anchors: []
-    negation:
-    - tokens:
-      - not
-      - no longer
-      - formerly
-      - former
-      - previously
-      - ceased to
-      - ceased
     confidence_floor:
       model_proposal: 0.5
       cue_claim: 1.0
@@ -5312,6 +5330,15 @@ relationships:
       structural_token_endpoint: true
       subject_clause_gap_tokens: 4
       structural_token_min_lower_occurrences: 3
+      enumeration: disabled
+      subject_gate: disabled
+      subject_coreference: disabled
+      object_typing_by_role: bound_anchor
+      subject_typing_by_role: disabled
+      possessive_is_rel_marker: false
+      possessor_seat: none
+      object_seat: first_typed_after_trigger
+      type_signature: false
     seats:
       subject:
         dominance_ratio: 1.25
@@ -5322,6 +5349,17 @@ relationships:
         confidence_floor:
           BETA: 0.5
     direction: directed
+    protagonist_role: none
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    precision:
+      generic_endpoint_sieve: {enabled: disabled}
+      licensing_cue: {enabled: disabled}
+      citation_shape_sieve: {enabled: disabled}
+    self_loop: refuse
+    cue_fold: []
+    contradictors: []
   bound_offering:
     definition: Contrived predicate from a Company to a Commercial Offering, formed only by a bound anchor.
       It exists so the offering's role weight has a binding to read.
@@ -5343,15 +5381,6 @@ relationships:
         - dobj
         - enumeration
         role_types: true
-    negation:
-    - tokens:
-      - not
-      - no longer
-      - formerly
-      - former
-      - previously
-      - ceased to
-      - ceased
     confidence_floor:
       model_proposal: 0.5
       cue_claim: 0.0
@@ -5365,6 +5394,15 @@ relationships:
       structural_token_endpoint: true
       subject_clause_gap_tokens: 4
       structural_token_min_lower_occurrences: 3
+      enumeration: disabled
+      subject_gate: disabled
+      subject_coreference: disabled
+      object_typing_by_role: bound_anchor
+      subject_typing_by_role: disabled
+      possessive_is_rel_marker: false
+      possessor_seat: none
+      object_seat: first_typed_after_trigger
+      type_signature: false
     seats:
       subject:
         dominance_ratio: 1.25
@@ -5375,6 +5413,17 @@ relationships:
         confidence_floor:
           COMMERCIAL_OFFERING: 0.5
     direction: directed
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    precision:
+      generic_endpoint_sieve: {enabled: disabled}
+      licensing_cue: {enabled: disabled}
+      citation_shape_sieve: {enabled: disabled}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   bound_subsidiary:
     definition: Contrived predicate from a Company to the Company it is a unit of, formed only by a bound
       anchor. It exists so the company role weight has a binding to read.
@@ -5384,6 +5433,7 @@ relationships:
     - COMPANY
     relation_kind: standard
     protagonist_role: object
+    reading_order_first_seat: subject
     signal_strength: 0.3
     anchors:
     - tokens:
@@ -5401,15 +5451,6 @@ relationships:
         - after_anchor
         object:
         - before_anchor
-    negation:
-    - tokens:
-      - not
-      - no longer
-      - formerly
-      - former
-      - previously
-      - ceased to
-      - ceased
     confidence_floor:
       model_proposal: 0.5
       cue_claim: 0.0
@@ -5423,6 +5464,15 @@ relationships:
       structural_token_endpoint: true
       subject_clause_gap_tokens: 4
       structural_token_min_lower_occurrences: 3
+      enumeration: disabled
+      subject_gate: disabled
+      subject_coreference: disabled
+      object_typing_by_role: bound_anchor
+      subject_typing_by_role: disabled
+      possessive_is_rel_marker: false
+      possessor_seat: none
+      object_seat: first_typed_after_trigger
+      type_signature: false
     seats:
       subject:
         dominance_ratio: 1.25
@@ -5433,6 +5483,16 @@ relationships:
         confidence_floor:
           COMPANY: 0.5
     direction: directed
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    precision:
+      generic_endpoint_sieve: {enabled: disabled}
+      licensing_cue: {enabled: disabled}
+      citation_shape_sieve: {enabled: disabled}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   bound_leader:
     definition: Contrived predicate from a Company to the Corporate Leader who leads it, formed only by
       a bound anchor. It exists so the leader role weight has a binding to read.
@@ -5452,15 +5512,6 @@ relationships:
         object:
         - enumeration
         role_types: true
-    negation:
-    - tokens:
-      - not
-      - no longer
-      - formerly
-      - former
-      - previously
-      - ceased to
-      - ceased
     confidence_floor:
       model_proposal: 0.5
       cue_claim: 0.3
@@ -5474,6 +5525,14 @@ relationships:
       structural_token_endpoint: true
       subject_clause_gap_tokens: 4
       structural_token_min_lower_occurrences: 3
+      enumeration: disabled
+      subject_gate: disabled
+      subject_coreference: disabled
+      object_typing_by_role: bound_anchor
+      subject_typing_by_role: disabled
+      possessive_is_rel_marker: false
+      possessor_seat: none
+      object_seat: first_typed_after_trigger
     model_label: bound leader
     seats:
       subject:
@@ -5485,6 +5544,17 @@ relationships:
         confidence_floor:
           CORPORATE_LEADER: 0.5
     direction: directed
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    precision:
+      generic_endpoint_sieve: {enabled: disabled}
+      licensing_cue: {enabled: disabled}
+      citation_shape_sieve: {enabled: disabled}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   bound_person:
     definition: Contrived predicate from a Company to the Person who advises it, formed only by a bound
       anchor. It exists so the person role weight has a binding to read.
@@ -5504,15 +5574,6 @@ relationships:
         object:
         - enumeration
         role_types: true
-    negation:
-    - tokens:
-      - not
-      - no longer
-      - formerly
-      - former
-      - previously
-      - ceased to
-      - ceased
     confidence_floor:
       model_proposal: 0.5
       cue_claim: 0.3
@@ -5526,6 +5587,14 @@ relationships:
       structural_token_endpoint: true
       subject_clause_gap_tokens: 4
       structural_token_min_lower_occurrences: 3
+      enumeration: disabled
+      subject_gate: disabled
+      subject_coreference: disabled
+      object_typing_by_role: bound_anchor
+      subject_typing_by_role: disabled
+      possessive_is_rel_marker: false
+      possessor_seat: none
+      object_seat: first_typed_after_trigger
     model_label: bound person
     seats:
       subject:
@@ -5537,6 +5606,17 @@ relationships:
         confidence_floor:
           PERSON: 0.5
     direction: directed
+    reading_order_first_seat: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    precision:
+      generic_endpoint_sieve: {enabled: disabled}
+      licensing_cue: {enabled: disabled}
+      citation_shape_sieve: {enabled: disabled}
+    self_loop: refuse
+    excludes: []
+    cue_fold: []
+    contradictors: []
   derives_from:
     definition: When a Commercial Offering is derived from, trained on, or built on another Commercial
       Offering (synthetic lineage predicate of the lorem bundle).
@@ -5559,42 +5639,6 @@ relationships:
         - nsubj_via_head_verb
         object:
         - enumeration
-    negation:
-    - tokens:
-      - not
-      - no longer
-      - formerly
-      - former
-      - previously
-      - ceased to
-      - ceased
-    precision:
-      generic_endpoint_sieve:
-        enabled: enabled
-        generic_noun_lexicon:
-        - gpu
-        - llm
-        - latency
-        - task
-        - input
-        - workload
-        - memory
-        - model
-        - ai
-        - kernel
-        - inference
-      licensing_cue:
-        enabled: enabled
-        cue_window_tokens: 4
-        inversion_cues:
-        - rather than
-        - instead of
-        - is almost absent
-        - without
-      citation_shape_sieve:
-        enabled: enabled
-        reject_pattern:
-        - \bet\s+al\b\.?
     confidence_floor:
       anchor: 0.0
       cue_claim: 0.0
@@ -5614,6 +5658,8 @@ relationships:
       structural_token_endpoint: true
       subject_clause_gap_tokens: 4
       structural_token_min_lower_occurrences: 3
+      subject_typing_by_role: disabled
+      possessor_seat: none
     excludes: []
     model_label: derives from
     seats:
@@ -5627,6 +5673,12 @@ relationships:
           COMMERCIAL_OFFERING: 0.5
     direction: directed
     reading_order_first_seat: subject
+    protagonist_role: none
+    embedded_master: 'off'
+    seat_prior_seeding_floor: {subject: any, object: any}
+    self_loop: refuse
+    cue_fold: []
+    contradictors: []
 protagonist:
   declaration_type: COMPANY
   self_reference:
@@ -5634,16 +5686,12 @@ protagonist:
     - company
     - our
     - we
-    use: resolve
-    referent: protagonist
-    match: whole_surface
   declared_name_min_chars: 2
 sections:
   cover_page:
     key_value_templates:
       Registrant:
         template: '{value} is the registrant named in this report.'
-gliner_label_mode: plain_set
 identity_resolution:
   null_prior:
     arm: 'on'
@@ -5651,6 +5699,8 @@ identity_resolution:
     weight:
       value: 0.5
       lineage: bootstrap
+    signal_weights: {type_evidence: 1.0, name_case: 1.0, document_corroboration: 1.0, embedded_master: 1.0}
+    midpoint: 0.5
 mentions_record:
   enabled: false
   labels:
@@ -5660,35 +5710,25 @@ mentions_record:
   - TIME
 ner_models:
   merge: vote
-  models:
-  - name: en_core_web_sm
-    version: 3.8.0
-    artifact_sha256: 1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85
-    language: en
-    roles:
-    - syntax
-    - ner
-    load_overrides: {}
-    overrides_sha256: 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
-    label_map:
-      CARDINAL: drop
-      DATE: drop
-      EVENT: EVENT
-      FAC: drop
-      GPE: drop
-      LANGUAGE: drop
-      LAW: drop
-      LOC: drop
-      MONEY: drop
-      NORP: NORP
-      ORDINAL: drop
-      ORG: ORG
-      PERCENT: drop
-      PERSON: PERSON
-      PRODUCT: PRODUCT
-      QUANTITY: drop
-      TIME: drop
-      WORK_OF_ART: drop
+  label_map:
+    CARDINAL: drop
+    DATE: drop
+    EVENT: EVENT
+    FAC: drop
+    GPE: drop
+    LANGUAGE: drop
+    LAW: drop
+    LOC: drop
+    MONEY: drop
+    NORP: NORP
+    ORDINAL: drop
+    ORG: ORG
+    PERCENT: drop
+    PERSON: PERSON
+    PRODUCT: PRODUCT
+    QUANTITY: drop
+    TIME: drop
+    WORK_OF_ART: drop
   dependency_roles:
     adposition_tags:
     - ADP
@@ -5708,6 +5748,10 @@ ner_models:
     - appos
     - acl
     - relcl
+    auxiliary:
+    - aux
+    - auxpass
+    - aux:pass
     auxiliary_passive:
     - auxpass
     - aux:pass
@@ -5715,10 +5759,14 @@ ner_models:
     - AUX
     clausal_modifier:
     - acl
+    clause_opener:
+    - mark
     conjunct:
     - conj
     copula_complement:
     - attr
+    coordinator:
+    - cc
     determiner:
     - det
     governor_climb:
@@ -5735,6 +5783,8 @@ ner_models:
     - amod
     - nummod
     - nmod
+    negation:
+    - neg
     noun_tags:
     - NOUN
     - PROPN
@@ -5764,9 +5814,15 @@ ner_models:
     - pobj
     pronoun_tags:
     - PRON
+    punctuation:
+    - punct
     relative_clause:
     - relcl
     - acl:relcl
+    statement_complement:
+    - xcomp
+    - ccomp
+    - csubj
     subject:
     - nsubj
     - nsubjpass
@@ -52619,6 +52675,41 @@ vocabulary:
   - those
   - whose
   - your
+  determiners:
+  - her
+  - his
+  - its
+  - my
+  - our
+  - that
+  - the
+  - their
+  - these
+  - this
+  - those
+  - whose
+  - your
+  - a
+  - an
+  - another
+  - any
+  - each
+  - either
+  - enough
+  - every
+  - few
+  - fewer
+  - less
+  - little
+  - many
+  - more
+  - most
+  - much
+  - neither
+  - 'no'
+  - several
+  - some
+  family_name_position: last
   function_words:
   - a
   - an
@@ -52935,6 +53026,48 @@ vocabulary:
   - 'no'
   - several
   - some
+  generation_suffixes:
+  - Jr.
+  - Sr.
+  - Jnr.
+  - Snr.
+  - Junior
+  - Senior
+  - I
+  - II
+  - III
+  - IV
+  - V
+  - VI
+  - VII
+  - VIII
+  - IX
+  - X
+  - XI
+  - XII
+  - XIII
+  - XIV
+  - XV
+  - XVI
+  - XVII
+  - XVIII
+  - XIX
+  - XX
+  - XXI
+  - XXII
+  - XXIII
+  - XXIV
+  - XXV
+  initial_patterns:
+  - key: initial
+    pattern: ^\p{Lu}\.$
+    meaning: A single capital and its full stop stands for a given name.
+    enabled: true
+  joined_initials_patterns:
+  - key: joined_initials
+    pattern: ^(?:\p{Lu}\.){2,}$
+    meaning: Two or more capitals, each with its full stop, written with no space between them.
+    enabled: true
   list_delimiters:
   - and
   - as well as
@@ -52942,11 +53075,38 @@ vocabulary:
   - plus
   - versus
   - vs
+  list_introducers: []
   name_connectives:
   - and
   - for
   - of
   - the
+  name_titles:
+  - Mr.
+  - Mrs.
+  - Ms.
+  - Miss
+  - Mx.
+  - Dr.
+  - Prof.
+  - Rev.
+  - Hon.
+  - Sir
+  - Dame
+  - Lord
+  - Lady
+  - Madam
+  - Ma'am
+  - Adm.
+  - Capt.
+  - Cmdr.
+  - Col.
+  - Cpl.
+  - Gen.
+  - Lt.
+  - Maj.
+  - Pvt.
+  - Sgt.
   name_token_patterns:
   - enabled: true
     key: name_token
@@ -52991,6 +53151,16 @@ vocabulary:
     - Past
     VerbForm:
     - Part
+  person_name_patterns:
+  - key: capitalised_run
+    pattern: '^(?:\p{Lu}[.,]*|\p{Lu}(?!\p{Lu})(?=\S*\p{Ll})\S+)(?:(?: (?:\p{Lu}[.,]*|\p{Lu}(?!\p{Lu})(?=\S*\p{Ll})\S+|[.,]*\p{Ll}{1,3}[.,]*))* (?:\p{Lu}[.,]*|\p{Lu}(?!\p{Lu})(?=\S*\p{Ll})\S+|[.,]*[IVX]+[.,]*))?$'
+    meaning: One or more words, each an initial or a capital followed by lower-case letters. Inside the name a word of
+      one to three lower-case letters may stand ("van", "de"). The last word may be a roman numeral.
+    enabled: true
+  - key: capitals_run
+    pattern: '^(?:(?!\S*\p{Ll})\S*\p{Lu}\S*|[.,]*\p{L}[.,]*)(?: (?:(?!\S*\p{Ll})\S*\p{Lu}\S*|[.,]*\p{L}[.,]*))+$'
+    meaning: Two or more words written wholly in capitals, as on a signature line. One word in capitals does not match.
+    enabled: true
   possessive_clitics:
   - '''s'
   - ’s
@@ -53011,3 +53181,9 @@ vocabulary:
     PronType:
     - Rel
   word_order: SVO
+list_vote:
+  min_margin: {value: 0.4, lineage: bootstrap}
+relation_model:
+  entity_threshold: 0.3
+  relation_threshold: null
+  labels_per_pair: {typed_pair: 1, anchor: 3}

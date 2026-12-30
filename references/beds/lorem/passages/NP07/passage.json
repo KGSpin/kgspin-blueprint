@@ -1,0 +1,8 @@
+{
+ "passage": "NP07",
+ "fields": [
+  "identity_resolution.null_prior.signal_weights.document_corroboration"
+ ],
+ "bundle_variant": "null-prior-no-other-name-signal",
+ "note": "NP06 where that signal counts nothing."
+}

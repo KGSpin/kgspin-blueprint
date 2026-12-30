@@ -1,0 +1,18 @@
+title = "kgspin-blueprint secret scan"
+
+[extend]
+useDefault = true
+
+# FILE-CHECKSUMS.json records the sha256 of each shipped file. Some file names contain the word "token", which the
+# generic rule reads as a key. Only that rule, only this file, only a line that is a .yaml name and its sha256.
+[[allowlists]]
+description = "sha256 of a .yaml file in the checksum list"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = [
+  '''(^|/)references/FILE-CHECKSUMS\.json$''',
+]
+regexes = [
+  '''^\s*"[A-Za-z0-9_./@-]+\.yaml": "[0-9a-f]{64}",?\s*$''',
+]

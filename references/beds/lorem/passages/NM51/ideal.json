@@ -1,0 +1,57 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM51",
+ "entities": [
+  {
+   "name": "Jean Noel Halvar",
+   "type": "CORPORATE_LEADER",
+   "aliases": [
+    "Noel Halvar"
+   ],
+   "passages": [
+    "NM51"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM51"
+   ]
+  },
+  {
+   "name": "Brask Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM51"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Jean Noel Halvar",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM51"
+   ]
+  },
+  {
+   "subject": "Jean Noel Halvar",
+   "predicate": "holds_position_at",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM51"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Noel Halvar",
+   "passages": [
+    "NM51"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

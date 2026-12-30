@@ -1,0 +1,16 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "ST05",
+ "entities": [
+  {
+   "name": "Lumio™",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "ST05"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [],
+ "absent_relationships": []
+}

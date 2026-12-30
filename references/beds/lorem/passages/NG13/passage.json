@@ -2,6 +2,6 @@
  "passage": "NG13",
  "fields": [
   "relationships.divested.anchors",
-  "relationships.divested.negation"
+  "relationship_defaults.precision.assertion.marker_links"
  ]
 }

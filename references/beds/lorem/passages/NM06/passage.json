@@ -1,0 +1,8 @@
+{
+ "passage": "NM06",
+ "fields": [
+  "ontology.effective_lists.PERSON.document_name_matching.key_steps",
+  "ontology.effective_lists.PERSON.surface_policy"
+ ],
+ "note": "No type of person declares a record: the name behind a title is an entity of its own."
+}

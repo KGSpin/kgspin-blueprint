@@ -1,0 +1,59 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM27",
+ "entities": [
+  {
+   "name": "John Marrow",
+   "type": "CORPORATE_LEADER",
+   "aliases": [],
+   "passages": [
+    "NM27"
+   ]
+  },
+  {
+   "name": "John Marrow Jr.",
+   "type": "CORPORATE_LEADER",
+   "also": [
+    "John Marrow Jr"
+   ],
+   "aliases": [],
+   "passages": [
+    "NM27"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM27"
+   ]
+  },
+  {
+   "name": "Brask Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM27"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "John Marrow",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM27"
+   ]
+  },
+  {
+   "subject": "John Marrow Jr.",
+   "predicate": "holds_position_at",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM27"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

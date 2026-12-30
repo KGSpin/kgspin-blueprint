@@ -1,0 +1,56 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM30",
+ "entities": [
+  {
+   "name": "Orvane Lark Corporation",
+   "type": "COMPANY",
+   "aliases": [],
+   "passages": [
+    "NM30"
+   ]
+  },
+  {
+   "name": "OLC",
+   "type": "COMPANY",
+   "aliases": [],
+   "passages": [
+    "NM30"
+   ]
+  },
+  {
+   "name": "Tellmark Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM30"
+   ]
+  },
+  {
+   "name": "Quillon Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM30"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvane Lark Corporation",
+   "predicate": "acquired",
+   "object": "Tellmark Corporation",
+   "passages": [
+    "NM30"
+   ]
+  },
+  {
+   "subject": "OLC",
+   "predicate": "acquired",
+   "object": "Quillon Corporation",
+   "passages": [
+    "NM30"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

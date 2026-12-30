@@ -1,0 +1,9 @@
+{
+ "passage": "NP01",
+ "fields": [
+  "identity_resolution.null_prior.arm",
+  "identity_resolution.null_prior.weight.value",
+  "identity_resolution.null_prior.weight_source"
+ ],
+ "note": "A common word that is also a company's name on record. The models read it as a company here, which is one signal for the record at the prior the bundle declares, so the record is kept (null_prior_master_wins in the ledger; the graph names the company either way)."
+}

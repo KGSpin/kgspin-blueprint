@@ -172,8 +172,7 @@ def check_block(block: object) -> list[Problem]:
         out.append(Problem(
             ERROR,
             "`cues` declares no `threshold`. A weighted vocabulary with no "
-            "decision boundary scores every sentence and claims none of them; "
-            "there is no default and this gate will not invent one."))
+            "decision boundary scores every sentence and claims none of them."))
     elif isinstance(threshold, bool) or not isinstance(threshold, (int, float)):
         out.append(Problem(
             ERROR,
@@ -478,13 +477,16 @@ def formation_warnings(doc: dict) -> list[Problem]:
 
 #: the seats `formation.possessor_seat` may name
 POSSESSOR_SEATS = ("subject", "object")
+#: its value where the possessive takes no seat
+NO_SEAT = "none"
 
 
 def possessor_seat(doc: dict, rel: str) -> object:
-    """The declared `formation.possessor_seat` of `rel`, beside its possessive marker; None when it declares none."""
+    """The seat `formation.possessor_seat` of `rel` names, beside its possessive marker; None where it is `none`."""
     spec = ((doc.get("relationships") or {}) or {}).get(rel) or {}
     formation = (spec.get("formation") or {}) if isinstance(spec, dict) else {}
-    return formation.get("possessor_seat") if isinstance(formation, dict) else None
+    seat = formation.get("possessor_seat") if isinstance(formation, dict) else None
+    return None if seat == NO_SEAT else seat
 
 
 def possessor_seat_problems(doc: dict) -> list[Problem]:
@@ -493,7 +495,7 @@ def possessor_seat_problems(doc: dict) -> list[Problem]:
 
     * `seat_choice.possessive_seat` (on `relationship_defaults` or a relationship) is retired: the seat sits beside
       the marker, and declaring it arms no weighted seat choice;
-    * a value outside `subject | object`, whether or not the marker is armed;
+    * a value outside `subject | object | none`, whether or not the marker is armed;
     * `possessive_is_rel_marker: true` with no seat: the marker says a possessor takes a seat, and nothing says which;
     * an armed marker whose POSSESSOR SET is empty (the `subject_coreference` list, else the seat's types): no type
       could possess."""
@@ -520,7 +522,7 @@ def possessor_seat_problems(doc: dict) -> list[Problem]:
             out.append(Problem(
                 ERROR,
                 f"relationships.{rel}.formation.possessor_seat is {seat!r}, not a legal value (the legal values: "
-                f"{', '.join(POSSESSOR_SEATS)}). Leave it unset where the possessive says nothing."))
+                f"{', '.join((*POSSESSOR_SEATS, NO_SEAT))})."))
             continue
         if formation.get(POSSESSIVE) is not True:
             continue
@@ -544,7 +546,7 @@ def possessor_seat_problems(doc: dict) -> list[Problem]:
         out.append(Problem(
             ERROR,
             f"relationships.{rel}.formation.{POSSESSIVE} is true and "
-            f"relationships.{rel}.formation.possessor_seat is absent: an armed possessive marker needs the seat "
+            f"relationships.{rel}.formation.possessor_seat names no seat: an armed possessive marker needs the seat "
             "its possessor takes, subject or object. Declare it, or set the marker false."))
     return out
 
@@ -714,23 +716,36 @@ FORMATION_LANDING_INTEGERS = {"subject_clause_gap_tokens": 0,
 
 
 #: Schema v6.3.53 — what a lost licence takes off a reading, by its place in a relationship: a number of 0 or more.
+#: `refuse` says the reading is worth nothing.
+REFUSE = "refuse"
 LICENCE_WEIGHTS = (("precision", "licensing_cue", "weight"), ("formation", "clause_licence_weight"))
+#: Schema v6.3.55 — the weights that take no word (0 says that nothing is taken off), and the reaches, in whole links.
+PLAIN_WEIGHTS = (("precision", "licensing_cue", "contrast_weight"), ("precision", "assertion", "denial_weight"),
+                 ("precision", "assertion", "speculation_weight"))
+REACHES = (("precision", "assertion", "marker_links"), ("precision", "assertion", "statement_links"))
 
 
 def licence_weight_problems(doc: dict) -> list[Problem]:
-    """Every licence weight kgspin-core would refuse: anything but a finite number of 0 or more."""
+    """Every weight taken off a reading, and every reach of a marker, that kgspin-core would refuse: anything but a finite
+    number of 0 or more, a whole one for a reach."""
     out: list[Problem] = []
-    for rel, spec in sorted((doc.get("relationships") or {}).items()):
-        for path in LICENCE_WEIGHTS:
+    blocks = [("relationship_defaults", doc.get("relationship_defaults"))] + [
+        (f"relationships.{rel}", spec) for rel, spec in sorted((doc.get("relationships") or {}).items())]
+    for where, spec in blocks:
+        for path in (*LICENCE_WEIGHTS, *PLAIN_WEIGHTS, *REACHES):
             block = spec
             for key in path[:-1]:
                 block = block.get(key) if isinstance(block, dict) else None
-            if not isinstance(block, dict) or block.get(path[-1]) is None:          # null reads as absent
+            if not isinstance(block, dict) or block.get(path[-1]) is None:
                 continue
-            value = block[path[-1]]
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value < float("inf"):
-                out.append(Problem(ERROR, f"relationships.{rel}.{'.'.join(path)} is {value!r}; it is a number >= 0 "
-                                          "(leave it out to take the reading to 0)"))
+            value, word, whole = block[path[-1]], path in LICENCE_WEIGHTS, path in REACHES
+            if word and value == REFUSE:
+                continue
+            if isinstance(value, bool) or not isinstance(value, int if whole else (int, float)) or not (
+                    0 <= value < float("inf")):
+                out.append(Problem(ERROR, f"{where}.{'.'.join(path)} is {value!r}; it is a "
+                                          f"{'whole ' if whole else ''}number >= 0"
+                                          + (f", or {REFUSE!r} to take the reading to 0" if word else "")))
     return out
 
 

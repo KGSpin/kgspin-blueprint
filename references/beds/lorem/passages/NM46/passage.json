@@ -1,0 +1,16 @@
+{
+ "passage": "NM46",
+ "fields": [
+  "ontology.effective_lists.PERSON.document_name_matching.key_steps",
+  "ontology.effective_lists.PERSON.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.PERSON.document_name_matching.min_full_words",
+  "ontology.effective_lists.PERSON.document_name_matching.naming",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.key_steps",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_full_words",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.naming",
+  "vocabulary.initial_patterns"
+ ],
+ "bundle_variant": "names-people-fullest",
+ "note": "No spelling is complete: the entity is named by the fullest word at each place, a name the text writes nowhere, and every written form is its alias."
+}

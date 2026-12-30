@@ -1,0 +1,8 @@
+{
+ "passage": "NP09",
+ "fields": [
+  "identity_resolution.null_prior.signal_weights.embedded_master"
+ ],
+ "bundle_variant": "null-prior-no-head-signal",
+ "note": "NP08 where that signal counts nothing."
+}

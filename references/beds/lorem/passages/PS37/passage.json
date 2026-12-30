@@ -1,7 +1,7 @@
 {
  "passage": "PS37",
  "fields": [
-  "relationships.is_subsidiary_of.negation"
+  "relationship_defaults.precision.assertion.marker_links"
  ],
  "bundle_variant": "parent-anchor",
  "note": "The counterpart of PS36: a denial still forms no edge."

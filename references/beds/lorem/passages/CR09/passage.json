@@ -1,0 +1,9 @@
+{
+ "passage": "CR09",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.surface_policy"
+ ],
+ "bundle_variant": "compound-master",
+ "flow_variant": "lorem_deep_master_two",
+ "note": "CR08 on a flow that asks for two agreeing families: one agrees, so the master-data vote does not count for the cut name and the whole stands. Where the maker stands by itself it is a company as before."
+}

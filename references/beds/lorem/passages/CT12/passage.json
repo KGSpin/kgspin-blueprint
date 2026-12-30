@@ -1,7 +1,8 @@
 {
  "passage": "CT12",
  "fields": [
-  "relationships.acquired.precision.licensing_cue.inversion_cues"
+  "relationships.acquired.seats.object.dominance_ratio",
+  "relationship_defaults.precision.licensing_cue.inversion_cues"
  ],
  "note": "\"is almost absent\" right before the relationship's word, which it does not introduce."
 }

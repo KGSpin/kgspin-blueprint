@@ -1,0 +1,8 @@
+{
+ "passage": "ST07",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.anchors[0].birth_max_tokens"
+ ],
+ "bundle_variant": "kit-names",
+ "note": "No detector reads the name. The anchor proposes the run of capitalised words before it, all three."
+}

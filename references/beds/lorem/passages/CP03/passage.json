@@ -1,0 +1,8 @@
+{
+ "passage": "CP03",
+ "fields": [
+  "evidence_weights.COMPANY.sentence_opening"
+ ],
+ "bundle_variant": "capital-opening-sentence",
+ "note": "The name opens its sentence. It is no ordinary word, so the capital is evidence there too."
+}

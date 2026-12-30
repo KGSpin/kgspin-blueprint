@@ -2,6 +2,13 @@ version: 1.0.0
 description: 'The language-independent pack, version 1.0.0, as typed named lists: the lists it contributes to the pin
   list [''linguistic/global@1.0.0'', ''linguistic/en@7.0.0''].'
 lists:
+  citation_patterns:
+    type: pattern
+    entries:
+    - key: et_al
+      pattern: \bet\s+al\b\.?
+      meaning: '"et al." after a name cites a work by its first author; the Latin words are written in papers of many languages.'
+      enabled: true
   corporate_legal_forms:
     type: legal_form
     entries:

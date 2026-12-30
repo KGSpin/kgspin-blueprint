@@ -1,0 +1,37 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AS83",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS83"
+   ]
+  },
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS83"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Corporation",
+   "predicate": "acquired",
+   "object": "Harvell Corporation",
+   "passages": [
+    "AS83"
+   ],
+   "fields": [
+    {
+     "field": "tense",
+     "value": "future"
+    }
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

@@ -32,7 +32,6 @@ from scripts.compiler import compile, conformance
 #: The shipped bundles, smallest first: a top-level key is mutated in the first bundle that has it.
 BUNDLES = {
     "twowiki": ROOT / "examples" / "twowiki.yaml",
-    "twowiki-sr": ROOT / "examples" / "twowiki-sr.yaml",
     "lorem": ROOT / "references" / "beds" / "lorem" / "bundle" / "lorem.yaml",
     "financial": ROOT / "examples" / "financial.yaml",
 }
@@ -104,8 +103,8 @@ def _run(main, argv) -> tuple[int, str]:
 ADMITTED = {
     (("anchors", "#", "tokens"), "string"): "an entry's tokens are a string or a list of strings (`entry list`)",
     (("anchors", "#", "tokens"), "list"): "an entry's tokens are a string or a list of strings (`entry list`)",
-    (("stoplist", "#", "tokens"), "string"): "an entry's tokens are a string or a list of strings (`entry list`)",
-    (("stoplist", "#", "tokens"), "list"): "an entry's tokens are a string or a list of strings (`entry list`)",
+    **{((group, "#", "tokens"), kind): "an entry's tokens are a string or a list of strings (`entry list`)"
+       for group in ("whole_surface", "compositional", "last_word", "contradictors") for kind in ("string", "list")},
     (("suppress", "#", "tokens"), "string"): "an entry's tokens are a string or a list of strings (`entry list`)",
     (("suppress", "#", "tokens"), "list"): "an entry's tokens are a string or a list of strings (`entry list`)",
     (("suppress", "#"), "string"): "an entry is a literal, a list of literals or a `{ref}` map (`entry list`)",
@@ -116,11 +115,18 @@ ADMITTED = {
        "a provenance key (`provenance_keys`): the schema gives it no type and the engine carries it verbatim"
        for key in ("elf_codes", "jurisdictions", "languages", "source", "source_kind")
        for kind in ("string", "number", "list")},
-    (("stoplist",), "list"): "a type's stoplist is an entry list, and `[\"x\"]` is one literal entry",
+    **{((block, "#"), kind): "an entry is a literal, a list of literals or a `{ref}` map (`entry list`)"
+       for block in ("whole_surface", "compositional", "last_word", "negation") for kind in ("string", "list")},
+    (("anchors",), "list"): "anchors are an entry list, and `[\"x\"]` is one literal entry",
+    (("negation",), "list"): "negation markers are an entry list, and `[\"x\"]` is one literal entry",
+    **{(("stoplist", group), "list"): "a group of a stoplist is an entry list, and `[\"x\"]` is one literal entry"
+       for group in ("whole_surface", "compositional", "last_word")},
     (("keywords",), "list"): "a type's keywords are an entry list, and `[\"x\"]` is one literal entry",
+    (("ontology", "suppress"), "list"): "the type-less veto list is an entry list, and `[\"x\"]` is one literal entry",
     (("licensing_cue", "inversion_cues"), "list"): "the inversion cues are a list of strings, and `[\"x\"]` is one",
     (("generic_endpoint_sieve", "generic_noun_lexicon"), "list"):
         "the generic nouns are a list of strings, and `[\"x\"]` is one",
+    (("subject_types",), "list"): "a list of type names; neither command checks that a name is a declared type",
     (("object_types",), "list"): "a list of type names; neither command checks that a name is a declared type",
     (("positive_examples",), "list"): "a type's examples are a list of strings, and `[\"x\"]` is one (ontology only)",
     (("negative_examples",), "list"): "a type's examples are a list of strings, and `[\"x\"]` is one (ontology only)",
@@ -222,7 +228,7 @@ def test_MUST_FAIL_the_commands_refuse_a_malformed_bundle_on_the_command_line(tm
 
 def test_MUST_FAIL_a_bundle_that_is_not_yaml_is_refused_without_a_traceback(tmp_path):
     instance = tmp_path / "broken.yaml"
-    instance.write_text("identity: {bundle_schema_version: 6.3.54\nontology: [\n", encoding="utf-8")
+    instance.write_text("identity: {bundle_schema_version: 6.3.55\nontology: [\n", encoding="utf-8")
     target = tmp_path / "out" / "bundle.json"
     lint_rc, lint_out = _run(conformance.main, [str(instance)])
     compile_rc, compile_out = _run(compile.main, ["--instance", str(instance), "--output", str(target)])
@@ -234,7 +240,7 @@ def test_MUST_FAIL_a_bundle_that_is_not_yaml_is_refused_without_a_traceback(tmp_
 def test_MUST_FAIL_an_unexpected_exception_is_a_refusal_that_names_the_stage(tmp_path, monkeypatch):
     """The last line of defence: an exception no gate expected becomes one `internal.error` line naming the stage,
     exit 1 from lint and 2 from compile, and no output file."""
-    instance = _mutated(tmp_path, "twowiki", ("gliner_label_mode",), "null")
+    instance = _mutated(tmp_path, "twowiki", ("list_vote",), "null")
     target = tmp_path / "out" / "bundle.json"
 
     def boom(*_args, **_kwargs):

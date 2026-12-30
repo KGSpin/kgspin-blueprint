@@ -1,0 +1,9 @@
+{
+ "passage": "LM03",
+ "fields": [
+  "entry_matching.type_anchors.match",
+  "entry_matching.type_anchors.case"
+ ],
+ "bundle_variant": "kit-names",
+ "note": "The anchor \"Kit\" is written in lower case: it is no part of the name and still proposes it."
+}

@@ -1,13 +1,36 @@
 {
   "artifact": "compiled_domain_bundle",
-  "artifact_format": 4,
-  "bundle_schema_version": "6.3.54",
+  "artifact_format": 5,
+  "bundle_schema_version": "6.3.55",
   "identity": {
-    "bundle_schema_version": "6.3.54",
+    "bundle_schema_version": "6.3.55",
     "name": "lorem",
     "domain": "lorem",
     "domain_version": "6.3.54.0-test.1",
     "description": "For engine testing, not for use. A made-up domain: every engine-read field is present, with types and predicates named for the mechanism they exercise rather than for a domain."
+  },
+  "entry_matching": {
+    "type_anchors": {
+      "match": "word_boundary",
+      "case": "insensitive"
+    },
+    "keywords": {
+      "match": "word_boundary",
+      "case": "insensitive"
+    },
+    "stoplist": {
+      "case": "insensitive"
+    },
+    "suppress": {
+      "match": "whole_surface",
+      "case": "insensitive"
+    },
+    "self_reference": {
+      "case": "insensitive"
+    },
+    "negation": {
+      "position": "preceding"
+    }
   },
   "ontology": {
     "children_by_parent": {
@@ -33,9 +56,20 @@
       "GAMMA": {
         "anchors": [],
         "keywords": [],
-        "stoplist": [],
+        "stoplist": {
+          "whole_surface": [],
+          "compositional": [],
+          "last_word": [],
+          "whole_surface__origins": [],
+          "whole_surface__removed": [],
+          "last_word__origins": [],
+          "last_word__removed": [],
+          "compositional__origins": [],
+          "compositional__removed": []
+        },
         "negation": [],
         "span_completion": "enabled",
+        "span_completion_max_extension_tokens": 4,
         "confidence_floor": 0.5,
         "definition": "Contrived type seated by no predicate. It may be admitted as an entity and can never be an endpoint, so its weights are flat by construction.",
         "surface_policy": "core",
@@ -44,8 +78,6 @@
         "anchors__removed": [],
         "keywords__origins": [],
         "keywords__removed": [],
-        "stoplist__origins": [],
-        "stoplist__removed": [],
         "negation__origins": [],
         "negation__removed": []
       },
@@ -56,8 +88,7 @@
               "Consortium"
             ],
             "source": "literal",
-            "position": "trailing",
-            "surface": "keep"
+            "position": "trailing"
           }
         ],
         "keywords": [
@@ -65,13 +96,23 @@
             "tokens": [
               "Group"
             ],
-            "source": "literal",
-            "require_proper_modifier": true
+            "source": "literal"
           }
         ],
-        "stoplist": [],
+        "stoplist": {
+          "whole_surface": [],
+          "compositional": [],
+          "last_word": [],
+          "whole_surface__origins": [],
+          "whole_surface__removed": [],
+          "last_word__origins": [],
+          "last_word__removed": [],
+          "compositional__origins": [],
+          "compositional__removed": []
+        },
         "negation": [],
         "span_completion": "enabled",
+        "span_completion_max_extension_tokens": 4,
         "confidence_floor": 0.5,
         "definition": "Contrived organisation subtype A, declared under the NORP tier (not ORG) so that spaCy's ORG label projects to COMPANY alone. ALPHA and BETA are twins: one mention must be classified once, into exactly one of them.",
         "surface_policy": "core",
@@ -90,8 +131,6 @@
           }
         ],
         "keywords__removed": [],
-        "stoplist__origins": [],
-        "stoplist__removed": [],
         "negation__origins": [],
         "negation__removed": []
       },
@@ -102,8 +141,7 @@
               "Consortium"
             ],
             "source": "literal",
-            "position": "trailing",
-            "surface": "keep"
+            "position": "trailing"
           }
         ],
         "keywords": [
@@ -111,13 +149,23 @@
             "tokens": [
               "Group"
             ],
-            "source": "literal",
-            "require_proper_modifier": true
+            "source": "literal"
           }
         ],
-        "stoplist": [],
+        "stoplist": {
+          "whole_surface": [],
+          "compositional": [],
+          "last_word": [],
+          "whole_surface__origins": [],
+          "whole_surface__removed": [],
+          "last_word__origins": [],
+          "last_word__removed": [],
+          "compositional__origins": [],
+          "compositional__removed": []
+        },
         "negation": [],
         "span_completion": "enabled",
+        "span_completion_max_extension_tokens": 4,
         "confidence_floor": 0.5,
         "definition": "Contrived organisation subtype B, the twin of ALPHA under the NORP tier.",
         "surface_policy": "core",
@@ -136,8 +184,6 @@
           }
         ],
         "keywords__removed": [],
-        "stoplist__origins": [],
-        "stoplist__removed": [],
         "negation__origins": [],
         "negation__removed": []
       },
@@ -148,8 +194,7 @@
               "Consortium"
             ],
             "source": "literal",
-            "position": "trailing",
-            "surface": "keep"
+            "position": "trailing"
           },
           {
             "tokens": [
@@ -4091,8 +4136,7 @@
               "Partners"
             ],
             "source": "literal",
-            "position": "trailing",
-            "surface": "keep"
+            "position": "trailing"
           }
         ],
         "keywords": [
@@ -4100,8 +4144,7 @@
             "tokens": [
               "Group"
             ],
-            "source": "literal",
-            "require_proper_modifier": true
+            "source": "literal"
           },
           {
             "tokens": [
@@ -4113,53 +4156,80 @@
               "Global",
               "Biopharma"
             ],
-            "source": "literal",
-            "require_proper_modifier": true
+            "source": "literal"
           }
         ],
-        "stoplist": [
-          {
-            "tokens": [
-              "Act",
-              "Statute",
-              "Regulation",
-              "Directive",
-              "Ordinance"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "company",
-              "firm",
-              "registrant"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "company"
-            ],
-            "source": "literal",
-            "match": "compositional"
-          },
-          {
-            "tokens": [
-              "committee"
-            ],
-            "source": "literal",
-            "match": "compositional"
-          },
-          {
-            "tokens": [
-              "board"
-            ],
-            "source": "literal",
-            "match": "compositional"
-          }
-        ],
+        "stoplist": {
+          "whole_surface": [
+            {
+              "tokens": [
+                "Act",
+                "Statute",
+                "Regulation",
+                "Directive",
+                "Ordinance"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "company",
+                "firm",
+                "registrant"
+              ],
+              "source": "literal"
+            }
+          ],
+          "compositional": [
+            {
+              "tokens": [
+                "company"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "committee"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "board"
+              ],
+              "source": "literal"
+            }
+          ],
+          "last_word": [],
+          "whole_surface__origins": [
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            }
+          ],
+          "whole_surface__removed": [],
+          "last_word__origins": [],
+          "last_word__removed": [],
+          "compositional__origins": [
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            }
+          ],
+          "compositional__removed": []
+        },
         "negation": [
           {
             "tokens": [
@@ -4171,7 +4241,8 @@
               "ceased to",
               "ceased"
             ],
-            "source": "literal"
+            "source": "literal",
+            "window": 3
           },
           {
             "tokens": [
@@ -4182,11 +4253,22 @@
           }
         ],
         "span_completion": "enabled",
+        "span_completion_max_extension_tokens": 4,
         "confidence_floor": 0.5,
         "definition": "A named business entity, including publicly traded corporations, private companies, and their significant operating subsidiaries or divisions.",
         "surface_policy": "core",
         "model_label": "company",
         "master_data": "master/lorem/company@sha256-bb8840565fa302f279a54395e45620cfd6810a47d5914d0fafac3b2be466494a",
+        "document_name_matching": {
+          "key_steps": [
+            "strip_article",
+            "strip_legal_suffix",
+            "fold_case",
+            "defined_term",
+            "cut_form"
+          ],
+          "naming": "longest_form"
+        },
         "anchors__origins": [
           {
             "source": "inline",
@@ -4217,29 +4299,6 @@
           }
         ],
         "keywords__removed": [],
-        "stoplist__origins": [
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          }
-        ],
-        "stoplist__removed": [],
         "negation__origins": [
           {
             "source": "inline",
@@ -4290,22 +4349,39 @@
             "source": "literal"
           }
         ],
-        "stoplist": [
-          {
-            "tokens": [
-              "committee"
-            ],
-            "source": "literal",
-            "match": "compositional"
-          },
-          {
-            "tokens": [
-              "board"
-            ],
-            "source": "literal",
-            "match": "compositional"
-          }
-        ],
+        "stoplist": {
+          "whole_surface": [],
+          "compositional": [
+            {
+              "tokens": [
+                "committee"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "board"
+              ],
+              "source": "literal"
+            }
+          ],
+          "last_word": [],
+          "whole_surface__origins": [],
+          "whole_surface__removed": [],
+          "last_word__origins": [],
+          "last_word__removed": [],
+          "compositional__origins": [
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            }
+          ],
+          "compositional__removed": []
+        },
         "negation": [
           {
             "tokens": [
@@ -4316,6 +4392,7 @@
           }
         ],
         "span_completion": "enabled",
+        "span_completion_max_extension_tokens": 4,
         "confidence_floor": 0.5,
         "definition": "An individual holding an executive, officer, or board member position within a company.",
         "surface_policy": "core",
@@ -4334,17 +4411,6 @@
           }
         ],
         "keywords__removed": [],
-        "stoplist__origins": [
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          }
-        ],
-        "stoplist__removed": [],
         "negation__origins": [
           {
             "source": "inline",
@@ -4434,15 +4500,29 @@
             "source": "literal"
           }
         ],
-        "stoplist": [
-          {
-            "tokens": [
-              "beneficiary"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          }
-        ],
+        "stoplist": {
+          "whole_surface": [
+            {
+              "tokens": [
+                "beneficiary"
+              ],
+              "source": "literal"
+            }
+          ],
+          "compositional": [],
+          "last_word": [],
+          "whole_surface__origins": [
+            {
+              "source": "inline",
+              "removed_by_not": false
+            }
+          ],
+          "whole_surface__removed": [],
+          "last_word__origins": [],
+          "last_word__removed": [],
+          "compositional__origins": [],
+          "compositional__removed": []
+        },
         "negation": [
           {
             "tokens": [
@@ -4453,6 +4533,7 @@
           }
         ],
         "span_completion": "enabled",
+        "span_completion_max_extension_tokens": 4,
         "confidence_floor": 0.5,
         "definition": "A named individual appearing in the domain's texts, identified as a person without any claim about an office they hold.",
         "surface_policy": "core",
@@ -4475,13 +4556,6 @@
           }
         ],
         "keywords__removed": [],
-        "stoplist__origins": [
-          {
-            "source": "inline",
-            "removed_by_not": false
-          }
-        ],
-        "stoplist__removed": [],
         "negation__origins": [
           {
             "source": "inline",
@@ -4516,26 +4590,43 @@
             "source": "literal"
           }
         ],
-        "stoplist": [
-          {
-            "tokens": [
-              "Act",
-              "Statute",
-              "Regulation",
-              "Directive",
-              "Ordinance"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          },
-          {
-            "tokens": [
-              "voucher"
-            ],
-            "source": "literal",
-            "match": "whole_surface"
-          }
-        ],
+        "stoplist": {
+          "whole_surface": [
+            {
+              "tokens": [
+                "Act",
+                "Statute",
+                "Regulation",
+                "Directive",
+                "Ordinance"
+              ],
+              "source": "literal"
+            },
+            {
+              "tokens": [
+                "voucher"
+              ],
+              "source": "literal"
+            }
+          ],
+          "compositional": [],
+          "last_word": [],
+          "whole_surface__origins": [
+            {
+              "source": "inline",
+              "removed_by_not": false
+            },
+            {
+              "source": "inline",
+              "removed_by_not": false
+            }
+          ],
+          "whole_surface__removed": [],
+          "last_word__origins": [],
+          "last_word__removed": [],
+          "compositional__origins": [],
+          "compositional__removed": []
+        },
         "negation": [
           {
             "tokens": [
@@ -4546,16 +4637,18 @@
           }
         ],
         "span_completion": "enabled",
+        "span_completion_max_extension_tokens": 4,
         "confidence_floor": 0.5,
         "definition": "A named product or service offered commercially by a company, including hardware, software applications, operating systems, drugs, medical devices, and financial services.",
-        "surface_policy": "core",
+        "surface_policy": "maker_retaining",
         "model_label": "offering",
         "master_data": "master/lorem/commercial_offering@sha256-bb8840565fa302f279a54395e45620cfd6810a47d5914d0fafac3b2be466494a",
         "master_growth": {
           "mode": "snap_only",
           "match": {
             "threshold": 0.85,
-            "maker_must_agree": true
+            "maker_must_agree": true,
+            "ranking": "core"
           }
         },
         "master_growth_by_genre": {
@@ -4574,6 +4667,14 @@
             }
           }
         },
+        "document_name_matching": {
+          "key_steps": [
+            "strip_article",
+            "fold_case",
+            "cut_form"
+          ],
+          "naming": "longest_form"
+        },
         "anchors__origins": [
           {
             "source": "inline",
@@ -4588,17 +4689,6 @@
           }
         ],
         "keywords__removed": [],
-        "stoplist__origins": [
-          {
-            "source": "inline",
-            "removed_by_not": false
-          },
-          {
-            "source": "inline",
-            "removed_by_not": false
-          }
-        ],
-        "stoplist__removed": [],
         "negation__origins": [
           {
             "source": "inline",
@@ -4633,8 +4723,7 @@
           "senior vice president",
           "vice president"
         ],
-        "source": "literal",
-        "use": "suppress"
+        "source": "literal"
       }
     ],
     "suppress__origins": [
@@ -4691,6 +4780,18 @@
       "embedded_master": {
         "value": 0.5,
         "lineage": "bootstrap"
+      },
+      "sibling": {
+        "value": 0.5,
+        "lineage": "bootstrap"
+      },
+      "capitalization": {
+        "value": 0.0,
+        "lineage": "bootstrap"
+      },
+      "sentence_opening": {
+        "value": 0.0,
+        "lineage": "bootstrap"
       }
     },
     "ALPHA": {
@@ -4738,6 +4839,18 @@
       "embedded_master": {
         "value": 0.5,
         "lineage": "bootstrap"
+      },
+      "sibling": {
+        "value": 0.5,
+        "lineage": "bootstrap"
+      },
+      "capitalization": {
+        "value": 0.0,
+        "lineage": "bootstrap"
+      },
+      "sentence_opening": {
+        "value": 0.0,
+        "lineage": "bootstrap"
       }
     },
     "BETA": {
@@ -4784,6 +4897,18 @@
       },
       "embedded_master": {
         "value": 0.5,
+        "lineage": "bootstrap"
+      },
+      "sibling": {
+        "value": 0.5,
+        "lineage": "bootstrap"
+      },
+      "capitalization": {
+        "value": 0.0,
+        "lineage": "bootstrap"
+      },
+      "sentence_opening": {
+        "value": 0.0,
         "lineage": "bootstrap"
       }
     },
@@ -4836,6 +4961,14 @@
       "embedded_master": {
         "value": 0.5,
         "lineage": "bootstrap"
+      },
+      "capitalization": {
+        "value": 0.0,
+        "lineage": "bootstrap"
+      },
+      "sentence_opening": {
+        "value": 0.0,
+        "lineage": "bootstrap"
       }
     },
     "CORPORATE_LEADER": {
@@ -4886,6 +5019,14 @@
       },
       "embedded_master": {
         "value": 0.5,
+        "lineage": "bootstrap"
+      },
+      "capitalization": {
+        "value": 0.0,
+        "lineage": "bootstrap"
+      },
+      "sentence_opening": {
+        "value": 0.0,
         "lineage": "bootstrap"
       }
     },
@@ -4938,6 +5079,14 @@
       "embedded_master": {
         "value": 0.5,
         "lineage": "bootstrap"
+      },
+      "capitalization": {
+        "value": 0.0,
+        "lineage": "bootstrap"
+      },
+      "sentence_opening": {
+        "value": 0.0,
+        "lineage": "bootstrap"
       }
     },
     "COMMERCIAL_OFFERING": {
@@ -4989,6 +5138,14 @@
       "embedded_master": {
         "value": 0.5,
         "lineage": "bootstrap"
+      },
+      "capitalization": {
+        "value": 0.0,
+        "lineage": "bootstrap"
+      },
+      "sentence_opening": {
+        "value": 0.0,
+        "lineage": "bootstrap"
       }
     }
   },
@@ -5029,59 +5186,16 @@
           "source": "literal"
         }
       ],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "literal"
-        }
-      ],
       "timeline": {
         "family": "acquisition",
         "marks": "start"
       },
       "precision": {
-        "generic_endpoint_sieve": {
-          "enabled": "enabled",
-          "generic_noun_lexicon": [
-            "gpu",
-            "llm",
-            "latency",
-            "task",
-            "input",
-            "workload",
-            "memory",
-            "model",
-            "ai",
-            "kernel",
-            "inference"
-          ]
-        },
         "licensing_cue": {
-          "enabled": "enabled",
-          "weight": 1.0,
-          "cue_window_tokens": 4,
-          "inversion_cues": [
-            "rather than",
-            "instead of",
-            "is almost absent",
-            "without"
-          ]
-        },
-        "citation_shape_sieve": {
-          "enabled": "enabled",
-          "reject_pattern": [
-            "\\bet\\s+al\\b\\.?"
-          ]
+          "weight": 1.0
         }
       },
+      "self_loop": "refuse",
       "formation": {
         "type_signature": true,
         "enumeration": "disabled",
@@ -5096,7 +5210,8 @@
         "structural_token_endpoint": true,
         "subject_clause_gap_tokens": 4,
         "structural_token_min_lower_occurrences": 3,
-        "subject_typing_by_role": "disabled"
+        "subject_typing_by_role": "disabled",
+        "possessor_seat": "none"
       },
       "cues": {
         "threshold": 1.0,
@@ -5137,8 +5252,15 @@
         }
       },
       "model_label": "acquired",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
       "reading_order_first_seat": "subject",
+      "cue_fold": [],
+      "embedded_master": "off",
       "seat_choice": {
+        "list_member_seat": "object",
         "weights": {
           "position": {
             "value": 0.3
@@ -5154,12 +5276,36 @@
           },
           "sentence_distance": {
             "value": 0.1
-          }
+          },
+          "coordination": 0.0,
+          "aside": 0.0,
+          "possessive": 0.0,
+          "list_member": 0.0,
+          "master_data": 0.0,
+          "filer_unwritten": 0.0,
+          "possessive_clitic": 0.0,
+          "attributive": 0.0,
+          "clause_licence": 0.0,
+          "subject_gate": 0.0,
+          "type_signature": 0.0,
+          "co_member": 0.0,
+          "contradictor": 0.0,
+          "anchor_complement": 0.0,
+          "anchor_attachment": 0.0,
+          "anchor_possessor": 0.0,
+          "birth_anchor": 0.0
         },
         "sentence_window": {
-          "anchor": 1
-        }
+          "anchor": 1,
+          "cue_claim": 0
+        },
+        "anchor_complement_seat": "none",
+        "anchor_attachment_seat": "none",
+        "anchor_possessor_seat": "none",
+        "lone_candidate_keeps_type": true,
+        "passive_voice": "swaps_seats"
       },
+      "contradictors": [],
       "fields": {
         "when": {
           "experimental": true
@@ -5203,13 +5349,10 @@
         }
       ],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": []
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "advises": {
       "definition": "When a Person gives counsel to a Company. It seats PERSON as a subject so the person weights are readable through a relationship.",
@@ -5228,24 +5371,22 @@
       "excludes": [],
       "extraction_hints": {},
       "anchors": [],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "literal"
-        }
-      ],
       "timeline": {
         "family": "advice",
         "marks": "state"
       },
+      "precision": {
+        "generic_endpoint_sieve": {
+          "enabled": "disabled"
+        },
+        "licensing_cue": {
+          "enabled": "disabled"
+        },
+        "citation_shape_sieve": {
+          "enabled": "disabled"
+        }
+      },
+      "self_loop": "refuse",
       "formation": {
         "subject_coreference": [
           "CORPORATE_LEADER",
@@ -5257,7 +5398,13 @@
         "possessor_parent": false,
         "structural_token_endpoint": true,
         "subject_clause_gap_tokens": 4,
-        "structural_token_min_lower_occurrences": 3
+        "structural_token_min_lower_occurrences": 3,
+        "enumeration": "disabled",
+        "subject_gate": "disabled",
+        "object_typing_by_role": "bound_anchor",
+        "subject_typing_by_role": "disabled",
+        "object_seat": "first_typed_after_trigger",
+        "type_signature": false
       },
       "confidence_floor": {
         "model_proposal": 0.5,
@@ -5282,6 +5429,14 @@
         }
       },
       "model_label": "advises",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "none",
+      "cue_fold": [],
+      "embedded_master": "off",
+      "contradictors": [],
       "anchors__origins": [],
       "anchors__removed": [],
       "subject_types__origins": [
@@ -5304,13 +5459,10 @@
       "object_types__removed": [],
       "excludes__origins": [],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": []
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "bound_leader": {
       "definition": "Contrived predicate from a Company to the Corporate Leader who leads it, formed only by a bound anchor. It exists so the leader role weight has a binding to read.",
@@ -5344,27 +5496,33 @@
           }
         }
       ],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "literal"
+      "precision": {
+        "generic_endpoint_sieve": {
+          "enabled": "disabled"
+        },
+        "licensing_cue": {
+          "enabled": "disabled"
+        },
+        "citation_shape_sieve": {
+          "enabled": "disabled"
         }
-      ],
+      },
+      "self_loop": "refuse",
       "formation": {
         "type_signature": true,
         "acquirer_clause_licence": false,
         "possessor_parent": false,
         "structural_token_endpoint": true,
         "subject_clause_gap_tokens": 4,
-        "structural_token_min_lower_occurrences": 3
+        "structural_token_min_lower_occurrences": 3,
+        "enumeration": "disabled",
+        "subject_gate": "disabled",
+        "subject_coreference": "disabled",
+        "object_typing_by_role": "bound_anchor",
+        "subject_typing_by_role": "disabled",
+        "possessive_is_rel_marker": false,
+        "possessor_seat": "none",
+        "object_seat": "first_typed_after_trigger"
       },
       "confidence_floor": {
         "model_proposal": 0.5,
@@ -5388,6 +5546,14 @@
         }
       },
       "model_label": "bound leader",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "none",
+      "cue_fold": [],
+      "embedded_master": "off",
+      "contradictors": [],
       "anchors__origins": [
         {
           "source": "inline",
@@ -5411,13 +5577,10 @@
       "object_types__removed": [],
       "excludes__origins": [],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": []
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "bound_offering": {
       "definition": "Contrived predicate from a Company to a Commercial Offering, formed only by a bound anchor. It exists so the offering's role weight has a binding to read.",
@@ -5453,26 +5616,33 @@
           }
         }
       ],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "literal"
+      "precision": {
+        "generic_endpoint_sieve": {
+          "enabled": "disabled"
+        },
+        "licensing_cue": {
+          "enabled": "disabled"
+        },
+        "citation_shape_sieve": {
+          "enabled": "disabled"
         }
-      ],
+      },
+      "self_loop": "refuse",
       "formation": {
         "acquirer_clause_licence": false,
         "possessor_parent": false,
         "structural_token_endpoint": true,
         "subject_clause_gap_tokens": 4,
-        "structural_token_min_lower_occurrences": 3
+        "structural_token_min_lower_occurrences": 3,
+        "enumeration": "disabled",
+        "subject_gate": "disabled",
+        "subject_coreference": "disabled",
+        "object_typing_by_role": "bound_anchor",
+        "subject_typing_by_role": "disabled",
+        "possessive_is_rel_marker": false,
+        "possessor_seat": "none",
+        "object_seat": "first_typed_after_trigger",
+        "type_signature": false
       },
       "confidence_floor": {
         "model_proposal": 0.5,
@@ -5496,6 +5666,14 @@
         }
       },
       "model_label": "bound offering",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "none",
+      "cue_fold": [],
+      "embedded_master": "off",
+      "contradictors": [],
       "anchors__origins": [
         {
           "source": "inline",
@@ -5519,13 +5697,10 @@
       "object_types__removed": [],
       "excludes__origins": [],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": []
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "bound_person": {
       "definition": "Contrived predicate from a Company to the Person who advises it, formed only by a bound anchor. It exists so the person role weight has a binding to read.",
@@ -5559,27 +5734,33 @@
           }
         }
       ],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "literal"
+      "precision": {
+        "generic_endpoint_sieve": {
+          "enabled": "disabled"
+        },
+        "licensing_cue": {
+          "enabled": "disabled"
+        },
+        "citation_shape_sieve": {
+          "enabled": "disabled"
         }
-      ],
+      },
+      "self_loop": "refuse",
       "formation": {
         "type_signature": true,
         "acquirer_clause_licence": false,
         "possessor_parent": false,
         "structural_token_endpoint": true,
         "subject_clause_gap_tokens": 4,
-        "structural_token_min_lower_occurrences": 3
+        "structural_token_min_lower_occurrences": 3,
+        "enumeration": "disabled",
+        "subject_gate": "disabled",
+        "subject_coreference": "disabled",
+        "object_typing_by_role": "bound_anchor",
+        "subject_typing_by_role": "disabled",
+        "possessive_is_rel_marker": false,
+        "possessor_seat": "none",
+        "object_seat": "first_typed_after_trigger"
       },
       "confidence_floor": {
         "model_proposal": 0.5,
@@ -5603,6 +5784,14 @@
         }
       },
       "model_label": "bound person",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "none",
+      "cue_fold": [],
+      "embedded_master": "off",
+      "contradictors": [],
       "anchors__origins": [
         {
           "source": "inline",
@@ -5626,13 +5815,10 @@
       "object_types__removed": [],
       "excludes__origins": [],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": []
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "bound_subsidiary": {
       "definition": "Contrived predicate from a Company to the Company it is a unit of, formed only by a bound anchor. It exists so the company role weight has a binding to read.",
@@ -5680,26 +5866,33 @@
           }
         }
       ],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "literal"
+      "precision": {
+        "generic_endpoint_sieve": {
+          "enabled": "disabled"
+        },
+        "licensing_cue": {
+          "enabled": "disabled"
+        },
+        "citation_shape_sieve": {
+          "enabled": "disabled"
         }
-      ],
+      },
+      "self_loop": "refuse",
       "formation": {
         "acquirer_clause_licence": false,
         "possessor_parent": true,
         "structural_token_endpoint": true,
         "subject_clause_gap_tokens": 4,
-        "structural_token_min_lower_occurrences": 3
+        "structural_token_min_lower_occurrences": 3,
+        "enumeration": "disabled",
+        "subject_gate": "disabled",
+        "subject_coreference": "disabled",
+        "object_typing_by_role": "bound_anchor",
+        "subject_typing_by_role": "disabled",
+        "possessive_is_rel_marker": false,
+        "possessor_seat": "none",
+        "object_seat": "first_typed_after_trigger",
+        "type_signature": false
       },
       "confidence_floor": {
         "model_proposal": 0.5,
@@ -5723,6 +5916,14 @@
         }
       },
       "model_label": "bound subsidiary",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "subject",
+      "cue_fold": [],
+      "embedded_master": "off",
+      "contradictors": [],
       "anchors__origins": [
         {
           "source": "inline",
@@ -5750,13 +5951,10 @@
       "object_types__removed": [],
       "excludes__origins": [],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": []
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "competes_with": {
       "definition": "When two Companies are rivals in the same market or industry.",
@@ -5768,7 +5966,7 @@
       ],
       "symmetric": true,
       "direction": "undirected",
-      "protagonist_role": null,
+      "protagonist_role": "none",
       "relation_kind": "cross_hub",
       "signal_strength": 0.3,
       "excludes": [],
@@ -5785,57 +5983,9 @@
           "source": "literal"
         }
       ],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "literal"
-        }
-      ],
       "timeline": {
         "family": "competition",
         "marks": "state"
-      },
-      "precision": {
-        "generic_endpoint_sieve": {
-          "enabled": "enabled",
-          "generic_noun_lexicon": [
-            "gpu",
-            "llm",
-            "latency",
-            "task",
-            "input",
-            "workload",
-            "memory",
-            "model",
-            "ai",
-            "kernel",
-            "inference"
-          ]
-        },
-        "licensing_cue": {
-          "enabled": "enabled",
-          "cue_window_tokens": 4,
-          "inversion_cues": [
-            "rather than",
-            "instead of",
-            "is almost absent",
-            "without"
-          ]
-        },
-        "citation_shape_sieve": {
-          "enabled": "enabled",
-          "reject_pattern": [
-            "\\bet\\s+al\\b\\.?"
-          ]
-        }
       },
       "self_loop": "refuse",
       "formation": {
@@ -5853,7 +6003,9 @@
         "structural_token_min_lower_occurrences": 3,
         "co_member_pairs": {
           "COMPANY": "refuse"
-        }
+        },
+        "subject_typing_by_role": "disabled",
+        "possessor_seat": "none"
       },
       "confidence_floor": {
         "anchor": 0.0,
@@ -5877,6 +6029,19 @@
         }
       },
       "model_label": "competes with",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "none",
+      "cue_fold": [],
+      "embedded_master": "off",
+      "contradictors": [],
+      "fields": {
+        "tense": {
+          "experimental": true
+        }
+      },
       "anchors__origins": [
         {
           "source": "inline",
@@ -5900,13 +6065,10 @@
       "object_types__removed": [],
       "excludes__origins": [],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": []
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "derives_from": {
       "definition": "When a Commercial Offering is derived from, trained on, or built on another Commercial Offering (synthetic lineage predicate of the lorem bundle).",
@@ -5918,7 +6080,7 @@
       ],
       "symmetric": false,
       "direction": "directed",
-      "protagonist_role": null,
+      "protagonist_role": "none",
       "relation_kind": "standard",
       "signal_strength": 0.3,
       "excludes": [],
@@ -5948,54 +6110,7 @@
           }
         }
       ],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "literal"
-        }
-      ],
-      "precision": {
-        "generic_endpoint_sieve": {
-          "enabled": "enabled",
-          "generic_noun_lexicon": [
-            "gpu",
-            "llm",
-            "latency",
-            "task",
-            "input",
-            "workload",
-            "memory",
-            "model",
-            "ai",
-            "kernel",
-            "inference"
-          ]
-        },
-        "licensing_cue": {
-          "enabled": "enabled",
-          "cue_window_tokens": 4,
-          "inversion_cues": [
-            "rather than",
-            "instead of",
-            "is almost absent",
-            "without"
-          ]
-        },
-        "citation_shape_sieve": {
-          "enabled": "enabled",
-          "reject_pattern": [
-            "\\bet\\s+al\\b\\.?"
-          ]
-        }
-      },
+      "self_loop": "refuse",
       "formation": {
         "enumeration": "disabled",
         "subject_gate": "disabled",
@@ -6008,7 +6123,9 @@
         "possessor_parent": false,
         "structural_token_endpoint": true,
         "subject_clause_gap_tokens": 4,
-        "structural_token_min_lower_occurrences": 3
+        "structural_token_min_lower_occurrences": 3,
+        "subject_typing_by_role": "disabled",
+        "possessor_seat": "none"
       },
       "confidence_floor": {
         "anchor": 0.0,
@@ -6032,7 +6149,14 @@
         }
       },
       "model_label": "derives from",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
       "reading_order_first_seat": "subject",
+      "cue_fold": [],
+      "embedded_master": "off",
+      "contradictors": [],
       "anchors__origins": [
         {
           "source": "inline",
@@ -6060,13 +6184,10 @@
       "object_types__removed": [],
       "excludes__origins": [],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": []
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "divested": {
       "definition": "When a Company sells off or spins off another Company or a significant business unit.",
@@ -6098,58 +6219,11 @@
           "source": "literal"
         }
       ],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "literal"
-        }
-      ],
       "timeline": {
         "family": "acquisition",
         "marks": "end"
       },
-      "precision": {
-        "generic_endpoint_sieve": {
-          "enabled": "enabled",
-          "generic_noun_lexicon": [
-            "gpu",
-            "llm",
-            "latency",
-            "task",
-            "input",
-            "workload",
-            "memory",
-            "model",
-            "ai",
-            "kernel",
-            "inference"
-          ]
-        },
-        "licensing_cue": {
-          "enabled": "enabled",
-          "cue_window_tokens": 4,
-          "inversion_cues": [
-            "rather than",
-            "instead of",
-            "is almost absent",
-            "without"
-          ]
-        },
-        "citation_shape_sieve": {
-          "enabled": "enabled",
-          "reject_pattern": [
-            "\\bet\\s+al\\b\\.?"
-          ]
-        }
-      },
+      "self_loop": "refuse",
       "formation": {
         "object_typing_by_role": "enabled",
         "enumeration": "disabled",
@@ -6163,7 +6237,9 @@
         "structural_token_endpoint": true,
         "subject_clause_gap_tokens": 4,
         "structural_token_min_lower_occurrences": 3,
-        "subject_typing_by_role": "disabled"
+        "subject_typing_by_role": "disabled",
+        "possessor_seat": "none",
+        "clause_licence_weight": "refuse"
       },
       "confidence_floor": {
         "anchor": 0.0,
@@ -6187,8 +6263,15 @@
         }
       },
       "model_label": "divested",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
       "reading_order_first_seat": "subject",
+      "cue_fold": [],
+      "embedded_master": "off",
       "seat_choice": {
+        "list_member_seat": "object",
         "weights": {
           "position": {
             "value": 0.3
@@ -6204,14 +6287,41 @@
           },
           "sentence_distance": {
             "value": 0.1
-          }
+          },
+          "coordination": 0.0,
+          "aside": 0.0,
+          "possessive": 0.0,
+          "list_member": 0.0,
+          "master_data": 0.0,
+          "filer_unwritten": 0.0,
+          "possessive_clitic": 0.0,
+          "attributive": 0.0,
+          "clause_licence": 0.0,
+          "subject_gate": 0.0,
+          "type_signature": 0.0,
+          "co_member": 0.0,
+          "contradictor": 0.0,
+          "anchor_complement": 0.0,
+          "anchor_attachment": 0.0,
+          "anchor_possessor": 0.0,
+          "birth_anchor": 0.0
         },
         "sentence_window": {
-          "anchor": 3
-        }
+          "anchor": 3,
+          "cue_claim": 0
+        },
+        "anchor_complement_seat": "none",
+        "anchor_attachment_seat": "none",
+        "anchor_possessor_seat": "none",
+        "lone_candidate_keeps_type": true,
+        "passive_voice": "swaps_seats"
       },
+      "contradictors": [],
       "fields": {
         "when": {
+          "experimental": true
+        },
+        "tense": {
           "experimental": true
         },
         "amount": {
@@ -6246,13 +6356,10 @@
         }
       ],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": []
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "holds_position_at": {
       "definition": "When a Corporate_Leader holds a specific executive, officer, or board member position at a Company.",
@@ -6308,66 +6415,11 @@
           "source": "literal"
         }
       ],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "literal"
-        },
-        {
-          "tokens": [
-            "resigned",
-            "stepped down"
-          ],
-          "source": "literal"
-        }
-      ],
       "timeline": {
         "family": "position",
         "marks": "state"
       },
-      "precision": {
-        "generic_endpoint_sieve": {
-          "enabled": "enabled",
-          "generic_noun_lexicon": [
-            "gpu",
-            "llm",
-            "latency",
-            "task",
-            "input",
-            "workload",
-            "memory",
-            "model",
-            "ai",
-            "kernel",
-            "inference"
-          ]
-        },
-        "licensing_cue": {
-          "enabled": "enabled",
-          "cue_window_tokens": 4,
-          "inversion_cues": [
-            "rather than",
-            "instead of",
-            "is almost absent",
-            "without"
-          ],
-          "require_cue_in_clause": true
-        },
-        "citation_shape_sieve": {
-          "enabled": "enabled",
-          "reject_pattern": [
-            "\\bet\\s+al\\b\\.?"
-          ]
-        }
-      },
+      "self_loop": "refuse",
       "formation": {
         "subject_gate": "enabled",
         "enumeration": "disabled",
@@ -6380,7 +6432,9 @@
         "possessor_parent": false,
         "structural_token_endpoint": true,
         "subject_clause_gap_tokens": 4,
-        "structural_token_min_lower_occurrences": 3
+        "structural_token_min_lower_occurrences": 3,
+        "subject_typing_by_role": "disabled",
+        "possessor_seat": "none"
       },
       "confidence_floor": {
         "anchor": 0.0,
@@ -6404,6 +6458,14 @@
         }
       },
       "model_label": "holds position at",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "none",
+      "cue_fold": [],
+      "embedded_master": "off",
+      "contradictors": [],
       "fields": {
         "when": {
           "experimental": true
@@ -6442,17 +6504,10 @@
       "object_types__removed": [],
       "excludes__origins": [],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "inline",
-          "removed_by_not": false
-        },
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": []
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "is_subsidiary_of": {
       "definition": "When a Company is a subsidiary or unit of another Company.",
@@ -6489,58 +6544,11 @@
           "source": "literal"
         }
       ],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "literal"
-        }
-      ],
       "timeline": {
         "family": "subsidiary",
         "marks": "state"
       },
-      "precision": {
-        "generic_endpoint_sieve": {
-          "enabled": "enabled",
-          "generic_noun_lexicon": [
-            "gpu",
-            "llm",
-            "latency",
-            "task",
-            "input",
-            "workload",
-            "memory",
-            "model",
-            "ai",
-            "kernel",
-            "inference"
-          ]
-        },
-        "licensing_cue": {
-          "enabled": "enabled",
-          "cue_window_tokens": 4,
-          "inversion_cues": [
-            "rather than",
-            "instead of",
-            "is almost absent",
-            "without"
-          ]
-        },
-        "citation_shape_sieve": {
-          "enabled": "enabled",
-          "reject_pattern": [
-            "\\bet\\s+al\\b\\.?"
-          ]
-        }
-      },
+      "self_loop": "refuse",
       "formation": {
         "enumeration": "disabled",
         "subject_gate": "disabled",
@@ -6579,8 +6587,15 @@
         }
       },
       "model_label": "is a subsidiary of",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
       "reading_order_first_seat": "subject",
+      "cue_fold": [],
+      "embedded_master": "off",
       "seat_choice": {
+        "list_member_seat": "object",
         "anchor_complement_seat": "subject",
         "anchor_possessor_seat": "object",
         "weights": {
@@ -6607,10 +6622,34 @@
           },
           "sentence_distance": {
             "value": 2.0
-          }
+          },
+          "coordination": 0.0,
+          "aside": 0.0,
+          "list_member": 0.0,
+          "master_data": 0.0,
+          "filer_unwritten": 0.0,
+          "possessive_clitic": 0.0,
+          "attributive": 0.0,
+          "clause_licence": 0.0,
+          "subject_gate": 0.0,
+          "type_signature": 0.0,
+          "co_member": 0.0,
+          "contradictor": 0.0,
+          "anchor_attachment": 0.0,
+          "birth_anchor": 0.0
         },
         "sentence_window": {
-          "anchor": 1
+          "anchor": 1,
+          "cue_claim": 0
+        },
+        "anchor_attachment_seat": "none",
+        "lone_candidate_keeps_type": true,
+        "passive_voice": "swaps_seats"
+      },
+      "contradictors": [],
+      "fields": {
+        "tense": {
+          "experimental": true
         }
       },
       "anchors__origins": [
@@ -6640,13 +6679,10 @@
       "object_types__removed": [],
       "excludes__origins": [],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": []
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "offers": {
       "definition": "When a Company provides, sells, markets, or develops a commercial product or service.",
@@ -6664,26 +6700,6 @@
       "excludes": [],
       "extraction_hints": {},
       "anchors": [],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "literal"
-        },
-        {
-          "tokens": [
-            "discontinued"
-          ],
-          "source": "literal"
-        }
-      ],
       "hierarchy": {
         "parent_seat": "subject"
       },
@@ -6691,43 +6707,7 @@
         "family": "offering",
         "marks": "state"
       },
-      "precision": {
-        "generic_endpoint_sieve": {
-          "enabled": "enabled",
-          "generic_noun_lexicon": [
-            "gpu",
-            "llm",
-            "latency",
-            "task",
-            "input",
-            "workload",
-            "memory",
-            "model",
-            "ai",
-            "kernel",
-            "inference"
-          ]
-        },
-        "licensing_cue": {
-          "enabled": "enabled",
-          "cue_window_tokens": 4,
-          "inversion_cues": [
-            "rather than",
-            "instead of",
-            "is almost absent",
-            "without"
-          ],
-          "refuse_cross_clause": true,
-          "clause_separators": [],
-          "bare_and_is_a_boundary": false
-        },
-        "citation_shape_sieve": {
-          "enabled": "enabled",
-          "reject_pattern": [
-            "\\bet\\s+al\\b\\.?"
-          ]
-        }
-      },
+      "self_loop": "refuse",
       "formation": {
         "subject_coreference": [
           "COMPANY"
@@ -6743,7 +6723,8 @@
         "possessor_parent": false,
         "structural_token_endpoint": true,
         "subject_clause_gap_tokens": 4,
-        "structural_token_min_lower_occurrences": 3
+        "structural_token_min_lower_occurrences": 3,
+        "subject_typing_by_role": "disabled"
       },
       "cues": {
         "threshold": 1.0,
@@ -6839,7 +6820,14 @@
         }
       },
       "model_label": "offers",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "none",
+      "cue_fold": [],
       "embedded_master": "subj",
+      "contradictors": [],
       "fields": {
         "tense": {
           "experimental": true
@@ -6866,17 +6854,10 @@
       "object_types__removed": [],
       "excludes__origins": [],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "inline",
-          "removed_by_not": false
-        },
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": []
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "overlap_floor_high": {
       "definition": "Contrived predicate from ALPHA to BETA. It shares its only cue with overlap_floor_low and carries the highest legal floor for that source.",
@@ -6888,7 +6869,7 @@
       ],
       "symmetric": false,
       "direction": "directed",
-      "protagonist_role": null,
+      "protagonist_role": "none",
       "relation_kind": "standard",
       "signal_strength": 0.3,
       "excludes": [
@@ -6896,26 +6877,33 @@
       ],
       "extraction_hints": {},
       "anchors": [],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "literal"
+      "precision": {
+        "generic_endpoint_sieve": {
+          "enabled": "disabled"
+        },
+        "licensing_cue": {
+          "enabled": "disabled"
+        },
+        "citation_shape_sieve": {
+          "enabled": "disabled"
         }
-      ],
+      },
+      "self_loop": "refuse",
       "formation": {
         "acquirer_clause_licence": false,
         "possessor_parent": false,
         "structural_token_endpoint": true,
         "subject_clause_gap_tokens": 4,
-        "structural_token_min_lower_occurrences": 3
+        "structural_token_min_lower_occurrences": 3,
+        "enumeration": "disabled",
+        "subject_gate": "disabled",
+        "subject_coreference": "disabled",
+        "object_typing_by_role": "bound_anchor",
+        "subject_typing_by_role": "disabled",
+        "possessive_is_rel_marker": false,
+        "possessor_seat": "none",
+        "object_seat": "first_typed_after_trigger",
+        "type_signature": false
       },
       "confidence_floor": {
         "model_proposal": 0.5,
@@ -6939,6 +6927,14 @@
         }
       },
       "model_label": "overlap floor high",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "none",
+      "cue_fold": [],
+      "embedded_master": "off",
+      "contradictors": [],
       "anchors__origins": [],
       "anchors__removed": [],
       "subject_types__origins": [
@@ -6962,13 +6958,10 @@
         }
       ],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": []
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     },
     "overlap_floor_low": {
       "definition": "Contrived predicate from ALPHA to BETA. It shares its only cue with overlap_floor_high and keeps the bootstrap floor.",
@@ -6980,7 +6973,7 @@
       ],
       "symmetric": false,
       "direction": "directed",
-      "protagonist_role": null,
+      "protagonist_role": "none",
       "relation_kind": "standard",
       "signal_strength": 0.3,
       "excludes": [
@@ -6988,26 +6981,33 @@
       ],
       "extraction_hints": {},
       "anchors": [],
-      "negation": [
-        {
-          "tokens": [
-            "not",
-            "no longer",
-            "formerly",
-            "former",
-            "previously",
-            "ceased to",
-            "ceased"
-          ],
-          "source": "literal"
+      "precision": {
+        "generic_endpoint_sieve": {
+          "enabled": "disabled"
+        },
+        "licensing_cue": {
+          "enabled": "disabled"
+        },
+        "citation_shape_sieve": {
+          "enabled": "disabled"
         }
-      ],
+      },
+      "self_loop": "refuse",
       "formation": {
         "acquirer_clause_licence": false,
         "possessor_parent": false,
         "structural_token_endpoint": true,
         "subject_clause_gap_tokens": 4,
-        "structural_token_min_lower_occurrences": 3
+        "structural_token_min_lower_occurrences": 3,
+        "enumeration": "disabled",
+        "subject_gate": "disabled",
+        "subject_coreference": "disabled",
+        "object_typing_by_role": "bound_anchor",
+        "subject_typing_by_role": "disabled",
+        "possessive_is_rel_marker": false,
+        "possessor_seat": "none",
+        "object_seat": "first_typed_after_trigger",
+        "type_signature": false
       },
       "confidence_floor": {
         "model_proposal": 0.5,
@@ -7031,6 +7031,14 @@
         }
       },
       "model_label": "overlap floor low",
+      "seat_prior_seeding_floor": {
+        "subject": "any",
+        "object": "any"
+      },
+      "reading_order_first_seat": "none",
+      "cue_fold": [],
+      "embedded_master": "off",
+      "contradictors": [],
       "anchors__origins": [],
       "anchors__removed": [],
       "subject_types__origins": [
@@ -7054,13 +7062,10 @@
         }
       ],
       "excludes__removed": [],
-      "negation__origins": [
-        {
-          "source": "inline",
-          "removed_by_not": false
-        }
-      ],
-      "negation__removed": []
+      "cue_fold__origins": [],
+      "cue_fold__removed": [],
+      "contradictors__origins": [],
+      "contradictors__removed": []
     }
   },
   "protagonist": {
@@ -7072,10 +7077,7 @@
           "our",
           "we"
         ],
-        "source": "literal",
-        "use": "resolve",
-        "referent": "protagonist",
-        "match": "whole_surface"
+        "source": "literal"
       }
     ],
     "declared_name_min_chars": 2,
@@ -7103,147 +7105,38 @@
       "weight": {
         "value": 0.5,
         "lineage": "bootstrap"
-      }
+      },
+      "signal_weights": {
+        "type_evidence": 1.0,
+        "name_case": 1.0,
+        "document_corroboration": 1.0,
+        "embedded_master": 1.0
+      },
+      "midpoint": 0.5
     }
   },
-  "gliner_label_mode": "plain_set",
   "ner_models": {
-    "models": [
-      {
-        "name": "en_core_web_sm",
-        "version": "3.8.0",
-        "artifact_sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
-        "language": "en",
-        "roles": [
-          "syntax",
-          "ner"
-        ],
-        "load_overrides": {},
-        "overrides_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-        "label_map": {
-          "CARDINAL": "drop",
-          "DATE": "drop",
-          "EVENT": "EVENT",
-          "FAC": "drop",
-          "GPE": "drop",
-          "LANGUAGE": "drop",
-          "LAW": "drop",
-          "LOC": "drop",
-          "MONEY": "drop",
-          "NORP": "NORP",
-          "ORDINAL": "drop",
-          "ORG": "ORG",
-          "PERCENT": "drop",
-          "PERSON": "PERSON",
-          "PRODUCT": "PRODUCT",
-          "QUANTITY": "drop",
-          "TIME": "drop",
-          "WORK_OF_ART": "drop"
-        },
-        "artifact_url": "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
-        "artifact_kind": "wheel",
-        "labels": [
-          "CARDINAL",
-          "DATE",
-          "EVENT",
-          "FAC",
-          "GPE",
-          "LANGUAGE",
-          "LAW",
-          "LOC",
-          "MONEY",
-          "NORP",
-          "ORDINAL",
-          "ORG",
-          "PERCENT",
-          "PERSON",
-          "PRODUCT",
-          "QUANTITY",
-          "TIME",
-          "WORK_OF_ART"
-        ],
-        "license": "MIT",
-        "attribution_notice": "Copyright 2021 ExplosionAI GmbH\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n# OntoNotes 5\n\n* Author: Ralph Weischedel, Martha Palmer, Mitchell Marcus, Eduard Hovy, Sameer Pradhan, Lance Ramshaw, Nianwen Xue, Ann Taylor, Jeff Kaufman, Michelle Franchini, Mohammed El-Bachouti, Robert Belvin, Ann Houston\n* URL: https://catalog.ldc.upenn.edu/LDC2013T19\n* License: commercial (licensed by Explosion)\n\n```\n```\n\n\n\n\n# ClearNLP Constituent-to-Dependency Conversion\n\n* Author: Emory University\n* URL: https://github.com/clir/clearnlp-guidelines/blob/master/md/components/dependency_conversion.md\n* License: Citation provided for reference, no code packaged with model\n\n```\n```\n\n\n\n\n# WordNet 3.0\n\n* Author: Princeton University\n* URL: https://wordnet.princeton.edu/\n* License: WordNet 3.0 License\n\n```\nWordNet Release 3.0\n\nThis software and database is being provided to you, the LICENSEE, by  \nPrinceton University under the following license.  By obtaining, using  \nand/or copying this software and database, you agree that you have  \nread, understood, and will comply with these terms and conditions.:  \n  \nPermission to use, copy, modify and distribute this software and  \ndatabase and its documentation for any purpose and without fee or  \nroyalty is hereby granted, provided that you agree to comply with  \nthe following copyright notice and statements, including the disclaimer,  \nand that the same appear on ALL copies of the software, database and  \ndocumentation, including modifications that you make for internal  \nuse or for distribution.  \n  \nWordNet 3.0 Copyright 2006 by Princeton University.  All rights reserved.  \n  \nTHIS SOFTWARE AND DATABASE IS PROVIDED \"AS IS\" AND PRINCETON  \nUNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR  \nIMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, PRINCETON  \nUNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES OF MERCHANT-  \nABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE  \nOF THE LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT  \nINFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR  \nOTHER RIGHTS.  \n  \nThe name of Princeton University or Princeton may not be used in  \nadvertising or publicity pertaining to distribution of the software  \nand/or database.  Title to copyright in this software, database and  \nany associated documentation shall at all times remain with  \nPrinceton University and LICENSEE agrees to preserve same.```\n\n\n\n\n",
-        "attribution_notice_sha256": "085067d66372d9603f82df861bb69b8dbbf2f82e1696fa7e328702b235fc1d61",
-        "label_kinds": {
-          "CARDINAL": {
-            "kind": "metadata",
-            "definition": "Numerals that do not fall under another type"
-          },
-          "DATE": {
-            "kind": "metadata",
-            "definition": "Absolute or relative dates or periods"
-          },
-          "EVENT": {
-            "kind": "entity",
-            "definition": "Named hurricanes, battles, wars, sports events, etc."
-          },
-          "FAC": {
-            "kind": "entity",
-            "definition": "Buildings, airports, highways, bridges, etc."
-          },
-          "GPE": {
-            "kind": "entity",
-            "definition": "Countries, cities, states"
-          },
-          "LANGUAGE": {
-            "kind": "entity",
-            "definition": "Any named language"
-          },
-          "LAW": {
-            "kind": "entity",
-            "definition": "Named documents made into laws."
-          },
-          "LOC": {
-            "kind": "entity",
-            "definition": "Non-GPE locations, mountain ranges, bodies of water"
-          },
-          "MONEY": {
-            "kind": "metadata",
-            "definition": "Monetary values, including unit"
-          },
-          "NORP": {
-            "kind": "entity",
-            "definition": "Nationalities or religious or political groups"
-          },
-          "ORDINAL": {
-            "kind": "metadata",
-            "definition": "\"first\", \"second\", etc."
-          },
-          "ORG": {
-            "kind": "entity",
-            "definition": "Companies, agencies, institutions, etc."
-          },
-          "PERCENT": {
-            "kind": "metadata",
-            "definition": "Percentage, including \"%\""
-          },
-          "PERSON": {
-            "kind": "entity",
-            "definition": "People, including fictional"
-          },
-          "PRODUCT": {
-            "kind": "entity",
-            "definition": "Objects, vehicles, foods, etc. (not services)"
-          },
-          "QUANTITY": {
-            "kind": "metadata",
-            "definition": "Measurements, as of weight or distance"
-          },
-          "TIME": {
-            "kind": "metadata",
-            "definition": "Times smaller than a day"
-          },
-          "WORK_OF_ART": {
-            "kind": "entity",
-            "definition": "Titles of books, songs, etc."
-          }
-        }
-      }
-    ],
+    "label_map": {
+      "CARDINAL": "drop",
+      "DATE": "drop",
+      "EVENT": "EVENT",
+      "FAC": "drop",
+      "GPE": "drop",
+      "LANGUAGE": "drop",
+      "LAW": "drop",
+      "LOC": "drop",
+      "MONEY": "drop",
+      "NORP": "NORP",
+      "ORDINAL": "drop",
+      "ORG": "ORG",
+      "PERCENT": "drop",
+      "PERSON": "PERSON",
+      "PRODUCT": "PRODUCT",
+      "QUANTITY": "drop",
+      "TIME": "drop",
+      "WORK_OF_ART": "drop"
+    },
     "merge": "vote",
-    "by_genre": {},
-    "digest": "032d0859188a4de770f01c6dab9d7af99c29cec22016550d45d182d37ef6a06f",
     "dependency_roles": {
       "subject": [
         "nsubj",
@@ -7345,6 +7238,28 @@
       ],
       "verb_tags": [
         "VERB"
+      ],
+      "coordinator": [
+        "cc"
+      ],
+      "punctuation": [
+        "punct"
+      ],
+      "negation": [
+        "neg"
+      ],
+      "auxiliary": [
+        "aux",
+        "auxpass",
+        "aux:pass"
+      ],
+      "clause_opener": [
+        "mark"
+      ],
+      "statement_complement": [
+        "xcomp",
+        "ccomp",
+        "csubj"
       ],
       "auxiliary_tags": [
         "AUX"
@@ -7627,6 +7542,58 @@
           "removed_by_not": false
         }
       ],
+      "coordinator": [
+        {
+          "source": "inline",
+          "removed_by_not": false
+        }
+      ],
+      "punctuation": [
+        {
+          "source": "inline",
+          "removed_by_not": false
+        }
+      ],
+      "negation": [
+        {
+          "source": "inline",
+          "removed_by_not": false
+        }
+      ],
+      "auxiliary": [
+        {
+          "source": "inline",
+          "removed_by_not": false
+        },
+        {
+          "source": "inline",
+          "removed_by_not": false
+        },
+        {
+          "source": "inline",
+          "removed_by_not": false
+        }
+      ],
+      "clause_opener": [
+        {
+          "source": "inline",
+          "removed_by_not": false
+        }
+      ],
+      "statement_complement": [
+        {
+          "source": "inline",
+          "removed_by_not": false
+        },
+        {
+          "source": "inline",
+          "removed_by_not": false
+        },
+        {
+          "source": "inline",
+          "removed_by_not": false
+        }
+      ],
       "auxiliary_tags": [
         {
           "source": "inline",
@@ -7680,6 +7647,12 @@
       "name_part": [],
       "determiner": [],
       "verb_tags": [],
+      "coordinator": [],
+      "punctuation": [],
+      "negation": [],
+      "auxiliary": [],
+      "clause_opener": [],
+      "statement_complement": [],
       "auxiliary_tags": [],
       "pronoun_tags": [],
       "adposition_tags": [],
@@ -7706,6 +7679,211 @@
       "lineage": "bootstrap"
     }
   },
+  "relationship_defaults": {
+    "precision": {
+      "generic_endpoint_sieve": {
+        "enabled": "enabled",
+        "generic_noun_lexicon": [
+          "gpu",
+          "llm",
+          "latency",
+          "task",
+          "input",
+          "workload",
+          "memory",
+          "model",
+          "ai",
+          "kernel",
+          "inference"
+        ],
+        "generic_noun_lexicon__origins": [
+          {
+            "source": "inline",
+            "removed_by_not": false
+          },
+          {
+            "source": "inline",
+            "removed_by_not": false
+          },
+          {
+            "source": "inline",
+            "removed_by_not": false
+          },
+          {
+            "source": "inline",
+            "removed_by_not": false
+          },
+          {
+            "source": "inline",
+            "removed_by_not": false
+          },
+          {
+            "source": "inline",
+            "removed_by_not": false
+          },
+          {
+            "source": "inline",
+            "removed_by_not": false
+          },
+          {
+            "source": "inline",
+            "removed_by_not": false
+          },
+          {
+            "source": "inline",
+            "removed_by_not": false
+          },
+          {
+            "source": "inline",
+            "removed_by_not": false
+          },
+          {
+            "source": "inline",
+            "removed_by_not": false
+          }
+        ],
+        "generic_noun_lexicon__removed": []
+      },
+      "licensing_cue": {
+        "enabled": "enabled",
+        "cue_window_tokens": 4,
+        "inversion_cues": [
+          "rather than",
+          "instead of",
+          "without"
+        ],
+        "contrast_weight": 1.0,
+        "weight": "refuse",
+        "refuse_cross_clause": true,
+        "require_cue_in_clause": true,
+        "clause_separators": [],
+        "bare_and_is_a_boundary": false,
+        "inversion_cues__origins": [
+          {
+            "source": "linguistic/en@7.0.0#contrast_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#contrast_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#contrast_markers",
+            "removed_by_not": false
+          }
+        ],
+        "inversion_cues__removed": []
+      },
+      "assertion": {
+        "enabled": "enabled",
+        "denial_words": [
+          "no",
+          "neither",
+          "at no time",
+          "fail to",
+          "failed to",
+          "declined to",
+          "denied",
+          "abandoned"
+        ],
+        "denial_weight": 1.0,
+        "speculation_words": [
+          "may",
+          "could",
+          "would",
+          "considering",
+          "if"
+        ],
+        "speculation_weight": 1.0,
+        "marker_links": 1,
+        "statement_links": 1,
+        "denial_words__origins": [
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#negation_markers",
+            "removed_by_not": false
+          }
+        ],
+        "denial_words__removed": [],
+        "speculation_words__origins": [
+          {
+            "source": "linguistic/en@7.0.0#speculation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#speculation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#speculation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#speculation_markers",
+            "removed_by_not": false
+          },
+          {
+            "source": "linguistic/en@7.0.0#speculation_markers",
+            "removed_by_not": false
+          }
+        ],
+        "speculation_words__removed": []
+      },
+      "citation_shape_sieve": {
+        "enabled": "enabled",
+        "reject_pattern": [
+          {
+            "key": "et_al",
+            "pattern": "\\bet\\s+al\\b\\.?",
+            "meaning": "\"et al.\" after a name cites a work by its first author; the Latin words are written in papers of many languages.",
+            "enabled": true
+          }
+        ],
+        "reject_pattern__origins": [
+          {
+            "source": "linguistic/global@1.0.0#citation_patterns",
+            "removed_by_not": false
+          }
+        ],
+        "reject_pattern__removed": []
+      }
+    }
+  },
+  "relation_model": {
+    "entity_threshold": 0.3,
+    "relation_threshold": null,
+    "labels_per_pair": {
+      "typed_pair": 1,
+      "anchor": 3
+    }
+  },
   "mentions_record": {
     "enabled": false,
     "labels": [
@@ -7722,8 +7900,7 @@
         "kind": "anchors",
         "paths": [
           "ontology.<SPACY_TYPE>.anchors",
-          "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.anchors",
-          "relationships.<REL_NAME>.anchors"
+          "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.anchors"
         ],
         "effect": "votes",
         "removes_when": [
@@ -7734,6 +7911,13 @@
             "surface": "strip"
           }
         ]
+      },
+      {
+        "kind": "relationship_anchors",
+        "paths": [
+          "relationships.<REL_NAME>.anchors"
+        ],
+        "effect": "votes"
       },
       {
         "kind": "keywords",
@@ -7753,13 +7937,20 @@
       {
         "kind": "stoplist",
         "paths": [
-          "ontology.<SPACY_TYPE>.stoplist",
-          "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.stoplist"
+          "ontology.<SPACY_TYPE>.stoplist.whole_surface",
+          "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.stoplist.whole_surface",
+          "ontology.<SPACY_TYPE>.stoplist.last_word",
+          "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.stoplist.last_word"
         ],
-        "effect": "removes",
-        "applies_when": {
-          "match": "whole_surface"
-        }
+        "effect": "removes"
+      },
+      {
+        "kind": "stoplist_evidence",
+        "paths": [
+          "ontology.<SPACY_TYPE>.stoplist.compositional",
+          "ontology.<SPACY_TYPE>.<DOMAIN_TYPE>.stoplist.compositional"
+        ],
+        "effect": "votes"
       },
       {
         "kind": "suppress",
@@ -7781,8 +7972,15 @@
     "mentions_record",
     "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth",
     "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth_by_genre",
+    "relationship_defaults.precision.licensing_cue.bare_and_is_a_boundary",
+    "relationship_defaults.precision.licensing_cue.clause_separators",
+    "relationship_defaults.precision.licensing_cue.refuse_cross_clause",
+    "relationship_defaults.precision.licensing_cue.require_cue_in_clause",
+    "relationship_defaults.precision.licensing_cue.weight",
     "relationships.acquired.fields.amount",
     "relationships.acquired.fields.tense",
+    "relationships.acquired.fields.title",
+    "relationships.acquired.fields.version",
     "relationships.acquired.fields.when",
     "relationships.acquired.formation.clause_licence_weight",
     "relationships.acquired.precision.licensing_cue.weight",
@@ -7790,29 +7988,44 @@
     "relationships.acquired.seat_choice.weights.sentence_distance",
     "relationships.acquired.timeline",
     "relationships.advises.timeline",
+    "relationships.competes_with.fields.amount",
+    "relationships.competes_with.fields.tense",
+    "relationships.competes_with.fields.title",
+    "relationships.competes_with.fields.version",
+    "relationships.competes_with.fields.when",
     "relationships.competes_with.timeline",
     "relationships.divested.fields.amount",
+    "relationships.divested.fields.tense",
+    "relationships.divested.fields.title",
+    "relationships.divested.fields.version",
     "relationships.divested.fields.when",
+    "relationships.divested.formation.clause_licence_weight",
     "relationships.divested.seat_choice.sentence_window",
     "relationships.divested.seat_choice.weights.sentence_distance",
     "relationships.divested.timeline",
+    "relationships.holds_position_at.fields.amount",
     "relationships.holds_position_at.fields.tense",
     "relationships.holds_position_at.fields.title",
+    "relationships.holds_position_at.fields.version",
     "relationships.holds_position_at.fields.when",
-    "relationships.holds_position_at.precision.licensing_cue.require_cue_in_clause",
     "relationships.holds_position_at.timeline",
+    "relationships.is_subsidiary_of.fields.amount",
+    "relationships.is_subsidiary_of.fields.tense",
+    "relationships.is_subsidiary_of.fields.title",
+    "relationships.is_subsidiary_of.fields.version",
+    "relationships.is_subsidiary_of.fields.when",
     "relationships.is_subsidiary_of.seat_choice.sentence_window",
     "relationships.is_subsidiary_of.seat_choice.weights.sentence_distance",
     "relationships.is_subsidiary_of.timeline",
+    "relationships.offers.fields.amount",
     "relationships.offers.fields.tense",
+    "relationships.offers.fields.title",
     "relationships.offers.fields.version",
-    "relationships.offers.precision.licensing_cue.bare_and_is_a_boundary",
-    "relationships.offers.precision.licensing_cue.clause_separators",
-    "relationships.offers.precision.licensing_cue.refuse_cross_clause",
+    "relationships.offers.fields.when",
     "relationships.offers.timeline"
   ],
   "compile_provenance": {
-    "source_digest": "d2e41c7f4a191e03",
+    "source_digest": "c3222314c3c323dc",
     "master_snapshots": [
       {
         "type": "COMMERCIAL_OFFERING",
@@ -7830,7 +8043,16 @@
       }
     ],
     "list_fields": {
-      "files": {},
+      "files": {
+        "linguistic/en@7.0.0": {
+          "path": "linguistic/en@7.0.0.yaml",
+          "sha256": "92c63a002badc9bb0e0d68112ae421014112fb788acad9729ddaf9965eb11c98"
+        },
+        "linguistic/global@1.0.0": {
+          "path": "linguistic/global@1.0.0.yaml",
+          "sha256": "c66c2c33fbe5e08e6f4d1b9cf99a0e8140055adafcf5cde617d972d56956ec8f"
+        }
+      },
       "includes": [],
       "resolver": {
         "module": "kgspin_core.compile.includes",
@@ -90284,6 +90506,176 @@
       }
     ],
     "indefinite_determiners__removed": [],
+    "determiners": [
+      "her",
+      "his",
+      "its",
+      "my",
+      "our",
+      "that",
+      "the",
+      "their",
+      "these",
+      "this",
+      "those",
+      "whose",
+      "your",
+      "a",
+      "an",
+      "another",
+      "any",
+      "each",
+      "either",
+      "enough",
+      "every",
+      "few",
+      "fewer",
+      "less",
+      "little",
+      "many",
+      "more",
+      "most",
+      "much",
+      "neither",
+      "no",
+      "several",
+      "some"
+    ],
+    "determiners__origins": [
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      }
+    ],
+    "determiners__removed": [],
     "abbreviations": [
       "Assn",
       "D.D.S",
@@ -91804,6 +92196,9 @@
       }
     ],
     "list_delimiters__removed": [],
+    "list_introducers": [],
+    "list_introducers__origins": [],
+    "list_introducers__removed": [],
     "name_connectives": [
       "and",
       "for",
@@ -92156,6 +92551,356 @@
     },
     "relative_pronoun__removed": {
       "PronType": []
+    },
+    "name_titles": [
+      "Mr.",
+      "Mrs.",
+      "Ms.",
+      "Miss",
+      "Mx.",
+      "Dr.",
+      "Prof.",
+      "Rev.",
+      "Hon.",
+      "Sir",
+      "Dame",
+      "Lord",
+      "Lady",
+      "Madam",
+      "Ma'am",
+      "Adm.",
+      "Capt.",
+      "Cmdr.",
+      "Col.",
+      "Cpl.",
+      "Gen.",
+      "Lt.",
+      "Maj.",
+      "Pvt.",
+      "Sgt."
+    ],
+    "name_titles__origins": [
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      }
+    ],
+    "name_titles__removed": [],
+    "person_name_patterns": [
+      {
+        "key": "capitalised_run",
+        "pattern": "^(?:\\p{Lu}[.,]*|\\p{Lu}(?!\\p{Lu})(?=\\S*\\p{Ll})\\S+)(?:(?: (?:\\p{Lu}[.,]*|\\p{Lu}(?!\\p{Lu})(?=\\S*\\p{Ll})\\S+|[.,]*\\p{Ll}{1,3}[.,]*))* (?:\\p{Lu}[.,]*|\\p{Lu}(?!\\p{Lu})(?=\\S*\\p{Ll})\\S+|[.,]*[IVX]+[.,]*))?$",
+        "meaning": "One or more words, each an initial or a capital followed by lower-case letters. Inside the name a word of one to three lower-case letters may stand (\"van\", \"de\"). The last word may be a roman numeral.",
+        "enabled": true
+      },
+      {
+        "key": "capitals_run",
+        "pattern": "^(?:(?!\\S*\\p{Ll})\\S*\\p{Lu}\\S*|[.,]*\\p{L}[.,]*)(?: (?:(?!\\S*\\p{Ll})\\S*\\p{Lu}\\S*|[.,]*\\p{L}[.,]*))+$",
+        "meaning": "Two or more words written wholly in capitals, as on a signature line. One word in capitals does not match.",
+        "enabled": true
+      }
+    ],
+    "person_name_patterns__origins": [
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      }
+    ],
+    "person_name_patterns__removed": [],
+    "initial_patterns": [
+      {
+        "key": "initial",
+        "pattern": "^\\p{Lu}\\.$",
+        "meaning": "A single capital and its full stop stands for a given name.",
+        "enabled": true
+      }
+    ],
+    "initial_patterns__origins": [
+      {
+        "source": "inline",
+        "removed_by_not": false
+      }
+    ],
+    "initial_patterns__removed": [],
+    "joined_initials_patterns": [
+      {
+        "key": "joined_initials",
+        "pattern": "^(?:\\p{Lu}\\.){2,}$",
+        "meaning": "Two or more capitals, each with its full stop, written with no space between them.",
+        "enabled": true
+      }
+    ],
+    "joined_initials_patterns__origins": [
+      {
+        "source": "inline",
+        "removed_by_not": false
+      }
+    ],
+    "joined_initials_patterns__removed": [],
+    "generation_suffixes": [
+      "Jr.",
+      "Sr.",
+      "Jnr.",
+      "Snr.",
+      "Junior",
+      "Senior",
+      "I",
+      "II",
+      "III",
+      "IV",
+      "V",
+      "VI",
+      "VII",
+      "VIII",
+      "IX",
+      "X",
+      "XI",
+      "XII",
+      "XIII",
+      "XIV",
+      "XV",
+      "XVI",
+      "XVII",
+      "XVIII",
+      "XIX",
+      "XX",
+      "XXI",
+      "XXII",
+      "XXIII",
+      "XXIV",
+      "XXV"
+    ],
+    "generation_suffixes__origins": [
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      },
+      {
+        "source": "inline",
+        "removed_by_not": false
+      }
+    ],
+    "generation_suffixes__removed": [],
+    "family_name_position": "last",
+    "family_name_position__origins": {
+      "source": "inline",
+      "removed_by_not": false
     }
   }
 }

@@ -2,7 +2,7 @@
 
 - No flow caps the distinct names of a whole document (`birth_slugs.policy.top_k`).
 - The relation model runs after the last step that finds a name before typing (`claim_spans`).
-- The lorem bed's fan-out flow is fan_out_deep with the one change its header states.
+- The lorem bed's fan-out flow is fan_out_deep with the changes its header states.
 - Passage LD01 is long enough for a cap on names to drop the names its relationships are about.
 """
 
@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FLOWS = ROOT / "references/flows"
 BED = ROOT / "references/beds/lorem"
 LOREM_FAN_OUT = BED / "flow/variants/lorem_fan_out.FLOW.yaml"
+LOREM_RAPID = BED / "flow/variants/lorem_rapid.FLOW.yaml"
+LOREM_FAN_OUT_RAPID = BED / "flow/variants/lorem_fan_out_rapid.FLOW.yaml"
 ALL_FLOWS = [*sorted(FLOWS.glob("*.FLOW.yaml")), *sorted((BED / "flow").rglob("*.FLOW.yaml"))]
 
 
@@ -41,12 +43,14 @@ def test_the_relation_model_runs_after_the_span_claim(path):
         assert names.index("claim_spans") < names.index("enrich_relation_model")
 
 
-def test_the_lorem_fan_out_flow_is_fan_out_deep_with_graduation_floor_zero():
-    lorem, deep = _steps(LOREM_FAN_OUT), _steps(FLOWS / "fan_out_deep.FLOW.yaml")
-    admit = next(s for s in deep if s["step"] == "admit")
+@pytest.mark.parametrize("variant,shipped", [(LOREM_FAN_OUT, "fan_out_deep"), (LOREM_RAPID, "discovery_rapid"),
+                                             (LOREM_FAN_OUT_RAPID, "fan_out_rapid")])
+def test_a_lorem_flow_variant_is_its_shipped_flow_with_its_one_change(variant, shipped):
+    lorem, steps = _steps(variant), _steps(FLOWS / f"{shipped}.FLOW.yaml")
+    admit = next(s for s in steps if s["step"] == "admit")
     assert admit["graduation"] == {"min_rel_support": 1}
     admit["graduation"] = {"min_rel_support": 0}
-    assert lorem == deep
+    assert lorem == steps
 
 
 def test_the_long_passage_holds_more_names_than_a_cap_could_keep():

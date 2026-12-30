@@ -1,0 +1,144 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CR01",
+ "entities": [
+  {
+   "name": "Velquor Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "name": "Trisken Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "name": "Ombrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "name": "Dravane Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "name": "Velquor Corporation Solvane Engine",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "name": "Trisken Corporation Kestrine Console",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "name": "Ombrel Corporation Murell Kit",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "name": "Dravane Corporation Tovrin Suite",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "CR01"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Velquor Corporation",
+   "predicate": "offers",
+   "object": "Velquor Corporation Solvane Engine",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "subject": "Trisken Corporation",
+   "predicate": "offers",
+   "object": "Trisken Corporation Kestrine Console",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "subject": "Ombrel Corporation",
+   "predicate": "offers",
+   "object": "Ombrel Corporation Murell Kit",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "subject": "Dravane Corporation",
+   "predicate": "offers",
+   "object": "Dravane Corporation Tovrin Suite",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "subject": "Dravane Corporation",
+   "predicate": "competes_with",
+   "object": "Ombrel Corporation",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "subject": "Dravane Corporation",
+   "predicate": "competes_with",
+   "object": "Trisken Corporation",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "subject": "Dravane Corporation",
+   "predicate": "competes_with",
+   "object": "Velquor Corporation",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "subject": "Ombrel Corporation",
+   "predicate": "competes_with",
+   "object": "Trisken Corporation",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "subject": "Ombrel Corporation",
+   "predicate": "competes_with",
+   "object": "Velquor Corporation",
+   "passages": [
+    "CR01"
+   ]
+  },
+  {
+   "subject": "Trisken Corporation",
+   "predicate": "competes_with",
+   "object": "Velquor Corporation",
+   "passages": [
+    "CR01"
+   ]
+  }
+ ]
+}

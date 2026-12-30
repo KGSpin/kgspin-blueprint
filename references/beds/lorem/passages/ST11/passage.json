@@ -1,0 +1,8 @@
+{
+ "passage": "ST11",
+ "fields": [
+  "ontology.PRODUCT.anchors[0].birth_max_tokens"
+ ],
+ "bundle_variant": "case-names",
+ "note": "ST07 for an anchor every kind of product shares, with three words at most."
+}

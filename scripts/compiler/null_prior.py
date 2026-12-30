@@ -4,31 +4,31 @@ Part of the master-data layer's second phase (2026-11-02). The key is
 `identity_resolution.null_prior`, beside the other identity-at-the-seat levers, not under the BOOTSTRAP_ONLY
 `identity` container.
 
-  identity_resolution.null_prior            {arm, weight_source, weight}; ABSENT = off
+  identity_resolution.null_prior            {arm, weight_source, weight, signal_weights, midpoint}
       arm             enum off | on                                  (BOOTSTRAP_ONLY: the bundle author arms it)
       weight_source   enum declared | lexicon_flag | edit_log_derived
       weight          {value: [0, 1], lineage?: bootstrap | universal_row | measured} (value TUNABLE, lineage BOOTSTRAP_ONLY)
+      signal_weights  {<signal>: [0, 1]} for each of the four signals         (TUNABLE, from 6.3.55)
+      midpoint        [0, 1]                                                  (TUNABLE, from 6.3.55)
   identity_resolution.null_prior_by_genre   map <GENRE_ID> -> the same record, keyed by genre ids of record
 
 ONE READER FOR BOTH GATES, in the form `embedded_master` set: `Conformance` (validate) and `compile`
 (compile) ask this module. Refused from 6.3.33, each with a structured key:
 
-  * `weight_missing`     `weight_source: declared` and no `weight` — the bundle names the number or nothing does;
+  * `weight_missing`     `weight_source: declared` and no `weight`;
   * `weight_unexpected`  a `weight` under any other source (or none): a lexicon flag or an edit-log derivation
                          supplies the number at run time, so a declared one would be a second, silent authority;
   * `genre_unknown`      a `null_prior_by_genre` key that is not a genre id of record;
-  * `range`              `weight.value` not a finite number in [0, 1];
+  * `range`              `weight.value`, a signal's weight or `midpoint` not a finite number in [0, 1];
   * `value`              everything else about the shape: a record that is not a map, an unknown key, an `arm`,
                          `weight_source` or `lineage` outside its enum, a `weight` that is not exactly
                          `{value, lineage?}`, an armed record with no `weight_source`.
 
 NO LOADER MATERIALISES A NUMBER: nothing here or in the compiler supplies a default weight (the hierarchy rule).
 
-THE CARRY (`carried`). `identity_resolution` is carried verbatim from 6.3.19. From 6.3.33 the two null-prior keys
-ride inside it ONLY WHEN SOMETHING IS ARMED — the base record or any genre override says `arm: on`. When nothing
-is armed, both keys are elided, so an instance with the key absent and the same instance with `arm: off` compile to
-the same bytes (modulo the instance's own digest and version stamps), and core reads "absent" in both cases.
-A genre override saying `off` under an armed base is carried: there it is a decision, not a no-op.
+THE CARRY. `identity_resolution` is carried verbatim. `signal_weights` (one number for each of the four signals) and
+`midpoint` are required rows of the schema on the base record (`scripts/compiler/required.py`), and required here of an
+armed genre record, which is whole.
 """
 
 from __future__ import annotations
@@ -41,7 +41,8 @@ from . import model_labels as model_labels_mod
 CONTAINER = "identity_resolution"
 SLOT = "null_prior"
 GENRE_SLOT = "null_prior_by_genre"
-FIELDS = ("arm", "weight_source", "weight")
+FIELDS = ("arm", "weight_source", "weight", "signal_weights", "midpoint")
+SIGNALS = ("type_evidence", "name_case", "document_corroboration", "embedded_master")
 ARMS = ("off", "on")
 SOURCES = ("declared", "lexicon_flag", "edit_log_derived")
 DECLARED = "declared"
@@ -75,17 +76,19 @@ def declares(doc: dict) -> bool:
 
 def _record_problems(where: str, record: object) -> list[str]:
     if not isinstance(record, dict):
-        return [f"{BAD_VALUE} {where} is {record!r}; the schema declares a map {{arm, weight_source, weight}}"]
+        return [f"{BAD_VALUE} {where} is {record!r}; the schema declares a map {{{', '.join(FIELDS)}}}"]
     out: list[str] = []
     unknown = sorted(str(k) for k in record if k not in FIELDS)
     if unknown:
         out.append(f"{BAD_VALUE} {where} carries unknown key(s) {unknown}; the schema declares {list(FIELDS)}")
-    arm = record.get("arm", "off")
-    if not (isinstance(arm, str) and arm in ARMS):
+    arm = record.get("arm")
+    if "arm" not in record:
+        out.append(f"{BAD_VALUE} {where}.arm is absent; every record says {' or '.join(ARMS)}")
+    elif not (isinstance(arm, str) and arm in ARMS):
         hint = ("; YAML 1.1 reads an unquoted on/off as a boolean, so quote it (`arm: \"off\"`)"
                 if isinstance(arm, bool) else "")
-        out.append(f"{BAD_VALUE} {where}.arm is {arm!r}; the schema declares exactly the strings {list(ARMS)} "
-                   f"(absent = off){hint}")
+        out.append(f"{BAD_VALUE} {where}.arm is {arm!r}; the schema declares exactly the strings {list(ARMS)}"
+                   f"{hint}")
     source = record.get("weight_source")
     if "weight_source" in record and not (isinstance(source, str) and source in SOURCES):
         out.append(f"{BAD_VALUE} {where}.weight_source is {source!r}; the schema declares exactly {list(SOURCES)}")
@@ -101,7 +104,20 @@ def _record_problems(where: str, record: object) -> list[str]:
                    "supplies it otherwise)")
     if "weight" in record:
         out.extend(_weight_problems(f"{where}.weight", record["weight"]))
+    signals = record.get("signal_weights")
+    if "signal_weights" in record and not (isinstance(signals, dict) and set(signals) == set(SIGNALS)):
+        out.append(f"{BAD_VALUE} {where}.signal_weights is {signals!r}; it gives each of {list(SIGNALS)} a number")
+        signals = {}
+    numbers = {f"signal_weights.{name}": value for name, value in (signals or {}).items()}
+    numbers.update({"midpoint": record["midpoint"]} if "midpoint" in record else {})
+    out.extend(f"{RANGE} {where}.{key} is {value!r}; the schema declares a finite number in [0, 1]"
+               for key, value in numbers.items() if not _share(value))
     return out
+
+
+def _share(value: object) -> bool:
+    """A finite number in [0, 1]."""
+    return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value) and 0 <= value <= 1
 
 
 def _weight_problems(where: str, weight: object) -> list[str]:
@@ -109,8 +125,7 @@ def _weight_problems(where: str, weight: object) -> list[str]:
         return [f"{BAD_VALUE} {where} is {weight!r}; a weight is {{value, lineage?}}"]
     out: list[str] = []
     value = weight["value"]
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) \
-            or not 0 <= value <= 1:
+    if not _share(value):
         out.append(f"{RANGE} {where}.value is {value!r}; the schema declares a finite number in [0, 1]")
     if "lineage" in weight and weight["lineage"] not in LINEAGES:
         out.append(f"{BAD_VALUE} {where}.lineage is {weight['lineage']!r}; the schema declares {list(LINEAGES)}")
@@ -130,30 +145,14 @@ def problems(doc: dict, *, genres_dir=GENRES) -> list[str]:
         overrides = block[GENRE_SLOT]
         if not isinstance(overrides, dict):
             return out + [f"{BAD_VALUE} {where} is {overrides!r}; the schema declares a map <GENRE_ID> -> "
-                          "{arm, weight_source, weight}"]
+                          f"{{{', '.join(FIELDS)}}}"]
         genres = embedded_master_mod.genre_ids(genres_dir)
         for genre, record in overrides.items():
             at = f"{where}.{genre}"
             if genre not in genres:
                 out.append(f"{GENRE_UNKNOWN} {at}: {genre!r} is not a genre id of record {sorted(genres)}")
             out.extend(_record_problems(at, record))
+            if isinstance(record, dict) and record.get("arm") == "on":
+                out.extend(f"{BAD_VALUE} {at}.{key} is not written; an armed genre record is whole"
+                           for key in ("signal_weights", "midpoint") if key not in record)
     return out
-
-
-def _armed(record: object) -> bool:
-    return isinstance(record, dict) and record.get("arm") == "on"
-
-
-def armed(doc: dict) -> bool:
-    """Whether the base record or any genre override says `arm: on`."""
-    block = _container(doc)
-    overrides = block.get(GENRE_SLOT)
-    return _armed(block.get(SLOT)) or (isinstance(overrides, dict) and any(map(_armed, overrides.values())))
-
-
-def carried(doc: dict, identity_resolution: dict) -> dict:
-    """The `identity_resolution` block as compiled: verbatim, except that the two null-prior keys are elided when
-    nothing is armed (absent and `arm: off` are one state, and compile to one set of bytes)."""
-    if armed(doc):
-        return identity_resolution
-    return {k: v for k, v in identity_resolution.items() if k not in (SLOT, GENRE_SLOT)}

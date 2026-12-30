@@ -1,0 +1,8 @@
+{
+ "passage": "AS77",
+ "fields": [
+  "relationship_defaults.precision.assertion.enabled"
+ ],
+ "bundle_variant": "assertion-off",
+ "note": "A denial where nothing is asked of the sentence."
+}

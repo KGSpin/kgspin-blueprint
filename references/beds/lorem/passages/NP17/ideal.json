@@ -1,0 +1,15 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NP17",
+ "entities": [],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Orchard",
+   "passages": [
+    "NP17"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

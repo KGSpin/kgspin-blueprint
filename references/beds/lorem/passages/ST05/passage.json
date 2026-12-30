@@ -1,0 +1,7 @@
+{
+ "passage": "ST05",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.negation[0].window"
+ ],
+ "note": "The cue stands further from the mark than its window of two tokens, so the mark is evidence for an offering. ST06 has the window that reaches it."
+}

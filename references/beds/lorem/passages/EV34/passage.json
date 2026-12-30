@@ -1,6 +1,7 @@
 {
  "passage": "EV34",
  "fields": [
+  "relationships.acquired.contradictors",
   "relationships.acquired.anchors",
   "relationships.acquired.confidence_floor.model_proposal"
  ],

@@ -1,0 +1,8 @@
+{
+ "passage": "AS78",
+ "fields": [
+  "relationship_defaults.precision.licensing_cue.contrast_weight"
+ ],
+ "bundle_variant": "contrast-weight-zero",
+ "note": "A contrast where it costs nothing."
+}

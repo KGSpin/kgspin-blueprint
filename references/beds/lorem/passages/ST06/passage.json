@@ -1,0 +1,8 @@
+{
+ "passage": "ST06",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.negation[0].window"
+ ],
+ "bundle_variant": "prototype-reaches-far",
+ "note": "The same text with a window of eight tokens: the mark is no evidence, and nothing else says Lumio is an offering."
+}

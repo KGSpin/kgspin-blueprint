@@ -1,0 +1,37 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AS18",
+ "entities": [
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS18"
+   ]
+  },
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AS18"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "competes_with",
+   "object": "Harvell Corporation",
+   "passages": [
+    "AS18"
+   ],
+   "fields": [
+    {
+     "field": "tense",
+     "value": "past"
+    }
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

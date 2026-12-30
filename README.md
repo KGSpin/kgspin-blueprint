@@ -31,7 +31,7 @@ import kgspin_blueprint as bp
 bp.example_bundle("financial")   # .../kgspin_blueprint/examples/financial.compiled.json
 bp.genre_path("sec_filing")        # .../kgspin_blueprint/references/genres/sec_filing.GENRE.yaml
 bp.flow_path("fan_out_deep")       # .../kgspin_blueprint/references/flows/fan_out_deep.FLOW.yaml
-bp.schema_path("6.3.54")           # .../kgspin_blueprint/references/schemas/v6.3.54.yaml
+bp.schema_path("6.3.55")           # .../kgspin_blueprint/references/schemas/v6.3.55.yaml
 bp.genres(), bp.flows(), bp.examples()
 ```
 
@@ -60,9 +60,10 @@ produces from the YAML deterministically: the same instance and packs always com
 
 ```
 references/
-  schemas/v6.3.54.yaml                 the bundle schema: every field, its type, default and documentation
-  schemas/v6.3.54.surface.json         the same schema as a flat list of fields, and the experimental ones
-  schemas/v6.3.54.entry-grammar.json   the grammar of list entries and references
+  schemas/v6.3.55.yaml                 the bundle schema: every field, its type, starting value and documentation
+  schemas/v6.3.55.surface.json         the same schema as a flat list of fields, and the experimental ones
+  schemas/v6.3.55.entry-grammar.json   the grammar of list entries and references
+  schemas/v6.3.54.*                    the same three at 6.3.54, kept as history (a bundle is read at 6.3.55)
   schemas/ea-sidecar-v1.json           the schema of the per-run usage sidecar
   common/linguistic/                   the language packs a bundle includes (global@1.0.0, en@7.0.0, en-defaults@1.1.0)
   common/failure-mode-taxonomy-v3.yaml the failure codes the schema's `failure_modes` cite (definitions only)
@@ -82,8 +83,6 @@ references/
 examples/
   twowiki.yaml                         an example bundle for the 2WikiMultiHopQA benchmark
   twowiki.compiled.json                its compiled form, as the engine loads it
-  twowiki-sr.yaml                      the same bundle with twelve self-reference words
-  twowiki-sr.compiled.json             its compiled form
   financial.yaml                       an example bundle for US annual reports (SEC 10-K filings)
   financial.compiled.json              its compiled form
 schema-src/                            JSON Schemas for the sidecar and the entry grammar
@@ -94,17 +93,16 @@ tests/                                 the tests that run on this tree
 ```
 
 Start with [docs/authoring-a-bundle.md](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/authoring-a-bundle.md). The field reference is the schema itself,
-[references/schemas/v6.3.54.yaml](https://github.com/kgspin/kgspin-blueprint/blob/main/references/schemas/v6.3.54.yaml): every field carries its documentation there.
+[references/schemas/v6.3.55.yaml](https://github.com/kgspin/kgspin-blueprint/blob/main/references/schemas/v6.3.55.yaml): every field carries its documentation there.
 
 ## The example bundles
 
-Three compiled examples ship in `examples/`, each beside the YAML it compiles from:
+Two compiled examples ship in `examples/`, each beside the YAML it compiles from:
 
-- `twowiki` is the bundle the 2WikiMultiHopQA benchmark ran: 9 entity types under the NER model's parent
+- `twowiki` is a bundle for the 2WikiMultiHopQA benchmark: 9 entity types under the NER model's parent
   labels and 26 relationships, each with its definition, seat types and direction. It declares no anchors, cues or
-  master data, so its edges come from the relation model.
-- `twowiki-sr` is the same bundle plus twelve self-reference words (`he`, `she`, `the film`, ...) that resolve
-  to each passage's subject. They resolve only when the run is given each passage's title as its subject.
+  master data, so its edges come from the relation model. Its twelve self-reference words (`he`, `she`, `the film`, ...)
+  resolve to each passage's subject, only when the run is given each passage's title as its subject.
 - `financial` is a finance bundle fitted on public SEC 10-K filings, for documents of the `sec_filing` type;
   `examples/README.md` describes it, and the "Run it on a 10-K you download" section of the
   [demo](https://github.com/kgspin/kgspin-examples/tree/main/extract-demo) runs it on a filing.
@@ -114,15 +112,15 @@ compiled file relates to its YAML.
 
 ## The fields: who sets what
 
-A bundle is one YAML file; the schema, `references/schemas/v6.3.54.yaml`, documents every field it may declare. The
-schema declares 302 fields and marks each with who sets it:
+A bundle is one YAML file; the schema, `references/schemas/v6.3.55.yaml`, documents every field it may declare. The
+schema declares 398 fields and marks each with who sets it:
 
 | Mark in the schema | Fields | Who sets it | What it is |
 |---|---:|---|---|
-| `BOOTSTRAP_ONLY` | 143 | a person | Meaning: types, relationships, their definitions, seat types and direction, the bundle's identity |
-| `TUNABLE`, tuning mode `local` or `policy` | 66 | a person | Words and labels: cues, anchors, keywords, stoplists, negation, model labels, self-reference words |
-| `TUNABLE`, tuning mode `calibrated` | 34 | measurement | Numbers: evidence weights, confidence floors, thresholds, seat-choice weights, set against graded examples; master growth's thresholds and counts, set against a growth readout |
-| `STRUCTURAL`, `DEPLOYMENT` | 19 | set once | Structure: the NER model, how relationships form, the packs a deployment reads |
+| `BOOTSTRAP_ONLY` | 159 | a person | Meaning: types, relationships, their definitions, seat types and direction, what the models' labels stand for, the bundle's identity |
+| `TUNABLE`, tuning mode `local` or `policy` | 136 | a person | Words and labels: cues, anchors, keywords, stoplists, negation, model labels, self-reference words |
+| `TUNABLE`, tuning mode `calibrated` | 46 | measurement | Numbers: evidence weights, confidence floors, thresholds, seat-choice weights, set against graded examples; master growth's thresholds and counts, set against a growth readout |
+| `STRUCTURAL`, `DEPLOYMENT` | 17 | set once | Structure: how relationships form, the packs a deployment reads, what a tool stamps |
 | `REFERENCE` | 36 | the language packs | Word lists a bundle includes rather than writes (`include: linguistic/en-defaults@1.1.0`) |
 | `AGENTIC` | 4 | a person, agentic flows only | Prompt text an LLM-backed flow reads |
 
@@ -130,25 +128,32 @@ schema declares 302 fields and marks each with who sets it:
 |---|---|---:|---:|---:|
 | `identity` | name, domain, description, and the schema version the file conforms to | 20 / 0 | 0 | 5 |
 | `include` | the language-pack files whose lists the bundle uses | 1 / 0 | 0 | 0 |
-| `ontology` | entity types under the NER model's parent labels: definition, anchors, keywords, stoplist, evidence weights, master growth (experimental) | 21 / 12 | 14 | 1 |
-| `relationships` | each relationship: definition, subject and object types, direction, cues and anchors, floor, formation, relationship fields, timeline, the licensing window's four settings and the two licence weights (experimental) | 39 / 42 | 13 | 10 |
-| `relationship_defaults` | what every relationship inherits unless it says otherwise: the seat-choice rules and weights | 6 / 2 | 2 | 0 |
+| `entry_matching` | how the entries of each kind of token list are compared with the text: match, capitals, the side a negation cue stands on | 0 / 16 | 0 | 0 |
+| `ontology` | entity types under the NER model's parent labels: definition, anchors, keywords, stoplist, evidence weights, which spellings of a name are one entity in a document, master growth (experimental) | 33 / 34 | 16 | 1 |
+| `relationships` | each relationship: definition, subject and object types, direction, cues and anchors, floor, formation, relationship fields, timeline, the licensing window's four settings and the two licence weights (experimental) | 39 / 48 | 13 | 10 |
+| `relationship_defaults` | what every relationship inherits unless it says otherwise: the seat-choice rules and weights, and the precision levers (the generic-word sieve, the licensing window, the citation sieve) | 5 / 27 | 2 | 0 |
 | `protagonist` | the passage's subject and the words that refer back to it | 2 / 2 | 0 | 0 |
-| `ner_models` | the NER model the bundle is written for, and how its labels map | 1 / 0 | 0 | 3 |
-| `relation_model` | the relation model's thresholds and labels per pair | 3 / 2 | 2 | 0 |
-| `vocabulary` | the list fields a bundle may set or include | 26 / 0 | 0 | 0 |
-| `identity_resolution` | how a mention is tied to a known entity | 4 / 4 | 2 | 0 |
+| `ner_models` | what the NER models' labels mean for the bundle's types; the flow names the models | 4 / 0 | 0 | 0 |
+| `relation_model` | the relation model's thresholds and labels per pair; the flow names the model | 0 / 2 | 2 | 0 |
+| `tuned_with` | the models that ran while the bundle was tuned; a tuning tool writes it | 0 / 0 | 0 | 1 |
+| `vocabulary` | the list fields a bundle may set or include | 32 / 0 | 0 | 0 |
+| `identity_resolution` | how a mention is tied to a known entity | 4 / 6 | 12 | 0 |
 | `list_vote` | how list members vote on a type | 0 / 1 | 1 | 0 |
 | `sections` | per-section toggles of the pipeline | 4 / 0 | 0 | 0 |
 | `mentions_record` | the mentions record switch and the detector labels it keeps (experimental) | 3 / 0 | 0 | 0 |
-| `compound_formation`, `embedded_master_factors`, `scenarios`, `gliner_label_mode`, `gliner_label_aliases` | finer controls of formation, master data, scenarios and the label set | 13 / 1 | 0 | 0 |
+| `compound_formation`, `embedded_master_factors`, `scenarios` | finer controls of formation, master data and scenarios | 12 / 0 | 0 | 0 |
 
-The `linguistic_packs` section holds the 36 pack lists, and `agentic` holds 3 of the 4 prompt fields. 44 fields and
+The `linguistic_packs` section holds the 36 pack lists, and `agentic` holds 3 of the 4 prompt fields. 49 fields and
 keys are experimental: the fields 6.3.49 adds, the timeline 6.3.51 adds, the four settings of the licensing window
-6.3.52 declares, the two licence weights 6.3.53 adds, the sentence window and its `sentence_distance` weight (see
+6.3.52 declares and the two licence weights 6.3.53 adds (the window's settings and its weight at both levels a bundle writes them), the sentence window and its `sentence_distance` weight (see
 [docs/authoring-a-bundle.md](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/authoring-a-bundle.md#experimental-fields)): the schema marks them, a bundle uses them or
 leaves them out, and they may change in a later schema version. A starting
 bundle carries its numbers at their declared starting values (`lineage: bootstrap`), and the compile says so.
+
+Every setting is written in the bundle. The schema marks a field a bundle must write with `required:` and states, as
+`bootstrap:`, the value to start from. The compiler refuses a bundle that leaves one out and names it; neither it nor
+the engine supplies a value. `python -m scripts.compiler.fill FILE.yaml` writes the missing ones into a bundle source
+or a flow, and prints them.
 
 ## Failure codes
 
@@ -224,10 +229,10 @@ steps 3 to 5 in `extract-demo/` of a kgspin-examples checkout beside it, with `p
 of a kgspin-core checkout beside both (after `uv sync` in it: `../../kgspin-core/.venv/bin/python`), as that demo's
 README sets out. On the first run, add `--allow-model-download` to `extract`.
 
-1. **Remove a self-reference word.** In `examples/twowiki-sr.yaml`, under `protagonist.self_reference`,
+1. **Remove a self-reference word.** In `examples/twowiki.yaml`, under `protagonist.self_reference`,
    delete the line `- he` from `tokens`, so "He" no longer stands for the passage's subject (the demo's
    `edits/remove-he.diff`).
-   Check it: `python -m scripts.compiler.conformance examples/twowiki-sr.yaml` prints `0 error(s)`.
+   Check it: `python -m scripts.compiler.conformance examples/twowiki.yaml` prints `0 error(s)`.
 
    Adding a `cues` block to a relationship is not enough on its own: the engine scores the block only on a
    relationship that also sets `formation.type_signature: true` or `formation.object_seat: typed_offerings_in_span`,
@@ -237,7 +242,7 @@ README sets out. On the first run, add `--allow-model-download` to `extract`.
 2. **Compile.**
 
    ```bash
-   python -m scripts.compiler.compile --instance examples/twowiki-sr.yaml --output out/bundle.json
+   python -m scripts.compiler.compile --instance examples/twowiki.yaml --output out/bundle.json
    ```
 
    The summary shows the change (`self_reference 11 tokens`).
@@ -245,7 +250,7 @@ README sets out. On the first run, add `--allow-model-download` to `extract`.
 3. **Run** the demo with the shipped bundle and with yours:
 
    ```bash
-   python demo.py extract --bundle <blueprint>/examples/twowiki-sr.compiled.json --out graph.json
+   python demo.py extract --bundle <blueprint>/examples/twowiki.compiled.json --out graph.json
    python demo.py extract --bundle <blueprint>/out/bundle.json --out graph-edited.json
    ```
 

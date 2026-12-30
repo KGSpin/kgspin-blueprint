@@ -1,0 +1,38 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "CR10",
+ "entities": [
+  {
+   "name": "Velquor Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "CR10"
+   ]
+  },
+  {
+   "name": "Velquor Corporation Tovrin Suite",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "CR10"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Velquor Corporation",
+   "predicate": "offers",
+   "object": "Velquor Corporation Tovrin Suite",
+   "passages": [
+    "CR10"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Tovrin Suite",
+   "passages": [
+    "CR10"
+   ]
+  }
+ ]
+}

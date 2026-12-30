@@ -1,0 +1,8 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# A word at the head of a longer capitalised name counts nothing for the record.
+identity_resolution:
+  null_prior:
+    signal_weights:
+      embedded_master: 0.0

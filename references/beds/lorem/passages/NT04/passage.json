@@ -1,0 +1,8 @@
+{
+ "passage": "NT04",
+ "fields": [
+  "ontology.effective_lists.PERSON.surface_policy"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "A name written with its honorific and without it is one entity on the fan-out flow. The word director does not type her as a leader here: a recorded miss."
+}

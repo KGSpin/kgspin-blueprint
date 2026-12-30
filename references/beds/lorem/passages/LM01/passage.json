@@ -1,0 +1,8 @@
+{
+ "passage": "LM01",
+ "fields": [
+  "entry_matching.keywords.match",
+  "entry_matching.keywords.case"
+ ],
+ "note": "The keyword \"Group\" is written in capitals: capitals are ignored, so it says the name is a company."
+}

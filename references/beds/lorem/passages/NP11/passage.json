@@ -1,0 +1,10 @@
+{
+ "passage": "NP11",
+ "fields": [
+  "identity_resolution.null_prior.arm",
+  "identity_resolution.null_prior.weight.value",
+  "identity_resolution.null_prior.midpoint"
+ ],
+ "bundle_variant": "null-prior-high-floor",
+ "note": "No signal either way. The word's prior is the midpoint, not below it, so the word stays a word."
+}

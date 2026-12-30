@@ -1,0 +1,8 @@
+{
+ "passage": "SG02",
+ "fields": [
+  "relationships.acquired.formation.subject_clause_gap_tokens"
+ ],
+ "bundle_variant": "subject-gap-wide",
+ "note": "SG01's sentence with a reach of eight words: the acquisition is formed."
+}

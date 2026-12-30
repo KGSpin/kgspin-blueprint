@@ -24,6 +24,8 @@ SLOT = "direction"
 VALUES = ("directed", "undirected")
 UNDIRECTED = "undirected"
 ROLE = "protagonist_role"
+#: the value that says the main entity fills no seat
+NO_ROLE = "none"
 
 BAD_VALUE = "validator.direction.value"
 MISSING = "validator.direction.missing"
@@ -43,16 +45,15 @@ def problems(doc: dict) -> list[str]:
         where = f"relationships.{rel}"
         if SLOT not in spec:
             out.append(f"{MISSING} {where} declares no `{SLOT}`. Every predicate states whether it is "
-                       f"{' or '.join(VALUES)} by definition (the bootstrap emits it for every predicate; "
-                       "compile refuses it absent, as for families)")
+                       f"{' or '.join(VALUES)} by definition (compile refuses it absent)")
         elif effective(spec) is None:
             out.append(f"{BAD_VALUE} {where}.{SLOT} is {spec.get(SLOT)!r}; the schema declares exactly "
                        f"{list(VALUES)}. An undirected predicate is written ONCE in "
                        "canonical order, so a coerced value would change which edges exist")
-        if effective(spec) == UNDIRECTED and spec.get(ROLE) is not None:
+        if effective(spec) == UNDIRECTED and spec.get(ROLE) not in (None, NO_ROLE):
             out.append(f"{ROLE_ON_UNDIRECTED} {where}.{ROLE} is {spec.get(ROLE)!r} on an UNDIRECTED "
                        f"predicate: both orders are one edge, so there is no side for the protagonist "
-                       f"to take and the lever moves nothing. Remove it")
+                       f"to take and the lever moves nothing. Write {NO_ROLE!r}")
     return out
 
 

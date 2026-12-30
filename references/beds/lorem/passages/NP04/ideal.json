@@ -1,0 +1,16 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NP04",
+ "entities": [
+  {
+   "name": "Orchard",
+   "type": "COMPANY",
+   "passages": [
+    "NP04"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [],
+ "absent_relationships": []
+}

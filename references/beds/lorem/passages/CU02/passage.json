@@ -1,0 +1,8 @@
+{
+ "passage": "CU02",
+ "fields": [
+  "relationship_defaults.precision.licensing_cue.inversion_cues"
+ ],
+ "bundle_variant": "contrast-without-off",
+ "note": "The same variant: only \"without\" is switched off, and \"rather than\" still denies what it introduces."
+}

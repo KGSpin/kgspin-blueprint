@@ -1,0 +1,63 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "ST13",
+ "entities": [
+  {
+   "name": "John Adam Marrow III",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "ST13"
+   ]
+  },
+  {
+   "name": "John Marrow",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "ST13"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "ST13"
+   ]
+  },
+  {
+   "name": "Brask Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "ST13"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "John Adam Marrow III",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "ST13"
+   ]
+  },
+  {
+   "subject": "John Marrow",
+   "predicate": "holds_position_at",
+   "object": "Brask Corporation",
+   "passages": [
+    "ST13"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": [
+  {
+   "subject": "John Adam Marrow III",
+   "predicate": "holds_position_at",
+   "object": "Brask Corporation",
+   "passages": [
+    "ST13"
+   ]
+  }
+ ]
+}

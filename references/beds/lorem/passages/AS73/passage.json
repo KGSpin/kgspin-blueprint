@@ -1,0 +1,8 @@
+{
+ "passage": "AS73",
+ "fields": [
+  "relationship_defaults.precision.assertion.speculation_words"
+ ],
+ "bundle_variant": "speculation-words-none",
+ "note": "AS27 where no word is listed as a supposition."
+}

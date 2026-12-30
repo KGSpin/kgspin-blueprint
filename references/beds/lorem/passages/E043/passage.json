@@ -6,7 +6,7 @@
   "relationships.divested.confidence_floor.model_proposal",
   "relationships.divested.excludes",
   "relationships.divested.formation.object_typing_by_role",
-  "relationships.divested.negation",
+  "relationship_defaults.precision.assertion.marker_links",
   "relationships.divested.seats.object.confidence_floor.COMPANY",
   "relationships.divested.seats.object.dominance_ratio",
   "relationships.divested.seats.subject.confidence_floor.COMPANY",

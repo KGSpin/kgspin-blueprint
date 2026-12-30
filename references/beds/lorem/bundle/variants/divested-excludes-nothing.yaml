@@ -1,0 +1,7 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# `divested` names no relationship it excludes. `acquired` still names `divested`, as in lorem.yaml.
+relationships:
+  divested:
+    excludes: []

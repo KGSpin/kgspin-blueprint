@@ -1,0 +1,10 @@
+{
+ "passage": "PT02",
+ "fields": [
+  "evidence_weights.CORPORATE_LEADER.spacy.value",
+  "evidence_weights.CORPORATE_LEADER.seat_prior.value"
+ ],
+ "bundle_variant": "leader-share-of-person",
+ "flow_variant": "lorem_rapid",
+ "note": "PT01's sentence at the shared bundle's seat vote, which does not clear the floor alone. Part of the person reading counts for the leader (subtype_prior), and the two together do. The position is a recorded miss, as in PT01."
+}

@@ -1,0 +1,8 @@
+{
+ "passage": "NP10",
+ "fields": [
+  "identity_resolution.null_prior.signal_weights.embedded_master"
+ ],
+ "bundle_variant": "null-prior-no-head-signal",
+ "note": "The signal says only that the record exists and a longer name begins with the word: a street does as well as a company. Counted, it makes a company of the word on the fan-out flow; at nothing, no flow has one."
+}

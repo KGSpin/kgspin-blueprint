@@ -1,0 +1,8 @@
+{
+ "passage": "AS91",
+ "fields": [
+  "relationships.acquired.precision.assertion.statement_links"
+ ],
+ "bundle_variant": "assertion-of-one-relationship",
+ "note": "AS75 where the relationship writes its own reach."
+}

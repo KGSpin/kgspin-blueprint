@@ -1,0 +1,15 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# weak-word where every kind of organisation shares the word.
+relationships:
+  acquired:
+    seat_choice:
+      weights:
+        birth_anchor: 1.0
+ontology:
+  ORG:
+    stoplist:
+      compositional:
+      - tokens:
+        - harbour

@@ -5,27 +5,39 @@
  "bundle": {
   "name": "lorem",
   "domain_version": "6.3.54.0-test.1",
-  "bundle_schema_version": "6.3.54",
+  "bundle_schema_version": "6.3.55",
   "instance": "references/beds/lorem/bundle/lorem.yaml",
-  "instance_sha256": "d2e41c7f4a191e03b9250e33620f0373b8dc0af4ae3ffb7d7911311e37d1d2a3"
+  "instance_sha256": "c3222314c3c323dce0c5f22b889067565247064d70bd8ab2adabdb55dff2e2b3"
  },
  "status_vocabulary": {
   "TAGGED": "At least one passage names the field in its passage.json `fields` list.",
   "PENDING": "No passage names the field. The bundle still compiles; kgspin-core's field-coverage check counts the field as having no passage."
  },
  "summary": {
-  "fields": 710,
-  "TAGGED": 261,
-  "PENDING": 449,
-  "passages": 341
+  "fields": 996,
+  "TAGGED": 359,
+  "PENDING": 637,
+  "passages": 593
  },
  "fields": {
-  "ontology.ORG.stoplist": {
-   "slot": "ontology/<SPACY_TYPE>/stoplist",
+  "ontology.ORG.stoplist.whole_surface": {
+   "slot": "ontology/<SPACY_TYPE>/stoplist/whole_surface",
    "status": "TAGGED",
    "passages": [
     "GN2040"
    ]
+  },
+  "ontology.ORG.stoplist.compositional": {
+   "slot": "ontology/<SPACY_TYPE>/stoplist/compositional",
+   "status": "TAGGED",
+   "passages": [
+    "LM23"
+   ]
+  },
+  "ontology.ORG.stoplist.last_word": {
+   "slot": "ontology/<SPACY_TYPE>/stoplist/last_word",
+   "status": "PENDING",
+   "passages": []
   },
   "ontology.ORG.keywords": {
    "slot": "ontology/<SPACY_TYPE>/keywords",
@@ -94,7 +106,8 @@
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
    "status": "TAGGED",
    "passages": [
-    "OT02"
+    "OT02",
+    "UD05"
    ]
   },
   "evidence_weights.COMPANY.spacy.normalization": {
@@ -151,12 +164,24 @@
     "E3113"
    ]
   },
-  "ontology.effective_lists.COMPANY.stoplist": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
+  "ontology.effective_lists.COMPANY.stoplist.whole_surface": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist/whole_surface",
    "status": "TAGGED",
    "passages": [
     "GN2085"
    ]
+  },
+  "ontology.effective_lists.COMPANY.stoplist.compositional": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist/compositional",
+   "status": "TAGGED",
+   "passages": [
+    "LM21"
+   ]
+  },
+  "ontology.effective_lists.COMPANY.stoplist.last_word": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist/last_word",
+   "status": "PENDING",
+   "passages": []
   },
   "ontology.effective_lists.COMPANY.negation": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negation",
@@ -165,14 +190,17 @@
   },
   "ontology.effective_lists.COMPANY.span_completion": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/span_completion",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "ST01"
+   ]
   },
   "ontology.effective_lists.COMPANY.confidence_floor": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/confidence_floor",
    "status": "TAGGED",
    "passages": [
-    "OT04"
+    "OT04",
+    "BD01"
    ]
   },
   "ontology.effective_lists.COMPANY.surface_policy": {
@@ -182,41 +210,6 @@
   },
   "ontology.effective_lists.COMPANY.model_label": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/model_label",
-   "status": "PENDING",
-   "passages": []
-  },
-  "ontology.effective_lists.COMPANY.stoplist[0].match": {
-   "slot": "ontology/<SPACY_TYPE>/stoplist",
-   "status": "PENDING",
-   "passages": []
-  },
-  "ontology.effective_lists.COMPANY.stoplist[1].match": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
-   "status": "PENDING",
-   "passages": []
-  },
-  "ontology.effective_lists.COMPANY.stoplist[2].match": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
-   "status": "PENDING",
-   "passages": []
-  },
-  "ontology.effective_lists.COMPANY.stoplist[3].match": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
-   "status": "PENDING",
-   "passages": []
-  },
-  "ontology.effective_lists.COMPANY.stoplist[4].match": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
-   "status": "PENDING",
-   "passages": []
-  },
-  "ontology.effective_lists.COMPANY.keywords[0].require_proper_modifier": {
-   "slot": "ontology/<SPACY_TYPE>/keywords",
-   "status": "PENDING",
-   "passages": []
-  },
-  "ontology.effective_lists.COMPANY.keywords[1].require_proper_modifier": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/keywords",
    "status": "PENDING",
    "passages": []
   },
@@ -261,7 +254,7 @@
    "passages": []
   },
   "ontology.effective_lists.COMPANY.negation[1].window": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negation",
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negation/window",
    "status": "PENDING",
    "passages": []
   },
@@ -340,8 +333,18 @@
    "status": "PENDING",
    "passages": []
   },
-  "ontology.effective_lists.PERSON.stoplist": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
+  "ontology.effective_lists.PERSON.stoplist.whole_surface": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist/whole_surface",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.effective_lists.PERSON.stoplist.compositional": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist/compositional",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.effective_lists.PERSON.stoplist.last_word": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist/last_word",
    "status": "PENDING",
    "passages": []
   },
@@ -366,16 +369,16 @@
   },
   "ontology.effective_lists.PERSON.surface_policy": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/surface_policy",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "NM06",
+    "NT04",
+    "TK01",
+    "TK02"
+   ]
   },
   "ontology.effective_lists.PERSON.model_label": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/model_label",
-   "status": "PENDING",
-   "passages": []
-  },
-  "ontology.effective_lists.PERSON.stoplist[0].match": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
    "status": "PENDING",
    "passages": []
   },
@@ -400,7 +403,7 @@
    "passages": []
   },
   "ontology.effective_lists.PERSON.negation[0].window": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negation",
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negation/window",
    "status": "PENDING",
    "passages": []
   },
@@ -436,13 +439,20 @@
   },
   "evidence_weights.CORPORATE_LEADER.seat_prior.value": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "PT01",
+    "PT02",
+    "PT03",
+    "PT04"
+   ]
   },
   "evidence_weights.CORPORATE_LEADER.spacy.value": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "PT02"
+   ]
   },
   "evidence_weights.CORPORATE_LEADER.spacy.normalization": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
@@ -466,16 +476,34 @@
   },
   "ontology.effective_lists.CORPORATE_LEADER.anchors": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/anchors",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "NT07",
+    "NT08",
+    "NT09",
+    "NT10",
+    "NT11",
+    "NT12",
+    "NT13"
+   ]
   },
   "ontology.effective_lists.CORPORATE_LEADER.keywords": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/keywords",
    "status": "PENDING",
    "passages": []
   },
-  "ontology.effective_lists.CORPORATE_LEADER.stoplist": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
+  "ontology.effective_lists.CORPORATE_LEADER.stoplist.whole_surface": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist/whole_surface",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.effective_lists.CORPORATE_LEADER.stoplist.compositional": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist/compositional",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.effective_lists.CORPORATE_LEADER.stoplist.last_word": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist/last_word",
    "status": "PENDING",
    "passages": []
   },
@@ -493,26 +521,22 @@
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/confidence_floor",
    "status": "TAGGED",
    "passages": [
-    "OT03"
+    "OT03",
+    "BD01"
    ]
   },
   "ontology.effective_lists.CORPORATE_LEADER.surface_policy": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/surface_policy",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "NT03",
+    "TK01",
+    "TK02",
+    "UD06"
+   ]
   },
   "ontology.effective_lists.CORPORATE_LEADER.model_label": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/model_label",
-   "status": "PENDING",
-   "passages": []
-  },
-  "ontology.effective_lists.CORPORATE_LEADER.stoplist[0].match": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
-   "status": "PENDING",
-   "passages": []
-  },
-  "ontology.effective_lists.CORPORATE_LEADER.stoplist[1].match": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
    "status": "PENDING",
    "passages": []
   },
@@ -522,14 +546,28 @@
    "passages": []
   },
   "ontology.effective_lists.CORPORATE_LEADER.negation[0].window": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negation",
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negation/window",
    "status": "PENDING",
    "passages": []
   },
-  "ontology.PRODUCT.stoplist": {
-   "slot": "ontology/<SPACY_TYPE>/stoplist",
+  "ontology.PRODUCT.stoplist.whole_surface": {
+   "slot": "ontology/<SPACY_TYPE>/stoplist/whole_surface",
+   "status": "TAGGED",
+   "passages": [
+    "LM10"
+   ]
+  },
+  "ontology.PRODUCT.stoplist.compositional": {
+   "slot": "ontology/<SPACY_TYPE>/stoplist/compositional",
    "status": "PENDING",
    "passages": []
+  },
+  "ontology.PRODUCT.stoplist.last_word": {
+   "slot": "ontology/<SPACY_TYPE>/stoplist/last_word",
+   "status": "TAGGED",
+   "passages": [
+    "LM09"
+   ]
   },
   "evidence_weights.COMMERCIAL_OFFERING.agentic.value": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
@@ -622,10 +660,23 @@
    "status": "PENDING",
    "passages": []
   },
-  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
+  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist.whole_surface": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist/whole_surface",
    "status": "TAGGED",
    "passages": [
+    "LM05"
+   ]
+  },
+  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist.compositional": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist/compositional",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist.last_word": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist/last_word",
+   "status": "TAGGED",
+   "passages": [
+    "LM07",
     "NW01",
     "NW02",
     "NW03",
@@ -655,7 +706,19 @@
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/surface_policy",
    "status": "TAGGED",
    "passages": [
-    "EV71"
+    "EV71",
+    "CR01",
+    "CR02",
+    "CR03",
+    "CR04",
+    "CR05",
+    "CR06",
+    "CR07",
+    "CR08",
+    "CR09",
+    "CR10",
+    "CR11",
+    "CR12"
    ]
   },
   "ontology.effective_lists.COMMERCIAL_OFFERING.model_label": {
@@ -664,23 +727,6 @@
    "passages": [
     "E1567"
    ]
-  },
-  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist[0].match": {
-   "slot": "ontology/<SPACY_TYPE>/stoplist",
-   "status": "TAGGED",
-   "passages": [
-    "NW01",
-    "NW02",
-    "NW03",
-    "NW04",
-    "NW05",
-    "NW06"
-   ]
-  },
-  "ontology.effective_lists.COMMERCIAL_OFFERING.stoplist[1].match": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/stoplist",
-   "status": "PENDING",
-   "passages": []
   },
   "ontology.effective_lists.COMMERCIAL_OFFERING.anchors[0].position": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/anchors",
@@ -698,9 +744,12 @@
    "passages": []
   },
   "ontology.effective_lists.COMMERCIAL_OFFERING.negation[0].window": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negation",
-   "status": "PENDING",
-   "passages": []
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/negation/window",
+   "status": "TAGGED",
+   "passages": [
+    "ST05",
+    "ST06"
+   ]
   },
   "ontology.PRODUCT.COMMERCIAL_OFFERING.master_data": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_data",
@@ -782,6 +831,11 @@
    "status": "PENDING",
    "passages": []
   },
+  "evidence_weights.GAMMA.sibling.value": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
+   "status": "PENDING",
+   "passages": []
+  },
   "ontology.effective_lists.GAMMA.span_completion": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/span_completion",
    "status": "PENDING",
@@ -857,10 +911,17 @@
    "status": "PENDING",
    "passages": []
   },
-  "ontology.effective_lists.ALPHA.anchors": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/anchors",
+  "evidence_weights.ALPHA.sibling.value": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
    "status": "PENDING",
    "passages": []
+  },
+  "ontology.effective_lists.ALPHA.anchors": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/anchors",
+   "status": "TAGGED",
+   "passages": [
+    "CR07"
+   ]
   },
   "ontology.effective_lists.ALPHA.keywords": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/keywords",
@@ -888,11 +949,6 @@
   },
   "ontology.effective_lists.ALPHA.model_label": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/model_label",
-   "status": "PENDING",
-   "passages": []
-  },
-  "ontology.effective_lists.ALPHA.keywords[0].require_proper_modifier": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/keywords",
    "status": "PENDING",
    "passages": []
   },
@@ -963,6 +1019,11 @@
    "status": "PENDING",
    "passages": []
   },
+  "evidence_weights.BETA.sibling.value": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights",
+   "status": "PENDING",
+   "passages": []
+  },
   "ontology.effective_lists.BETA.anchors": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/anchors",
    "status": "PENDING",
@@ -993,11 +1054,6 @@
    "status": "PENDING",
    "passages": []
   },
-  "ontology.effective_lists.BETA.keywords[0].require_proper_modifier": {
-   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/keywords",
-   "status": "PENDING",
-   "passages": []
-  },
   "ontology.effective_lists.BETA.anchors[0].position": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/anchors",
    "status": "PENDING",
@@ -1012,18 +1068,132 @@
    "slot": "ontology/suppress",
    "status": "TAGGED",
    "passages": [
-    "E3116"
+    "E3116",
+    "LM11"
    ]
   },
-  "protagonist.self_reference[0].referent": {
-   "slot": "protagonist/self_reference",
+  "relationship_defaults.precision.generic_endpoint_sieve.enabled": {
+   "slot": "relationship_defaults/precision/generic_endpoint_sieve/enabled",
+   "status": "TAGGED",
+   "passages": [
+    "OF12",
+    "OF13"
+   ]
+  },
+  "relationship_defaults.precision.generic_endpoint_sieve.generic_noun_lexicon": {
+   "slot": "relationship_defaults/precision/generic_endpoint_sieve/generic_noun_lexicon",
+   "status": "TAGGED",
+   "passages": [
+    "OF12",
+    "OF13"
+   ]
+  },
+  "relationship_defaults.precision.licensing_cue.enabled": {
+   "slot": "relationship_defaults/precision/licensing_cue/enabled",
+   "status": "TAGGED",
+   "passages": [
+    "CT01"
+   ]
+  },
+  "relationship_defaults.precision.licensing_cue.cue_window_tokens": {
+   "slot": "relationship_defaults/precision/licensing_cue/cue_window_tokens",
    "status": "PENDING",
    "passages": []
   },
-  "protagonist.self_reference[0].match": {
-   "slot": "protagonist/self_reference",
+  "relationship_defaults.precision.licensing_cue.inversion_cues": {
+   "slot": "relationship_defaults/precision/licensing_cue/inversion_cues",
+   "status": "TAGGED",
+   "passages": [
+    "CT01",
+    "CT02",
+    "CT03",
+    "CT04",
+    "CT05",
+    "CT06",
+    "CT07",
+    "CT08",
+    "CT09",
+    "CT10",
+    "CT11",
+    "CT12",
+    "CT13",
+    "CT14",
+    "CT15",
+    "CT16",
+    "CU01",
+    "CU02",
+    "CX01",
+    "CX02",
+    "CX03",
+    "CX04",
+    "CX05",
+    "CX06",
+    "CX07",
+    "CX08",
+    "CX09",
+    "CX10",
+    "EV02",
+    "EV10",
+    "EV11",
+    "EV12",
+    "EV13",
+    "EV14",
+    "EV15",
+    "EV16A",
+    "EV16B",
+    "EV17",
+    "EV18",
+    "EV19",
+    "EV20A",
+    "EV20B",
+    "EV21",
+    "EV22",
+    "EV23",
+    "EV24",
+    "EV26",
+    "EV27"
+   ]
+  },
+  "relationship_defaults.precision.licensing_cue.weight": {
+   "slot": "relationship_defaults/precision/licensing_cue/weight",
    "status": "PENDING",
    "passages": []
+  },
+  "relationship_defaults.precision.licensing_cue.refuse_cross_clause": {
+   "slot": "relationship_defaults/precision/licensing_cue/refuse_cross_clause",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationship_defaults.precision.licensing_cue.require_cue_in_clause": {
+   "slot": "relationship_defaults/precision/licensing_cue/require_cue_in_clause",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationship_defaults.precision.licensing_cue.clause_separators": {
+   "slot": "relationship_defaults/precision/licensing_cue/clause_separators",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationship_defaults.precision.licensing_cue.bare_and_is_a_boundary": {
+   "slot": "relationship_defaults/precision/licensing_cue/bare_and_is_a_boundary",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationship_defaults.precision.citation_shape_sieve.enabled": {
+   "slot": "relationship_defaults/precision/citation_shape_sieve/enabled",
+   "status": "TAGGED",
+   "passages": [
+    "CU04",
+    "CU05"
+   ]
+  },
+  "relationship_defaults.precision.citation_shape_sieve.reject_pattern": {
+   "slot": "relationship_defaults/precision/citation_shape_sieve/reject_pattern",
+   "status": "TAGGED",
+   "passages": [
+    "CU04",
+    "CU05"
+   ]
   },
   "relationships.holds_position_at.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
@@ -1061,7 +1231,8 @@
    "slot": "relationships/<REL_NAME>/signal_strength",
    "status": "TAGGED",
    "passages": [
-    "E001"
+    "E001",
+    "BD01"
    ]
   },
   "relationships.holds_position_at.anchors": {
@@ -1072,26 +1243,13 @@
     "CN06",
     "CN07",
     "EV73",
-    "LD01"
+    "LD01",
+    "NT05",
+    "NT06"
    ]
-  },
-  "relationships.holds_position_at.negation": {
-   "slot": "relationships/<REL_NAME>/negation",
-   "status": "PENDING",
-   "passages": []
   },
   "relationships.holds_position_at.model_label": {
    "slot": "relationships/<REL_NAME>/model_label",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.holds_position_at.precision.generic_endpoint_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.holds_position_at.precision.generic_endpoint_sieve.generic_noun_lexicon": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
    "status": "PENDING",
    "passages": []
   },
@@ -1102,32 +1260,12 @@
     "EV73"
    ]
   },
-  "relationships.holds_position_at.precision.licensing_cue.cue_window_tokens": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.holds_position_at.precision.licensing_cue.inversion_cues": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
-   "status": "PENDING",
-   "passages": []
-  },
   "relationships.holds_position_at.precision.licensing_cue.require_cue_in_clause": {
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/require_cue_in_clause",
    "status": "TAGGED",
    "passages": [
     "LW02"
    ]
-  },
-  "relationships.holds_position_at.precision.citation_shape_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.holds_position_at.precision.citation_shape_sieve.reject_pattern": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern",
-   "status": "PENDING",
-   "passages": []
   },
   "relationships.holds_position_at.formation.subject_gate": {
    "slot": "relationships/<REL_NAME>/formation/subject_gate",
@@ -1241,7 +1379,8 @@
    "slot": "relationships/<REL_NAME>/confidence_floor",
    "status": "TAGGED",
    "passages": [
-    "L31a"
+    "L31a",
+    "BD01"
    ]
   },
   "relationships.holds_position_at.confidence_floor.cue_claim": {
@@ -1334,15 +1473,6 @@
     "PS35"
    ]
   },
-  "relationships.is_subsidiary_of.negation": {
-   "slot": "relationships/<REL_NAME>/negation",
-   "status": "TAGGED",
-   "passages": [
-    "PS36",
-    "PS37",
-    "PS38"
-   ]
-  },
   "relationships.is_subsidiary_of.reading_order_first_seat": {
    "slot": "relationships/<REL_NAME>/reading_order_first_seat",
    "status": "PENDING",
@@ -1350,57 +1480,6 @@
   },
   "relationships.is_subsidiary_of.model_label": {
    "slot": "relationships/<REL_NAME>/model_label",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.is_subsidiary_of.precision.generic_endpoint_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.is_subsidiary_of.precision.generic_endpoint_sieve.generic_noun_lexicon": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.is_subsidiary_of.precision.licensing_cue.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.is_subsidiary_of.precision.licensing_cue.cue_window_tokens": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.is_subsidiary_of.precision.licensing_cue.inversion_cues": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
-   "status": "TAGGED",
-   "passages": [
-    "CT05",
-    "CT16",
-    "CX04",
-    "CX07",
-    "EV10",
-    "EV11",
-    "EV12",
-    "EV13",
-    "EV14",
-    "EV15",
-    "EV17",
-    "EV18",
-    "EV19",
-    "EV21",
-    "EV24"
-   ]
-  },
-  "relationships.is_subsidiary_of.precision.citation_shape_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.is_subsidiary_of.precision.citation_shape_sieve.reject_pattern": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern",
    "status": "PENDING",
    "passages": []
   },
@@ -1446,8 +1525,10 @@
   },
   "relationships.is_subsidiary_of.formation.possessor_parent": {
    "slot": "relationships/<REL_NAME>/formation/possessor_parent",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "UD03"
+   ]
   },
   "relationships.is_subsidiary_of.formation.possessor_seat": {
    "slot": "relationships/<REL_NAME>/formation/possessor_seat",
@@ -1488,7 +1569,8 @@
    "status": "TAGGED",
    "passages": [
     "E021",
-    "E104"
+    "E104",
+    "EV25"
    ]
   },
   "relationships.is_subsidiary_of.seats.subject.confidence_floor.COMPANY": {
@@ -1634,12 +1716,122 @@
     "XS04"
    ]
   },
+  "relationships.is_subsidiary_of.seat_choice.weights.coordination": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.aside": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.list_member": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.master_data": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.filer_unwritten": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.possessive_clitic": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.attributive": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.clause_licence": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.subject_gate": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.type_signature": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.co_member": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.contradictor": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.anchor_attachment": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.weights.birth_anchor": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.is_subsidiary_of.seat_choice.sentence_window": {
    "slot": "relationships/<REL_NAME>/seat_choice/sentence_window",
    "status": "TAGGED",
    "passages": [
     "XS04"
    ]
+  },
+  "relationships.is_subsidiary_of.seat_choice.list_member_seat": {
+   "slot": "relationships/<REL_NAME>/seat_choice/list_member_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.anchor_attachment_seat": {
+   "slot": "relationships/<REL_NAME>/seat_choice/anchor_attachment_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.lone_candidate_keeps_type": {
+   "slot": "relationships/<REL_NAME>/seat_choice/lone_candidate_keeps_type",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_choice.passive_voice": {
+   "slot": "relationships/<REL_NAME>/seat_choice/passive_voice",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.embedded_master": {
+   "slot": "relationships/<REL_NAME>/embedded_master",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_prior_seeding_floor.subject": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.seat_prior_seeding_floor.object": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.self_loop": {
+   "slot": "relationships/<REL_NAME>/self_loop",
+   "status": "PENDING",
+   "passages": []
   },
   "relationships.acquired.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
@@ -1664,8 +1856,11 @@
   },
   "relationships.acquired.excludes": {
    "slot": "relationships/<REL_NAME>/excludes",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "CT07",
+    "ST15"
+   ]
   },
   "relationships.acquired.relation_kind": {
    "slot": "relationships/<REL_NAME>/relation_kind",
@@ -1683,21 +1878,10 @@
    "slot": "relationships/<REL_NAME>/anchors",
    "status": "TAGGED",
    "passages": [
-    "NG01",
-    "NG03",
-    "NG06",
-    "XS01",
-    "XS03",
-    "XS05",
-    "XS06",
     "CN01",
     "CN02",
     "CN04",
     "CN05",
-    "NG15",
-    "NG16",
-    "LF01",
-    "LC01",
     "EV0L",
     "EV16A",
     "EV16B",
@@ -1706,18 +1890,19 @@
     "EV32",
     "EV33",
     "EV34",
-    "LD01"
-   ]
-  },
-  "relationships.acquired.negation": {
-   "slot": "relationships/<REL_NAME>/negation",
-   "status": "TAGGED",
-   "passages": [
+    "LC01",
+    "LD01",
+    "LF01",
     "NG01",
     "NG03",
     "NG06",
     "NG15",
-    "NG16"
+    "NG16",
+    "UD07",
+    "XS01",
+    "XS03",
+    "XS05",
+    "XS06"
    ]
   },
   "relationships.acquired.reading_order_first_seat": {
@@ -1730,21 +1915,6 @@
    "status": "PENDING",
    "passages": []
   },
-  "relationships.acquired.precision.generic_endpoint_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.acquired.precision.generic_endpoint_sieve.generic_noun_lexicon": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.acquired.precision.licensing_cue.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
   "relationships.acquired.precision.licensing_cue.weight": {
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/weight",
    "status": "TAGGED",
@@ -1752,59 +1922,6 @@
     "LW05",
     "LW06"
    ]
-  },
-  "relationships.acquired.precision.licensing_cue.cue_window_tokens": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.acquired.precision.licensing_cue.inversion_cues": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
-   "status": "TAGGED",
-   "passages": [
-    "CT01",
-    "CT02",
-    "CT03",
-    "CT04",
-    "CT05",
-    "CT07",
-    "CT08",
-    "CT09",
-    "CT10",
-    "CT11",
-    "CT12",
-    "CT13",
-    "CT14",
-    "CT15",
-    "CX01",
-    "CX02",
-    "CX03",
-    "CX04",
-    "CX05",
-    "CX06",
-    "CX07",
-    "CX08",
-    "CX09",
-    "CX10",
-    "EV16A",
-    "EV16B",
-    "EV20A",
-    "EV20B",
-    "EV21",
-    "EV23",
-    "EV26",
-    "EV27"
-   ]
-  },
-  "relationships.acquired.precision.citation_shape_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.acquired.precision.citation_shape_sieve.reject_pattern": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern",
-   "status": "PENDING",
-   "passages": []
   },
   "relationships.acquired.formation.type_signature": {
    "slot": "relationships/<REL_NAME>/formation/type_signature",
@@ -1847,7 +1964,9 @@
    "slot": "relationships/<REL_NAME>/formation/acquirer_clause_licence",
    "status": "TAGGED",
    "passages": [
-    "GN0175"
+    "GN0175",
+    "UD02",
+    "CX10"
    ]
   },
   "relationships.acquired.formation.clause_licence_weight": {
@@ -1868,14 +1987,18 @@
    "slot": "relationships/<REL_NAME>/formation/structural_token_endpoint",
    "status": "TAGGED",
    "passages": [
-    "GN0175"
+    "GN0175",
+    "NT02",
+    "UD02"
    ]
   },
   "relationships.acquired.formation.subject_clause_gap_tokens": {
    "slot": "relationships/<REL_NAME>/formation/subject_clause_gap_tokens",
    "status": "TAGGED",
    "passages": [
-    "GN0175"
+    "GN0175",
+    "SG01",
+    "SG02"
    ]
   },
   "relationships.acquired.formation.structural_token_min_lower_occurrences": {
@@ -1890,12 +2013,18 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.acquired.formation.possessor_seat": {
+   "slot": "relationships/<REL_NAME>/formation/possessor_seat",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.acquired.seats.subject.dominance_ratio": {
    "slot": "relationships/<REL_NAME>/seats/subject/dominance_ratio",
    "status": "TAGGED",
    "passages": [
     "CL13",
-    "GN0175"
+    "GN0175",
+    "CX10"
    ]
   },
   "relationships.acquired.seats.subject.confidence_floor.COMPANY": {
@@ -1909,7 +2038,8 @@
    "slot": "relationships/<REL_NAME>/seats/object/dominance_ratio",
    "status": "TAGGED",
    "passages": [
-    "GN0175"
+    "GN0175",
+    "CT12"
    ]
   },
   "relationships.acquired.seats.object.confidence_floor.COMPANY": {
@@ -2004,6 +2134,91 @@
     "XS06"
    ]
   },
+  "relationships.acquired.seat_choice.weights.coordination": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.aside": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.possessive": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.list_member": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.master_data": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.filer_unwritten": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.possessive_clitic": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.attributive": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.clause_licence": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.subject_gate": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.type_signature": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.co_member": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.contradictor": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.anchor_complement": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.anchor_attachment": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.anchor_possessor": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.weights.birth_anchor": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.acquired.seat_choice.sentence_window": {
    "slot": "relationships/<REL_NAME>/seat_choice/sentence_window",
    "status": "TAGGED",
@@ -2013,6 +2228,38 @@
     "XS05",
     "XS06"
    ]
+  },
+  "relationships.acquired.seat_choice.list_member_seat": {
+   "slot": "relationships/<REL_NAME>/seat_choice/list_member_seat",
+   "status": "TAGGED",
+   "passages": [
+    "UD04"
+   ]
+  },
+  "relationships.acquired.seat_choice.anchor_complement_seat": {
+   "slot": "relationships/<REL_NAME>/seat_choice/anchor_complement_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.anchor_attachment_seat": {
+   "slot": "relationships/<REL_NAME>/seat_choice/anchor_attachment_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.anchor_possessor_seat": {
+   "slot": "relationships/<REL_NAME>/seat_choice/anchor_possessor_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.lone_candidate_keeps_type": {
+   "slot": "relationships/<REL_NAME>/seat_choice/lone_candidate_keeps_type",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_choice.passive_voice": {
+   "slot": "relationships/<REL_NAME>/seat_choice/passive_voice",
+   "status": "PENDING",
+   "passages": []
   },
   "relationships.divested.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
@@ -2033,7 +2280,8 @@
    "slot": "relationships/<REL_NAME>/excludes",
    "status": "TAGGED",
    "passages": [
-    "E043"
+    "E043",
+    "CT07"
    ]
   },
   "relationships.divested.relation_kind": {
@@ -2086,23 +2334,6 @@
     "XS02"
    ]
   },
-  "relationships.divested.negation": {
-   "slot": "relationships/<REL_NAME>/negation",
-   "status": "TAGGED",
-   "passages": [
-    "E043",
-    "NG04",
-    "NG05",
-    "NG07",
-    "NG08",
-    "NG09",
-    "NG10",
-    "NG11",
-    "NG12",
-    "NG13",
-    "NG14"
-   ]
-  },
   "relationships.divested.reading_order_first_seat": {
    "slot": "relationships/<REL_NAME>/reading_order_first_seat",
    "status": "PENDING",
@@ -2110,50 +2341,6 @@
   },
   "relationships.divested.model_label": {
    "slot": "relationships/<REL_NAME>/model_label",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.divested.precision.generic_endpoint_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.divested.precision.generic_endpoint_sieve.generic_noun_lexicon": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.divested.precision.licensing_cue.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.divested.precision.licensing_cue.cue_window_tokens": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.divested.precision.licensing_cue.inversion_cues": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
-   "status": "TAGGED",
-   "passages": [
-    "CT01",
-    "CT13",
-    "CT14",
-    "CX01",
-    "CX06",
-    "CX10",
-    "EV23",
-    "EV26"
-   ]
-  },
-  "relationships.divested.precision.citation_shape_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.divested.precision.citation_shape_sieve.reject_pattern": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern",
    "status": "PENDING",
    "passages": []
   },
@@ -2197,8 +2384,11 @@
   },
   "relationships.divested.formation.acquirer_clause_licence": {
    "slot": "relationships/<REL_NAME>/formation/acquirer_clause_licence",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "CL04",
+    "CX10"
+   ]
   },
   "relationships.divested.formation.possessor_parent": {
    "slot": "relationships/<REL_NAME>/formation/possessor_parent",
@@ -2225,12 +2415,23 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.divested.formation.possessor_seat": {
+   "slot": "relationships/<REL_NAME>/formation/possessor_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.formation.clause_licence_weight": {
+   "slot": "relationships/<REL_NAME>/formation/clause_licence_weight",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.divested.seats.subject.dominance_ratio": {
    "slot": "relationships/<REL_NAME>/seats/subject/dominance_ratio",
    "status": "TAGGED",
    "passages": [
     "E043",
-    "E217"
+    "E217",
+    "CX10"
    ]
   },
   "relationships.divested.seats.subject.confidence_floor.COMPANY": {
@@ -2246,7 +2447,8 @@
    "status": "TAGGED",
    "passages": [
     "E043",
-    "E217"
+    "E217",
+    "CL06"
    ]
   },
   "relationships.divested.seats.object.confidence_floor.COMPANY": {
@@ -2326,6 +2528,91 @@
     "XS02"
    ]
   },
+  "relationships.divested.seat_choice.weights.coordination": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.aside": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.possessive": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.list_member": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.master_data": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.filer_unwritten": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.possessive_clitic": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.attributive": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.clause_licence": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.subject_gate": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.type_signature": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.co_member": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.contradictor": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.anchor_complement": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.anchor_attachment": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.anchor_possessor": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.weights.birth_anchor": {
+   "slot": "relationships/<REL_NAME>/seat_choice/weights",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.divested.seat_choice.sentence_window": {
    "slot": "relationships/<REL_NAME>/seat_choice/sentence_window",
    "status": "TAGGED",
@@ -2341,6 +2628,36 @@
     "XDP",
     "XS02"
    ]
+  },
+  "relationships.divested.seat_choice.list_member_seat": {
+   "slot": "relationships/<REL_NAME>/seat_choice/list_member_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.anchor_complement_seat": {
+   "slot": "relationships/<REL_NAME>/seat_choice/anchor_complement_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.anchor_attachment_seat": {
+   "slot": "relationships/<REL_NAME>/seat_choice/anchor_attachment_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.anchor_possessor_seat": {
+   "slot": "relationships/<REL_NAME>/seat_choice/anchor_possessor_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.lone_candidate_keeps_type": {
+   "slot": "relationships/<REL_NAME>/seat_choice/lone_candidate_keeps_type",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_choice.passive_voice": {
+   "slot": "relationships/<REL_NAME>/seat_choice/passive_voice",
+   "status": "PENDING",
+   "passages": []
   },
   "relationships.offers.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
@@ -2393,13 +2710,6 @@
    "status": "PENDING",
    "passages": []
   },
-  "relationships.offers.negation": {
-   "slot": "relationships/<REL_NAME>/negation",
-   "status": "TAGGED",
-   "passages": [
-    "EV05"
-   ]
-  },
   "relationships.offers.embedded_master": {
    "slot": "relationships/<REL_NAME>/embedded_master",
    "status": "PENDING",
@@ -2410,41 +2720,6 @@
    "status": "TAGGED",
    "passages": [
     "E1568"
-   ]
-  },
-  "relationships.offers.precision.generic_endpoint_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
-   "status": "TAGGED",
-   "passages": [
-    "OF12",
-    "OF13"
-   ]
-  },
-  "relationships.offers.precision.generic_endpoint_sieve.generic_noun_lexicon": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
-   "status": "TAGGED",
-   "passages": [
-    "OF12",
-    "OF13"
-   ]
-  },
-  "relationships.offers.precision.licensing_cue.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.offers.precision.licensing_cue.cue_window_tokens": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.offers.precision.licensing_cue.inversion_cues": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
-   "status": "TAGGED",
-   "passages": [
-    "CT06",
-    "EV02",
-    "EV22"
    ]
   },
   "relationships.offers.precision.licensing_cue.refuse_cross_clause": {
@@ -2468,16 +2743,6 @@
    "passages": [
     "LW04"
    ]
-  },
-  "relationships.offers.precision.citation_shape_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.offers.precision.citation_shape_sieve.reject_pattern": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern",
-   "status": "PENDING",
-   "passages": []
   },
   "relationships.offers.formation.subject_coreference": {
    "slot": "relationships/<REL_NAME>/formation/subject_coreference",
@@ -2772,13 +3037,6 @@
     "LD01"
    ]
   },
-  "relationships.competes_with.negation": {
-   "slot": "relationships/<REL_NAME>/negation",
-   "status": "TAGGED",
-   "passages": [
-    "NG02"
-   ]
-  },
   "relationships.competes_with.self_loop": {
    "slot": "relationships/<REL_NAME>/self_loop",
    "status": "TAGGED",
@@ -2788,46 +3046,6 @@
   },
   "relationships.competes_with.model_label": {
    "slot": "relationships/<REL_NAME>/model_label",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.competes_with.precision.generic_endpoint_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.competes_with.precision.generic_endpoint_sieve.generic_noun_lexicon": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.competes_with.precision.licensing_cue.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.competes_with.precision.licensing_cue.cue_window_tokens": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.competes_with.precision.licensing_cue.inversion_cues": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
-   "status": "TAGGED",
-   "passages": [
-    "CT10",
-    "CT11",
-    "EV15",
-    "EV27"
-   ]
-  },
-  "relationships.competes_with.precision.citation_shape_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.competes_with.precision.citation_shape_sieve.reject_pattern": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern",
    "status": "PENDING",
    "passages": []
   },
@@ -2906,8 +3124,20 @@
     "FN23a",
     "PS25",
     "PS30",
-    "EV72"
+    "EV72",
+    "CR01",
+    "CR02"
    ]
+  },
+  "relationships.competes_with.formation.subject_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/subject_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.competes_with.formation.possessor_seat": {
+   "slot": "relationships/<REL_NAME>/formation/possessor_seat",
+   "status": "PENDING",
+   "passages": []
   },
   "relationships.competes_with.seats.subject.dominance_ratio": {
    "slot": "relationships/<REL_NAME>/seats/subject/dominance_ratio",
@@ -2954,6 +3184,31 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.competes_with.protagonist_role": {
+   "slot": "relationships/<REL_NAME>/protagonist_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.competes_with.reading_order_first_seat": {
+   "slot": "relationships/<REL_NAME>/reading_order_first_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.competes_with.embedded_master": {
+   "slot": "relationships/<REL_NAME>/embedded_master",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.competes_with.seat_prior_seeding_floor.subject": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.competes_with.seat_prior_seeding_floor.object": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.advises.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
    "status": "TAGGED",
@@ -2996,11 +3251,6 @@
     "E1574"
    ]
   },
-  "relationships.advises.negation": {
-   "slot": "relationships/<REL_NAME>/negation",
-   "status": "PENDING",
-   "passages": []
-  },
   "relationships.advises.model_label": {
    "slot": "relationships/<REL_NAME>/model_label",
    "status": "PENDING",
@@ -3021,7 +3271,8 @@
     "PS03",
     "EV40",
     "EV41",
-    "EV42"
+    "EV42",
+    "NT01"
    ]
   },
   "relationships.advises.formation.acquirer_clause_licence": {
@@ -3042,7 +3293,8 @@
    "slot": "relationships/<REL_NAME>/formation/structural_token_endpoint",
    "status": "TAGGED",
    "passages": [
-    "GS0184"
+    "GS0184",
+    "NT01"
    ]
   },
   "relationships.advises.formation.subject_clause_gap_tokens": {
@@ -3140,6 +3392,76 @@
     "GS0189"
    ]
   },
+  "relationships.advises.formation.enumeration": {
+   "slot": "relationships/<REL_NAME>/formation/enumeration",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.advises.formation.subject_gate": {
+   "slot": "relationships/<REL_NAME>/formation/subject_gate",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.advises.formation.object_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/object_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.advises.formation.subject_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/subject_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.advises.formation.object_seat": {
+   "slot": "relationships/<REL_NAME>/formation/object_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.advises.formation.type_signature": {
+   "slot": "relationships/<REL_NAME>/formation/type_signature",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.advises.reading_order_first_seat": {
+   "slot": "relationships/<REL_NAME>/reading_order_first_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.advises.embedded_master": {
+   "slot": "relationships/<REL_NAME>/embedded_master",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.advises.seat_prior_seeding_floor.subject": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.advises.seat_prior_seeding_floor.object": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.advises.precision.generic_endpoint_sieve.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.advises.precision.licensing_cue.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.advises.precision.citation_shape_sieve.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.advises.self_loop": {
+   "slot": "relationships/<REL_NAME>/self_loop",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.overlap_floor_low.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
    "status": "TAGGED",
@@ -3180,11 +3502,6 @@
    "status": "PENDING",
    "passages": []
   },
-  "relationships.overlap_floor_low.negation": {
-   "slot": "relationships/<REL_NAME>/negation",
-   "status": "PENDING",
-   "passages": []
-  },
   "relationships.overlap_floor_low.model_label": {
    "slot": "relationships/<REL_NAME>/model_label",
    "status": "PENDING",
@@ -3218,6 +3535,51 @@
    "passages": [
     "E526"
    ]
+  },
+  "relationships.overlap_floor_low.formation.enumeration": {
+   "slot": "relationships/<REL_NAME>/formation/enumeration",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.formation.subject_gate": {
+   "slot": "relationships/<REL_NAME>/formation/subject_gate",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.formation.subject_coreference": {
+   "slot": "relationships/<REL_NAME>/formation/subject_coreference",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.formation.object_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/object_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.formation.subject_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/subject_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.formation.possessive_is_rel_marker": {
+   "slot": "relationships/<REL_NAME>/formation/possessive_is_rel_marker",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.formation.possessor_seat": {
+   "slot": "relationships/<REL_NAME>/formation/possessor_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.formation.object_seat": {
+   "slot": "relationships/<REL_NAME>/formation/object_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.formation.type_signature": {
+   "slot": "relationships/<REL_NAME>/formation/type_signature",
+   "status": "PENDING",
+   "passages": []
   },
   "relationships.overlap_floor_low.seats.subject.dominance_ratio": {
    "slot": "relationships/<REL_NAME>/seats/subject/dominance_ratio",
@@ -3277,6 +3639,51 @@
     "E526"
    ]
   },
+  "relationships.overlap_floor_low.protagonist_role": {
+   "slot": "relationships/<REL_NAME>/protagonist_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.reading_order_first_seat": {
+   "slot": "relationships/<REL_NAME>/reading_order_first_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.embedded_master": {
+   "slot": "relationships/<REL_NAME>/embedded_master",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.seat_prior_seeding_floor.subject": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.seat_prior_seeding_floor.object": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.precision.generic_endpoint_sieve.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.precision.licensing_cue.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.precision.citation_shape_sieve.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.self_loop": {
+   "slot": "relationships/<REL_NAME>/self_loop",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.overlap_floor_high.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
    "status": "TAGGED",
@@ -3317,11 +3724,6 @@
    "status": "PENDING",
    "passages": []
   },
-  "relationships.overlap_floor_high.negation": {
-   "slot": "relationships/<REL_NAME>/negation",
-   "status": "PENDING",
-   "passages": []
-  },
   "relationships.overlap_floor_high.model_label": {
    "slot": "relationships/<REL_NAME>/model_label",
    "status": "PENDING",
@@ -3355,6 +3757,51 @@
    "passages": [
     "E519"
    ]
+  },
+  "relationships.overlap_floor_high.formation.enumeration": {
+   "slot": "relationships/<REL_NAME>/formation/enumeration",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.formation.subject_gate": {
+   "slot": "relationships/<REL_NAME>/formation/subject_gate",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.formation.subject_coreference": {
+   "slot": "relationships/<REL_NAME>/formation/subject_coreference",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.formation.object_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/object_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.formation.subject_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/subject_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.formation.possessive_is_rel_marker": {
+   "slot": "relationships/<REL_NAME>/formation/possessive_is_rel_marker",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.formation.possessor_seat": {
+   "slot": "relationships/<REL_NAME>/formation/possessor_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.formation.object_seat": {
+   "slot": "relationships/<REL_NAME>/formation/object_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.formation.type_signature": {
+   "slot": "relationships/<REL_NAME>/formation/type_signature",
+   "status": "PENDING",
+   "passages": []
   },
   "relationships.overlap_floor_high.seats.subject.dominance_ratio": {
    "slot": "relationships/<REL_NAME>/seats/subject/dominance_ratio",
@@ -3414,6 +3861,51 @@
     "E519"
    ]
   },
+  "relationships.overlap_floor_high.protagonist_role": {
+   "slot": "relationships/<REL_NAME>/protagonist_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.reading_order_first_seat": {
+   "slot": "relationships/<REL_NAME>/reading_order_first_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.embedded_master": {
+   "slot": "relationships/<REL_NAME>/embedded_master",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.seat_prior_seeding_floor.subject": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.seat_prior_seeding_floor.object": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.precision.generic_endpoint_sieve.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.precision.licensing_cue.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.precision.citation_shape_sieve.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.self_loop": {
+   "slot": "relationships/<REL_NAME>/self_loop",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.bound_offering.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
    "status": "PENDING",
@@ -3443,11 +3935,6 @@
   },
   "relationships.bound_offering.anchors": {
    "slot": "relationships/<REL_NAME>/anchors",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.bound_offering.negation": {
-   "slot": "relationships/<REL_NAME>/negation",
    "status": "PENDING",
    "passages": []
   },
@@ -3506,6 +3993,54 @@
     "E114"
    ]
   },
+  "relationships.bound_offering.formation.enumeration": {
+   "slot": "relationships/<REL_NAME>/formation/enumeration",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.formation.subject_gate": {
+   "slot": "relationships/<REL_NAME>/formation/subject_gate",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.formation.subject_coreference": {
+   "slot": "relationships/<REL_NAME>/formation/subject_coreference",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.formation.object_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/object_typing_by_role",
+   "status": "TAGGED",
+   "passages": [
+    "NM25",
+    "RF11"
+   ]
+  },
+  "relationships.bound_offering.formation.subject_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/subject_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.formation.possessive_is_rel_marker": {
+   "slot": "relationships/<REL_NAME>/formation/possessive_is_rel_marker",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.formation.possessor_seat": {
+   "slot": "relationships/<REL_NAME>/formation/possessor_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.formation.object_seat": {
+   "slot": "relationships/<REL_NAME>/formation/object_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.formation.type_signature": {
+   "slot": "relationships/<REL_NAME>/formation/type_signature",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.bound_offering.seats.subject.dominance_ratio": {
    "slot": "relationships/<REL_NAME>/seats/subject/dominance_ratio",
    "status": "TAGGED",
@@ -3563,6 +4098,46 @@
     "E114"
    ]
   },
+  "relationships.bound_offering.reading_order_first_seat": {
+   "slot": "relationships/<REL_NAME>/reading_order_first_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.embedded_master": {
+   "slot": "relationships/<REL_NAME>/embedded_master",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.seat_prior_seeding_floor.subject": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.seat_prior_seeding_floor.object": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.precision.generic_endpoint_sieve.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.precision.licensing_cue.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.precision.citation_shape_sieve.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.self_loop": {
+   "slot": "relationships/<REL_NAME>/self_loop",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.bound_subsidiary.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
    "status": "TAGGED",
@@ -3599,13 +4174,13 @@
     "PS48"
    ]
   },
-  "relationships.bound_subsidiary.negation": {
-   "slot": "relationships/<REL_NAME>/negation",
+  "relationships.bound_subsidiary.model_label": {
+   "slot": "relationships/<REL_NAME>/model_label",
    "status": "PENDING",
    "passages": []
   },
-  "relationships.bound_subsidiary.model_label": {
-   "slot": "relationships/<REL_NAME>/model_label",
+  "relationships.bound_subsidiary.reading_order_first_seat": {
+   "slot": "relationships/<REL_NAME>/reading_order_first_seat",
    "status": "PENDING",
    "passages": []
   },
@@ -3613,14 +4188,16 @@
    "slot": "relationships/<REL_NAME>/anchors/bind/subject",
    "status": "TAGGED",
    "passages": [
-    "E104"
+    "E104",
+    "E021"
    ]
   },
   "relationships.bound_subsidiary.anchors[0].bind.object": {
    "slot": "relationships/<REL_NAME>/anchors/bind/object",
    "status": "TAGGED",
    "passages": [
-    "E104"
+    "E104",
+    "E021"
    ]
   },
   "relationships.bound_subsidiary.anchors[0].bind.role_types": {
@@ -3630,13 +4207,17 @@
   },
   "relationships.bound_subsidiary.anchors[1].bind.subject": {
    "slot": "relationships/<REL_NAME>/anchors/bind/subject",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "E021"
+   ]
   },
   "relationships.bound_subsidiary.anchors[1].bind.object": {
    "slot": "relationships/<REL_NAME>/anchors/bind/object",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "E021"
+   ]
   },
   "relationships.bound_subsidiary.formation.acquirer_clause_licence": {
    "slot": "relationships/<REL_NAME>/formation/acquirer_clause_licence",
@@ -3660,6 +4241,51 @@
   },
   "relationships.bound_subsidiary.formation.structural_token_min_lower_occurrences": {
    "slot": "relationships/<REL_NAME>/formation/structural_token_min_lower_occurrences",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.formation.enumeration": {
+   "slot": "relationships/<REL_NAME>/formation/enumeration",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.formation.subject_gate": {
+   "slot": "relationships/<REL_NAME>/formation/subject_gate",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.formation.subject_coreference": {
+   "slot": "relationships/<REL_NAME>/formation/subject_coreference",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.formation.object_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/object_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.formation.subject_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/subject_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.formation.possessive_is_rel_marker": {
+   "slot": "relationships/<REL_NAME>/formation/possessive_is_rel_marker",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.formation.possessor_seat": {
+   "slot": "relationships/<REL_NAME>/formation/possessor_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.formation.object_seat": {
+   "slot": "relationships/<REL_NAME>/formation/object_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.formation.type_signature": {
+   "slot": "relationships/<REL_NAME>/formation/type_signature",
    "status": "PENDING",
    "passages": []
   },
@@ -3708,6 +4334,41 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.bound_subsidiary.embedded_master": {
+   "slot": "relationships/<REL_NAME>/embedded_master",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.seat_prior_seeding_floor.subject": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.seat_prior_seeding_floor.object": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.precision.generic_endpoint_sieve.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.precision.licensing_cue.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.precision.citation_shape_sieve.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_subsidiary.self_loop": {
+   "slot": "relationships/<REL_NAME>/self_loop",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.bound_leader.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
    "status": "PENDING",
@@ -3748,11 +4409,6 @@
     "E001",
     "E115"
    ]
-  },
-  "relationships.bound_leader.negation": {
-   "slot": "relationships/<REL_NAME>/negation",
-   "status": "PENDING",
-   "passages": []
   },
   "relationships.bound_leader.model_label": {
    "slot": "relationships/<REL_NAME>/model_label",
@@ -3814,6 +4470,46 @@
     "E115"
    ]
   },
+  "relationships.bound_leader.formation.enumeration": {
+   "slot": "relationships/<REL_NAME>/formation/enumeration",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.formation.subject_gate": {
+   "slot": "relationships/<REL_NAME>/formation/subject_gate",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.formation.subject_coreference": {
+   "slot": "relationships/<REL_NAME>/formation/subject_coreference",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.formation.object_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/object_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.formation.subject_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/subject_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.formation.possessive_is_rel_marker": {
+   "slot": "relationships/<REL_NAME>/formation/possessive_is_rel_marker",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.formation.possessor_seat": {
+   "slot": "relationships/<REL_NAME>/formation/possessor_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.formation.object_seat": {
+   "slot": "relationships/<REL_NAME>/formation/object_seat",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.bound_leader.seats.subject.dominance_ratio": {
    "slot": "relationships/<REL_NAME>/seats/subject/dominance_ratio",
    "status": "TAGGED",
@@ -3873,6 +4569,46 @@
     "E115"
    ]
   },
+  "relationships.bound_leader.reading_order_first_seat": {
+   "slot": "relationships/<REL_NAME>/reading_order_first_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.embedded_master": {
+   "slot": "relationships/<REL_NAME>/embedded_master",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.seat_prior_seeding_floor.subject": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.seat_prior_seeding_floor.object": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.precision.generic_endpoint_sieve.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.precision.licensing_cue.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.precision.citation_shape_sieve.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.self_loop": {
+   "slot": "relationships/<REL_NAME>/self_loop",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.bound_person.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
    "status": "PENDING",
@@ -3906,11 +4642,6 @@
    "passages": [
     "E001"
    ]
-  },
-  "relationships.bound_person.negation": {
-   "slot": "relationships/<REL_NAME>/negation",
-   "status": "PENDING",
-   "passages": []
   },
   "relationships.bound_person.model_label": {
    "slot": "relationships/<REL_NAME>/model_label",
@@ -3962,6 +4693,46 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.bound_person.formation.enumeration": {
+   "slot": "relationships/<REL_NAME>/formation/enumeration",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.formation.subject_gate": {
+   "slot": "relationships/<REL_NAME>/formation/subject_gate",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.formation.subject_coreference": {
+   "slot": "relationships/<REL_NAME>/formation/subject_coreference",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.formation.object_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/object_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.formation.subject_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/subject_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.formation.possessive_is_rel_marker": {
+   "slot": "relationships/<REL_NAME>/formation/possessive_is_rel_marker",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.formation.possessor_seat": {
+   "slot": "relationships/<REL_NAME>/formation/possessor_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.formation.object_seat": {
+   "slot": "relationships/<REL_NAME>/formation/object_seat",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.bound_person.seats.subject.dominance_ratio": {
    "slot": "relationships/<REL_NAME>/seats/subject/dominance_ratio",
    "status": "PENDING",
@@ -4007,6 +4778,46 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.bound_person.reading_order_first_seat": {
+   "slot": "relationships/<REL_NAME>/reading_order_first_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.embedded_master": {
+   "slot": "relationships/<REL_NAME>/embedded_master",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.seat_prior_seeding_floor.subject": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.seat_prior_seeding_floor.object": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.precision.generic_endpoint_sieve.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.precision.licensing_cue.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.precision.citation_shape_sieve.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_person.self_loop": {
+   "slot": "relationships/<REL_NAME>/self_loop",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.derives_from.subject_types": {
    "slot": "relationships/<REL_NAME>/subject_types",
    "status": "PENDING",
@@ -4037,15 +4848,12 @@
    "status": "PENDING",
    "passages": []
   },
-  "relationships.derives_from.negation": {
-   "slot": "relationships/<REL_NAME>/negation",
-   "status": "PENDING",
-   "passages": []
-  },
   "relationships.derives_from.reading_order_first_seat": {
    "slot": "relationships/<REL_NAME>/reading_order_first_seat",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "UD01"
+   ]
   },
   "relationships.derives_from.model_label": {
    "slot": "relationships/<REL_NAME>/model_label",
@@ -4059,41 +4867,6 @@
   },
   "relationships.derives_from.anchors[1].bind.object": {
    "slot": "relationships/<REL_NAME>/anchors/bind/object",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.derives_from.precision.generic_endpoint_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.derives_from.precision.generic_endpoint_sieve.generic_noun_lexicon": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.derives_from.precision.licensing_cue.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.derives_from.precision.licensing_cue.cue_window_tokens": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.derives_from.precision.licensing_cue.inversion_cues": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.derives_from.precision.citation_shape_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.derives_from.precision.citation_shape_sieve.reject_pattern": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern",
    "status": "PENDING",
    "passages": []
   },
@@ -4157,6 +4930,16 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.derives_from.formation.subject_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/subject_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.derives_from.formation.possessor_seat": {
+   "slot": "relationships/<REL_NAME>/formation/possessor_seat",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.derives_from.seats.subject.dominance_ratio": {
    "slot": "relationships/<REL_NAME>/seats/subject/dominance_ratio",
    "status": "TAGGED",
@@ -4212,8 +4995,28 @@
    "status": "PENDING",
    "passages": []
   },
-  "gliner_label_mode": {
-   "slot": "gliner_label_mode",
+  "relationships.derives_from.protagonist_role": {
+   "slot": "relationships/<REL_NAME>/protagonist_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.derives_from.embedded_master": {
+   "slot": "relationships/<REL_NAME>/embedded_master",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.derives_from.seat_prior_seeding_floor.subject": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.derives_from.seat_prior_seeding_floor.object": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.derives_from.self_loop": {
+   "slot": "relationships/<REL_NAME>/self_loop",
    "status": "PENDING",
    "passages": []
   },
@@ -4262,21 +5065,26 @@
    "slot": "identity_resolution/null_prior/arm",
    "status": "TAGGED",
    "passages": [
-    "E577"
+    "E577",
+    "NP01",
+    "NP11"
    ]
   },
   "identity_resolution.null_prior.weight_source": {
    "slot": "identity_resolution/null_prior/weight_source",
    "status": "TAGGED",
    "passages": [
-    "E577"
+    "E577",
+    "NP01"
    ]
   },
   "identity_resolution.null_prior.weight.value": {
    "slot": "identity_resolution/null_prior/weight",
    "status": "TAGGED",
    "passages": [
-    "E577"
+    "E577",
+    "NP01",
+    "NP11"
    ]
   },
   "sections.cover_page.key_value_templates.Registrant": {
@@ -4289,9 +5097,7 @@
   "list_vote.min_margin": {
    "slot": "list_vote/min_margin",
    "status": "PENDING",
-   "passages": [],
-   "absent_in_instance": true,
-   "absent_reads_as": "filled by the compiler: {\"lineage\": \"bootstrap\", \"value\": 0.4}"
+   "passages": []
   },
   "mentions_record.enabled": {
    "slot": "mentions_record/enabled",
@@ -4319,6 +5125,11 @@
   },
   "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth.match.maker_must_agree": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/maker_must_agree",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth.match.ranking": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/master_growth/match/ranking",
    "status": "PENDING",
    "passages": []
   },
@@ -4440,7 +5251,12 @@
     "RF61",
     "RF63",
     "RF64",
-    "RF65"
+    "RF65",
+    "AS22",
+    "AS23",
+    "AS24",
+    "AS83",
+    "AS37"
    ]
   },
   "relationships.acquired.fields.when": {
@@ -4488,6 +5304,36 @@
     "RF65"
    ]
   },
+  "relationships.acquired.fields.version": {
+   "slot": "relationships/<REL_NAME>/fields/version",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.fields.title": {
+   "slot": "relationships/<REL_NAME>/fields/title",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.embedded_master": {
+   "slot": "relationships/<REL_NAME>/embedded_master",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_prior_seeding_floor.subject": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.seat_prior_seeding_floor.object": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.self_loop": {
+   "slot": "relationships/<REL_NAME>/self_loop",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.divested.fields.amount": {
    "slot": "relationships/<REL_NAME>/fields/amount",
    "status": "TAGGED",
@@ -4507,6 +5353,43 @@
     "RF47"
    ]
   },
+  "relationships.divested.fields.tense": {
+   "slot": "relationships/<REL_NAME>/fields/tense",
+   "status": "TAGGED",
+   "passages": [
+    "RF20"
+   ]
+  },
+  "relationships.divested.fields.version": {
+   "slot": "relationships/<REL_NAME>/fields/version",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.fields.title": {
+   "slot": "relationships/<REL_NAME>/fields/title",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.embedded_master": {
+   "slot": "relationships/<REL_NAME>/embedded_master",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_prior_seeding_floor.subject": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.seat_prior_seeding_floor.object": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.divested.self_loop": {
+   "slot": "relationships/<REL_NAME>/self_loop",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.holds_position_at.fields.tense": {
    "slot": "relationships/<REL_NAME>/fields/tense",
    "status": "TAGGED",
@@ -4519,7 +5402,13 @@
     "RF19",
     "RF24",
     "RF28",
-    "RF29"
+    "RF29",
+    "AS14",
+    "AS16",
+    "AS19",
+    "AS26",
+    "AS45",
+    "AS48"
    ]
   },
   "relationships.holds_position_at.fields.title": {
@@ -4546,12 +5435,52 @@
     "RF19"
    ]
   },
+  "relationships.holds_position_at.fields.version": {
+   "slot": "relationships/<REL_NAME>/fields/version",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.holds_position_at.fields.amount": {
+   "slot": "relationships/<REL_NAME>/fields/amount",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.holds_position_at.formation.possessor_seat": {
    "slot": "relationships/<REL_NAME>/formation/possessor_seat",
    "status": "TAGGED",
    "passages": [
     "PS02"
    ]
+  },
+  "relationships.holds_position_at.formation.subject_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/subject_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.holds_position_at.reading_order_first_seat": {
+   "slot": "relationships/<REL_NAME>/reading_order_first_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.holds_position_at.embedded_master": {
+   "slot": "relationships/<REL_NAME>/embedded_master",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.holds_position_at.seat_prior_seeding_floor.subject": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.holds_position_at.seat_prior_seeding_floor.object": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.holds_position_at.self_loop": {
+   "slot": "relationships/<REL_NAME>/self_loop",
+   "status": "PENDING",
+   "passages": []
   },
   "relationships.offers.fields.tense": {
    "slot": "relationships/<REL_NAME>/fields/tense",
@@ -4561,7 +5490,13 @@
     "RF26",
     "RF27",
     "RF44",
-    "RF62"
+    "RF62",
+    "AS15",
+    "AS21",
+    "AS25",
+    "AS81",
+    "AS82",
+    "EV05"
    ]
   },
   "relationships.offers.fields.version": {
@@ -4574,6 +5509,21 @@
     "RF14"
    ]
   },
+  "relationships.offers.fields.when": {
+   "slot": "relationships/<REL_NAME>/fields/when",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.offers.fields.amount": {
+   "slot": "relationships/<REL_NAME>/fields/amount",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.offers.fields.title": {
+   "slot": "relationships/<REL_NAME>/fields/title",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.offers.formation.possessor_seat": {
    "slot": "relationships/<REL_NAME>/formation/possessor_seat",
    "status": "TAGGED",
@@ -4584,6 +5534,1231 @@
     "OF09",
     "OF10",
     "OF11"
+   ]
+  },
+  "relationships.offers.formation.subject_typing_by_role": {
+   "slot": "relationships/<REL_NAME>/formation/subject_typing_by_role",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.offers.reading_order_first_seat": {
+   "slot": "relationships/<REL_NAME>/reading_order_first_seat",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.offers.seat_prior_seeding_floor.subject": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/subject",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.offers.seat_prior_seeding_floor.object": {
+   "slot": "relationships/<REL_NAME>/seat_prior_seeding_floor/object",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.offers.self_loop": {
+   "slot": "relationships/<REL_NAME>/self_loop",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relation_model.entity_threshold": {
+   "slot": "relation_model/entity_threshold",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relation_model.relation_threshold": {
+   "slot": "relation_model/relation_threshold",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relation_model.labels_per_pair": {
+   "slot": "relation_model/labels_per_pair",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.effective_lists.PERSON.document_name_matching.key_steps": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching/key_steps",
+   "status": "TAGGED",
+   "passages": [
+    "NM01",
+    "NM02",
+    "NM03",
+    "NM04",
+    "NM05",
+    "NM06",
+    "NM07",
+    "NM08",
+    "NM09",
+    "NM10",
+    "NM11",
+    "NM12",
+    "NM13",
+    "NM14",
+    "NM15",
+    "NM16",
+    "NM17",
+    "NM27",
+    "NM31",
+    "NM32",
+    "NM33",
+    "NM34",
+    "NM35",
+    "NM36",
+    "NM37",
+    "NM38",
+    "NM39",
+    "NM40",
+    "NM41",
+    "NM42",
+    "NM43",
+    "NM44",
+    "NM45",
+    "NM46",
+    "NM47",
+    "NM48",
+    "NM50",
+    "NM51",
+    "NM52",
+    "NM53",
+    "NM54",
+    "NM55",
+    "NM56",
+    "NM57",
+    "NM58",
+    "NM59",
+    "NM60",
+    "NM61",
+    "NM62",
+    "NM63",
+    "NM64",
+    "NM65",
+    "NM66",
+    "NM69",
+    "NM72"
+   ]
+  },
+  "ontology.effective_lists.PERSON.document_name_matching.naming": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching/naming",
+   "status": "TAGGED",
+   "passages": [
+    "NM02",
+    "NM03",
+    "NM04",
+    "NM05",
+    "NM07",
+    "NM08",
+    "NM09",
+    "NM10",
+    "NM11",
+    "NM12",
+    "NM13",
+    "NM14",
+    "NM15",
+    "NM16",
+    "NM17",
+    "NM27",
+    "NM31",
+    "NM32",
+    "NM33",
+    "NM34",
+    "NM35",
+    "NM36",
+    "NM37",
+    "NM38",
+    "NM39",
+    "NM40",
+    "NM41",
+    "NM42",
+    "NM43",
+    "NM44",
+    "NM45",
+    "NM46",
+    "NM47",
+    "NM48",
+    "NM50",
+    "NM51",
+    "NM52",
+    "NM53",
+    "NM54",
+    "NM55",
+    "NM56",
+    "NM57",
+    "NM58",
+    "NM59",
+    "NM60",
+    "NM61",
+    "NM62",
+    "NM63",
+    "NM64",
+    "NM65",
+    "NM66",
+    "NM69",
+    "NM72"
+   ]
+  },
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.key_steps": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching/key_steps",
+   "status": "TAGGED",
+   "passages": [
+    "NM02",
+    "NM03",
+    "NM04",
+    "NM05",
+    "NM07",
+    "NM08",
+    "NM09",
+    "NM10",
+    "NM11",
+    "NM12",
+    "NM13",
+    "NM14",
+    "NM15",
+    "NM16",
+    "NM17",
+    "NM27",
+    "NM31",
+    "NM32",
+    "NM33",
+    "NM34",
+    "NM35",
+    "NM36",
+    "NM37",
+    "NM38",
+    "NM39",
+    "NM40",
+    "NM41",
+    "NM42",
+    "NM43",
+    "NM44",
+    "NM45",
+    "NM46",
+    "NM47",
+    "NM48",
+    "NM50",
+    "NM51",
+    "NM52",
+    "NM53",
+    "NM54",
+    "NM55",
+    "NM56",
+    "NM57",
+    "NM58",
+    "NM59",
+    "NM60",
+    "NM61",
+    "NM62",
+    "NM63",
+    "NM64",
+    "NM65",
+    "NM66",
+    "NM69",
+    "NM72"
+   ]
+  },
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.naming": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching/naming",
+   "status": "TAGGED",
+   "passages": [
+    "NM02",
+    "NM03",
+    "NM04",
+    "NM05",
+    "NM07",
+    "NM08",
+    "NM09",
+    "NM10",
+    "NM11",
+    "NM12",
+    "NM13",
+    "NM14",
+    "NM15",
+    "NM16",
+    "NM17",
+    "NM27",
+    "NM31",
+    "NM32",
+    "NM33",
+    "NM34",
+    "NM35",
+    "NM36",
+    "NM37",
+    "NM38",
+    "NM39",
+    "NM40",
+    "NM41",
+    "NM42",
+    "NM43",
+    "NM44",
+    "NM45",
+    "NM46",
+    "NM47",
+    "NM48",
+    "NM50",
+    "NM51",
+    "NM52",
+    "NM53",
+    "NM54",
+    "NM55",
+    "NM56",
+    "NM57",
+    "NM58",
+    "NM59",
+    "NM60",
+    "NM61",
+    "NM62",
+    "NM63",
+    "NM64",
+    "NM65",
+    "NM66",
+    "NM69",
+    "NM72"
+   ]
+  },
+  "vocabulary.initial_patterns": {
+   "slot": "vocabulary/initial_patterns",
+   "status": "TAGGED",
+   "passages": [
+    "NM02",
+    "NM42",
+    "NM44",
+    "NM45",
+    "NM46",
+    "NM47",
+    "NM53",
+    "NM57",
+    "NM58",
+    "NM59"
+   ]
+  },
+  "vocabulary.name_titles": {
+   "slot": "vocabulary/name_titles",
+   "status": "TAGGED",
+   "passages": [
+    "NM04",
+    "NM12"
+   ]
+  },
+  "vocabulary.family_name_position": {
+   "slot": "vocabulary/family_name_position",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.effective_lists.COMPANY.document_name_matching.key_steps": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching/key_steps",
+   "status": "TAGGED",
+   "passages": [
+    "NM18",
+    "NM19",
+    "NM20",
+    "NM21",
+    "NM22",
+    "NM30",
+    "NM67",
+    "NM68",
+    "NM70",
+    "NM71"
+   ]
+  },
+  "ontology.effective_lists.COMPANY.document_name_matching.naming": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching/naming",
+   "status": "TAGGED",
+   "passages": [
+    "NM18",
+    "NM19",
+    "NM21",
+    "NM22",
+    "NM30",
+    "NM67",
+    "NM68",
+    "NM70",
+    "NM71"
+   ]
+  },
+  "ontology.effective_lists.COMPANY.document_name_matching.min_matched_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching/min_matched_tokens",
+   "status": "TAGGED",
+   "passages": [
+    "NM67",
+    "NM68",
+    "NM70",
+    "NM71"
+   ]
+  },
+  "ontology.effective_lists.COMPANY.document_name_matching.min_full_words": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching/min_full_words",
+   "status": "TAGGED",
+   "passages": [
+    "NM67",
+    "NM68",
+    "NM70",
+    "NM71"
+   ]
+  },
+  "ontology.effective_lists.COMMERCIAL_OFFERING.document_name_matching.key_steps": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching/key_steps",
+   "status": "TAGGED",
+   "passages": [
+    "NM23",
+    "NM24",
+    "NM25",
+    "NM28"
+   ]
+  },
+  "ontology.effective_lists.COMMERCIAL_OFFERING.document_name_matching.naming": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching/naming",
+   "status": "TAGGED",
+   "passages": [
+    "NM23",
+    "NM24",
+    "NM25",
+    "NM28"
+   ]
+  },
+  "vocabulary.person_name_patterns": {
+   "slot": "vocabulary/person_name_patterns",
+   "status": "TAGGED",
+   "passages": [
+    "NM26",
+    "NM29"
+   ]
+  },
+  "relationships.divested.precision.licensing_cue.inversion_cues": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
+   "status": "TAGGED",
+   "passages": [
+    "CU03"
+   ]
+  },
+  "ontology.effective_lists.PERSON.document_name_matching.min_matched_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching/min_matched_tokens",
+   "status": "TAGGED",
+   "passages": [
+    "NM32",
+    "NM34",
+    "NM35",
+    "NM36",
+    "NM37",
+    "NM38",
+    "NM39",
+    "NM40",
+    "NM41",
+    "NM42",
+    "NM43",
+    "NM44",
+    "NM45",
+    "NM46",
+    "NM47",
+    "NM48",
+    "NM50",
+    "NM51",
+    "NM52",
+    "NM53",
+    "NM54",
+    "NM55",
+    "NM56",
+    "NM57",
+    "NM58",
+    "NM59",
+    "NM60",
+    "NM61",
+    "NM62",
+    "NM63",
+    "NM64",
+    "NM65",
+    "NM66",
+    "NM69",
+    "NM72"
+   ]
+  },
+  "ontology.effective_lists.PERSON.document_name_matching.min_full_words": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching/min_full_words",
+   "status": "TAGGED",
+   "passages": [
+    "NM32",
+    "NM34",
+    "NM35",
+    "NM36",
+    "NM37",
+    "NM38",
+    "NM39",
+    "NM40",
+    "NM41",
+    "NM42",
+    "NM43",
+    "NM44",
+    "NM45",
+    "NM46",
+    "NM47",
+    "NM48",
+    "NM50",
+    "NM51",
+    "NM52",
+    "NM53",
+    "NM54",
+    "NM55",
+    "NM56",
+    "NM57",
+    "NM58",
+    "NM59",
+    "NM60",
+    "NM61",
+    "NM62",
+    "NM63",
+    "NM64",
+    "NM65",
+    "NM66",
+    "NM69",
+    "NM72"
+   ]
+  },
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_matched_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching/min_matched_tokens",
+   "status": "TAGGED",
+   "passages": [
+    "NM32",
+    "NM34",
+    "NM35",
+    "NM36",
+    "NM37",
+    "NM38",
+    "NM39",
+    "NM40",
+    "NM41",
+    "NM42",
+    "NM43",
+    "NM44",
+    "NM45",
+    "NM46",
+    "NM47",
+    "NM48",
+    "NM50",
+    "NM51",
+    "NM52",
+    "NM53",
+    "NM54",
+    "NM55",
+    "NM56",
+    "NM57",
+    "NM58",
+    "NM59",
+    "NM60",
+    "NM61",
+    "NM62",
+    "NM63",
+    "NM64",
+    "NM65",
+    "NM66",
+    "NM69",
+    "NM72"
+   ]
+  },
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_full_words": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching/min_full_words",
+   "status": "TAGGED",
+   "passages": [
+    "NM32",
+    "NM34",
+    "NM35",
+    "NM36",
+    "NM37",
+    "NM38",
+    "NM39",
+    "NM40",
+    "NM41",
+    "NM42",
+    "NM43",
+    "NM44",
+    "NM45",
+    "NM46",
+    "NM47",
+    "NM48",
+    "NM50",
+    "NM51",
+    "NM52",
+    "NM53",
+    "NM54",
+    "NM55",
+    "NM56",
+    "NM57",
+    "NM58",
+    "NM59",
+    "NM60",
+    "NM61",
+    "NM62",
+    "NM63",
+    "NM64",
+    "NM65",
+    "NM66",
+    "NM69",
+    "NM72"
+   ]
+  },
+  "vocabulary.generation_suffixes": {
+   "slot": "vocabulary/generation_suffixes",
+   "status": "TAGGED",
+   "passages": [
+    "NM37",
+    "NM38",
+    "NM39",
+    "ST13"
+   ]
+  },
+  "vocabulary.joined_initials_patterns": {
+   "slot": "vocabulary/joined_initials_patterns",
+   "status": "TAGGED",
+   "passages": [
+    "NM42"
+   ]
+  },
+  "ontology.effective_lists.PERSON.document_name_matching_by_genre.news_article.key_steps": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching_by_genre/<GENRE_ID>/key_steps",
+   "status": "TAGGED",
+   "passages": [
+    "NM49",
+    "ST14"
+   ]
+  },
+  "ontology.effective_lists.PERSON.document_name_matching_by_genre.news_article.min_matched_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching_by_genre/<GENRE_ID>/min_matched_tokens",
+   "status": "TAGGED",
+   "passages": [
+    "NM49",
+    "ST14"
+   ]
+  },
+  "ontology.effective_lists.PERSON.document_name_matching_by_genre.news_article.min_full_words": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching_by_genre/<GENRE_ID>/min_full_words",
+   "status": "TAGGED",
+   "passages": [
+    "NM49",
+    "ST14"
+   ]
+  },
+  "ontology.effective_lists.PERSON.document_name_matching_by_genre.news_article.naming": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching_by_genre/<GENRE_ID>/naming",
+   "status": "TAGGED",
+   "passages": [
+    "NM49",
+    "ST14"
+   ]
+  },
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching_by_genre.news_article.key_steps": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching_by_genre/<GENRE_ID>/key_steps",
+   "status": "TAGGED",
+   "passages": [
+    "NM49",
+    "ST14"
+   ]
+  },
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching_by_genre.news_article.min_matched_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching_by_genre/<GENRE_ID>/min_matched_tokens",
+   "status": "TAGGED",
+   "passages": [
+    "NM49",
+    "ST14"
+   ]
+  },
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching_by_genre.news_article.min_full_words": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching_by_genre/<GENRE_ID>/min_full_words",
+   "status": "TAGGED",
+   "passages": [
+    "NM49",
+    "ST14"
+   ]
+  },
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching_by_genre.news_article.naming": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching_by_genre/<GENRE_ID>/naming",
+   "status": "TAGGED",
+   "passages": [
+    "NM49",
+    "ST14"
+   ]
+  },
+  "ontology.effective_lists.COMPANY.span_completion_max_extension_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/span_completion_max_extension_tokens",
+   "status": "TAGGED",
+   "passages": [
+    "ST01",
+    "ST02"
+   ]
+  },
+  "ontology.effective_lists.PERSON.span_completion_max_extension_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/span_completion_max_extension_tokens",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.effective_lists.CORPORATE_LEADER.span_completion_max_extension_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/span_completion_max_extension_tokens",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.effective_lists.COMMERCIAL_OFFERING.span_completion_max_extension_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/span_completion_max_extension_tokens",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.effective_lists.GAMMA.span_completion_max_extension_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/span_completion_max_extension_tokens",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.effective_lists.ALPHA.span_completion_max_extension_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/span_completion_max_extension_tokens",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.effective_lists.BETA.span_completion_max_extension_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/span_completion_max_extension_tokens",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.contradictors": {
+   "slot": "relationships/<REL_NAME>/contradictors",
+   "status": "TAGGED",
+   "passages": [
+    "EV30",
+    "EV31",
+    "EV32",
+    "EV33",
+    "EV34"
+   ]
+  },
+  "relationships.offers.contradictors": {
+   "slot": "relationships/<REL_NAME>/contradictors",
+   "status": "TAGGED",
+   "passages": [
+    "OF14",
+    "OF15",
+    "OF16",
+    "OF17",
+    "OF18",
+    "OF19",
+    "OF20"
+   ]
+  },
+  "ontology.effective_lists.COMPANY.negation[0].window": {
+   "slot": "ontology/<SPACY_TYPE>/negation/window",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.ORG.negation[0].window": {
+   "slot": "ontology/<SPACY_TYPE>/negation/window",
+   "status": "PENDING",
+   "passages": []
+  },
+  "ontology.PRODUCT.negation[0].window": {
+   "slot": "ontology/<SPACY_TYPE>/negation/window",
+   "status": "TAGGED",
+   "passages": [
+    "ST09",
+    "ST10"
+   ]
+  },
+  "ontology.PRODUCT.anchors[0].birth_max_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/anchors/birth_max_tokens",
+   "status": "TAGGED",
+   "passages": [
+    "ST11",
+    "ST12"
+   ]
+  },
+  "ontology.effective_lists.COMMERCIAL_OFFERING.anchors[0].birth_max_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/anchors/birth_max_tokens",
+   "status": "TAGGED",
+   "passages": [
+    "ST07",
+    "ST08"
+   ]
+  },
+  "identity_resolution.null_prior.signal_weights.type_evidence": {
+   "slot": "identity_resolution/null_prior/signal_weights/type_evidence",
+   "status": "TAGGED",
+   "passages": [
+    "NP02",
+    "NP03"
+   ]
+  },
+  "identity_resolution.null_prior_by_genre.news_article.signal_weights.type_evidence": {
+   "slot": "identity_resolution/null_prior_by_genre/<GENRE_ID>/signal_weights/type_evidence",
+   "status": "TAGGED",
+   "passages": [
+    "NP13"
+   ]
+  },
+  "identity_resolution.null_prior.signal_weights.name_case": {
+   "slot": "identity_resolution/null_prior/signal_weights/name_case",
+   "status": "TAGGED",
+   "passages": [
+    "NP04",
+    "NP05",
+    "NP18"
+   ]
+  },
+  "identity_resolution.null_prior_by_genre.news_article.signal_weights.name_case": {
+   "slot": "identity_resolution/null_prior_by_genre/<GENRE_ID>/signal_weights/name_case",
+   "status": "TAGGED",
+   "passages": [
+    "NP14"
+   ]
+  },
+  "identity_resolution.null_prior.signal_weights.document_corroboration": {
+   "slot": "identity_resolution/null_prior/signal_weights/document_corroboration",
+   "status": "TAGGED",
+   "passages": [
+    "NP06",
+    "NP07"
+   ]
+  },
+  "identity_resolution.null_prior_by_genre.news_article.signal_weights.document_corroboration": {
+   "slot": "identity_resolution/null_prior_by_genre/<GENRE_ID>/signal_weights/document_corroboration",
+   "status": "TAGGED",
+   "passages": [
+    "NP15"
+   ]
+  },
+  "identity_resolution.null_prior.signal_weights.embedded_master": {
+   "slot": "identity_resolution/null_prior/signal_weights/embedded_master",
+   "status": "TAGGED",
+   "passages": [
+    "NP08",
+    "NP09",
+    "NP10"
+   ]
+  },
+  "identity_resolution.null_prior_by_genre.news_article.signal_weights.embedded_master": {
+   "slot": "identity_resolution/null_prior_by_genre/<GENRE_ID>/signal_weights/embedded_master",
+   "status": "TAGGED",
+   "passages": [
+    "NP16"
+   ]
+  },
+  "identity_resolution.null_prior.midpoint": {
+   "slot": "identity_resolution/null_prior/midpoint",
+   "status": "TAGGED",
+   "passages": [
+    "NP11",
+    "NP12"
+   ]
+  },
+  "identity_resolution.null_prior_by_genre.news_article.arm": {
+   "slot": "identity_resolution/null_prior_by_genre/<GENRE_ID>/arm",
+   "status": "TAGGED",
+   "passages": [
+    "NP17"
+   ]
+  },
+  "identity_resolution.null_prior_by_genre.news_article.weight.value": {
+   "slot": "identity_resolution/null_prior_by_genre/<GENRE_ID>/weight",
+   "status": "TAGGED",
+   "passages": [
+    "NP17"
+   ]
+  },
+  "identity_resolution.null_prior_by_genre.news_article.midpoint": {
+   "slot": "identity_resolution/null_prior_by_genre/<GENRE_ID>/midpoint",
+   "status": "TAGGED",
+   "passages": [
+    "NP17"
+   ]
+  },
+  "evidence_weights.COMPANY.capitalization": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/capitalization",
+   "status": "TAGGED",
+   "passages": [
+    "CP01",
+    "CP02"
+   ]
+  },
+  "evidence_weights.COMPANY.sentence_opening": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/sentence_opening",
+   "status": "TAGGED",
+   "passages": [
+    "CP03",
+    "CP04",
+    "CP05"
+   ]
+  },
+  "evidence_weights.PERSON.capitalization": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/capitalization",
+   "status": "PENDING",
+   "passages": []
+  },
+  "evidence_weights.PERSON.sentence_opening": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/sentence_opening",
+   "status": "PENDING",
+   "passages": []
+  },
+  "evidence_weights.CORPORATE_LEADER.capitalization": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/capitalization",
+   "status": "PENDING",
+   "passages": []
+  },
+  "evidence_weights.CORPORATE_LEADER.sentence_opening": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/sentence_opening",
+   "status": "PENDING",
+   "passages": []
+  },
+  "evidence_weights.COMMERCIAL_OFFERING.capitalization": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/capitalization",
+   "status": "PENDING",
+   "passages": []
+  },
+  "evidence_weights.COMMERCIAL_OFFERING.sentence_opening": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/sentence_opening",
+   "status": "PENDING",
+   "passages": []
+  },
+  "evidence_weights.GAMMA.capitalization": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/capitalization",
+   "status": "PENDING",
+   "passages": []
+  },
+  "evidence_weights.GAMMA.sentence_opening": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/sentence_opening",
+   "status": "PENDING",
+   "passages": []
+  },
+  "evidence_weights.ALPHA.capitalization": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/capitalization",
+   "status": "PENDING",
+   "passages": []
+  },
+  "evidence_weights.ALPHA.sentence_opening": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/sentence_opening",
+   "status": "PENDING",
+   "passages": []
+  },
+  "evidence_weights.BETA.capitalization": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/capitalization",
+   "status": "PENDING",
+   "passages": []
+  },
+  "evidence_weights.BETA.sentence_opening": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights/sentence_opening",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationship_defaults.precision.assertion.enabled": {
+   "slot": "relationship_defaults/precision/assertion/enabled",
+   "status": "TAGGED",
+   "passages": [
+    "AS77"
+   ]
+  },
+  "relationship_defaults.precision.assertion.denial_words": {
+   "slot": "relationship_defaults/precision/assertion/denial_words",
+   "status": "TAGGED",
+   "passages": [
+    "AS06",
+    "AS07",
+    "AS08",
+    "AS09",
+    "AS13",
+    "AS50",
+    "AS51",
+    "AS52",
+    "AS53",
+    "AS57",
+    "AS72"
+   ]
+  },
+  "relationship_defaults.precision.assertion.denial_weight": {
+   "slot": "relationship_defaults/precision/assertion/denial_weight",
+   "status": "TAGGED",
+   "passages": [
+    "ST03",
+    "ST04"
+   ]
+  },
+  "relationship_defaults.precision.assertion.speculation_words": {
+   "slot": "relationship_defaults/precision/assertion/speculation_words",
+   "status": "TAGGED",
+   "passages": [
+    "AS27",
+    "AS28",
+    "AS29",
+    "AS30",
+    "AS31",
+    "AS54",
+    "AS55",
+    "AS73",
+    "AS80",
+    "AS84"
+   ]
+  },
+  "relationship_defaults.precision.assertion.speculation_weight": {
+   "slot": "relationship_defaults/precision/assertion/speculation_weight",
+   "status": "TAGGED",
+   "passages": [
+    "AS71"
+   ]
+  },
+  "relationship_defaults.precision.assertion.marker_links": {
+   "slot": "relationship_defaults/precision/assertion/marker_links",
+   "status": "TAGGED",
+   "passages": [
+    "AS02",
+    "AS03",
+    "AS04",
+    "AS05",
+    "AS11",
+    "AS12",
+    "AS32",
+    "AS35",
+    "AS36",
+    "AS37",
+    "AS38",
+    "AS39",
+    "AS40",
+    "AS41",
+    "AS42",
+    "AS43",
+    "AS44",
+    "AS46",
+    "AS49",
+    "AS58",
+    "AS74",
+    "AS85",
+    "AS86",
+    "E043",
+    "NG01",
+    "NG03",
+    "NG04",
+    "NG05",
+    "NG06",
+    "NG07",
+    "NG08",
+    "NG09",
+    "NG10",
+    "NG11",
+    "NG12",
+    "NG13",
+    "NG14",
+    "NG15",
+    "NG16",
+    "PS37",
+    "AS90"
+   ]
+  },
+  "relationship_defaults.precision.assertion.statement_links": {
+   "slot": "relationship_defaults/precision/assertion/statement_links",
+   "status": "TAGGED",
+   "passages": [
+    "AS11",
+    "AS12",
+    "AS38",
+    "AS57",
+    "AS75",
+    "AS76"
+   ]
+  },
+  "relationship_defaults.precision.licensing_cue.contrast_weight": {
+   "slot": "relationship_defaults/precision/licensing_cue/contrast_weight",
+   "status": "TAGGED",
+   "passages": [
+    "AS78"
+   ]
+  },
+  "relationships.acquired.precision.assertion.denial_weight": {
+   "slot": "relationships/<REL_NAME>/precision/assertion/denial_weight",
+   "status": "TAGGED",
+   "passages": [
+    "AS79"
+   ]
+  },
+  "relationships.is_subsidiary_of.fields.tense": {
+   "slot": "relationships/<REL_NAME>/fields/tense",
+   "status": "TAGGED",
+   "passages": [
+    "AS17",
+    "PS36",
+    "PS38"
+   ]
+  },
+  "relationships.competes_with.fields.tense": {
+   "slot": "relationships/<REL_NAME>/fields/tense",
+   "status": "TAGGED",
+   "passages": [
+    "AS18",
+    "AS20",
+    "NG02"
+   ]
+  },
+  "relationships.acquired.precision.assertion.enabled": {
+   "slot": "relationships/<REL_NAME>/precision/assertion/enabled",
+   "status": "TAGGED",
+   "passages": [
+    "AS79"
+   ]
+  },
+  "relationships.acquired.precision.assertion.denial_words": {
+   "slot": "relationships/<REL_NAME>/precision/assertion/denial_words",
+   "status": "TAGGED",
+   "passages": [
+    "AS87"
+   ]
+  },
+  "relationships.acquired.precision.assertion.speculation_words": {
+   "slot": "relationships/<REL_NAME>/precision/assertion/speculation_words",
+   "status": "TAGGED",
+   "passages": [
+    "AS88"
+   ]
+  },
+  "relationships.acquired.precision.assertion.speculation_weight": {
+   "slot": "relationships/<REL_NAME>/precision/assertion/speculation_weight",
+   "status": "TAGGED",
+   "passages": [
+    "AS88"
+   ]
+  },
+  "relationships.acquired.precision.assertion.marker_links": {
+   "slot": "relationships/<REL_NAME>/precision/assertion/marker_links",
+   "status": "TAGGED",
+   "passages": [
+    "AS79"
+   ]
+  },
+  "relationships.acquired.precision.assertion.statement_links": {
+   "slot": "relationships/<REL_NAME>/precision/assertion/statement_links",
+   "status": "TAGGED",
+   "passages": [
+    "AS91"
+   ]
+  },
+  "relationships.acquired.precision.licensing_cue.contrast_weight": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/contrast_weight",
+   "status": "TAGGED",
+   "passages": [
+    "AS89"
+   ]
+  },
+  "entry_matching.type_anchors.match": {
+   "slot": "entry_matching/type_anchors/match",
+   "status": "TAGGED",
+   "passages": [
+    "LM03"
+   ]
+  },
+  "entry_matching.type_anchors.case": {
+   "slot": "entry_matching/type_anchors/case",
+   "status": "TAGGED",
+   "passages": [
+    "LM03",
+    "LM04"
+   ]
+  },
+  "entry_matching.keywords.match": {
+   "slot": "entry_matching/keywords/match",
+   "status": "TAGGED",
+   "passages": [
+    "LM01"
+   ]
+  },
+  "entry_matching.keywords.case": {
+   "slot": "entry_matching/keywords/case",
+   "status": "TAGGED",
+   "passages": [
+    "LM01",
+    "LM02"
+   ]
+  },
+  "entry_matching.stoplist.case": {
+   "slot": "entry_matching/stoplist/case",
+   "status": "TAGGED",
+   "passages": [
+    "LM05",
+    "LM06",
+    "LM07",
+    "LM08",
+    "LM22"
+   ]
+  },
+  "entry_matching.suppress.match": {
+   "slot": "entry_matching/suppress/match",
+   "status": "TAGGED",
+   "passages": [
+    "LM11"
+   ]
+  },
+  "entry_matching.suppress.case": {
+   "slot": "entry_matching/suppress/case",
+   "status": "TAGGED",
+   "passages": [
+    "LM11",
+    "LM12"
+   ]
+  },
+  "entry_matching.self_reference.case": {
+   "slot": "entry_matching/self_reference/case",
+   "status": "TAGGED",
+   "passages": [
+    "LM13",
+    "LM14"
+   ]
+  },
+  "entry_matching.negation.position": {
+   "slot": "entry_matching/negation/position",
+   "status": "TAGGED",
+   "passages": [
+    "LM15",
+    "LM16"
+   ]
+  },
+  "ontology.PRODUCT.every_anchor.position": {
+   "slot": "ontology/<SPACY_TYPE>/every_anchor/position",
+   "status": "TAGGED",
+   "passages": [
+    "LM18"
+   ]
+  },
+  "ontology.PRODUCT.every_anchor.birth": {
+   "slot": "ontology/<SPACY_TYPE>/every_anchor/birth",
+   "status": "TAGGED",
+   "passages": [
+    "LM18"
+   ]
+  },
+  "ontology.PRODUCT.every_anchor.birth_max_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/every_anchor/birth_max_tokens",
+   "status": "TAGGED",
+   "passages": [
+    "LM18"
+   ]
+  },
+  "ontology.PRODUCT.every_negation.window": {
+   "slot": "ontology/<SPACY_TYPE>/every_negation/window",
+   "status": "TAGGED",
+   "passages": [
+    "LM20"
+   ]
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.every_anchor.position": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/every_anchor/position",
+   "status": "TAGGED",
+   "passages": [
+    "LM17"
+   ]
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.every_anchor.birth": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/every_anchor/birth",
+   "status": "TAGGED",
+   "passages": [
+    "LM17"
+   ]
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.every_anchor.birth_max_tokens": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/every_anchor/birth_max_tokens",
+   "status": "TAGGED",
+   "passages": [
+    "LM17"
+   ]
+  },
+  "ontology.PRODUCT.COMMERCIAL_OFFERING.every_negation.window": {
+   "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/every_negation/window",
+   "status": "TAGGED",
+   "passages": [
+    "LM19"
    ]
   }
  }

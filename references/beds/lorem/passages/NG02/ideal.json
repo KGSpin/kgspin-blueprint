@@ -17,22 +17,19 @@
    ]
   }
  ],
- "relationships": [],
- "absent_relationships": [
-  {
-   "subject": "Tessaly Corporation",
-   "predicate": "competes_with",
-   "object": "Quintar Corporation",
-   "passages": [
-    "NG02"
-   ]
-  },
+ "relationships": [
   {
    "subject": "Quintar Corporation",
    "predicate": "competes_with",
    "object": "Tessaly Corporation",
    "passages": [
     "NG02"
+   ],
+   "fields": [
+    {
+     "field": "tense",
+     "value": "past"
+    }
    ]
   }
  ],

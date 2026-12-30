@@ -1,0 +1,8 @@
+{
+ "passage": "NP03",
+ "fields": [
+  "identity_resolution.null_prior.signal_weights.type_evidence"
+ ],
+ "bundle_variant": "null-prior-no-type-signal",
+ "note": "NP02 where that signal counts nothing: the case is even, the word's prior holds, and the seat is not reached."
+}

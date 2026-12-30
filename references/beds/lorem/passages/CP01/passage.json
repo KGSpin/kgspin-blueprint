@@ -1,0 +1,8 @@
+{
+ "passage": "CP01",
+ "fields": [
+  "evidence_weights.COMPANY.capitalization"
+ ],
+ "bundle_variant": "capital-inside-sentence",
+ "note": "A name nobody has on record. The models' votes alone do not reach the company's floor; with the vote of its capital inside a sentence they do."
+}

@@ -1,0 +1,57 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM66",
+ "entities": [
+  {
+   "name": "Lorre",
+   "type": "CORPORATE_LEADER",
+   "aliases": [],
+   "passages": [
+    "NM66"
+   ]
+  },
+  {
+   "name": "Anna Lorre",
+   "type": "PERSON",
+   "aliases": [],
+   "passages": [
+    "NM66"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM66"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Lorre",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM66"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Karl Lorre and Anna Lorre",
+   "passages": [
+    "NM66"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Anna Lorre",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NM66"
+   ]
+  }
+ ]
+}

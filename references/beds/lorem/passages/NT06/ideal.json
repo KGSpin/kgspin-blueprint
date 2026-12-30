@@ -1,0 +1,60 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NT06",
+ "entities": [
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NT06"
+   ]
+  },
+  {
+   "name": "Orla Vennick",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NT06"
+   ]
+  },
+  {
+   "name": "Pell Strandor",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NT06"
+   ]
+  },
+  {
+   "name": "Mirel Cadwin",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NT06"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orla Vennick",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NT06"
+   ]
+  },
+  {
+   "subject": "Pell Strandor",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NT06"
+   ]
+  },
+  {
+   "subject": "Mirel Cadwin",
+   "predicate": "holds_position_at",
+   "object": "Quorral Corporation",
+   "passages": [
+    "NT06"
+   ]
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-"""Schema 6.3.54: experimental fields, the relationship fields, the mentions record switch and master growth.
+"""Schema 6.3.55: experimental fields, the relationship fields, the mentions record switch and master growth.
 
 One mechanism: a schema slot carries `experimental: true` (and every slot under it is experimental), or a map slot
 carries `experimental: [key, ...]` for those keys of its key domain. A bundle carries no experimental flag of its own
@@ -29,8 +29,8 @@ from scripts.compiler import (
     rel_fields,
 )
 
-SCHEMA = ROOT / "references" / "schemas" / "v6.3.54.yaml"
-SURFACE = ROOT / "references" / "schemas" / "v6.3.54.surface.json"
+SCHEMA = ROOT / "references" / "schemas" / "v6.3.55.yaml"
+SURFACE = ROOT / "references" / "schemas" / "v6.3.55.surface.json"
 LOREM = ROOT / "references" / "beds" / "lorem" / "bundle" / "lorem.yaml"
 LOREM_COMPILED = ROOT / "references" / "beds" / "lorem" / "bundle" / "lorem.compiled.json"
 TWOWIKI = ROOT / "examples" / "twowiki.yaml"
@@ -44,13 +44,14 @@ SEAT_CHOICE = ("relationship_defaults/seat_choice", "relationships/<REL_NAME>/se
 #: The key a map slot's marker names: `sentence_distance`, a key of `seat_choice.weights`.
 KEY_MARKED = sorted(f"{s}/weights/sentence_distance" for s in SEAT_CHOICE)
 LICENSING = ("refuse_cross_clause", "require_cue_in_clause", "clause_separators", "bare_and_is_a_boundary", "weight")
-#: Every experimental field of 6.3.54 (added in 6.3.49, the timeline in 6.3.51, the licensing window's settings in
+#: Every experimental field of 6.3.55 (added in 6.3.49, the timeline in 6.3.51, the licensing window's settings in
 #: 6.3.52, the two licence weights in 6.3.53), written out by hand.
 EXPERIMENTAL_SLOTS = sorted(
     [f"relationships/<REL_NAME>/fields/{f}" for f in FIELDS]
     + ["relationships/<REL_NAME>/timeline", "relationships/<REL_NAME>/timeline/family",
        "relationships/<REL_NAME>/timeline/marks"]
-    + [f"relationships/<REL_NAME>/precision/licensing_cue/{k}" for k in LICENSING]
+    + [f"{level}/precision/licensing_cue/{k}" for level in ("relationship_defaults", "relationships/<REL_NAME>")
+       for k in LICENSING]
     + ["relationships/<REL_NAME>/formation/clause_licence_weight"]
     + [f"{s}/sentence_window" for s in SEAT_CHOICE] + KEY_MARKED
     + ["mentions_record", "mentions_record/enabled", "mentions_record/labels"]
@@ -119,7 +120,7 @@ def test_MUST_FAIL_a_marker_other_than_true_or_a_map_slots_key_list_is_a_schema_
     for part in slot.split("/"):
         node = node[part]
     node["experimental"] = value
-    path = tmp_path / "v6.3.54.yaml"
+    path = tmp_path / "v6.3.55.yaml"
     path.write_text(yaml.safe_dump(raw, sort_keys=False, allow_unicode=True), encoding="utf-8")
     with pytest.raises(ValueError, match="the marker is `true`, or on a map slot a list of the key names it marks"):
         dictionary.load(path)
@@ -194,7 +195,7 @@ def test_declared_fields_compile_to_entries_carrying_the_schemas_marker():
     on = {"experimental": True}
     assert rels["holds_position_at"]["fields"] == {"when": on, "tense": on, "title": on}
     assert rels["acquired"]["fields"] == {"when": on, "tense": on, "amount": on}
-    assert rels["divested"]["fields"] == {"when": on, "amount": on}
+    assert rels["divested"]["fields"] == {"when": on, "tense": on, "amount": on}
     assert rels["offers"]["fields"] == {"tense": on, "version": on}
     assert "fields" not in rels["advises"]
 
@@ -208,7 +209,7 @@ def test_MUST_FAIL_an_undeclared_field_is_refused(tmp_path):
     def edit(doc):
         doc["relationships"]["acquired"]["fields"]["price"] = True
     _refused(_instance(tmp_path, LOREM, edit),
-             f"{conformance.UNDECLARED}: `relationships.acquired.fields.price` is not declared in schema 6.3.54")
+             f"{conformance.UNDECLARED}: `relationships.acquired.fields.price` is not declared in schema 6.3.")
 
 
 def test_MUST_FAIL_a_field_that_is_not_a_boolean_is_refused(tmp_path):
@@ -224,24 +225,27 @@ def test_MUST_FAIL_a_field_that_is_not_a_boolean_is_refused(tmp_path):
 
 # -- what the compiled bundle lists -----------------------------------------------------------------------------------
 
+def _slots(relationships, *slots):
+    return [f"relationships.{r}.{slot}" for r in relationships for slot in slots]
+
+
+#: The licensing window's settings, written once for every relationship.
+SHARED_LICENSING = [f"relationship_defaults.precision.licensing_cue.{k}" for k in LICENSING]
+
+
 def test_the_lorem_bundle_lists_the_experimental_slots_it_writes():
     compiled = json.loads(LOREM_COMPILED.read_text(encoding="utf-8"))
-    rel = [f"relationships.{r}.fields.{f}" for r, fs in (("acquired", ("amount", "tense", "when")),
-                                                          ("divested", ("amount", "when")),
-                                                          ("holds_position_at", ("tense", "title", "when")),
-                                                          ("offers", ("tense", "version"))) for f in fs]
-    seat = [f"relationships.{r}.seat_choice.{k}" for r in ("acquired", "divested", "is_subsidiary_of")
-            for k in ("sentence_window", "weights.sentence_distance")]
-    timelines = [f"relationships.{r}.timeline" for r in ("acquired", "advises", "competes_with", "divested",
-                                                         "holds_position_at", "is_subsidiary_of", "offers")]
-    licence = [f"relationships.{r}.precision.licensing_cue.{k}" for r, ks in (
-        ("holds_position_at", ("require_cue_in_clause",)),
-        ("acquired", ("weight",)),
-        ("offers", ("bare_and_is_a_boundary", "clause_separators", "refuse_cross_clause"))) for k in ks]
-    licence.append("relationships.acquired.formation.clause_licence_weight")
+    with_fields = ("acquired", "divested", "holds_position_at", "offers")
     assert compiled["experimental_fields"] == sorted(
         ["mentions_record", "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth",
-         "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth_by_genre"] + rel + seat + timelines + licence)
+         "ontology.PRODUCT.COMMERCIAL_OFFERING.master_growth_by_genre"]
+        + _slots((*with_fields, "competes_with", "is_subsidiary_of"), *(f"fields.{f}" for f in FIELDS))
+        + _slots(("acquired", "divested", "is_subsidiary_of"), "seat_choice.sentence_window",
+                 "seat_choice.weights.sentence_distance")
+        + _slots(("acquired", "advises", "competes_with", "divested", "holds_position_at", "is_subsidiary_of",
+                  "offers"), "timeline")
+        + SHARED_LICENSING + ["relationships.acquired.precision.licensing_cue.weight"]
+        + _slots(("acquired", "divested"), "formation.clause_licence_weight"))
     # the shared lorem bundle leaves the record off; the bed's variant bundle/variants/mentions-record switches it on
     assert compiled["mentions_record"] == {"enabled": False, "labels": ["DATE", "MONEY", "PERCENT", "TIME"]}
     import yaml
@@ -249,19 +253,19 @@ def test_the_lorem_bundle_lists_the_experimental_slots_it_writes():
     assert overlay == {"mentions_record": {"enabled": True}}
 
 
-#: What each example writes of the experimental fields: timelines, and the finance bundle's sentence window (all widths
-#: 0).
-TWOWIKI_TIMELINES = [f"relationships.{r}.timeline" for r in (
-    "based_in", "detained_in", "employed_by", "manufactured_by", "member_of", "presented_by", "spouse_of")]
+FINANCIAL = ("acquired", "competes_with", "divested", "holds_position_at", "is_subsidiary_of", "offers")
+#: What every example writes: the mentions record (off) and the defaults of the sentence window (all widths 0).
+EVERY_EXAMPLE = ["mentions_record", "relationship_defaults.seat_choice.sentence_window",
+                 "relationship_defaults.seat_choice.weights.sentence_distance"]
+TWOWIKI_SLOTS = EVERY_EXAMPLE + _slots(("based_in", "detained_in", "employed_by", "manufactured_by", "member_of",
+                                        "presented_by", "spouse_of"), "timeline")
 #: The relationship fields each example switches on, on every relationship it declares.
 EXAMPLE_FIELDS = {"financial.compiled.json": {"when", "tense"}}
 EXAMPLE_LISTINGS = {
-    "financial.compiled.json": ["relationship_defaults.seat_choice.sentence_window"] + [
-        f"relationships.{r}.{slot}" for r in ("acquired", "competes_with", "divested", "holds_position_at",
-                                              "is_subsidiary_of", "offers")
-        for slot in ("fields.tense", "fields.when", "timeline")],
-    "twowiki.compiled.json": TWOWIKI_TIMELINES,
-    "twowiki-sr.compiled.json": TWOWIKI_TIMELINES,
+    "financial.compiled.json": sorted(
+        EVERY_EXAMPLE + SHARED_LICENSING + _slots(FINANCIAL, "timeline", *(f"fields.{f}" for f in FIELDS))
+        + _slots(("acquired", "divested"), "formation.clause_licence_weight")),
+    "twowiki.compiled.json": TWOWIKI_SLOTS,
 }
 
 
@@ -269,7 +273,7 @@ EXAMPLE_LISTINGS = {
 def test_the_examples_list_only_the_experimental_fields_they_write(path):
     compiled = json.loads(path.read_text(encoding="utf-8"))
     assert compiled.get("experimental_fields") == EXAMPLE_LISTINGS[path.name]
-    assert "mentions_record" not in compiled
+    assert compiled["mentions_record"] == {"enabled": False}
     assert all(set(rel.get("fields", ())) == EXAMPLE_FIELDS.get(path.name, set())
                for rel in compiled["relationships"].values())
     assert not any(slot in block for block in compiled["ontology"]["effective_lists"].values()
@@ -307,7 +311,8 @@ def test_growth_is_off_by_default_and_the_compiled_slice_is_the_settings_file():
     assert master_growth.settings_file(compiled) == {
         "format": "kgspin-growth-settings/1",
         "types": {"COMMERCIAL_OFFERING": {
-            "master_growth": {"mode": "snap_only", "match": {"threshold": 0.85, "maker_must_agree": True}},
+            "master_growth": {"mode": "snap_only", "match": {"threshold": 0.85, "ranking": "core",
+                                                                   "maker_must_agree": True}},
             "master_growth_by_genre": {"news_article": {
                 "mode": "grow",
                 "match": {"threshold": 0.9, "ranking": "blend", "blend_weight": 0.25, "maker_must_agree": True},

@@ -1,0 +1,9 @@
+{
+ "passage": "NM30",
+ "fields": [
+  "ontology.effective_lists.COMPANY.document_name_matching.key_steps",
+  "ontology.effective_lists.COMPANY.document_name_matching.naming"
+ ],
+ "bundle_variant": "names-company-without-defined-term",
+ "note": "The same text where `defined_term` is not listed: two entities."
+}

@@ -1,0 +1,8 @@
+{
+ "passage": "NP05",
+ "fields": [
+  "identity_resolution.null_prior.signal_weights.name_case"
+ ],
+ "bundle_variant": "null-prior-no-case-signal",
+ "note": "NP04 where that signal counts nothing."
+}

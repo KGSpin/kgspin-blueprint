@@ -1,0 +1,8 @@
+{
+ "passage": "LM21",
+ "fields": [
+  "ontology.effective_lists.COMPANY.stoplist.compositional"
+ ],
+ "bundle_variant": "weak-word",
+ "note": "Nothing types the name, and a word of it speaks against a company: the relationship does not make it one."
+}

@@ -5,8 +5,183 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **How a list's words are compared with the text is written once.** `entry_matching` (schema 6.3.55) has one line for each
+  kind of token list: `type_anchors` and `keywords` `{match, case}`, `stoplist` `{case}`, `suppress` `{match, case}`,
+  `self_reference` `{case}`, `negation` `{position}`. Every line is required and refused by name where it is missing. An
+  entry that writes `match`, `case` or a negation cue's `position` is refused. The compiler and kgspin-core each held a table that filled in
+  what an entry left out; both tables are gone. Every bundle here writes the values that were in force.
+- **`every_anchor` and `every_negation`** state once what every entry of a type's `anchors` or `negation` list has
+  (`position`, `birth`, `birth_max_tokens`; `window`). A value stands there or on the entries, never in both. The compiler
+  puts it on the entries. The 2Wiki example states its anchors' three values once for each type, 8 times where they stood
+  on 64 entries.
+- **Denied, supposed, over, still to come: four things, read apart.** `relationships.<REL>.negation` (a word list with a
+  window) is gone from schema 6.3.55, and one list no longer both refuses a fact and marks it past.
+  `relationship_defaults.precision.assertion` says what a denial and a supposition cost a reading, by which words, and how far
+  a marker reaches along the parse: `enabled`, `denial_words`, `denial_weight`, `speculation_words`, `speculation_weight`,
+  `marker_links`, `statement_links`. The finance example and the lorem bundle arm it at weight 1, which leaves no fact; the 2Wiki
+  example, whose lists were empty, writes `enabled: disabled`. `licensing_cue.contrast_weight` is new beside it, 1 everywhere.
+- **`linguistic/en@7.0.0`:** `negation_markers` holds only words that deny ("no", "neither", "at no time", "fail to", "failed to",
+  "declined to", "denied", "abandoned"); "not" and "never" are the parser's own mark. `speculation_markers` is new ("may",
+  "could", "would", "considering", "if"). `dependency_roles` gains `negation`, `auxiliary`, `clause_opener` and
+  `statement_complement`.
+- **`relationship-fields-en-0.2.0`:** the past words moved here from the pack's list. `past_markers` gains "used to", "ceased to",
+  "ceased", "resigned", "stepped down" and "discontinued"; `end_markers` ("until"), `infinitive_markers`,
+  `realised_infinitives` and `infinitive_morphology` are new.
+- The lorem bundle declares `tense` for `is_subsidiary_of`, `competes_with` and `divested` (the expected graph of RF20
+  gains its future mark).
+- Bed: passages LM01 to LM23 for `entry_matching`, the three groups of a stoplist, `every_anchor` and `every_negation`, on
+  sixteen new variants.
+- `birth_max_tokens` may stand beside `birth: false`, so that the switch alone turns a birth off. Without `birth` it is refused.
+- A relationship's `contradictors` entry whose `tokens` are no string, list of strings or `{ref}` is refused.
+- Bed: passages AS02 to AS91 for these, on nine new variants, and one variant renamed (`denial-weight-zero`, once
+  `negation-window-eight`). The expected graphs of NG02 and EV05 changed: a competition and an offer that ended are
+  facts, and past.
+- **Which spellings of a name are one entity in a document is written, per type.**
+  `ontology.<PARENT>.<TYPE>.document_name_matching` (schema 6.3.55) lists `key_steps`, in order, and the `naming` rule of
+  the merged entity; `document_name_matching_by_genre` replaces the record for a genre. Two names are one when their
+  words are equal after the spelling steps (`strip_article`, `strip_titles`, `strip_legal_suffix`, `fold_accents`,
+  `fold_case`, `split_initials`); then a shorter name joins the one entity it fits (`ordered_tokens`, with the written minimums
+  `min_matched_tokens` and `min_full_words`), a word alone the one name that carries it (`lone_token`), and `defined_term` and
+  `cut_form` read where the document writes a name. `naming` is `longest_form`, `first_mention`, `most_frequent` or
+  `fullest_tokens`, which puts the name together from the fullest word at each place. **A type without a
+  record merges nothing.** kgspin-core merged these spellings on every type before, whether or not a bundle asked.
+- **How a person's name is written is the language pack's to say.** `linguistic/en@7.0.0` gains `person_name_patterns` (the
+  shapes a name on a person's seat may have; none declared, no name is refused for its shape), `initial_patterns`,
+  `joined_initials_patterns` ("T.R."), `generation_suffixes` ("Jr.", "III"), `family_name_position` and `name_titles`, an English list of the titles written before a name. `honorifics` is as it
+  was: it mixes many languages' titles with name endings, and holds words that are also given names ("Don").
+- **The precision levers are written once.** `relationship_defaults.precision` (schema 6.3.55) holds the settings of the
+  generic-word sieve, the licensing window and the citation sieve for every relationship; `relationships.<REL>.precision`
+  holds only the keys in which one relationship differs. A list written on a relationship replaces the shared one. A key
+  written at neither level is refused by name. `fill` writes a missing one once, at the shared level.
+- **The three precision lists take a language pack's list by reference**, and `{not: ...}` switches one entry off.
+  `linguistic/en@7.0.0` gains `contrast_markers` ("rather than", "instead of", "without"); `linguistic/global@1.0.0` gains
+  `citation_patterns` ("et al.", Latin, written in papers of many languages). `en-defaults` includes neither: a bundle
+  names them where it uses them.
+- Bed: 5 passages (CU01 to CU05) and 2 lorem variants for the above.
+- `dependency_roles` gains `coordinator` and `punctuation`, two parser labels kgspin-core held in its code.
+- Bed: 59 passages (NM01 to NM59) for the above, on the lorem variants `names-*`. NM51 to NM55 show known limits. NM57 to
+  NM59: a merged entity has one vote per detector and type, the strongest among its spellings and never their sum.
+- Bed: 13 passages (NM60 to NM72) and the variant `names-company-ordered-tokens`: neither `ordered_tokens` nor `lone_token`
+  joins a name to a longer one across a word of `list_delimiters`. Two people, three in a list and two organisations stay
+  apart; a title or a company whose name holds such a word stays whole. NM60, NM61, NM67 and NM68 score the name lost at the
+  head of a list as a miss.
+- Bed: CR11 and CR12, on the new variant `compound-low-floor`. A vote cast on a whole compound name counts for its
+  remainder and never for its lead. The notes of CR02, CR05 and CR06 say so too; their expected graphs are unchanged.
+
+- **`references/common/domain/`: word lists of a field of work.** `domain/computing@1.0.0` holds `generic_nouns`, the eleven
+  computing words the finance example's `generic_noun_lexicon` wrote out ("gpu", "latency", "workload"). A bundle takes the
+  list by `{ref: domain/computing@1.0.0#generic_nouns}`, adds a word beside it or takes one out with `{not: ...}`. It is
+  no language pack: the words are a field's, not the language's. The finance example's compiled list is what it was.
+- Bed: passages ST01 to ST15 for the settings below.
+- **What says that a capitalised word is a name is written.** Where a common word is also a name on record,
+  `identity_resolution.null_prior` (schema 6.3.55) gains `signal_weights`, one number for each of the four signals of the
+  text (`type_evidence`, `name_case`, `document_corroboration`, `embedded_master`), and `midpoint`, which decides an even case.
+  They are required, and every bundle here writes the values that were in kgspin-core's code: 1 each, and 0.5. An armed
+  `null_prior_by_genre` record is whole: it writes them too.
+- **A capital is evidence, by type.** `evidence_weights` has two more required families: `capitalization`, a capital inside a
+  sentence, and `sentence_opening`, a capital that opens a sentence on a word that is no ordinary word of the language.
+  Every type of every bundle here writes 0, where no vote is cast, so nothing moves.
+- Bed: passages NP02 to NP18 and CP01 to CP05 for these, on 11 new variants, and one more made-up master record.
+
 ### Changed
 
+- **A stoplist is three lists**: `whole_surface`, `compositional` and `last_word`, each written, `[]` where it is empty.
+  The value `match: exact` is gone: it acted as `compositional`, whatever it said. `case: sensitive` now holds for all
+  three, where only `last_word` read it.
+- **Entry keys nothing read are refused**: on a relationship's anchors all but `tokens` and `bind`; `require_proper_modifier`,
+  `capture_patterns` and `use` on keywords; `match`, `referent` and `use` on self-reference; `use` on `ontology.suppress` and on a
+  negation cue; `surface: keep`. `zero_determiner` on a stoplist entry, which refined a per-entry `case`, is gone with it. An entry
+  with `surface: strip` writes the side it is taken from.
+- The compiled bundle carries `entry_matching` and the grouped stoplists, and its `artifact_format` is 5. This needs the
+  kgspin-core release that reads it.
+- **The lorem bundle declares `tense` for `divested`**, as the finance example does: "plans to divest" is a sale to come.
+- **There is one 2Wiki example.** `examples/twowiki` now has the twelve self-reference words, which were all that
+  `examples/twowiki-sr` added; the `-sr` files are gone.
+- **A list the engine reads is written, empty where there is nothing in it.** It could be left out, which read the same as
+  empty and looked like an oversight. This covers a type's and a parent label's `anchors`, `keywords`, `stoplist` and
+  `negation`, `ontology.suppress`, a relationship's `subject_types`, `object_types`, `excludes`, `anchors`, `negation`,
+  `cue_fold` and `contradictors`, both seats of an anchor's `bind`, `protagonist.self_reference`, and every `vocabulary`
+  list. The vocabulary may still come from an `include`: `en-defaults@1.1.0` now writes all of it, `determiners` (the two
+  determiner lists together) and `list_introducers` (empty) among them. `fill` writes what a source leaves out.
+- **Three numbers kgspin-core held are settings.** A negation entry writes its `window`; an anchor with `birth: true`
+  writes its `birth_max_tokens`; a type with `span_completion: enabled` writes `span_completion_max_extension_tokens`,
+  how many tokens a completion may add. All three stand here at the value that was in force (3, 4 and 4).
+- **`tuned_with` records what a model reads**: `reads`, the text encoder of a name detector as `name@revision`, compared
+  with the run's own.
+- **kgspin-core refuses a key the schema does not declare**, as the compiler here does.
+  `python -m scripts.compiler.declared` prints the table it reads.
+- **The rapid flows run no name detector but spaCy.** `discovery_rapid` and `fan_out_rapid` write `models: {}` on the
+  relationship steps that asked GLiNER about a seat no other evidence typed, so they name and load no GLiNER and run on a
+  machine without it. The balanced and deep flows are unchanged. The lorem flow variants `lorem_rapid` and
+  `lorem_fan_out_rapid` follow. This needs the kgspin-core release that reads an empty map.
+- **The finance example states an offer from a compound name on every flow.** `compound_formation.enabled` is `true`: where
+  "<Maker> <Product>" stands as two names, the maker offers the product.
+- **The finance example's `is_subsidiary_of` takes the English pack's negation markers by reference**, as its other
+  relationships do. Its own three words left out "no longer", "former", "formerly" and "previously", so "formerly a
+  subsidiary of" stated a present one.
+- **The bundles here write the precision block once.** The compiled value of each relationship is what it was, but for one
+  phrase: "is almost absent" leaves `inversion_cues`. It stands after what it is about, so it introduced and denied
+  nothing.
+- **An entry of `reject_pattern` is a pattern record** (`{key, pattern, meaning}`), as in every other pattern list. A bare
+  string is refused.
+- **`surface_policy` is a required setting, and says what a compound name's split does.** kgspin-core now raises the
+  whole, the lead and the remainder of "<Maker> <Product>" and lets evidence choose; the remainder's type says how a split
+  that stands is written: `maker_retaining`, `core`, or `whole`, which cuts nothing and is the starting value `fill`
+  writes. The finance example keeps `maker_retaining` on its products, the 2Wiki example writes it on its own and `whole`
+  on every other type, and the lorem bed's products move from `core` to `maker_retaining`.
+- **Every flow writes `cut_name_master_min_families`** in its `observe_type` policy, at 1: how many other evidence families
+  must agree before a master-data vote counts for a name cut out of a longer one.
+- **The bundles here write the record where they relied on the merge.** The finance example joins people by title,
+  accents, case and initials, then by `ordered_tokens` (two words, one of them whole) and `lone_token`, and names them by
+  the fullest word at each place; companies by article, legal form, case and the terms a document defines; offerings by
+  article and case. The 2Wiki example joins people as the finance example does but for `lone_token`, which it does not list:
+  one word alone joins no name there. Every other type joins as before. The
+  lorem bundle declares companies and offerings only.
+- **The flow names the models; the bundle says what their labels mean.** Each flow writes `name@revision` for its
+  parser (`dependencies.syntax_model`), its detectors (`models` on a step) and its relation model (`model` on a step),
+  and the address and sha256 of a model installed as a package (`dependencies.model_archives`). All flows here name the
+  models they ran before. In a bundle, `ner_models` keeps `label_map` (now by label, whichever model gives it), `merge`
+  and `dependency_roles`; its `models` are refused, and so are `relation_model.backend`, `.model` and `.revision`, and a
+  genre's `ner_models_override`: a genre may not change a model. The compiled `ner_models` is the block as written,
+  without the registry's text or a digest. This needs the kgspin-core release that reads it.
+- **`tuned_with`**: a tuning tool may write the models that ran while it tuned a bundle. The compiler checks its shape,
+  copies it to `compile_provenance.tuned_with`, warns where its digest no longer matches, and uses it for nothing else.
+  No bundle here carries one.
+- **A cue's fold no longer depends on the flow.** kgspin-core has one surface engine, so the compiler's note that some
+  `cue_fold` values were not read under the first one is gone. No bundle changes.
+- **Every setting is written in the bundle.** Schema 6.3.55 marks each field a bundle must write (`required:`), and states
+  as `bootstrap:` the value to start from. The compiler refuses a bundle that leaves one out and names every one; neither
+  it nor kgspin-core supplies a value. This covers the numbers (weights, floors, thresholds, windows, counts), each
+  relationship's settings, a type's settings, and each evidence family's weight on each type. 6.3.55 is the schema floor; 6.3.54 ships beside it as history.
+- **`python -m scripts.compiler.fill` writes the missing ones.** It inserts the schema's starting values into a bundle
+  source, or kgspin-core's into a flow's steps, prints what it wrote and changes nothing that is there. It holds no
+  value of its own.
+- **"Off" can be written.** New values: `none` for `protagonist_role`, `reading_order_first_seat` and
+  `formation.possessor_seat`; `any` for a seat's `seat_prior_seeding_floor`; `refuse` for
+  `precision.licensing_cue.weight` and `formation.clause_licence_weight`; `bound_anchor` for
+  `formation.object_typing_by_role`, where only an anchor that binds its own object types it. `relation_model.relation_threshold` may be
+  null: each step then uses its own cut-off. `relation_model.labels_per_pair` is a map of its two counts.
+- **The name detector is asked in the declared labels, always.** `gliner_label_mode` and `gliner_label_aliases` are gone,
+  and with them the mode that asked for type ids. A type with no `model_label` is not asked about. The compiler refuses
+  both keys as undeclared.
+- **The examples, the flows and the lorem bed write every setting**, at the value that was in force, and the examples and the bed are at
+  schema 6.3.55. The finance example is version 6.3.55. Six lorem variants that showed an undeclared setting now show it
+  written off, and are renamed: `starting-numbers`, `first-seat-none`, `formation-switches-off`, `label-share-zero`,
+  `member-seat-none` and `titles-none`.
+- **The compiler carries the `agentic` block.** `agentic.pre_prompt` and `agentic.post_prompt` stand before and after the
+  text in an agentic flow's prompt; the compiled bundle left them out, so they reached no prompt.
+- **The lorem bed declares what it relied on.** `bound_subsidiary` states `reading_order_first_seat: subject`; `acquired`,
+  `divested` and `is_subsidiary_of`, and the variants `offers-contradictors` and `offers-seat-choice`, state
+  `list_member_seat: object`; the four bed flows state `signature_blocks: sentences`.
+- **Three starting values move in schema 6.3.55.** The floor for a relation model's proposal is 0.4 (it was 0.5), one
+  value for every relationship: the separate 0.3 for `holds_position_at` is gone. The weight of the name detector's family
+  (`evidence_family_defaults.gliner`) is 0.8 (it was 0.7). The summed floor, `confidence_floor.mass`, is 0.2, stated at
+  `relationship_floor_defaults.mass`. It was 0.3, which one
+  trigger word at the default strength did not clear. A bundle keeps the numbers it writes.
+- **The schema says one thing about the summed floor**: evidence passes strictly above it. One line said at or above it.
+  The engine does not change.
 - **Schema 6.3.54: the last word of a name.** `references/schemas/v6.3.54.yaml`, `.surface.json` and
   `.entry-grammar.json` replace 6.3.53's files (which remain in the history); 6.3.54 is the schema floor. An entry of a
   type's stoplist may say `match: last_word`: the type is refused to a name that ends in one of the entry's words, and to
@@ -328,6 +503,37 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Experimental
 
+- The lorem bed adds UD01 to UD07. UD01 to UD06 each run on a bundle variant that leaves one setting undeclared
+  (`first-seat-undeclared`, `formation-switches-undeclared`, `member-seat-undeclared`, `label-share-undeclared`,
+  `titles-undeclared`); UD07 has a name written in capitals.
+- Every value of `surface_policy` is open to every type, a person type included (schema 6.3.55; a change in kgspin-core).
+- The lorem bed adds TK01 and TK02: a titled person whose types declare `surface_policy: whole` (bundle variant
+  `titles-kept`), or whose leader type alone does (`titles-kept-for-leaders`). The name keeps its title in both.
+- The lorem bed adds CR01 to CR10, compound names: a list of rivals each named with its product, with and without cues; a
+  maker written only inside its product's name; `whole`; a lead or a remainder below its floor; two types no
+  relationship joins; a master-data vote with and without the agreement it needs; all three readings written. They
+  run on the bundle variants `compound-keeps-maker`, `compound-rivals`, `compound-whole`, `compound-no-relationship` and
+  `compound-master`, and one on the flow variant `lorem_deep_master_two`. EV71 no longer asks the fan-out flow for its
+  compound edge: the maker's evidence there does not clear its floor.
+- The lorem bed adds NT12 and NT13: a titled person "of" one company, sued by another, on a fan-out flow with no name
+  detector and on the shared flow; both record a miss. It adds BD01 with the bundle variant `bootstrap-defaults`, which
+  leaves out two types' floors and evidence weights and a relationship's strength and floors: the schema's defaults give
+  the graph the declared numbers give.
+- The lorem bed adds NT07 to NT11: a title beside a name that spaCy reads as a person, on fan-out flows with and without
+  a name detector. Without one, spaCy's reading is the name evidence the pack asks for (NT07), and a title with no
+  company in its sentence states no relationship (NT10). With one, only the detector's reading is (NT08, NT09). NT11
+  records the cost: a room that spaCy reads as a person becomes a leader. New flow variant `lorem_fan_out_rapid`.
+- The lorem bed adds NT05 and NT06: three titled people and one company in a sentence, on the fan-out flow. Each title
+  states the position of the name it is written with. Bundle variant `position-by-trigger` rests the relationship on
+  its trigger words alone.
+- The lorem bed adds PT01 to PT04: a person behind a trigger, where the relationship types that seat by its role. PT01
+  and PT02 fill it with a leader (by the seat's vote, and by the vote and a share of the person reading), PT03 has a
+  person outside the seat and PT04 a company in it. Bundle variants `leader-seat-by-role` and `leader-share-of-person`.
+- The lorem bed adds NT01 to NT04 (a person's title: beside a name on a flow with no name detector, a real fragment of
+  a title, and the title off the name on the fan-out flow), NP01 (a common word the text reads as a company keeps its
+  master record) and SG01 and SG02 (one sentence with the subject within reach of the trigger and out of it,
+  `formation.subject_clause_gap_tokens`), with the flow variant `lorem_rapid` and the bundle variants
+  `subject-gap-four` and `subject-gap-wide`. PS19's note no longer records the title as a miss.
 - `references/lexicon/relationship-fields-en-0.2.0`: the relationship-field data adds eight lists. `price_nouns`
   (consideration, price, deal; not proceeds, which a seller receives) and `price_links` (of): the nouns an amount may
   stand under when they hang from a relationship preposition, and the preposition that links such a noun to its

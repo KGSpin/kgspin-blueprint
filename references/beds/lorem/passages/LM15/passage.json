@@ -1,0 +1,8 @@
+{
+ "passage": "LM15",
+ "fields": [
+  "entry_matching.negation.position"
+ ],
+ "bundle_variant": "negation-follows",
+ "note": "The cue stands before the name, and this bundle reads a cue after it: the name stays."
+}

@@ -8,7 +8,7 @@ against one floor.
   relationships.<REL_NAME>.confidence_floor      the collapse shape `{mass: x}`, x finite and >= 0 in evidence units
                                                  (no upper bound) - the ONE floor the summed
                                                  mass (weight x confidence, every producer that formed the edge)
-                                                 is admitted against, at or above
+                                                 is admitted against, strictly above it
 
 ONE READER FOR BOTH GATES, in the form `embedded_master` set: `Conformance` (validate) and `compile` (compile)
 ask this module, so an author is told one thing wherever they ask. Refused from 6.3.35:
@@ -17,7 +17,8 @@ ask this module, so an author is told one thing wherever they ask. Refused from 
                   an absent one are indistinguishable downstream, the per-source floor map's own reason);
   * `cell`        a cell is not a number or `{value, lineage?}`, its value is a bool, non-finite or outside [0, 1],
                   or its lineage is outside `bootstrap | universal_row | measured`;
-  * `together`    weights without the `{mass}` floor, or the `{mass}` floor without weights;
+  * `together`    weights beside a floor of another form; before 6.3.55 also weights with no floor, and the `{mass}`
+                  floor without weights (from 6.3.55 the engine uses the schema's default floor and weights);
   * `mass`        the `{mass}` floor carries any other cell (a per-source cell beside `mass` is two admission rules
                   for one edge), or its value is a bool, non-finite or below 0. From 2026-11-29 (floors
                   in evidence units) a value above 1 is legal: it demands more than one fully confident
@@ -33,6 +34,7 @@ embedded-master edge are stamped with the source `anchor`, and only the collapse
 from __future__ import annotations
 
 import math
+
 
 SLOT = "evidence_weights"
 FLOOR = "confidence_floor"

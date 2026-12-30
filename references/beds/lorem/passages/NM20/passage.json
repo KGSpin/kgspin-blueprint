@@ -1,0 +1,8 @@
+{
+ "passage": "NM20",
+ "fields": [
+  "ontology.effective_lists.COMPANY.document_name_matching.key_steps"
+ ],
+ "bundle_variant": "names-company-none",
+ "note": "The same text where the company type lists no step: two entities."
+}

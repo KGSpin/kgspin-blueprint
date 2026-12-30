@@ -5,7 +5,7 @@ version: v1
 description: >
   Balanced Discovery — zero-token linguistic baseline. spaCy NER plus
   the greedy harvester answer the "who is in this document" question
-  with reasonable depth. the relation model (relex by default; see relation_model), NLI rescore, and pairwise heads are
+  with reasonable depth. the relation model (named by the flow), NLI rescore, and pairwise heads are
   all disabled; only the discovery head fires.
 
 # Preprocessor domain scope — see references/pipelines/README.md

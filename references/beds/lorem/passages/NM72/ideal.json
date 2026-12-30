@@ -1,0 +1,49 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM72",
+ "entities": [
+  {
+   "name": "Lisette Moyle",
+   "type": "CORPORATE_LEADER",
+   "aliases": [],
+   "passages": [
+    "NM72"
+   ]
+  },
+  {
+   "name": "Quorral Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM72"
+   ]
+  },
+  {
+   "name": "Brask Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM72"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Lisette Moyle",
+   "predicate": "holds_position_at",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM72"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": [
+  {
+   "subject": "Osmund and Lisette Moyle",
+   "predicate": "holds_position_at",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM72"
+   ]
+  }
+ ]
+}

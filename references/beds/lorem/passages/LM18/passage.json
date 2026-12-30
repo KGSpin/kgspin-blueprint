@@ -1,0 +1,10 @@
+{
+ "passage": "LM18",
+ "fields": [
+  "ontology.PRODUCT.every_anchor.position",
+  "ontology.PRODUCT.every_anchor.birth",
+  "ontology.PRODUCT.every_anchor.birth_max_tokens"
+ ],
+ "bundle_variant": "every-case",
+ "note": "ST11 where the list states once what each of its anchors does."
+}

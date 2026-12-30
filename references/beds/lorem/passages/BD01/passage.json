@@ -1,0 +1,12 @@
+{
+ "passage": "BD01",
+ "fields": [
+  "ontology.effective_lists.COMPANY.confidence_floor",
+  "ontology.effective_lists.CORPORATE_LEADER.confidence_floor",
+  "relationships.holds_position_at.signal_strength",
+  "relationships.holds_position_at.confidence_floor.anchor"
+ ],
+ "bundle_variant": "starting-numbers",
+ "flow_variant": "lorem_fan_out_rapid",
+ "note": "The variant holds the schema's starting numbers: both types' floors and evidence weights (all but spaCy's) and the relationship's strength and floors, on a flow with no name detector. The graph is the one the bundle's own numbers give in NT07."
+}

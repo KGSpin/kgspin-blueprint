@@ -1,26 +1,32 @@
 # lorem_fan_out: a flow a lorem passage may run on in place of lorem_deep (EXPERIMENTAL, the passage's
 # `flow_variant`), for a mechanism only the fan-out steps reach. FOR ENGINE TESTING, NOT FOR USE.
 #
-# A copy of references/flows/fan_out_deep.FLOW.yaml with one change, the one lorem_deep makes to discovery_deep:
-# `admit.graduation.min_rel_support` is 0 rather than 1, so an entity in a one-sentence passage can graduate on its
+# A copy of references/flows/fan_out_deep.FLOW.yaml with the two changes lorem_deep makes to discovery_deep:
+# `preprocess_layout.signature_blocks` is `sentences`, and `admit.graduation.min_rel_support` is 0 rather than 1, so an entity in a one-sentence passage can graduate on its
 # own evidence. Comments are left out.
 identity:
   name: lorem_fan_out
   display_name: Lorem (fan-out), for engine testing
   description: >-
-    A flow variant of the engine-contract tests: fan_out_deep with one change, the graduation floor 0, so an entity
+    A flow variant of the engine-contract tests: fan_out_deep with signature blocks read as sentences and the graduation floor 0, so an entity
     in a one-sentence passage can graduate on its own evidence.
-  version: "6.3.6"
+  version: "6.3.7"
   pipeline_schema_version: "6.3"
   engine_release: core_extractor_2026.09.1
 
 dependencies:
   linguistic_pack: linguistic/en@6
+  syntax_model: en_core_web_sm@3.8.0
+  model_archives:
+    en_core_web_sm@3.8.0:
+      url: https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+      sha256: 1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85
 
 scoring_scope: full_vocab
 
 flow:
   - step: preprocess_layout
+    signature_blocks: sentences
   - step: scan_relationship_signals
     tags: [rel_scan]
   - step: birth_slugs
@@ -37,14 +43,29 @@ flow:
         - ixbrl_camelcase_residue
   - step: evidence_keywords
   - step: evidence_model_ner
-    components: [spacy, gliner]
+    models:
+      spacy: [en_core_web_sm@3.8.0]
+      gliner: [urchade/gliner_medium-v2.1@40ec419335d09393f298636f471328b722c6da9e]
+    mention_index: true
+    span_attributed_votes: true
+    span_merge: exact_or_containment_longest
+    batch_sentences: 1
+    max_resident_models: 2
   - step: evidence_anchors
   - step: register_doc_aliases
     self_reference_key: true
   - step: claim_spans
+    models:
+      gliner: [urchade/gliner_medium-v2.1@40ec419335d09393f298636f471328b722c6da9e]
+    mention_index: true
   - step: enrich_relation_model
+    model: knowledgator/gliner-relex-large-v1.0@4aedc9226a5ac9e2f6b5ea3e91c1ee577c88a290
+    pair_threshold: 0.3
   - step: master_data_evidence
   - step: discover_relationship_candidates
+    models:
+      gliner: [urchade/gliner_medium-v2.1@40ec419335d09393f298636f471328b722c6da9e]
+    dependency_first: true
   - step: observe_type
     tags: [typing]
     policy:
@@ -53,12 +74,19 @@ flow:
       abstention: [UNKNOWN, AMBIGUOUS]
       protection: [identity_confirmed_entropy_lock]
       k_truncation: 5
+      # A name cut out of a longer one ("Acme" out of "Acme Widget"): a master-data vote on it counts only when at
+      # least this many other evidence families vote for the record's type.
+      cut_name_master_min_families: 1
   - step: identity_snap
+    project_mentions: true
   - step: bind_relationships
     policy:
       max_occurrences_per_role: 50
+    dependency_first: true
   - step: admit
     graduation: {min_rel_support: 0}
+    entity_scope: all_typed
+    span_completion_fn: extend
   - step: suppressed_entity_registry
 
 decorators:
@@ -68,3 +96,4 @@ decorators:
   assertion_semantics:
     decorates: [bind_relationships]
     disposition: {excluded: "no demonstrated output effect"}
+thresholds: {threshold_hierarchy: [pair_threshold]}

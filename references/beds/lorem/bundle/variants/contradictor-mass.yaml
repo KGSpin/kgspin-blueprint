@@ -3,6 +3,10 @@
 # the result with this repository's compiler into its work folder; the compiled variant is never committed.
 # A declared contradictor of `acquired` on a summed floor: the weighted confidence of every source together, against
 # one floor.
+# A relationship on a summed floor has no floor of its own for the relation model's proposals, so the lowest score they
+# are kept at is declared here.
+relation_model:
+  relation_threshold: 0.3
 relationships:
   acquired:
     contradictors:

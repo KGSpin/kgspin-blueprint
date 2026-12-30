@@ -1,0 +1,7 @@
+{
+ "passage": "AS53",
+ "fields": [
+  "relationship_defaults.precision.assertion.denial_words"
+ ],
+ "note": "Known limit, recorded as a miss: behind a colon the parser joins \"not\" to the names and does not mark it."
+}

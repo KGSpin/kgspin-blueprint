@@ -1,0 +1,8 @@
+{
+ "passage": "CU05",
+ "fields": [
+  "relationship_defaults.precision.citation_shape_sieve.enabled",
+  "relationship_defaults.precision.citation_shape_sieve.reject_pattern"
+ ],
+ "note": "The letters \"et al\" run through the buyer's name (\"Met Alloy\") and are no citation: the reading stands."
+}

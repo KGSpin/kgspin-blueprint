@@ -1,0 +1,9 @@
+{
+ "passage": "UD05",
+ "fields": [
+  "evidence_weights.COMPANY.spacy.value"
+ ],
+ "bundle_variant": "label-share-zero",
+ "flow_variant": "lorem_rapid",
+ "note": "A commission is not a company. The parser may read it as an organization; with a share of 0 that reading is no vote for a company."
+}

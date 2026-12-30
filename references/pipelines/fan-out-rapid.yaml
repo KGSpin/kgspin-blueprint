@@ -4,7 +4,7 @@ name: fan-out-rapid
 version: v1
 description: >
   Rapid Fan-out — the lightest zero-token relationship-first path.
-  spaCy NER per anchor window; no greedy-harvester, no the relation model (relex by default; see relation_model) / NLI /
+  spaCy NER per anchor window; no greedy-harvester, no the relation model (named by the flow) / NLI /
   pairwise. Fastest fan-out variant for documents where coverage of
   named subjects matters more than precision on the relationships
   themselves. ADR §6 canonical S/M/L matrix entry (fan_out × rapid).

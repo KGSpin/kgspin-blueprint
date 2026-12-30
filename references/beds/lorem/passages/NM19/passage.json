@@ -1,0 +1,9 @@
+{
+ "passage": "NM19",
+ "fields": [
+  "ontology.effective_lists.COMPANY.document_name_matching.key_steps",
+  "ontology.effective_lists.COMPANY.document_name_matching.naming"
+ ],
+ "bundle_variant": "names-company-case-kept",
+ "note": "The same text where `fold_case` is not listed: two entities."
+}

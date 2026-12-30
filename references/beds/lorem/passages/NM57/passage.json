@@ -1,0 +1,16 @@
+{
+ "passage": "NM57",
+ "fields": [
+  "ontology.effective_lists.PERSON.document_name_matching.key_steps",
+  "ontology.effective_lists.PERSON.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.PERSON.document_name_matching.min_full_words",
+  "ontology.effective_lists.PERSON.document_name_matching.naming",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.key_steps",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_matched_tokens",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.min_full_words",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.naming",
+  "vocabulary.initial_patterns"
+ ],
+ "bundle_variant": "names-people-first-mention",
+ "note": "The spelling written first names the entity, and each detector has the strongest of its votes on the two spellings, so the entity is as sure as its surest spelling."
+}

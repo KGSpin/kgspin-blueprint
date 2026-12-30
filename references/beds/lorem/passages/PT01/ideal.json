@@ -1,0 +1,38 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PT01",
+ "entities": [
+  {
+   "name": "Darvale Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PT01"
+   ]
+  },
+  {
+   "name": "Lorne Baskett",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "PT01"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Darvale Corporation",
+   "predicate": "bound_leader",
+   "object": "Lorne Baskett",
+   "passages": [
+    "PT01"
+   ]
+  },
+  {
+   "subject": "Lorne Baskett",
+   "predicate": "holds_position_at",
+   "object": "Darvale Corporation",
+   "passages": [
+    "PT01"
+   ]
+  }
+ ]
+}

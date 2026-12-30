@@ -4,7 +4,6 @@ The shipped bundle sources and their compiled files:
 
   examples/twowiki.yaml                         examples/twowiki.compiled.json
   examples/financial.yaml                       examples/financial.compiled.json
-  examples/twowiki-sr.yaml                      examples/twowiki-sr.compiled.json
   references/beds/lorem/bundle/lorem.yaml       references/beds/lorem/bundle/lorem.compiled.json
 
 (EXPERIMENTAL lorem variants, references/beds/lorem/bundle/variants/<name>.yaml, are overlays: only the keys that
@@ -29,13 +28,13 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 REPO = Path(__file__).resolve().parents[1]
 
 BUNDLES = {
     "twowiki": ("examples/twowiki.yaml", "examples/twowiki.compiled.json"),
     "financial": ("examples/financial.yaml", "examples/financial.compiled.json"),
-    "twowiki-sr": ("examples/twowiki-sr.yaml", "examples/twowiki-sr.compiled.json"),
     "lorem": ("references/beds/lorem/bundle/lorem.yaml", "references/beds/lorem/bundle/lorem.compiled.json"),
 }
 
@@ -53,6 +52,7 @@ FINANCIAL_VERSIONS = {
     "6.3.52.1": "bd8f7e5424787244dddca4ae673abf7f414339843260cf258f4522416da864b5",
     "6.3.53": "cfc9950ba53c9e9579466cb8d1ceee98b696ba1e2ba6825efb24abf502af85d4",
     "6.3.54": "33d1ae0378e03ff8d4be01d18740f0693035d66c9531b395a78d521a10d9f7d0",
+    "6.3.55": "e1083199185e6846d1b9b3446ba4f49001b505c68b1a094e8f06f82aaefbeb76",
 }
 
 _MAX_PATHS = 40
@@ -164,6 +164,19 @@ def test_the_finance_examples_version_names_one_compiled_file():
     assert hashlib.sha256(shipped).hexdigest() == FINANCIAL_VERSIONS[version], (
         f"examples/financial.compiled.json changed but its identity.domain_version is still {version}: "
         "give examples/financial.yaml a new domain_version, recompile, and record the new file's sha256")
+
+
+def test_the_finance_example_reads_the_packs_denial_words_and_forms_the_compound_edge():
+    bundle = json.loads((REPO / BUNDLES["financial"][1]).read_text(encoding="utf-8"))
+    pack = yaml.safe_load((REPO / "references/common/linguistic/en@7.0.0.yaml").read_text(encoding="utf-8"))
+    said = bundle["relationship_defaults"]["precision"]["assertion"]
+    assert said["enabled"] == "enabled"
+    for key, name in (("denial_words", "negation_markers"), ("speculation_words", "speculation_markers")):
+        assert set(said[key]) == set(pack["lists"][name]["entries"]), key
+    fields = yaml.safe_load((REPO / "references/lexicon/relationship-fields-en-0.2.0/fields.yaml").read_text(encoding="utf-8"))
+    past = set(fields["lists"]["past_markers"]["entries"]) | set(fields["lists"]["end_markers"]["entries"])
+    assert past and not past & (set(said["denial_words"]) | set(said["speculation_words"])), "a past word refuses a fact"
+    assert (bundle["compound_formation"]["enabled"], bundle["compound_formation"]["predicate"]) == (True, "offers")
 
 
 def _yaml_leaves(node, path=()):

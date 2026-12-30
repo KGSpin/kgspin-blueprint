@@ -1,0 +1,23 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "ST02",
+ "entities": [
+  {
+   "name": "Orvik group",
+   "type": "COMPANY",
+   "passages": [
+    "ST02"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Orvik group, Pte. Ltd.",
+   "passages": [
+    "ST02"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

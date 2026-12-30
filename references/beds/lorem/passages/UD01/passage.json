@@ -1,0 +1,8 @@
+{
+ "passage": "UD01",
+ "fields": [
+  "relationships.derives_from.reading_order_first_seat"
+ ],
+ "bundle_variant": "first-seat-none",
+ "note": "Both products were trained on public records. Neither derives from the other."
+}

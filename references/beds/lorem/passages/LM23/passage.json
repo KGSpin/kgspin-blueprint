@@ -1,0 +1,8 @@
+{
+ "passage": "LM23",
+ "fields": [
+  "ontology.ORG.stoplist.compositional"
+ ],
+ "bundle_variant": "weak-word-of-every-organisation",
+ "note": "LM21 for a word every kind of organisation shares."
+}

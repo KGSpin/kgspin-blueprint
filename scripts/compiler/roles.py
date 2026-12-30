@@ -48,10 +48,8 @@ TWO REFUSALS THAT DEPEND ON WHERE THE ENTRY SITS, and they are the reason
   type, so it has no `assert` role for a `trigger` to pair with, and a predicate
   anchor that "triggers" a predicate is a tautology.
 
-THE SCALAR SPELLING IS UNTOUCHED. `use: suppress` on an `ontology.suppress` entry
-and `use: resolve` on a `protagonist.self_reference` entry are the discriminator
-override `scripts/compiler/adornments.py` reads. This module is handed an entry whose `use:` is a LIST and says
-nothing about any other entry.
+This module is handed an entry whose `use:` is a LIST and says nothing about any other entry: the one scalar value,
+`use: assert` on a type anchor, is `scripts/compiler/adornments.py`'s.
 """
 
 from __future__ import annotations

@@ -1,0 +1,19 @@
+version: 1.0.0
+description: 'Word lists of one field of work, computing, that a bundle takes by reference. They say what a word means in
+  that field, not in the language, so they stand beside the language packs and not in them. `generic_nouns`: class nouns
+  of computing that name no product, for `precision.generic_endpoint_sieve.generic_noun_lexicon`.'
+lists:
+  generic_nouns:
+    type: words
+    entries:
+    - gpu
+    - llm
+    - latency
+    - task
+    - input
+    - workload
+    - memory
+    - model
+    - ai
+    - kernel
+    - inference

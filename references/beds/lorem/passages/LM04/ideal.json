@@ -1,0 +1,14 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LM04",
+ "entities": [],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Brim Dorl Sax",
+   "passages": [
+    "LM04"
+   ]
+  }
+ ]
+}

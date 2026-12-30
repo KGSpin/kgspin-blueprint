@@ -1,0 +1,12 @@
+{
+ "passage": "NM04",
+ "fields": [
+  "ontology.effective_lists.PERSON.document_name_matching.key_steps",
+  "ontology.effective_lists.PERSON.document_name_matching.naming",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.key_steps",
+  "ontology.effective_lists.CORPORATE_LEADER.document_name_matching.naming",
+  "vocabulary.name_titles"
+ ],
+ "bundle_variant": "names-people-titles-whole",
+ "note": "A title is set aside and the family name left joins the one longer name that carries it."
+}

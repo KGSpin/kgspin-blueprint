@@ -1,0 +1,12 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# A company clears its type at 0.9, so what the models say of one name alone settles nothing.
+# An even case goes to the record below 0.6; the word's own prior is 0.5.
+ontology:
+  ORG:
+    COMPANY:
+      confidence_floor: 0.9
+identity_resolution:
+  null_prior:
+    midpoint: 0.6

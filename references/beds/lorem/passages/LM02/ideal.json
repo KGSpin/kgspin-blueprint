@@ -1,0 +1,14 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LM02",
+ "entities": [],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Kettermark GROUP",
+   "passages": [
+    "LM02"
+   ]
+  }
+ ]
+}

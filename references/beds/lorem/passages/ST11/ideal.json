@@ -1,0 +1,16 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "ST11",
+ "entities": [
+  {
+   "name": "Brim Dorl Sax Case",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "ST11"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [],
+ "absent_relationships": []
+}

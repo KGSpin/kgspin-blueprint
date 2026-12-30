@@ -1,0 +1,15 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LM03",
+ "entities": [
+  {
+   "name": "Brim Dorl Sax",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "LM03"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": []
+}

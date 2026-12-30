@@ -1,0 +1,8 @@
+{
+ "passage": "NT09",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.anchors"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "A title word in the name of a room, where the name detector runs. spaCy reads the room as a person and the detector does not: spaCy's reading is no name evidence on this flow, and the title types nothing."
+}

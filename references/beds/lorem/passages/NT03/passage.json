@@ -1,0 +1,8 @@
+{
+ "passage": "NT03",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.surface_policy"
+ ],
+ "flow_variant": "lorem_fan_out",
+ "note": "The title is no part of the name on the fan-out flow either. It is what types the name, so it stays as evidence."
+}

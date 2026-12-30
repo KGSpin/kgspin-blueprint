@@ -1,0 +1,15 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "ST10",
+ "entities": [],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Lumio™",
+   "passages": [
+    "ST10"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

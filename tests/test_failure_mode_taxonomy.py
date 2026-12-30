@@ -12,7 +12,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TAXONOMY = ROOT / "references" / "common" / "failure-mode-taxonomy-v3.yaml"
-CITING = (ROOT / "references" / "schemas" / "v6.3.54.yaml", ROOT / "references" / "schemas" / "v6.3.54.surface.json")
+CITING = (ROOT / "references" / "schemas" / "v6.3.55.yaml", ROOT / "references" / "schemas" / "v6.3.55.surface.json")
 #: a failure code: direction, stage, name (`FN-MEN-MISSED`)
 CODE = re.compile(r"\bF[NP]-[A-Z]{3}-[A-Z]+\b")
 REQUIRED = {"id", "stage", "direction", "definition", "not"}
@@ -63,7 +63,7 @@ def test_every_code_a_not_pointer_names_is_defined():
 #: ``slot`` or ``slot:cell``. ``tail_common_penalty`` is not one: it multiplies the vote, so raised it takes less off.
 _REL = "relationships/<REL_NAME>"
 _TYPE = "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>"
-_LICENCE = f"{_REL}/precision/licensing_cue"
+_PRECISION = (f"{_REL}/precision", "relationship_defaults/precision")
 HOLDS_BACK = {
     "identity_resolution/null_prior/arm",
     "identity_resolution/null_prior/weight:value",
@@ -72,9 +72,12 @@ HOLDS_BACK = {
     f"{_TYPE}/confidence_floor",
     f"{_TYPE}/evidence_weights/model_label_drop/<LABEL>",
     f"{_TYPE}/negation",
-    f"{_TYPE}/stoplist",
+    f"{_TYPE}/negation/window",
+    *(f"{tier}/stoplist/{group}" for tier in ("ontology/<SPACY_TYPE>", _TYPE)
+      for group in ("whole_surface", "compositional", "last_word")),
+    f"{_TYPE}/every_negation/window", "ontology/<SPACY_TYPE>/every_negation/window",
     "ontology/<SPACY_TYPE>/negation",
-    "ontology/<SPACY_TYPE>/stoplist",
+    "ontology/<SPACY_TYPE>/negation/window",
     "ontology/suppress",
     "relation_model/entity_threshold:value",
     "relation_model/relation_threshold:value",
@@ -85,14 +88,15 @@ HOLDS_BACK = {
     f"{_REL}/excludes",
     f"{_REL}/formation/clause_licence_weight",
     f"{_REL}/formation/subject_gate",
-    f"{_REL}/negation",
-    f"{_REL}/negation/position",
-    f"{_REL}/negation/window",
-    f"{_REL}/precision/citation_shape_sieve/enabled",
-    f"{_REL}/precision/generic_endpoint_sieve/enabled",
-    f"{_REL}/precision/generic_endpoint_sieve/generic_noun_lexicon",
-    *{f"{_LICENCE}/{s}" for s in ("bare_and_is_a_boundary", "clause_separators", "cue_window_tokens", "enabled",
-                                         "inversion_cues", "refuse_cross_clause", "require_cue_in_clause", "weight")},
+    *{f"{p}/{s}" for p in _PRECISION
+      for s in ("citation_shape_sieve/enabled", "generic_endpoint_sieve/enabled",
+                "generic_endpoint_sieve/generic_noun_lexicon")},
+    *{f"{p}/licensing_cue/{s}" for p in _PRECISION
+      for s in ("bare_and_is_a_boundary", "clause_separators", "cue_window_tokens", "contrast_weight", "enabled",
+                "inversion_cues", "refuse_cross_clause", "require_cue_in_clause", "weight")},
+    *{f"{p}/assertion/{s}" for p in _PRECISION
+      for s in ("denial_weight", "denial_words", "enabled", "marker_links", "speculation_weight", "speculation_words",
+                "statement_links")},
     *{f"{_REL}/seat_prior_seeding_floor/{s}" for s in ("object", "subject")},
     *{f"{_REL}/seats/{s}/confidence_floor:<DOMAIN_TYPE>" for s in ("object", "subject")},
     *{f"{_REL}/seats/{s}/dominance_ratio" for s in ("object", "subject")},

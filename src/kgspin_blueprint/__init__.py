@@ -9,7 +9,7 @@ The same functions answer in an installed package and in a source checkout:
   repository root; nothing is copied.
 
     >>> import kgspin_blueprint as bp
-    >>> bp.schema_path("6.3.54")            # the bundle schema of a version
+    >>> bp.schema_path("6.3.55")            # the bundle schema of a version
     >>> bp.genre_path("sec_filing")         # references/genres/sec_filing.GENRE.yaml
     >>> bp.flow_path("fan_out_deep")        # references/flows/fan_out_deep.FLOW.yaml
     >>> bp.example_bundle("financial")    # examples/financial.compiled.json
@@ -51,8 +51,9 @@ __all__ = [
     "environment",
 ]
 
-#: The bundle schema version of record: the version the example bundles declare and the README documents.
-SCHEMA_VERSION = "6.3.54"
+#: The current bundle schema version, which the README documents. An example bundle may declare an earlier one at or
+#: above the schema floor (`scripts/compiler/schema_floor.py`).
+SCHEMA_VERSION = "6.3.55"
 
 _GENRE_SUFFIX = ".GENRE.yaml"
 _FLOW_SUFFIX = ".FLOW.yaml"
@@ -185,7 +186,7 @@ def pipeline_path(name: str) -> Path:
 
 
 def examples() -> list[str]:
-    """The example bundle names, e.g. ``twowiki``, ``twowiki-sr``, ``financial``."""
+    """The example bundle names, e.g. ``twowiki``, ``financial``."""
     return _names(examples_dir(), ".yaml")
 
 

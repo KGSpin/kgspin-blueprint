@@ -1,0 +1,26 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "UD01",
+ "entities": [
+  {
+   "name": "Quillar Engine",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "UD01"
+   ]
+  },
+  {
+   "name": "Varnix Suite",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "UD01"
+   ]
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": {
+  "passages": [
+   "UD01"
+  ]
+ }
+}

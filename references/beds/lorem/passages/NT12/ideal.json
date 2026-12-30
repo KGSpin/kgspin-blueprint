@@ -1,0 +1,63 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NT12",
+ "entities": [
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NT12"
+   ]
+  },
+  {
+   "name": "Dana Quillon",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NT12"
+   ]
+  },
+  {
+   "name": "Quintar Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NT12"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Dana Quillon",
+   "predicate": "holds_position_at",
+   "object": "Quintar Corporation",
+   "passages": [
+    "NT12"
+   ]
+  },
+  {
+   "subject": "Quintar Corporation",
+   "predicate": "bound_leader",
+   "object": "Dana Quillon",
+   "passages": [
+    "NT12"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Dana Quillon",
+   "predicate": "holds_position_at",
+   "object": "Castrel Corporation",
+   "passages": [
+    "NT12"
+   ]
+  },
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "bound_leader",
+   "object": "Dana Quillon",
+   "passages": [
+    "NT12"
+   ]
+  }
+ ]
+}

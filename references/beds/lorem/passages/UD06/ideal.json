@@ -1,0 +1,51 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "UD06",
+ "entities": [
+  {
+   "name": "Merrow Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "UD06"
+   ]
+  },
+  {
+   "name": "Chairman Tobin Calloway",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "UD06"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Chairman Tobin Calloway",
+   "predicate": "holds_position_at",
+   "object": "Merrow Corporation",
+   "passages": [
+    "UD06"
+   ]
+  },
+  {
+   "subject": "Merrow Corporation",
+   "predicate": "bound_leader",
+   "object": "Chairman Tobin Calloway",
+   "passages": [
+    "UD06"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Tobin Calloway",
+   "passages": [
+    "UD06"
+   ]
+  }
+ ],
+ "no_other_relationships": {
+  "passages": [
+   "UD06"
+  ]
+ }
+}

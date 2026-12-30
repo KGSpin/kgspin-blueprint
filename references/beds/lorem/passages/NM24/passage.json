@@ -1,0 +1,9 @@
+{
+ "passage": "NM24",
+ "fields": [
+  "ontology.effective_lists.COMMERCIAL_OFFERING.document_name_matching.key_steps",
+  "ontology.effective_lists.COMMERCIAL_OFFERING.document_name_matching.naming"
+ ],
+ "bundle_variant": "names-offering-lone-token",
+ "note": "No step is tied to a type: an offering that lists `lone_token` is read by it."
+}

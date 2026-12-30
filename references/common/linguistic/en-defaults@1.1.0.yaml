@@ -1,7 +1,8 @@
 version: 1.1.0
-description: 'The en defaults include: every list field the 6.3.48 schema declares, set to its reference into
+description: 'The en defaults include: every list field the 6.3.55 schema declares, set to its reference into
   global@1.0.0 and en@7.0.0. Derived from the schema''s field table, never chosen by hand. A bundle includes it in one
-  line and may override any field. Fields with no list in those packs stay unset: determiners, list_introducers. The
+  line and may override any field. `determiners` is the two determiner lists together; `list_introducers` has no list in those
+  packs and is written empty. The
   parser''s dependency roles sit under the model declaration (ner_models.dependency_roles).'
 fields:
   vocabulary:
@@ -19,12 +20,16 @@ fields:
     - ref: linguistic/en@7.0.0#definite_determiners
     indefinite_determiners:
     - ref: linguistic/en@7.0.0#indefinite_determiners
+    determiners:
+    - ref: linguistic/en@7.0.0#definite_determiners
+    - ref: linguistic/en@7.0.0#indefinite_determiners
     abbreviations:
     - ref: linguistic/en@7.0.0#abbreviations
     honorifics:
     - ref: linguistic/global@1.0.0#honorifics
     list_delimiters:
     - ref: linguistic/en@7.0.0#list_delimiters
+    list_introducers: []
     name_connectives:
     - ref: linguistic/en@7.0.0#name_connectives
     agent_markers:
@@ -51,6 +56,18 @@ fields:
       ref: linguistic/en@7.0.0#past_participle
     relative_pronoun:
       ref: linguistic/en@7.0.0#relative_pronoun
+    name_titles:
+    - ref: linguistic/en@7.0.0#name_titles
+    person_name_patterns:
+    - ref: linguistic/en@7.0.0#person_name_patterns
+    initial_patterns:
+    - ref: linguistic/en@7.0.0#initial_patterns
+    joined_initials_patterns:
+    - ref: linguistic/en@7.0.0#joined_initials_patterns
+    generation_suffixes:
+    - ref: linguistic/en@7.0.0#generation_suffixes
+    family_name_position:
+      ref: linguistic/en@7.0.0#family_name_position
   ner_models:
     dependency_roles:
       ref: linguistic/en@7.0.0#dependency_roles

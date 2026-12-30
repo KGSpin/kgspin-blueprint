@@ -1,0 +1,23 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NP07",
+ "entities": [
+  {
+   "name": "Trelvik Holdings",
+   "type": "COMPANY",
+   "passages": [
+    "NP07"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Orchard",
+   "passages": [
+    "NP07"
+   ]
+  }
+ ],
+ "absent_relationships": []
+}

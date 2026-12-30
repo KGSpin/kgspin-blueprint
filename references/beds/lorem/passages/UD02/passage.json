@@ -1,0 +1,9 @@
+{
+ "passage": "UD02",
+ "fields": [
+  "relationships.acquired.formation.acquirer_clause_licence",
+  "relationships.acquired.formation.structural_token_endpoint"
+ ],
+ "bundle_variant": "formation-switches-off",
+ "note": "The switches are off, so neither the clause licence nor the structural-token refusal runs; the plain statement forms its edge without them."
+}

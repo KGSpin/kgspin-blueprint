@@ -1,0 +1,22 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LM07",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LM07"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Class D BADGE",
+   "passages": [
+    "LM07"
+   ]
+  }
+ ]
+}

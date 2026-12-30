@@ -1,0 +1,49 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM25",
+ "entities": [
+  {
+   "name": "Orvane Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM25"
+   ]
+  },
+  {
+   "name": "Ruvo Talbrin",
+   "type": "COMMERCIAL_OFFERING",
+   "aliases": [],
+   "passages": [
+    "NM25"
+   ]
+  },
+  {
+   "name": "Talbrin",
+   "type": "COMMERCIAL_OFFERING",
+   "aliases": [],
+   "passages": [
+    "NM25"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvane Corporation",
+   "predicate": "offers",
+   "object": "Ruvo Talbrin",
+   "passages": [
+    "NM25"
+   ]
+  },
+  {
+   "subject": "Orvane Corporation",
+   "predicate": "offers",
+   "object": "Talbrin",
+   "passages": [
+    "NM25"
+   ]
+  }
+ ],
+ "absent_entities": [],
+ "absent_relationships": []
+}

@@ -20,8 +20,9 @@ python -m scripts.compiler.compile --instance <instance>.yaml --output <dir>/bun
    expanded lists. A `master_data` reference must pin a snapshot by hash (`master/<domain>/<set>@sha256-<64 hex>`):
    the compile checks it against the snapshot pointer `references/masterdata/<domain>/snapshots/<id>.manifest.json`
    and records the pointer's sha256 in `compile_provenance.master_snapshots`. A reference to `@current` is refused.
-3. **Fills defaults** the schema declares for fields the instance leaves out, and checks the declared NER model
-   against `references/ner_models.yaml` and the evidence families against
+3. **Refuses what is not written.** A field the schema marks `required:` and the instance leaves out stops the
+   compile, which names every such field; nothing is filled in. `python -m scripts.compiler.fill` writes the schema's
+   starting values into the source. The labels `ner_models.label_map` names are checked against `references/ner_models.yaml` and the evidence families against
    `references/contracts/core-evidence-families.json`.
 4. **Writes** one JSON file. The compile is deterministic: no clock is read, and `compile_provenance` records a
    digest of the inputs (the instance text and each included pack file with its sha256), so the same inputs always

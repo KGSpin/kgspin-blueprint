@@ -4,7 +4,7 @@ name: fan-out-balanced
 version: v1
 description: >
   Fan-out (balanced) — greedy-slug deterministic extraction, zero tokens.
-  spaCy NER plus harvester-injected slugs, with the relation model (relex by default; see relation_model) / NLI / pairwise
+  spaCy NER plus harvester-injected slugs, with the relation model (named by the flow) / NLI / pairwise
   heads disabled by default. Highest-throughput discovery path for
   documents where coverage matters more than precision. Promotes
   mid-sentence and peer candidates aggressively, then gates them through

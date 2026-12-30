@@ -1,0 +1,25 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# The company seat of `holds_position_at` asks for 0.9, which a name reaches with its record's vote and not without.
+# In a news article no signal counts, so every case is even and the word stays a word; other genres read lorem.yaml's record.
+relationships:
+  holds_position_at:
+    seats:
+      object:
+        confidence_floor:
+          COMPANY: 0.9
+identity_resolution:
+  null_prior_by_genre:
+    news_article:
+      arm: 'on'
+      weight_source: declared
+      weight:
+        value: 0.5
+        lineage: bootstrap
+      signal_weights:
+        type_evidence: 0.0
+        name_case: 0.0
+        document_corroboration: 0.0
+        embedded_master: 0.0
+      midpoint: 0.5
