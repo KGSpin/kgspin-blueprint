@@ -6,7 +6,7 @@
   "source_path": "docs/contracts/core-evidence-families.json",
   "source_sha256": "1d74536a57dfa9a3b10ad8e277bc0519921adb99559b44c5ac6f5e0da8c2be33",
   "source_dirty_at_receipt": false,
-  "core_sha": "12b40e6c7d4668f9cfa94a3dbc9efa99f03959a7",
+  "core_sha": "254a83063998b292dee0cb4069bac709451cc568",
   "core_authority": "kgspin_core/capabilities/evidence_families.py",
   "core_generator": "maintained by hand beside its authority modules; no script in this repository regenerates it. Changes are made here by pull request.",
   "export_schema_version": 1,
