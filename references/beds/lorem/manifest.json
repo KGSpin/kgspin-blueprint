@@ -17,7 +17,7 @@
   "fields": 996,
   "TAGGED": 359,
   "PENDING": 637,
-  "passages": 608
+  "passages": 620
  },
  "fields": {
   "ontology.ORG.stoplist.whole_surface": {
@@ -381,7 +381,11 @@
     "MT03",
     "MT04",
     "NM74",
-    "NM75"
+    "NM75",
+    "NM83",
+    "NM84",
+    "NM85",
+    "NM86"
    ]
   },
   "ontology.effective_lists.PERSON.model_label": {
@@ -545,7 +549,11 @@
     "MT03",
     "MT04",
     "NM74",
-    "NM75"
+    "NM75",
+    "NM83",
+    "NM84",
+    "NM85",
+    "NM86"
    ]
   },
   "ontology.effective_lists.CORPORATE_LEADER.model_label": {
@@ -1306,7 +1314,10 @@
    "slot": "relationships/<REL_NAME>/formation/possessive_is_rel_marker",
    "status": "TAGGED",
    "passages": [
-    "PS02"
+    "PS02",
+    "PS50",
+    "PS51",
+    "PS52"
    ]
   },
   "relationships.holds_position_at.formation.type_signature": {
@@ -1636,7 +1647,12 @@
     "E021",
     "E104",
     "PS10",
-    "EV08"
+    "EV08",
+    "AP01",
+    "AP02",
+    "AP03",
+    "AP04",
+    "AP05"
    ]
   },
   "relationships.is_subsidiary_of.confidence_floor.construction": {
@@ -5462,7 +5478,10 @@
    "slot": "relationships/<REL_NAME>/formation/possessor_seat",
    "status": "TAGGED",
    "passages": [
-    "PS02"
+    "PS02",
+    "PS50",
+    "PS51",
+    "PS52"
    ]
   },
   "relationships.holds_position_at.formation.subject_typing_by_role": {

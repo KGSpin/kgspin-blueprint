@@ -1,0 +1,27 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS52",
+ "entities": [
+  {
+   "name": "Velbrin Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS52"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Chairman",
+   "passages": [
+    "PS52"
+   ]
+  }
+ ],
+ "no_other_relationships": {
+  "passages": [
+   "PS52"
+  ]
+ }
+}

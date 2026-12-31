@@ -1,0 +1,29 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM85",
+ "entities": [
+  {
+   "name": "Lysa Harrow",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NM85"
+   ]
+  },
+  {
+   "name": "Bram Tolliver",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NM85"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Chairman Lysa Harrow and Director Bram Tolliver",
+   "passages": [
+    "NM85"
+   ]
+  }
+ ]
+}

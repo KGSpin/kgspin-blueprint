@@ -1,0 +1,10 @@
+{
+ "passage": "PS50",
+ "fields": [
+  "relationships.holds_position_at.formation.possessive_is_rel_marker",
+  "relationships.holds_position_at.formation.possessor_seat"
+ ],
+ "main_entity": "Velbrin Corporation",
+ "bundle_variant": "possessive-object",
+ "note": "What the company possesses is the person behind the title, whom the models read without it: no second person is born under the title."
+}

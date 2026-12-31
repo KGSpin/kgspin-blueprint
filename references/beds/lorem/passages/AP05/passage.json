@@ -1,0 +1,7 @@
+{
+ "passage": "AP05",
+ "fields": [
+  "relationships.is_subsidiary_of.confidence_floor.model_proposal"
+ ],
+ "note": "Control: an apposition that states no relationship of the bundle gives none."
+}

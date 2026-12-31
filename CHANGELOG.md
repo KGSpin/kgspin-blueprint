@@ -78,6 +78,12 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
   people, scores the first as a miss on the fan-out flows.
 - Bed: NM79 to NM82: the name behind a capitalised post and "of the" or "for the" is an entity, and so is the second of two
   names joined by "and the". A company's name that holds two connectives stays whole.
+- Bed: 12 passages that need the kgspin-core commit which reads them right.
+  - AP01 to AP05: a noun in apposition ("<A>, the <B> subsidiary, ...") says what the first company is and opens no list; the
+    members of a list are still no subsidiaries of each other.
+  - PS50 to PS52, on the variant `possessive-object`: "<Company>'s Chairman <Name>" is one person, and a title with no name
+    behind it is none. PS51, on a title of two words, scores the person as a miss on the fan-out flows.
+  - NM83 to NM86: people behind titles, in a list or before "of <Company>", are each found; a title alone is no person.
 - Bed: CR11 and CR12, on the new variant `compound-low-floor`. A vote cast on a whole compound name counts for its
   remainder and never for its lead. The notes of CR02, CR05 and CR06 say so too; their expected graphs are unchanged.
 

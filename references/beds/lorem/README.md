@@ -124,7 +124,7 @@ the bundle fields it exercises
 (`passage.json`) and has an ideal graph written by hand for the wiring check; some are negative controls,
 whose ideal graph states that no relationship is found. The relationship-field passages (RF01 to RF65) and the mentions-record passage (MR01) state no document
 date unless their `passage.json` gives one (`document_date`, RF02 and RF31), so a tense they expect is one the
-sentence itself states or, with a document date, one its dates give. A past verb form alone gives none. The name passages (NM01 to NM82) say which
+sentence itself states or, with a document date, one its dates give. A past verb form alone gives none. The name passages (NM01 to NM86) say which
 spellings of a name are one entity: the lorem bundle joins companies' and offerings' spellings and no person's, and the
 `names-*` variants add a person's record, take one key step away, or change a minimum or the naming rule. NM49 runs as a news article, whose own record
 (`document_name_matching_by_genre`) replaces the base one. NM51 to NM55 show known limits: their expected graph is what the
@@ -133,14 +133,18 @@ NM60 to NM72 are on a list word (`list_delimiters`) inside a name: no shorter na
 it joins are two entities. NM73 says so of companies, and NM74 has a title that names two places as the control. NM75 to
 NM78 are on an ampersand, which parts two legal names and stays inside one company's name; NM75, on two people, shows a
 known limit of the fan-out flows. NM79 to NM82
-are on the name behind two connectives ("Deputy Governor of the <Name>"). The
+are on the name behind two connectives ("Deputy Governor of the <Name>"). NM83 to NM86 are on people behind titles: a list
+of them, and a company behind "of", are cut into their names, and a title alone is no person. The
 compound-name passages (CR01 to CR12) say when
 "<Maker> <Product>" is one name and when it is two; the `compound-*` variants change the product type's `surface_policy`,
 the relationship that joins the two types, or the evidence. The passages CU01 to CU05 are on the precision levers written once
 for every relationship: one contrast phrase switched off, a relationship's own list in place of the shared one, and the
 citation shape. The passages MT01 to MT05 are on a main entity the text writes
 with a title in front, where the person types keep titles in their names (`titles-kept-main-entity`), with controls that
-have no title. The passages AS02 to AS91 are on what a sentence says of its own statement: it is denied or only supposed
+have no title. The passages AP01 to AP05 are on a noun in apposition ("<A>, the <B> subsidiary, ..."), which says what the
+first company is and opens no list, with lists as controls. PS50 to PS52 are on a possessive before a title and a name
+("<Company>'s Chairman <Name>"): the title makes no second person. On the fan-out flows PS51, whose title has two words,
+shows a known limit: the person is not found. The passages AS02 to AS91 are on what a sentence says of its own statement: it is denied or only supposed
 (there is no such relationship), over or still to come (there is one, and its `tense` says which). Seven of them show known
 limits, and their notes say so. The bundle is a made-up domain for engine
 testing; its identity block marks it as a test bundle.

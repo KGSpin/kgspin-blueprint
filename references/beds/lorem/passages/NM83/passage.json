@@ -1,0 +1,8 @@
+{
+ "passage": "NM83",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.surface_policy",
+  "ontology.effective_lists.PERSON.surface_policy"
+ ],
+ "note": "Two people, each behind a title, and a company behind \"of\" are three names. A title in front of a name is no part of what the models read as the name."
+}

@@ -1,0 +1,7 @@
+{
+ "passage": "AP03",
+ "fields": [
+  "relationships.is_subsidiary_of.confidence_floor.model_proposal"
+ ],
+ "note": "Control: the members of a list are not each other's subsidiaries."
+}

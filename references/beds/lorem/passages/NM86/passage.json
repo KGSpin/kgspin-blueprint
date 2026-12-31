@@ -1,0 +1,8 @@
+{
+ "passage": "NM86",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.surface_policy",
+  "ontology.effective_lists.PERSON.surface_policy"
+ ],
+ "note": "Control: a title with no name before \"of\" is no person."
+}

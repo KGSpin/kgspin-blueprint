@@ -1,0 +1,7 @@
+{
+ "passage": "AP04",
+ "fields": [
+  "relationships.is_subsidiary_of.confidence_floor.model_proposal"
+ ],
+ "note": "Control: the noun in apposition stands in a list, and the companies after it are members of the list, not words of the noun."
+}

@@ -3,5 +3,5 @@
  "fields": [
   "ontology.effective_lists.CORPORATE_LEADER.anchors"
  ],
- "note": "The sentence of NT12 on the shared flow, where the name detector separates the three names. The position forms at the right company; the leader relationship also forms from the company that sued: a recorded miss."
+ "note": "The sentence of NT12 on the shared flow, where the name detector separates the three names. The position forms at the right company; the leader relationship also forms from the company that sued, and on the fan-out flow the position does, with a low confidence: a recorded miss."
 }

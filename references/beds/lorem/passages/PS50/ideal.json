@@ -1,0 +1,38 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PS50",
+ "entities": [
+  {
+   "name": "Velbrin Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PS50"
+   ]
+  },
+  {
+   "name": "Merrin Oakes",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "PS50"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Merrin Oakes",
+   "predicate": "holds_position_at",
+   "object": "Velbrin Corporation",
+   "passages": [
+    "PS50"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Chairman Merrin Oakes",
+   "passages": [
+    "PS50"
+   ]
+  }
+ ]
+}

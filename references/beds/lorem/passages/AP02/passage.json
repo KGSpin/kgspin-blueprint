@@ -1,0 +1,7 @@
+{
+ "passage": "AP02",
+ "fields": [
+  "relationships.is_subsidiary_of.confidence_floor.model_proposal"
+ ],
+ "note": "As AP01, with the second company behind a preposition."
+}

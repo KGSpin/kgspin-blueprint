@@ -1,0 +1,38 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM84",
+ "entities": [
+  {
+   "name": "Davin Strake",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NM84"
+   ]
+  },
+  {
+   "name": "Marrick Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM84"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Davin Strake",
+   "predicate": "holds_position_at",
+   "object": "Marrick Corporation",
+   "passages": [
+    "NM84"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Davin Strake of Marrick Corporation",
+   "passages": [
+    "NM84"
+   ]
+  }
+ ]
+}

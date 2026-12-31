@@ -1,0 +1,40 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AP02",
+ "entities": [
+  {
+   "name": "Karnwell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AP02"
+   ]
+  },
+  {
+   "name": "Dorvane Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AP02"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Karnwell Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Dorvane Corporation",
+   "passages": [
+    "AP02"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Dorvane Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Karnwell Corporation",
+   "passages": [
+    "AP02"
+   ]
+  }
+ ]
+}

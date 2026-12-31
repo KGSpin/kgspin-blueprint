@@ -1,0 +1,40 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AP01",
+ "entities": [
+  {
+   "name": "Velbrin Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AP01"
+   ]
+  },
+  {
+   "name": "Ostmere Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AP01"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Velbrin Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Ostmere Corporation",
+   "passages": [
+    "AP01"
+   ]
+  }
+ ],
+ "absent_relationships": [
+  {
+   "subject": "Ostmere Corporation",
+   "predicate": "is_subsidiary_of",
+   "object": "Velbrin Corporation",
+   "passages": [
+    "AP01"
+   ]
+  }
+ ]
+}

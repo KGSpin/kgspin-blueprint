@@ -1,0 +1,26 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "AP05",
+ "entities": [
+  {
+   "name": "Velbrin Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AP05"
+   ]
+  },
+  {
+   "name": "Ostmere Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "AP05"
+   ]
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": {
+  "passages": [
+   "AP05"
+  ]
+ }
+}

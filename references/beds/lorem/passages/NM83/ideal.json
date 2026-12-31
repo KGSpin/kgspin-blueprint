@@ -1,0 +1,51 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM83",
+ "entities": [
+  {
+   "name": "Petra Hollin",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NM83"
+   ]
+  },
+  {
+   "name": "Davin Strake",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NM83"
+   ]
+  },
+  {
+   "name": "Marrick Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM83"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Davin Strake",
+   "predicate": "holds_position_at",
+   "object": "Marrick Corporation",
+   "passages": [
+    "NM83"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Petra Hollin and Chairman Davin",
+   "passages": [
+    "NM83"
+   ]
+  },
+  {
+   "name": "Strake of Marrick Corporation",
+   "passages": [
+    "NM83"
+   ]
+  }
+ ]
+}

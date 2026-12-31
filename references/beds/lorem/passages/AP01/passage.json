@@ -1,0 +1,7 @@
+{
+ "passage": "AP01",
+ "fields": [
+  "relationships.is_subsidiary_of.confidence_floor.model_proposal"
+ ],
+ "note": "A noun in apposition says what the first company is, and the second belongs to that noun: the comma opens no list, and the model's proposal stands."
+}

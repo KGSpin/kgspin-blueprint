@@ -1,0 +1,28 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM86",
+ "entities": [
+  {
+   "name": "Karnwell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM86"
+   ]
+  }
+ ],
+ "relationships": [],
+ "absent_entities": [
+  {
+   "name": "Director",
+   "passages": [
+    "NM86"
+   ]
+  },
+  {
+   "name": "Director of Karnwell Corporation",
+   "passages": [
+    "NM86"
+   ]
+  }
+ ]
+}
