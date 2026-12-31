@@ -1,7 +1,7 @@
 include:
 - include: linguistic/en-defaults@1.1.0
 identity:
-  bundle_schema_version: 6.3.55
+  bundle_schema_version: 6.3.56
   name: twowiki
   domain: twowiki
   domain_version: 6.3.48
@@ -839,7 +839,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -888,7 +888,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -941,7 +941,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -991,7 +991,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1042,7 +1042,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1092,7 +1092,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1142,7 +1142,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1192,7 +1192,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1242,7 +1242,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1292,7 +1292,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1343,7 +1343,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1393,7 +1393,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1443,7 +1443,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     reading_order_first_seat: subject
     protagonist_role: none
@@ -1496,7 +1496,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1548,7 +1548,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1601,7 +1601,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1654,7 +1654,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1707,7 +1707,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1757,7 +1757,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1807,7 +1807,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     reading_order_first_seat: subject
     protagonist_role: none
@@ -1860,7 +1860,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1909,7 +1909,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -1962,7 +1962,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -2012,7 +2012,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -2063,7 +2063,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none
@@ -2116,7 +2116,7 @@ relationships:
     formation: {structural_token_endpoint: true, enumeration: disabled, subject_gate: disabled,
                 subject_coreference: disabled, object_typing_by_role: bound_anchor, subject_typing_by_role: disabled,
                 possessive_is_rel_marker: false, possessor_seat: none, object_seat: first_typed_after_trigger,
-                type_signature: false, acquirer_clause_licence: false,
+                type_signature: false, list_unit_claim: false, acquirer_clause_licence: false,
                 possessor_parent: false, structural_token_min_lower_occurrences: 3}
     protagonist_role: none
     reading_order_first_seat: none

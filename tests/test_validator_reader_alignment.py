@@ -1,4 +1,4 @@
-"""The entries of a bundle's token lists, and the block that says how they are compared (schema 6.3.55).
+"""The entries of a bundle's token lists, and the block that says how they are compared (schema 6.3.56).
 
   1.  An entry writes only what its kind of list reads; `match`, `case` and a negation cue's `position` stand once, in
       `entry_matching`, and are refused on an entry, by the engine's own rule and in its words.
@@ -79,7 +79,7 @@ def test_a_key_an_entry_may_not_write_is_refused_by_name(doc, where, said):
 @pytest.mark.parametrize("kind, key", [(kind, key) for kind, keys in core.ENTRY_MATCHING.items() for key in keys])
 def test_a_line_of_the_block_is_required_and_holds_a_value_the_engine_reads(kind, key):
     left_out = {**BLOCK, kind: {k: v for k, v in BLOCK[kind].items() if k != key}}
-    doc = {"identity": {"bundle_schema_version": "6.3.55"}, "entry_matching": left_out}
+    doc = {"identity": {"bundle_schema_version": "6.3.56"}, "entry_matching": left_out}
     assert ("entry_matching", kind, key) in required.missing(doc)
     wrong = adornments.problems({"entry_matching": {**BLOCK, kind: {**BLOCK[kind], key: "sometimes"}}})
     assert len(wrong) == 1 and f"entry_matching.{kind}.{key} is 'sometimes'" in wrong[0], wrong

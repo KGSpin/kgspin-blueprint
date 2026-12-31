@@ -38,8 +38,10 @@ ARCHIVE_DIR = REPO_ROOT / "references" / "schemas"
 #: implied.
 FROZEN_ARCHIVES: dict[str, str] = {
     # The current schema and the schema floor: it names every setting a bundle must write (`required:`) with the value the
-    # bootstrap writes there, and drops the name detector's old label mode. 6.3.54 ships beside it as history.
-    "v6.3.55.yaml": "c56f41e118b81b9b8a397d89fb3d0a6ca2db1e4f12ffc760d59ce6e6afb366c9",
+    # bootstrap writes there. 6.3.56 marks `formation.list_unit_claim`, which the engine now reads, `required:`; 6.3.55
+    # (c56f41e118b81b9b8a397d89fb3d0a6ca2db1e4f12ffc760d59ce6e6afb366c9) was the first with those marks and is no longer
+    # shipped. 6.3.54 ships beside it as history.
+    "v6.3.56.yaml": "2dbde523a6115bdfb200de2fdd28adb474cfc8989decd5611ba753f0cf189e1a",
     # 6.3.54 adds the stoplist's `match: last_word` to 6.3.53 and corrects the failure
     # codes of eleven of its fields
     # (12ccaef2dbeab7adbbb2781dc1dfbf0e377fd41e38b9e4842cb9ad8eb09288d4). 6.3.53 added the two licence weights to 6.3.52

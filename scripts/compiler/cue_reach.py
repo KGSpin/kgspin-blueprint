@@ -1,18 +1,19 @@
 """A `cues` block the engine can score, or one it refuses to load.
 
 kgspin-core scores a relationship's `cues` block (its `threshold` and every `tokens[].weight`) only when that
-relationship arms one of two formation switches:
+relationship arms one of three formation switches:
 
-  * `formation.type_signature: true` (the type-signature path), or
+  * `formation.type_signature: true` (the type-signature path),
+  * `formation.list_unit_claim: true` (the list a cue heads), or
   * `formation.object_seat: typed_offerings_in_span` (the claimed-span seat).
 
-A relationship that declares `cues` and arms neither is refused when the engine loads the compiled bundle, with the
+A relationship that declares `cues` and arms none is refused when the engine loads the compiled bundle, with the
 reason code `cue_block_unread_by_any_flow` (kgspin-core `execution/_cue_claim.py`, `unread_cue_blocks`). The switches
 are per relationship and the compiler carries `formation` through unchanged, so the same answer is reached here from
 the instance, before anything is compiled.
 
 The rule follows the engine's reading word for word: a switch may be written bare or as a block with `enabled`, its
-value is compared as lower-cased text, and only the two words above arm a seat. A `cues: null` is no block.
+value is compared as lower-cased text, and only the three words above arm a seat. A `cues: null` is no block.
 """
 
 from __future__ import annotations
@@ -20,8 +21,9 @@ from __future__ import annotations
 #: The engine's reason code, verbatim.
 REASON_CODE = "cue_block_unread_by_any_flow"
 
-#: The two formation switches under which the engine scores a cue block, and the word that arms each.
-SCORING_SWITCHES = (("type_signature", "true"), ("object_seat", "typed_offerings_in_span"))
+#: The three formation switches under which the engine scores a cue block, and the word that arms each.
+SCORING_SWITCHES = (("type_signature", "true"), ("list_unit_claim", "true"),
+                     ("object_seat", "typed_offerings_in_span"))
 
 
 def _armed(formation: object, switch: str, word: str) -> bool:
@@ -56,9 +58,9 @@ def unscored_cue_blocks(doc: dict) -> list[tuple[str, list[str]]]:
 
 
 def messages(doc: dict) -> list[str]:
-    """One message per unscored block, naming the relationship, its tokens and both ways to fix it."""
+    """One message per unscored block, naming the relationship, its tokens and the ways to fix it."""
     return [f"reason_code={REASON_CODE}: relationships.{rel}.cues (tokens {tokens}) is a cue block the engine cannot "
-            f"score: the relationship sets neither formation.type_signature: true nor formation.object_seat: "
-            f"typed_offerings_in_span, and kgspin-core refuses to load a compiled bundle with such a block. Arm one "
-            f"of the two on relationships.{rel}.formation, or remove the `cues` block."
+            f"score: the relationship sets none of formation.type_signature: true, formation.list_unit_claim: true "
+            f"and formation.object_seat: typed_offerings_in_span, and kgspin-core refuses to load a compiled bundle "
+            f"with such a block. Arm one of them on relationships.{rel}.formation, or remove the `cues` block."
             for rel, tokens in unscored_cue_blocks(doc)]

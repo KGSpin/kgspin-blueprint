@@ -1,0 +1,15 @@
+# EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
+# runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
+# the result with this repository's compiler into its work folder; the compiled variant is never committed.
+# A cue that heads a list of rivals claims the list: `list_unit_claim` is on, `type_signature` off.
+relationships:
+  competes_with:
+    cues:
+      threshold: 1.0
+      tokens:
+      - token: vies with
+        weight: 1.0
+        stem: false
+    formation:
+      type_signature: false
+      list_unit_claim: true

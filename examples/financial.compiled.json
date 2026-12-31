@@ -1,12 +1,12 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 5,
-  "bundle_schema_version": "6.3.55",
+  "bundle_schema_version": "6.3.56",
   "identity": {
-    "bundle_schema_version": "6.3.55",
+    "bundle_schema_version": "6.3.56",
     "name": "financial",
     "domain": "financial",
-    "domain_version": "6.3.55",
+    "domain_version": "6.3.56",
     "description": "Finance: companies, offerings, leadership, and their relations.",
     "analyst_persona": "a financial analyst of companies, the people who lead them, the offerings they sell and the transactions between them"
   },
@@ -5466,6 +5466,7 @@
         "possessor_seat": "none",
         "object_seat": "first_typed_after_trigger",
         "type_signature": false,
+        "list_unit_claim": false,
         "clause_licence_weight": "refuse",
         "possessor_parent": false,
         "structural_token_min_lower_occurrences": 3
@@ -5673,6 +5674,7 @@
         "possessor_seat": "none",
         "object_seat": "first_typed_after_trigger",
         "type_signature": false,
+        "list_unit_claim": false,
         "acquirer_clause_licence": false,
         "possessor_parent": false,
         "structural_token_min_lower_occurrences": 3
@@ -5862,6 +5864,7 @@
         "possessor_seat": "none",
         "object_seat": "first_typed_after_trigger",
         "type_signature": false,
+        "list_unit_claim": false,
         "clause_licence_weight": "refuse",
         "possessor_parent": false,
         "structural_token_min_lower_occurrences": 3
@@ -6072,6 +6075,7 @@
         "possessor_seat": "none",
         "object_seat": "first_typed_after_trigger",
         "type_signature": false,
+        "list_unit_claim": false,
         "acquirer_clause_licence": false,
         "possessor_parent": false,
         "structural_token_min_lower_occurrences": 3
@@ -6316,6 +6320,7 @@
         "possessive_is_rel_marker": false,
         "object_seat": "first_typed_after_trigger",
         "type_signature": false,
+        "list_unit_claim": false,
         "acquirer_clause_licence": false,
         "structural_token_min_lower_occurrences": 3
       },
@@ -6496,6 +6501,7 @@
         "possessor_seat": "subject",
         "object_seat": "typed_offerings_in_span",
         "type_signature": true,
+        "list_unit_claim": true,
         "structural_token_endpoint": true,
         "enumeration": "disabled",
         "subject_gate": "disabled",
@@ -7784,7 +7790,7 @@
     "relationships.offers.timeline"
   ],
   "compile_provenance": {
-    "source_digest": "104569fc5f947084",
+    "source_digest": "95e71017663bd3d0",
     "list_fields": {
       "files": {
         "domain/computing@1.0.0": {

@@ -1,0 +1,8 @@
+{
+ "passage": "LU06",
+ "fields": [
+  "relationships.competes_with.formation.list_unit_claim"
+ ],
+ "bundle_variant": "rivals-by-list",
+ "note": "Control: a list that no cue heads is no list of rivals."
+}

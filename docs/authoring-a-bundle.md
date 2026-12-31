@@ -1,7 +1,7 @@
 # Authoring a bundle
 
 A bundle is one YAML file, an *instance* of the bundle schema. This guide covers the shape of an instance at schema
-6.3.55 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.55.yaml`, which
+6.3.56 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.56.yaml`, which
 carries the full documentation of every field.
 
 Start from the example, `examples/twowiki.yaml`, and change it.
@@ -12,7 +12,7 @@ Start from the example, `examples/twowiki.yaml`, and change it.
 include:
 - include: linguistic/en-defaults@1.1.0     # the word lists the bundle reads, by reference to a language pack
 identity:
-  bundle_schema_version: 6.3.55             # the schema the file conforms to
+  bundle_schema_version: 6.3.56             # the schema the file conforms to
   name: <bundle name>
   domain: <domain>
   domain_version: 1.0.0
@@ -108,7 +108,7 @@ It inserts lines and changes nothing that is there. It does the same for a flow,
 The schema marks a field experimental on the field's own definition, with one key beside its documentation:
 
 ```yaml
-    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.55.yaml
+    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.56.yaml
       experimental: true
       value: boolean
 ```
@@ -125,8 +125,8 @@ message.
 
 The compiled bundle lists the experimental fields a bundle writes, as dotted paths, under `experimental_fields`
 (absent when it writes none), and each compiled relationship field carries the marker, `{experimental: true}`, so
-the engine can stamp it on the values it writes. `references/schemas/v6.3.55.surface.json` lists every experimental
-field under `experimental`. At 6.3.55 they are (added in 6.3.49 unless
+the engine can stamp it on the values it writes. `references/schemas/v6.3.56.surface.json` lists every experimental
+field under `experimental`. At 6.3.56 they are (added in 6.3.49 unless
 stated):
 
 - **The sentence window**, `seat_choice.sentence_window` (in `relationship_defaults` and per relationship), and the

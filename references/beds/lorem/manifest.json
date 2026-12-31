@@ -5,19 +5,19 @@
  "bundle": {
   "name": "lorem",
   "domain_version": "6.3.54.0-test.1",
-  "bundle_schema_version": "6.3.55",
+  "bundle_schema_version": "6.3.56",
   "instance": "references/beds/lorem/bundle/lorem.yaml",
-  "instance_sha256": "c3222314c3c323dce0c5f22b889067565247064d70bd8ab2adabdb55dff2e2b3"
+  "instance_sha256": "f34e60a82c012ea0a115731582b872ec7d6e25fabce13594d519a0f0864fc359"
  },
  "status_vocabulary": {
   "TAGGED": "At least one passage names the field in its passage.json `fields` list.",
   "PENDING": "No passage names the field. The bundle still compiles; kgspin-core's field-coverage check counts the field as having no passage."
  },
  "summary": {
-  "fields": 996,
-  "TAGGED": 359,
-  "PENDING": 637,
-  "passages": 620
+  "fields": 1010,
+  "TAGGED": 361,
+  "PENDING": 649,
+  "passages": 626
  },
  "fields": {
   "ontology.ORG.stoplist.whole_surface": {
@@ -1327,6 +1327,11 @@
     "E013"
    ]
   },
+  "relationships.holds_position_at.formation.list_unit_claim": {
+   "slot": "relationships/<REL_NAME>/formation/list_unit_claim",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.holds_position_at.formation.object_seat": {
    "slot": "relationships/<REL_NAME>/formation/object_seat",
    "status": "PENDING",
@@ -1534,6 +1539,11 @@
   },
   "relationships.is_subsidiary_of.formation.type_signature": {
    "slot": "relationships/<REL_NAME>/formation/type_signature",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.is_subsidiary_of.formation.list_unit_claim": {
+   "slot": "relationships/<REL_NAME>/formation/list_unit_claim",
    "status": "PENDING",
    "passages": []
   },
@@ -1954,6 +1964,11 @@
   },
   "relationships.acquired.formation.type_signature": {
    "slot": "relationships/<REL_NAME>/formation/type_signature",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.acquired.formation.list_unit_claim": {
+   "slot": "relationships/<REL_NAME>/formation/list_unit_claim",
    "status": "PENDING",
    "passages": []
   },
@@ -2406,6 +2421,11 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.divested.formation.list_unit_claim": {
+   "slot": "relationships/<REL_NAME>/formation/list_unit_claim",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.divested.formation.object_seat": {
    "slot": "relationships/<REL_NAME>/formation/object_seat",
    "status": "PENDING",
@@ -2809,6 +2829,11 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.offers.formation.list_unit_claim": {
+   "slot": "relationships/<REL_NAME>/formation/list_unit_claim",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.offers.formation.enumeration": {
    "slot": "relationships/<REL_NAME>/formation/enumeration",
    "status": "TAGGED",
@@ -3112,8 +3137,24 @@
   },
   "relationships.competes_with.formation.type_signature": {
    "slot": "relationships/<REL_NAME>/formation/type_signature",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "LU02",
+    "LU03",
+    "LU04",
+    "LU05"
+   ]
+  },
+  "relationships.competes_with.formation.list_unit_claim": {
+   "slot": "relationships/<REL_NAME>/formation/list_unit_claim",
+   "status": "TAGGED",
+   "passages": [
+    "LU02",
+    "LU04",
+    "LU05",
+    "LU06",
+    "LU07"
+   ]
   },
   "relationships.competes_with.formation.object_seat": {
    "slot": "relationships/<REL_NAME>/formation/object_seat",
@@ -3451,6 +3492,11 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.advises.formation.list_unit_claim": {
+   "slot": "relationships/<REL_NAME>/formation/list_unit_claim",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.advises.reading_order_first_seat": {
    "slot": "relationships/<REL_NAME>/reading_order_first_seat",
    "status": "PENDING",
@@ -3607,6 +3653,11 @@
   },
   "relationships.overlap_floor_low.formation.type_signature": {
    "slot": "relationships/<REL_NAME>/formation/type_signature",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_low.formation.list_unit_claim": {
+   "slot": "relationships/<REL_NAME>/formation/list_unit_claim",
    "status": "PENDING",
    "passages": []
   },
@@ -3829,6 +3880,11 @@
   },
   "relationships.overlap_floor_high.formation.type_signature": {
    "slot": "relationships/<REL_NAME>/formation/type_signature",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.overlap_floor_high.formation.list_unit_claim": {
+   "slot": "relationships/<REL_NAME>/formation/list_unit_claim",
    "status": "PENDING",
    "passages": []
   },
@@ -4067,6 +4123,11 @@
   },
   "relationships.bound_offering.formation.type_signature": {
    "slot": "relationships/<REL_NAME>/formation/type_signature",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_offering.formation.list_unit_claim": {
+   "slot": "relationships/<REL_NAME>/formation/list_unit_claim",
    "status": "PENDING",
    "passages": []
   },
@@ -4318,6 +4379,11 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.bound_subsidiary.formation.list_unit_claim": {
+   "slot": "relationships/<REL_NAME>/formation/list_unit_claim",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.bound_subsidiary.seats.subject.dominance_ratio": {
    "slot": "relationships/<REL_NAME>/seats/subject/dominance_ratio",
    "status": "PENDING",
@@ -4461,6 +4527,11 @@
   },
   "relationships.bound_leader.formation.type_signature": {
    "slot": "relationships/<REL_NAME>/formation/type_signature",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.bound_leader.formation.list_unit_claim": {
+   "slot": "relationships/<REL_NAME>/formation/list_unit_claim",
    "status": "PENDING",
    "passages": []
   },
@@ -4697,6 +4768,11 @@
    "status": "PENDING",
    "passages": []
   },
+  "relationships.bound_person.formation.list_unit_claim": {
+   "slot": "relationships/<REL_NAME>/formation/list_unit_claim",
+   "status": "PENDING",
+   "passages": []
+  },
   "relationships.bound_person.formation.acquirer_clause_licence": {
    "slot": "relationships/<REL_NAME>/formation/acquirer_clause_licence",
    "status": "PENDING",
@@ -4926,6 +5002,11 @@
   },
   "relationships.derives_from.formation.type_signature": {
    "slot": "relationships/<REL_NAME>/formation/type_signature",
+   "status": "PENDING",
+   "passages": []
+  },
+  "relationships.derives_from.formation.list_unit_claim": {
+   "slot": "relationships/<REL_NAME>/formation/list_unit_claim",
    "status": "PENDING",
    "passages": []
   },

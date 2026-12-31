@@ -1,4 +1,4 @@
-"""What schema 6.3.55 moves from 6.3.54, and the two files derived from it."""
+"""What schema 6.3.56 moves from 6.3.54, and the two files derived from it."""
 from __future__ import annotations
 
 import hashlib
@@ -10,7 +10,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "references" / "schemas"
 
-#: Every starting number 6.3.55 moves, as (6.3.54, 6.3.55).
+#: Every starting number 6.3.56 moves, as (6.3.54, 6.3.56).
 MOVED = {
     ("evidence_family_defaults", "gliner", "value"): (0.7, 0.8),
     ("relationship_floor_defaults", "by_source", "model_proposal", "value"): (0.5, 0.4),
@@ -26,7 +26,7 @@ def _json(name: str) -> dict:
 
 
 def test_only_the_named_starting_numbers_of_6_3_54_move():
-    old, new = _schema("6.3.54"), _schema("6.3.55")
+    old, new = _schema("6.3.54"), _schema("6.3.56")
 
     def at(node, path):
         for key in path:
@@ -82,6 +82,9 @@ CAPITALS = {
             "type_evidence", "name_case", "document_corroboration", "embedded_master"))))}
 
 
+#: the switch of the list a cue heads
+LIST_CLAIM = "relationships/<REL_NAME>/formation/list_unit_claim"
+
 #: how each kind of token list is compared with the text, once per kind; a stoplist's three groups; and what a type
 #: writes once for every entry of one of its lists
 _TIERS = ("ontology/<SPACY_TYPE>", "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>")
@@ -99,7 +102,7 @@ LIST_ROWS = {"protagonist/self_reference", *(f"{tier}/stoplist" for tier in _TIE
 
 
 def test_the_surface_file_and_the_entry_grammar_carry_the_same_records():
-    old, new = _json("v6.3.54.surface.json"), _json("v6.3.55.surface.json")
+    old, new = _json("v6.3.54.surface.json"), _json("v6.3.56.surface.json")
     assert {k for k in old.keys() | new.keys() if old.get(k) != new.get(k)} == {
         "schema_version", "source", "slots", "stats", "surfaces", "tuning_modes", "experimental"}
     assert old["slots"].keys() - new["slots"].keys() == {
@@ -122,7 +125,7 @@ def test_the_surface_file_and_the_entry_grammar_carry_the_same_records():
     block = {"ner_models", "ner_models/dependency_roles", "ner_models/merge", "relation_model"}
     assert {new["slots"][k]["surface"] for k in block} == {"BOOTSTRAP_ONLY", "TUNABLE"}
     moved = {k for k in new["slots"] if k in old["slots"] and old["slots"][k] != new["slots"][k]} - block - LIST_ROWS - {
-        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights"}
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights", LIST_CLAIM}
     assert moved == {"agentic", "agentic/post_prompt", "agentic/pre_prompt",
                      "identity_resolution/null_prior",
                      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/surface_policy",
@@ -130,6 +133,9 @@ def test_the_surface_file_and_the_entry_grammar_carry_the_same_records():
                      "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern",
                      "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
                      "relationships/<REL_NAME>/signal_strength"}
+    # the engine reads the list switch now: the record names an event it writes, and the miss that the switch cures
+    assert new["slots"][LIST_CLAIM] == {**old["slots"][LIST_CLAIM], "read_events": ["sibling_vote/list_unit_member"],
+                                        "failure_modes": {"enable": ["FN-PRD-CONSTRUCTION"]}}
     # the codes of the capital's cell moved to its own row
     weights = "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights"
     said = dict(old["slots"][weights]["failure_modes"]["cells"])
@@ -138,7 +144,7 @@ def test_the_surface_file_and_the_entry_grammar_carry_the_same_records():
     whys = ("why", "tuning_mode_why")
     assert all({**old["slots"][k], **{w: new["slots"][k][w] for w in whys if w in new["slots"][k]}} == new["slots"][k]
                for k in moved)
-    old, new = _json("v6.3.54.entry-grammar.json"), _json("v6.3.55.entry-grammar.json")
+    old, new = _json("v6.3.54.entry-grammar.json"), _json("v6.3.56.entry-grammar.json")
     assert {k for k in old.keys() | new.keys() if old.get(k) != new.get(k)} == {
         "schema_version", "provenance", "compositions", "slots", "entry_effects"}
     # one slot per list, a stoplist's three groups apart; each says what kind of list it is
@@ -146,7 +152,7 @@ def test_the_surface_file_and_the_entry_grammar_carry_the_same_records():
     for stoplist in [path for path in paths if path.endswith(".stoplist")]:
         paths = paths - {stoplist} | {f"{stoplist}.{group}" for group in _GROUPS}
     assert {s["path"] for s in new["slots"]} == paths
-    allowed = _schema("6.3.55")["entry_adornments"]["sugars"]
+    allowed = _schema("6.3.56")["entry_adornments"]["sugars"]
     for slot in new["slots"]:
         for key in ("match", "case", "zero_determiner", "require_proper_modifier", "capture_patterns", "referent"):
             assert key not in allowed.get(slot["sugar"], {}), (slot["path"], key)
@@ -157,5 +163,5 @@ def test_the_surface_file_and_the_entry_grammar_carry_the_same_records():
     a, b = changed[1]
     assert b == {**a, "comparison": a["comparison"].replace(
         "mass >= confidence_floor.mass (no epsilon)", "mass > confidence_floor.mass (strictly greater, no epsilon)")}
-    for key, name in (("schema_sha256", "v6.3.55.yaml"), ("surface_export_sha256", "v6.3.55.surface.json")):
+    for key, name in (("schema_sha256", "v6.3.56.yaml"), ("surface_export_sha256", "v6.3.56.surface.json")):
         assert new["provenance"][key] == hashlib.sha256((SCHEMAS / name).read_bytes()).hexdigest()

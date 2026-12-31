@@ -1,9 +1,9 @@
 {
   "artifact": "kgspin-domain-bundle-surface",
   "export_format": 5,
-  "schema_version": "6.3.55",
+  "schema_version": "6.3.56",
   "surface_contract": "v1",
-  "source": "references/schemas/v6.3.55.yaml",
+  "source": "references/schemas/v6.3.56.yaml",
   "purpose": "WHO may change each slot of the domain-bundle schema. the judge and the editor refuse an amendment on any other surface. Read this rather than re-deriving the tunable set re-deriving it is what this artifact exists to stop.",
   "surfaces": {
     "TUNABLE": {
@@ -3420,8 +3420,13 @@
       "surface": "STRUCTURAL",
       "why": "It selects WHICH FORMER RUNS for the predicate, not a parameter of one: armed, the cue-claimed list former births one edge per list member the cue claims; unarmed, no list unit opens for the predicate at all. A sweep that flipped it would change what an edge MEANS (a claimed list member versus nothing), the same reason `object_seat` is STRUCTURAL. Authored with a stamp, never swept.",
       "overrides": {},
+      "failure_modes": {
+        "enable": [
+          "FN-PRD-CONSTRUCTION"
+        ]
+      },
       "read_events": [
-        "list_unit_claim"
+        "sibling_vote/list_unit_member"
       ]
     },
     "relationships/<REL_NAME>/formation/object_seat": {

@@ -102,7 +102,7 @@ def test_MUST_FAIL_a_key_written_at_neither_level_is_refused_naming_it_and_each_
     path = _write(tmp_path, doc)
     with pytest.raises(compile.CompileError) as refused:
         compile.compile_instance(path)
-    findings = conformance.Conformance(ROOT / "references/schemas/v6.3.55.yaml").check_instance(path)
+    findings = conformance.Conformance(ROOT / "references/schemas/v6.3.56.yaml").check_instance(path)
     linted = " ".join(f.message for f in findings if f.level == conformance.ERROR)
     for rel in doc["relationships"]:
         said = f"{required.MISSING} relationships.{rel}.precision.{lever}.{key} "

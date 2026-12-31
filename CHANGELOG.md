@@ -7,6 +7,16 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ### Added
 
+- **A list of names and the pairs of a sentence are switched apart (schema 6.3.56).**
+  `relationships.<REL>.formation.list_unit_claim` arms the list a cue heads ("vies with A, B and C"), and `type_signature` the
+  pairs of names of the right types in a sentence: either alone, both, or neither. The schema has had the field since
+  6.3.20, but the engine refused a bundle that wrote it, and `type_signature` armed both. It is now a setting every
+  relationship writes. The bundles here write it with the value of their `type_signature`, so they extract as before. A
+  `cues` block on a relationship that arms the list only is one the engine scores, and the linter and the compiler accept it.
+  6.3.56 is the schema floor and takes the place of 6.3.55; the finance example is version 6.3.56. This needs the
+  kgspin-core commit that reads the setting.
+- Bed: passages LU02 to LU07 for the two switches, on the new variants `rivals-by-list`, `rivals-by-pairs` and
+  `rivals-by-list-and-pairs`.
 - Bed: passages MT01 to MT05, on the new variant `titles-kept-main-entity`: the declared main entity is found where the text
   writes its name behind a title ("Ms. Orla Vennick"), with or without an alias, and an alias stays the main entity's
   where another titled person has the same family name. A passage may give its main entity's other names
@@ -171,7 +181,7 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 - **Every setting is written in the bundle.** Schema 6.3.55 marks each field a bundle must write (`required:`), and states
   as `bootstrap:` the value to start from. The compiler refuses a bundle that leaves one out and names every one; neither
   it nor kgspin-core supplies a value. This covers the numbers (weights, floors, thresholds, windows, counts), each
-  relationship's settings, a type's settings, and each evidence family's weight on each type. 6.3.55 is the schema floor; 6.3.54 ships beside it as history.
+  relationship's settings, a type's settings, and each evidence family's weight on each type. 6.3.54 ships beside it as history.
 - **`python -m scripts.compiler.fill` writes the missing ones.** It inserts the schema's starting values into a bundle
   source, or kgspin-core's into a flow's steps, prints what it wrote and changes nothing that is there. It holds no
   value of its own.

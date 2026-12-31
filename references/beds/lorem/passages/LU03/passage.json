@@ -1,0 +1,17 @@
+{
+ "passage": "LU03",
+ "fields": [
+  "relationships.competes_with.formation.type_signature"
+ ],
+ "bundle_variant": "rivals-by-pairs",
+ "readings": [
+  {
+   "flow": "lorem_deep",
+   "subject": "Altrine Corporation",
+   "predicate": "competes_with",
+   "object": "Halvane Corporation",
+   "reason": "type_signature"
+  }
+ ],
+ "note": "As LU02 with the pair switch alone: no list is claimed. The pairs find the rival beside the cue, miss the other two, and tie the company that hired the stand to all three, which the expected graph denies: a pair is two names of one sentence, and nothing more."
+}

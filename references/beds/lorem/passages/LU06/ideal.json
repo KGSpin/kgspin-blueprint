@@ -1,0 +1,40 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LU06",
+ "entities": [
+  {
+   "name": "Altrine Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LU06"
+   ]
+  },
+  {
+   "name": "Halvane Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LU06"
+   ]
+  },
+  {
+   "name": "Morrick Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LU06"
+   ]
+  },
+  {
+   "name": "Sorvel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LU06"
+   ]
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": {
+  "passages": [
+   "LU06"
+  ]
+ }
+}

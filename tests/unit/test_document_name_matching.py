@@ -1,4 +1,4 @@
-"""Schema 6.3.55: in-document name matching per entity type, and the language's words it reads.
+"""Schema 6.3.56: in-document name matching per entity type, and the language's words it reads.
 
 A type without the record merges nothing; both gates refuse the same bad records, and so does kgspin-core at load.
 """
@@ -15,7 +15,7 @@ from scripts.compiler import compile, conformance
 from scripts.compiler import document_name_matching as names
 
 REPO = Path(__file__).resolve().parents[2]
-SCHEMA = REPO / "references/schemas/v6.3.55.yaml"
+SCHEMA = REPO / "references/schemas/v6.3.56.yaml"
 FINANCE = REPO / "examples/financial.yaml"
 GOOD = {"key_steps": ["strip_titles", "fold_accents", "fold_case", "split_initials", "ordered_tokens", "lone_token"],
         "min_matched_tokens": 2, "min_full_words": 1, "naming": "fullest_tokens"}

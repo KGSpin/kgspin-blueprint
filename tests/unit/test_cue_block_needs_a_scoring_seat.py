@@ -1,7 +1,7 @@
 """A `cues` block on a relationship that arms no scoring seat is refused by the linter and the compiler.
 
-kgspin-core scores a cue block only on a relationship that sets `formation.type_signature: true` or
-`formation.object_seat: typed_offerings_in_span`, and refuses to load a compiled bundle with any other cue block
+kgspin-core scores a cue block only on a relationship that sets `formation.type_signature: true`,
+`formation.list_unit_claim: true` or `formation.object_seat: typed_offerings_in_span`, and refuses to load a compiled bundle with any other cue block
 (`cue_block_unread_by_any_flow`). The case here is the exact edit a reader made from the README walkthrough: a
 `married` cue under `spouse_of` in the self-reference example.
 """
@@ -55,7 +55,7 @@ def test_MUST_FAIL_the_married_edit_is_refused_by_the_compiler_and_nothing_is_wr
     assert not target.exists()
 
 
-@pytest.mark.parametrize("formation", ["type_signature: true", "object_seat: typed_offerings_in_span",
+@pytest.mark.parametrize("formation", ["type_signature: true", "list_unit_claim: true", "object_seat: typed_offerings_in_span",
                                        "type_signature:\n  enabled: true"])
 def test_the_same_edit_with_a_scoring_seat_armed_is_not_flagged(tmp_path, formation):
     doc = _married_with(tmp_path, formation)
@@ -63,7 +63,7 @@ def test_the_same_edit_with_a_scoring_seat_armed_is_not_flagged(tmp_path, format
     assert cue_reach.messages(doc) == []
 
 
-@pytest.mark.parametrize("formation", ["type_signature: false", "object_seat: first_typed_after_trigger",
+@pytest.mark.parametrize("formation", ["type_signature: false", "list_unit_claim: false", "object_seat: first_typed_after_trigger",
                                        "enumeration: enabled"])
 def test_MUST_FAIL_a_switch_that_arms_no_scoring_seat_does_not_count(tmp_path, formation):
     doc = _married_with(tmp_path, formation)

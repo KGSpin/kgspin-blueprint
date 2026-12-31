@@ -1,0 +1,8 @@
+{
+ "passage": "LU05",
+ "fields": [
+  "relationships.competes_with.formation.list_unit_claim",
+  "relationships.competes_with.formation.type_signature"
+ ],
+ "note": "As LU02 with neither switch, on the shared bundle, whose `competes_with` declares no cue: nothing claims the list or pairs the names, and only the model proposes the first rival."
+}

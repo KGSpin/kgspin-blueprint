@@ -19,7 +19,7 @@ blueprint version, and runs two checks:
 ## Layout
 
 ```
-bundle/lorem.yaml                    the lorem bundle instance, at schema 6.3.55
+bundle/lorem.yaml                    the lorem bundle instance, at schema 6.3.56
 bundle/lorem.compiled.json           its compiled form, the bytes the tests load
 flow/lorem_deep.FLOW.yaml            the flow a passage runs on: discovery_deep with graduation floor 0 and
                                      signature blocks read as sentences (a
@@ -142,7 +142,11 @@ for every relationship: one contrast phrase switched off, a relationship's own l
 citation shape. The passages MT01 to MT05 are on a main entity the text writes
 with a title in front, where the person types keep titles in their names (`titles-kept-main-entity`), with controls that
 have no title. The passages AP01 to AP05 are on a noun in apposition ("<A>, the <B> subsidiary, ..."), which says what the
-first company is and opens no list, with lists as controls. PS50 to PS52 are on a possessive before a title and a name
+first company is and opens no list, with lists as controls. The passages LU02 to LU07 are on the two switches
+`formation.list_unit_claim` and `formation.type_signature`: one sentence under each of the four combinations (the `rivals-*`
+variants, and the shared bundle for neither), a control, and in LU07 a known limit of the list. LU03 and LU04 show what
+pairing costs, and their notes say so.
+PS50 to PS52 are on a possessive before a title and a name
 ("<Company>'s Chairman <Name>"): the title makes no second person. On the fan-out flows PS51, whose title has two words,
 shows a known limit: the person is not found. The passages AS02 to AS91 are on what a sentence says of its own statement: it is denied or only supposed
 (there is no such relationship), over or still to come (there is one, and its `tense` says which). Seven of them show known

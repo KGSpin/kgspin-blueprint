@@ -1,4 +1,4 @@
-"""Schema 6.3.55: experimental fields, the relationship fields, the mentions record switch and master growth.
+"""Schema 6.3.56: experimental fields, the relationship fields, the mentions record switch and master growth.
 
 One mechanism: a schema slot carries `experimental: true` (and every slot under it is experimental), or a map slot
 carries `experimental: [key, ...]` for those keys of its key domain. A bundle carries no experimental flag of its own
@@ -29,8 +29,8 @@ from scripts.compiler import (
     rel_fields,
 )
 
-SCHEMA = ROOT / "references" / "schemas" / "v6.3.55.yaml"
-SURFACE = ROOT / "references" / "schemas" / "v6.3.55.surface.json"
+SCHEMA = ROOT / "references" / "schemas" / "v6.3.56.yaml"
+SURFACE = ROOT / "references" / "schemas" / "v6.3.56.surface.json"
 LOREM = ROOT / "references" / "beds" / "lorem" / "bundle" / "lorem.yaml"
 LOREM_COMPILED = ROOT / "references" / "beds" / "lorem" / "bundle" / "lorem.compiled.json"
 TWOWIKI = ROOT / "examples" / "twowiki.yaml"
@@ -44,7 +44,7 @@ SEAT_CHOICE = ("relationship_defaults/seat_choice", "relationships/<REL_NAME>/se
 #: The key a map slot's marker names: `sentence_distance`, a key of `seat_choice.weights`.
 KEY_MARKED = sorted(f"{s}/weights/sentence_distance" for s in SEAT_CHOICE)
 LICENSING = ("refuse_cross_clause", "require_cue_in_clause", "clause_separators", "bare_and_is_a_boundary", "weight")
-#: Every experimental field of 6.3.55 (added in 6.3.49, the timeline in 6.3.51, the licensing window's settings in
+#: Every experimental field of 6.3.56 (added in 6.3.49, the timeline in 6.3.51, the licensing window's settings in
 #: 6.3.52, the two licence weights in 6.3.53), written out by hand.
 EXPERIMENTAL_SLOTS = sorted(
     [f"relationships/<REL_NAME>/fields/{f}" for f in FIELDS]
@@ -120,7 +120,7 @@ def test_MUST_FAIL_a_marker_other_than_true_or_a_map_slots_key_list_is_a_schema_
     for part in slot.split("/"):
         node = node[part]
     node["experimental"] = value
-    path = tmp_path / "v6.3.55.yaml"
+    path = tmp_path / "v6.3.56.yaml"
     path.write_text(yaml.safe_dump(raw, sort_keys=False, allow_unicode=True), encoding="utf-8")
     with pytest.raises(ValueError, match="the marker is `true`, or on a map slot a list of the key names it marks"):
         dictionary.load(path)

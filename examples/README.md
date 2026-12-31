@@ -2,9 +2,9 @@
 
 | File | What |
 |---|---|
-| `twowiki.yaml` | The bundle instance, at schema 6.3.55. |
-| `twowiki.compiled.json` | The compiled bundle the engine loads, compiled from the YAML beside it with kgspin-core 0.3.3 (sha256 `37862bf2409335cf404ed3b9f9fd3bd5c00c5463b76c441d8967361e9bc82cb7`). |
-| `financial.yaml` | The finance bundle instance, at schema 6.3.55 (see below). |
+| `twowiki.yaml` | The bundle instance, at schema 6.3.56. |
+| `twowiki.compiled.json` | The compiled bundle the engine loads, compiled from the YAML beside it with kgspin-core 0.3.3 (sha256 `a1db4972e0d22888a75953e585033f9b0b42e50b38694629ef40e0c220c79ae0`). |
+| `financial.yaml` | The finance bundle instance, at schema 6.3.56 (see below). |
 | `financial.compiled.json` | Its compiled bundle, compiled from the YAML beside it with kgspin-core 0.3.3. |
 
 The instance declares 9 entity types under the parent labels of its NER model and 26 relationships, each with a
@@ -20,10 +20,10 @@ block holds the schema's starting seat-choice weights, as the benchmarked bundle
 A fresh compile of the instance is byte for byte the shipped compiled bundle. Against the bundle the benchmark ran
 with these self-reference words (sha256 `eec4d2becbb6837a97096ae062df1a12180dd68712884c76efcec028abe78fe5`) it differs in:
 
-- `bundle_schema_version` and `identity.bundle_schema_version`: 6.3.55 here, 6.3.48 in the benchmarked bundle. The
+- `bundle_schema_version` and `identity.bundle_schema_version`: 6.3.56 here, 6.3.48 in the benchmarked bundle. The
   instance moved to schemas 6.3.49 and 6.3.50 by its version line alone; it uses none of the fields 6.3.49 adds and
   arms no possessive marker (the one setting 6.3.50 changes).
-- the settings schema 6.3.55 requires a bundle to write. The benchmarked bundle left them out and the engine that ran it
+- the settings schema 6.3.56 requires a bundle to write. The benchmarked bundle left them out and the engine that ran it
   supplied a value or left the mechanism off; the instance now writes that same value, so no edge moves, except for
   `surface_policy` (next item). Where the engine of the run did more than the setting's starting value says, the instance
   writes what the engine did: `formation.structural_token_endpoint: true` on every relationship, and
@@ -36,7 +36,7 @@ with these self-reference words (sha256 `eec4d2becbb6837a97096ae062df1a12180dd68
   alone or an initial with the longer name; here a shorter name of two words or more that fits one entity joins it, one
   word alone joins nothing, a generation word must agree, and the entity is named by the fullest word at each place. A
   graph can differ there.
-- the lists schema 6.3.55 requires a bundle to write, empty where there is nothing in them, and `determiners`, the
+- the lists schema 6.3.56 requires a bundle to write, empty where there is nothing in them, and `determiners`, the
   language's two determiner lists together. An empty list and a list left out read the same.
 - six settings of the English pack that say how a name is written: `name_titles`, `person_name_patterns`,
   `initial_patterns`, `joined_initials_patterns`, `generation_suffixes` and `family_name_position`. The engine of the
@@ -94,14 +94,14 @@ as they appear in public 10-K filings.
 
 **The two files are not a byte-for-byte pair with the bundle that was run.** The shipped instance reproduces it only
 through a recompile. Against that bundle (sha256 `bda1e330e759bdec86cface7381ea956b51b5b3f208c409f2ed03473b5ff140b`),
-the shipped compiled bundle (sha256 `e1083199185e6846d1b9b3446ba4f49001b505c68b1a094e8f06f82aaefbeb76`) differs in:
+the shipped compiled bundle (sha256 `d2e7a8d272a87526feaa156819365316194604c31f60fdb9a70c6b5b597d2de9`) differs in:
 
 - `compile_provenance.source_digest`, `compile_provenance.engine` and the language-pack file digests in
   `compile_provenance.list_fields.files`, as described above for the 2Wiki example;
 - the compiled list records (`<list>__origins`), 90 of them, as described above;
 - `relationships.acquired.contradictors[0].source`, an internal note on where the contradictor tokens came from,
   removed from the instance with `identity.provenance`. The engine reads only a contradictor's `tokens`;
-- the settings schema 6.3.55 requires a bundle to write, as described above for the 2Wiki example. Beside the starting
+- the settings schema 6.3.56 requires a bundle to write, as described above for the 2Wiki example. Beside the starting
   values it writes what the engine did: `subtype_prior` 1.0 on COMPANY, PERSON and COMMERCIAL_OFFERING and 0.0 on
   CORPORATE_LEADER, `reading_order_first_seat: subject` on `is_subsidiary_of`, and `none` on `acquired` and `divested`,
   where nothing but word order would say which company bought which;
@@ -113,12 +113,12 @@ the shipped compiled bundle (sha256 `e1083199185e6846d1b9b3446ba4f49001b505c68b1
 - `ner_models`, which names no model any more, as described above for the 2Wiki example;
 - `relationship_defaults.seat_choice.sentence_window`, added after the run with a width of 0 for each producer.
   A width of 0 is the behaviour before the field: the extraction output is unchanged;
-- `identity.domain_version`: 6.3.55 here, 6.3.48 in the bundle that was run. It is the bundle's own version and takes
+- `identity.domain_version`: 6.3.56 here, 6.3.48 in the bundle that was run. It is the bundle's own version and takes
   the number of the schema the bundle is written at, followed, once the compiled content changes within that schema
-  version, by a fourth number that counts those changes (6.3.55, 6.3.55.1, 6.3.55.2). Consumers may register a bundle by
+  version, by a fourth number that counts those changes (6.3.56, 6.3.56.1, 6.3.56.2). Consumers may register a bundle by
   name and version, so a change to the shipped compiled bundle comes with a new `domain_version`; a test holds this one
   to its version;
-- `bundle_schema_version` and `identity.bundle_schema_version` (6.3.55, as for the 2Wiki example), and
+- `bundle_schema_version` and `identity.bundle_schema_version` (6.3.56, as for the 2Wiki example), and
   `experimental_fields`, which names the sentence window (marked experimental in schema 6.3.49), the six timelines and
   the relationship fields: the compiled bundle lists the experimental fields it writes. The engine does not read the list;
 - `relationships.<REL>.confidence_floor` on each of the six relationships: a floor each for the two producers schema

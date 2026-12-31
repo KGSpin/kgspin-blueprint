@@ -1,9 +1,9 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 5,
-  "bundle_schema_version": "6.3.55",
+  "bundle_schema_version": "6.3.56",
   "identity": {
-    "bundle_schema_version": "6.3.55",
+    "bundle_schema_version": "6.3.56",
     "name": "lorem",
     "domain": "lorem",
     "domain_version": "6.3.54.0-test.1",
@@ -5198,6 +5198,7 @@
       "self_loop": "refuse",
       "formation": {
         "type_signature": true,
+        "list_unit_claim": true,
         "enumeration": "disabled",
         "subject_gate": "disabled",
         "object_typing_by_role": "disabled",
@@ -5404,7 +5405,8 @@
         "object_typing_by_role": "bound_anchor",
         "subject_typing_by_role": "disabled",
         "object_seat": "first_typed_after_trigger",
-        "type_signature": false
+        "type_signature": false,
+        "list_unit_claim": false
       },
       "confidence_floor": {
         "model_proposal": 0.5,
@@ -5510,6 +5512,7 @@
       "self_loop": "refuse",
       "formation": {
         "type_signature": true,
+        "list_unit_claim": true,
         "acquirer_clause_licence": false,
         "possessor_parent": false,
         "structural_token_endpoint": true,
@@ -5642,7 +5645,8 @@
         "possessive_is_rel_marker": false,
         "possessor_seat": "none",
         "object_seat": "first_typed_after_trigger",
-        "type_signature": false
+        "type_signature": false,
+        "list_unit_claim": false
       },
       "confidence_floor": {
         "model_proposal": 0.5,
@@ -5748,6 +5752,7 @@
       "self_loop": "refuse",
       "formation": {
         "type_signature": true,
+        "list_unit_claim": true,
         "acquirer_clause_licence": false,
         "possessor_parent": false,
         "structural_token_endpoint": true,
@@ -5892,7 +5897,8 @@
         "possessive_is_rel_marker": false,
         "possessor_seat": "none",
         "object_seat": "first_typed_after_trigger",
-        "type_signature": false
+        "type_signature": false,
+        "list_unit_claim": false
       },
       "confidence_floor": {
         "model_proposal": 0.5,
@@ -5995,6 +6001,7 @@
         "subject_coreference": "disabled",
         "possessive_is_rel_marker": false,
         "type_signature": false,
+        "list_unit_claim": false,
         "object_seat": "first_typed_after_trigger",
         "acquirer_clause_licence": false,
         "possessor_parent": false,
@@ -6118,6 +6125,7 @@
         "subject_coreference": "disabled",
         "possessive_is_rel_marker": false,
         "type_signature": false,
+        "list_unit_claim": false,
         "object_seat": "first_typed_after_trigger",
         "acquirer_clause_licence": false,
         "possessor_parent": false,
@@ -6231,6 +6239,7 @@
         "subject_coreference": "disabled",
         "possessive_is_rel_marker": false,
         "type_signature": false,
+        "list_unit_claim": false,
         "object_seat": "first_typed_after_trigger",
         "acquirer_clause_licence": true,
         "possessor_parent": false,
@@ -6427,6 +6436,7 @@
         "subject_coreference": "disabled",
         "possessive_is_rel_marker": false,
         "type_signature": false,
+        "list_unit_claim": false,
         "object_seat": "first_typed_after_trigger",
         "acquirer_clause_licence": false,
         "possessor_parent": false,
@@ -6556,6 +6566,7 @@
         "subject_coreference": "disabled",
         "possessive_is_rel_marker": false,
         "type_signature": false,
+        "list_unit_claim": false,
         "object_seat": "first_typed_after_trigger",
         "acquirer_clause_licence": false,
         "possessor_parent": true,
@@ -6716,6 +6727,7 @@
         "possessor_seat": "subject",
         "object_seat": "typed_offerings_in_span",
         "type_signature": true,
+        "list_unit_claim": true,
         "enumeration": "enabled",
         "subject_gate": "disabled",
         "object_typing_by_role": "disabled",
@@ -6903,7 +6915,8 @@
         "possessive_is_rel_marker": false,
         "possessor_seat": "none",
         "object_seat": "first_typed_after_trigger",
-        "type_signature": false
+        "type_signature": false,
+        "list_unit_claim": false
       },
       "confidence_floor": {
         "model_proposal": 0.5,
@@ -7007,7 +7020,8 @@
         "possessive_is_rel_marker": false,
         "possessor_seat": "none",
         "object_seat": "first_typed_after_trigger",
-        "type_signature": false
+        "type_signature": false,
+        "list_unit_claim": false
       },
       "confidence_floor": {
         "model_proposal": 0.5,
@@ -8025,7 +8039,7 @@
     "relationships.offers.timeline"
   ],
   "compile_provenance": {
-    "source_digest": "c3222314c3c323dc",
+    "source_digest": "f34e60a82c012ea0",
     "master_snapshots": [
       {
         "type": "COMMERCIAL_OFFERING",

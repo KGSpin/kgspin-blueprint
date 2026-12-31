@@ -1,5 +1,5 @@
 # ============================================================================
-# DOMAIN BUNDLE SCHEMA v6.3.55
+# DOMAIN BUNDLE SCHEMA v6.3.56
 #
 # The data dictionary of the domain-bundle schema: every field a bundle may
 # declare, its type, its legal values, who may change it, and what it does.
@@ -8,7 +8,7 @@
 # verify the file.
 # ============================================================================
 artifact: domain_bundle
-schema_version: "6.3.55"
+schema_version: "6.3.56"
 status: rc
 
 # ---------------------------------------------------------------------------
@@ -64,7 +64,7 @@ surface_contract: v1
 #
 #
 # DOCUMENTATION, like `surface:`: no command of this package reads
-# `tuning_mode:`. The version's `v6.3.55.surface.json` beside this file lists
+# `tuning_mode:`. The version's `v6.3.56.surface.json` beside this file lists
 # the mode per slot.
 # ---------------------------------------------------------------------------
 tuning_mode_contract: v1
@@ -307,7 +307,7 @@ tuning_mode_contract: v1
 # when the instance writes none. Where an experimental field compiles to an
 # entry of its own (each relationship field, `relationships.<REL>.fields.<FIELD>`)
 # that entry carries `experimental`, copied from this marker, so the engine can
-# stamp it on what it emits. `v6.3.55.surface.json` beside this file lists every
+# stamp it on what it emits. `v6.3.56.surface.json` beside this file lists every
 # experimental slot under its `experimental` key and on each slot's record.
 #
 # The marker's value is `true`, or on a map slot a non-empty list of key names.
@@ -4890,14 +4890,18 @@ relationships:
           same seats would silently change how this one forms, in a bundle nobody touched. With the flag, the dependency
           is declared, and the compiler REFUSES an instance where two flagged predicates admit one pair
           (`reason_code=ambiguous_type_signature`, naming both) rather than choosing one. Without a flag anywhere,
-          nothing changes for anybody.
+          nothing changes for anybody. It arms the pairs only: the list a cue heads is `list_unit_claim`.
         value: boolean
         example: true
       list_unit_claim:
+        required: true
+        bootstrap: false
         surface: STRUCTURAL
         declared_since: "6.3.20"
-        read_site: "`_form_list_units` reads `list_unit_claim` there; nothing on core's main line reads it"
-        read_events: ["list_unit_claim"]
+        failure_modes:
+          enable: [FN-PRD-CONSTRUCTION]
+        read_site: "relationships.<REL>.formation"
+        read_events: ["sibling_vote/list_unit_member"]
         surface_why: >-
           It selects WHICH FORMER RUNS for the predicate, not a parameter of one:
           armed, the cue-claimed list former births one edge per list member the
@@ -4906,16 +4910,16 @@ relationships:
           member versus nothing), the same reason `object_seat` is STRUCTURAL.
           Authored with a stamp, never swept.
         description: >-
-          NEW IN 6.3.20 (the kgspin-core list-former design). `true`
-          arms the CUE-CLAIMED LIST FORMER for this predicate the list unit a cue of this predicate claims, whose
-          members become objects WITHOUT arming the pairwise type-signature former; that former is armed by
-          `type_signature` alone, and `type_signature` keeps arming both, as it always has. The two flags are therefore
-          not exclusive: a predicate may write `list_unit_claim: true` with `type_signature: false` (the list unit only
-          core's measured need: on `competes_with` every TRUE edge came from the list unit and all 14 pairwise edges
-          were non-TRUE), or `type_signature: true` alone (both, unchanged), or both `true` (both; the list flag is then
-          redundant and the compile does not object). Meaningful only for a predicate that declares `cues` a list is
-          CLAIMED by a cue and inert without one. Read on core's landing branch by `_form_list_units`; PENDING on core's
-          main line. DECLARED, NOT SET
+          NEW IN 6.3.20, READ AND REQUIRED FROM 6.3.56; a missing value is refused at compile. When true, a list that a
+          cue of this predicate heads ("vies with A, B and C") is one unit: its members are candidates for the object
+          seat, each takes the seat's type as evidence, and the trigger step forms one edge from the subject to each
+          member. A fan-out flow has no trigger step: there a claimed list gives its members their type and forms no edge.
+          `type_signature` is the other former: it pairs candidates of the right types that stand in one sentence, list
+          or no list. Each is armed by its own setting and neither says anything of the other, so a bundle may write
+          either alone, both, or neither. The list former reads `cues` and forms nothing on a predicate that declares
+          none; a list is claimed when the sentence's cues reach `cues.threshold`. An edge it forms carries
+          `evidence_weights.<T>.type_signature` of the first object type, in name order, plus the cue sum, and answers to
+          `confidence_floor.cue_claim`.
         value: boolean
         example: true
       # ---- THE FORMATION-LANDING FLAGS (NEW IN 6.3.21) ----
