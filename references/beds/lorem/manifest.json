@@ -17,7 +17,7 @@
   "fields": 996,
   "TAGGED": 359,
   "PENDING": 637,
-  "passages": 598
+  "passages": 608
  },
  "fields": {
   "ontology.ORG.stoplist.whole_surface": {
@@ -379,7 +379,9 @@
     "MT01",
     "MT02",
     "MT03",
-    "MT04"
+    "MT04",
+    "NM74",
+    "NM75"
    ]
   },
   "ontology.effective_lists.PERSON.model_label": {
@@ -541,7 +543,9 @@
     "MT01",
     "MT02",
     "MT03",
-    "MT04"
+    "MT04",
+    "NM74",
+    "NM75"
    ]
   },
   "ontology.effective_lists.CORPORATE_LEADER.model_label": {
@@ -5865,7 +5869,15 @@
     "NM67",
     "NM68",
     "NM70",
-    "NM71"
+    "NM71",
+    "NM73",
+    "NM76",
+    "NM77",
+    "NM78",
+    "NM79",
+    "NM80",
+    "NM81",
+    "NM82"
    ]
   },
   "ontology.effective_lists.COMPANY.document_name_matching.naming": {
@@ -5880,7 +5892,15 @@
     "NM67",
     "NM68",
     "NM70",
-    "NM71"
+    "NM71",
+    "NM73",
+    "NM76",
+    "NM77",
+    "NM78",
+    "NM79",
+    "NM80",
+    "NM81",
+    "NM82"
    ]
   },
   "ontology.effective_lists.COMPANY.document_name_matching.min_matched_tokens": {

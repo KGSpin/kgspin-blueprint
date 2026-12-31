@@ -1,0 +1,8 @@
+{
+ "passage": "NM79",
+ "fields": [
+  "ontology.effective_lists.COMPANY.document_name_matching.key_steps",
+  "ontology.effective_lists.COMPANY.document_name_matching.naming"
+ ],
+ "note": "A name behind a capitalised post and two connectives (`name_connectives`: \"of the\") is found as it is behind one."
+}

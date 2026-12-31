@@ -1,0 +1,44 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM77",
+ "entities": [
+  {
+   "name": "Brask & Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM77"
+   ]
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM77"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Brask & Harvell Corporation",
+   "predicate": "acquired",
+   "object": "Pellam Corporation",
+   "passages": [
+    "NM77"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Brask",
+   "passages": [
+    "NM77"
+   ]
+  },
+  {
+   "name": "Harvell Corporation",
+   "passages": [
+    "NM77"
+   ]
+  }
+ ]
+}

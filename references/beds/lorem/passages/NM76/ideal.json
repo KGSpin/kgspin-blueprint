@@ -1,0 +1,53 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM76",
+ "entities": [
+  {
+   "name": "Halden Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM76"
+   ]
+  },
+  {
+   "name": "Morvane Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM76"
+   ]
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM76"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Halden Corporation",
+   "predicate": "competes_with",
+   "object": "Pellam Corporation",
+   "passages": [
+    "NM76"
+   ]
+  },
+  {
+   "subject": "Morvane Corporation",
+   "predicate": "competes_with",
+   "object": "Pellam Corporation",
+   "passages": [
+    "NM76"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Halden Corporation & Morvane Corporation",
+   "passages": [
+    "NM76"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "passage": "NM75",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.surface_policy",
+  "ontology.effective_lists.PERSON.surface_policy"
+ ],
+ "note": "An ampersand between two people: a reading does not grow across it into a piece of the next name, so both are found on the discovery flows. KNOWN LIMIT, scored as a miss: on the fan-out flows the two are one run of capitals, which nothing parts, and the first is no entity."
+}

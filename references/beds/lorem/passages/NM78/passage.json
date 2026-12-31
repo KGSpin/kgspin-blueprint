@@ -1,0 +1,8 @@
+{
+ "passage": "NM78",
+ "fields": [
+  "ontology.effective_lists.COMPANY.document_name_matching.key_steps",
+  "ontology.effective_lists.COMPANY.document_name_matching.naming"
+ ],
+ "note": "CONTROL: the same with two words before the ampersand."
+}

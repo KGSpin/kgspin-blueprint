@@ -1,0 +1,8 @@
+{
+ "passage": "NM77",
+ "fields": [
+  "ontology.effective_lists.COMPANY.document_name_matching.key_steps",
+  "ontology.effective_lists.COMPANY.document_name_matching.naming"
+ ],
+ "note": "CONTROL: one company whose name holds an ampersand stays whole."
+}

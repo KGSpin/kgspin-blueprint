@@ -12,5 +12,5 @@
  ],
  "bundle_variant": "names-people",
  "flow_variant": "lorem_fan_out",
- "note": "The same in a list of three. KNOWN LIMIT, scored as a miss: the second, written only at the head of the list, is no entity."
+ "note": "The same in a list of three. The second, written only before the list word, is an entity too."
 }

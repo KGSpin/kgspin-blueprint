@@ -12,5 +12,5 @@
  ],
  "bundle_variant": "names-people",
  "flow_variant": "lorem_fan_out",
- "note": "Two people joined by a list word (`list_delimiters`) are not one: neither is a short form of the run that holds both, so what is said of the second alone is not said of the run. KNOWN LIMIT, scored as a miss: the first, written only at the head of the list, is no entity."
+ "note": "Two people joined by a list word (`list_delimiters`) are not one: neither is a short form of the run that holds both, so what is said of the second alone is not said of the run. The first, written only at the head of the list, is an entity too."
 }

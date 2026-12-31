@@ -69,8 +69,15 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
   NM59: a merged entity has one vote per detector and type, the strongest among its spellings and never their sum.
 - Bed: 13 passages (NM60 to NM72) and the variant `names-company-ordered-tokens`: neither `ordered_tokens` nor `lone_token`
   joins a name to a longer one across a word of `list_delimiters`. Two people, three in a list and two organisations stay
-  apart; a title or a company whose name holds such a word stays whole. NM60, NM61, NM67 and NM68 score the name lost at the
-  head of a list as a miss.
+  apart; a title or a company whose name holds such a word stays whole.
+- Bed: NM73 and NM74: two companies joined by "and" are two entities, and a statement made of both is made of each; a title
+  that names two places is not cut. The notes of NM60, NM61, NM65, NM67, NM68 and NW05 no longer call the loss of a list's
+  first name a known limit, and the expected graphs of NM63 to NM66 have the first name. This needs the kgspin-core commit
+  that cuts a list of names.
+- Bed: NM75 to NM78: an ampersand between two legal names parts them; one inside a company's name does not. NM75, on two
+  people, scores the first as a miss on the fan-out flows.
+- Bed: NM79 to NM82: the name behind a capitalised post and "of the" or "for the" is an entity, and so is the second of two
+  names joined by "and the". A company's name that holds two connectives stays whole.
 - Bed: CR11 and CR12, on the new variant `compound-low-floor`. A vote cast on a whole compound name counts for its
   remainder and never for its lead. The notes of CR02, CR05 and CR06 say so too; their expected graphs are unchanged.
 

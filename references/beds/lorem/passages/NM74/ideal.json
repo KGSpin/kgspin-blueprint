@@ -1,0 +1,56 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM74",
+ "entities": [
+  {
+   "name": "The Duke of Halden and Orvik",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NM74"
+   ]
+  },
+  {
+   "name": "Brask Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM74"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "The Duke of Halden and Orvik",
+   "predicate": "holds_position_at",
+   "object": "Brask Corporation",
+   "passages": [
+    "NM74"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "The Duke of Halden",
+   "passages": [
+    "NM74"
+   ]
+  },
+  {
+   "name": "Duke of Halden",
+   "passages": [
+    "NM74"
+   ]
+  },
+  {
+   "name": "Halden",
+   "passages": [
+    "NM74"
+   ]
+  },
+  {
+   "name": "Orvik",
+   "passages": [
+    "NM74"
+   ]
+  }
+ ]
+}

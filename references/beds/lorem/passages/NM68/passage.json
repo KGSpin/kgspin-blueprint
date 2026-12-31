@@ -8,5 +8,5 @@
  ],
  "bundle_variant": "names-company-ordered-tokens",
  "flow_variant": "lorem_fan_out",
- "note": "Three organisations in a list. KNOWN LIMIT, scored as a miss: the second, written only at the head of the list, is no entity."
+ "note": "Three organisations in a list. The second, written only before the list word, is an entity too."
 }

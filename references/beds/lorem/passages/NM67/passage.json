@@ -8,5 +8,5 @@
  ],
  "bundle_variant": "names-company-ordered-tokens",
  "flow_variant": "lorem_fan_out",
- "note": "No type is tied to the rule: two organisations joined by a list word, with a company record that lists `ordered_tokens`. KNOWN LIMIT, scored as a miss: the first, written only at the head of the list, is no entity."
+ "note": "No type is tied to the rule: two organisations joined by a list word, with a company record that lists `ordered_tokens`. The first, written only at the head of the list, is an entity too."
 }

@@ -1,0 +1,8 @@
+{
+ "passage": "NM73",
+ "fields": [
+  "ontology.effective_lists.COMPANY.document_name_matching.key_steps",
+  "ontology.effective_lists.COMPANY.document_name_matching.naming"
+ ],
+ "note": "Two companies joined by a list word (`list_delimiters`), the first written nowhere else: each is an entity, and the statement is made of both."
+}

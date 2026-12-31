@@ -1,0 +1,8 @@
+{
+ "passage": "NM74",
+ "fields": [
+  "ontology.effective_lists.CORPORATE_LEADER.surface_policy",
+  "ontology.effective_lists.PERSON.surface_policy"
+ ],
+ "note": "CONTROL: a title that names two places is one name and is not cut at its list word. KNOWN LIMIT, scored as a miss: the title itself has too little evidence to be an entity."
+}

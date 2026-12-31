@@ -124,12 +124,16 @@ the bundle fields it exercises
 (`passage.json`) and has an ideal graph written by hand for the wiring check; some are negative controls,
 whose ideal graph states that no relationship is found. The relationship-field passages (RF01 to RF65) and the mentions-record passage (MR01) state no document
 date unless their `passage.json` gives one (`document_date`, RF02 and RF31), so a tense they expect is one the
-sentence itself states or, with a document date, one its dates give. A past verb form alone gives none. The name passages (NM01 to NM72) say which
+sentence itself states or, with a document date, one its dates give. A past verb form alone gives none. The name passages (NM01 to NM82) say which
 spellings of a name are one entity: the lorem bundle joins companies' and offerings' spellings and no person's, and the
 `names-*` variants add a person's record, take one key step away, or change a minimum or the naming rule. NM49 runs as a news article, whose own record
 (`document_name_matching_by_genre`) replaces the base one. NM51 to NM55 show known limits: their expected graph is what the
 rule gives, not what a reader would say, and their note says so. NM57 to NM59 are on the evidence of a joined name.
-NM60 to NM72 are on a list word (`list_delimiters`) inside a name: no shorter name joins a longer one across it. The
+NM60 to NM72 are on a list word (`list_delimiters`) inside a name: no shorter name joins a longer one across it, and two names
+it joins are two entities. NM73 says so of companies, and NM74 has a title that names two places as the control. NM75 to
+NM78 are on an ampersand, which parts two legal names and stays inside one company's name; NM75, on two people, shows a
+known limit of the fan-out flows. NM79 to NM82
+are on the name behind two connectives ("Deputy Governor of the <Name>"). The
 compound-name passages (CR01 to CR12) say when
 "<Maker> <Product>" is one name and when it is two; the `compound-*` variants change the product type's `surface_policy`,
 the relationship that joins the two types, or the evidence. The passages CU01 to CU05 are on the precision levers written once

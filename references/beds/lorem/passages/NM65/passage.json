@@ -12,5 +12,5 @@
  ],
  "bundle_variant": "names-people",
  "flow_variant": "lorem_fan_out",
- "note": "KNOWN LIMIT: the first name of the run is no entity, so the word alone, which is its short form, stays an entity of its own; it does not join the run."
+ "note": "`lone_token`: the word alone joins the first name of the list, whose short form it is, and not the run."
 }

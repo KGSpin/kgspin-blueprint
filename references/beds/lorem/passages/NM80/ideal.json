@@ -1,0 +1,53 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM80",
+ "entities": [
+  {
+   "name": "Edmund Treece",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "NM80"
+   ]
+  },
+  {
+   "name": "Orvik Trading Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM80"
+   ]
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM80"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Edmund Treece",
+   "predicate": "holds_position_at",
+   "object": "Orvik Trading Corporation",
+   "passages": [
+    "NM80"
+   ]
+  },
+  {
+   "subject": "Orvik Trading Corporation",
+   "predicate": "acquired",
+   "object": "Pellam Corporation",
+   "passages": [
+    "NM80"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Regional Director for the Orvik Trading Corporation",
+   "passages": [
+    "NM80"
+   ]
+  }
+ ]
+}

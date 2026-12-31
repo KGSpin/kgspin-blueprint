@@ -1,0 +1,44 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "NM78",
+ "entities": [
+  {
+   "name": "Orvik Railway & Navigation Company",
+   "type": "COMPANY",
+   "passages": [
+    "NM78"
+   ]
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "NM78"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Orvik Railway & Navigation Company",
+   "predicate": "acquired",
+   "object": "Pellam Corporation",
+   "passages": [
+    "NM78"
+   ]
+  }
+ ],
+ "absent_entities": [
+  {
+   "name": "Orvik Railway",
+   "passages": [
+    "NM78"
+   ]
+  },
+  {
+   "name": "Navigation Company",
+   "passages": [
+    "NM78"
+   ]
+  }
+ ]
+}

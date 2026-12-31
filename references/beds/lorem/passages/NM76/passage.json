@@ -1,0 +1,8 @@
+{
+ "passage": "NM76",
+ "fields": [
+  "ontology.effective_lists.COMPANY.document_name_matching.key_steps",
+  "ontology.effective_lists.COMPANY.document_name_matching.naming"
+ ],
+ "note": "An ampersand behind a legal form ends the company's name: two companies."
+}

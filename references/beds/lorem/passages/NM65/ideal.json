@@ -3,9 +3,11 @@
  "passage": "NM65",
  "entities": [
   {
-   "name": "Lorre",
+   "name": "Anna Lorre",
    "type": "CORPORATE_LEADER",
-   "aliases": [],
+   "aliases": [
+    "Lorre"
+   ],
    "passages": [
     "NM65"
    ]
@@ -28,7 +30,7 @@
  ],
  "relationships": [
   {
-   "subject": "Lorre",
+   "subject": "Anna Lorre",
    "predicate": "holds_position_at",
    "object": "Quorral Corporation",
    "passages": [
@@ -39,6 +41,12 @@
  "absent_entities": [
   {
    "name": "Anna Lorre and Boris Tannek",
+   "passages": [
+    "NM65"
+   ]
+  },
+  {
+   "name": "Lorre",
    "passages": [
     "NM65"
    ]
