@@ -142,10 +142,12 @@ for every relationship: one contrast phrase switched off, a relationship's own l
 citation shape. The passages MT01 to MT05 are on a main entity the text writes
 with a title in front, where the person types keep titles in their names (`titles-kept-main-entity`), with controls that
 have no title. The passages AP01 to AP05 are on a noun in apposition ("<A>, the <B> subsidiary, ..."), which says what the
-first company is and opens no list, with lists as controls. The passages LU02 to LU07 are on the two switches
+first company is and opens no list, with lists as controls. The passages LU02 to LU06 are on the two switches
 `formation.list_unit_claim` and `formation.type_signature`: one sentence under each of the four combinations (the `rivals-*`
-variants, and the shared bundle for neither), a control, and in LU07 a known limit of the list. LU03 and LU04 show what
-pairing costs, and their notes say so.
+variants, and the shared bundle for neither) and a control. LU03 and LU04 show what
+pairing costs, and their notes say so. The passages LU07 to LU14 are on where a list ends: with the member its first joining
+word brings in, so the subject of a second statement ("..., and <D> opened the doors") is no member. LU13 shows a known
+limit, a list written with two joining words.
 PS50 to PS52 are on a possessive before a title and a name
 ("<Company>'s Chairman <Name>"): the title makes no second person. On the fan-out flows PS51, whose title has two words,
 shows a known limit: the person is not found. The passages AS02 to AS91 are on what a sentence says of its own statement: it is denied or only supposed

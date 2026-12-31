@@ -1,0 +1,31 @@
+{
+ "passage": "LU12",
+ "fields": [
+  "relationships.competes_with.formation.list_unit_claim"
+ ],
+ "bundle_variant": "rivals-by-list",
+ "readings": [
+  {
+   "flow": "lorem_deep",
+   "subject": "Altrine Corporation",
+   "predicate": "competes_with",
+   "object": "Halvane Corporation",
+   "reason": "list_unit"
+  },
+  {
+   "flow": "lorem_deep",
+   "subject": "Altrine Corporation",
+   "predicate": "competes_with",
+   "object": "Morrick Corporation",
+   "reason": "list_unit"
+  },
+  {
+   "flow": "lorem_deep",
+   "subject": "Altrine Corporation",
+   "predicate": "competes_with",
+   "object": "Quarrin Corporation",
+   "reason": "list_unit"
+  }
+ ],
+ "note": "As LU07 with another joining word of the bundle's `list_delimiters`, \"or\"."
+}

@@ -17,7 +17,7 @@
   "fields": 1010,
   "TAGGED": 361,
   "PENDING": 649,
-  "passages": 626
+  "passages": 633
  },
  "fields": {
   "ontology.ORG.stoplist.whole_surface": {
@@ -1941,7 +1941,8 @@
     "XS01",
     "XS03",
     "XS05",
-    "XS06"
+    "XS06",
+    "LU14"
    ]
   },
   "relationships.acquired.reading_order_first_seat": {
@@ -3153,7 +3154,13 @@
     "LU04",
     "LU05",
     "LU06",
-    "LU07"
+    "LU07",
+    "LU08",
+    "LU09",
+    "LU10",
+    "LU11",
+    "LU12",
+    "LU13"
    ]
   },
   "relationships.competes_with.formation.object_seat": {

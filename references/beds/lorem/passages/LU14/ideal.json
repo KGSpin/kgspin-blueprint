@@ -1,0 +1,57 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LU14",
+ "entities": [
+  {
+   "name": "Altrine Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LU14"
+   ]
+  },
+  {
+   "name": "Halvane Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LU14"
+   ]
+  },
+  {
+   "name": "Morrick Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LU14"
+   ]
+  },
+  {
+   "name": "Quarrin Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LU14"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Altrine Corporation",
+   "predicate": "acquired",
+   "object": "Halvane Corporation",
+   "passages": [
+    "LU14"
+   ]
+  },
+  {
+   "subject": "Altrine Corporation",
+   "predicate": "acquired",
+   "object": "Morrick Corporation",
+   "passages": [
+    "LU14"
+   ]
+  }
+ ],
+ "no_other_relationships": {
+  "passages": [
+   "LU14"
+  ]
+ }
+}

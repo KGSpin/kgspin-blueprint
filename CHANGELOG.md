@@ -15,6 +15,9 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
   `cues` block on a relationship that arms the list only is one the engine scores, and the linter and the compiler accept it.
   6.3.56 is the schema floor and takes the place of 6.3.55; the finance example is version 6.3.56. This needs the
   kgspin-core commit that reads the setting.
+- Bed: passages LU08 to LU14 on where a list ends: with the member its first joining word brings in ("B, C and D, and E opened
+  the doors" lists three). LU07, which showed the fault, now meets its expected graph, and LU13 shows the cost, a list written
+  with "and" twice. This needs the kgspin-core commit that ends the list there.
 - Bed: passages LU02 to LU07 for the two switches, on the new variants `rivals-by-list`, `rivals-by-pairs` and
   `rivals-by-list-and-pairs`.
 - Bed: passages MT01 to MT05, on the new variant `titles-kept-main-entity`: the declared main entity is found where the text

@@ -1,0 +1,23 @@
+{
+ "passage": "LU14",
+ "fields": [
+  "relationships.acquired.anchors"
+ ],
+ "readings": [
+  {
+   "flow": "lorem_deep",
+   "subject": "Altrine Corporation",
+   "predicate": "acquired",
+   "object": "Halvane Corporation",
+   "reason": "trigger"
+  },
+  {
+   "flow": "lorem_deep",
+   "subject": "Altrine Corporation",
+   "predicate": "acquired",
+   "object": "Morrick Corporation",
+   "reason": "trigger"
+  }
+ ],
+ "note": "As LU07 with a list under a relationship's anchor, not a cue: the company that hired the stand was not acquired."
+}

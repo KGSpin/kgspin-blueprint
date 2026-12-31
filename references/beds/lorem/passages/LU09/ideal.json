@@ -1,0 +1,72 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "LU09",
+ "entities": [
+  {
+   "name": "Altrine Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LU09"
+   ]
+  },
+  {
+   "name": "Norrick Foundry and Steel Works",
+   "type": "COMPANY",
+   "passages": [
+    "LU09"
+   ]
+  },
+  {
+   "name": "Quarrin Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LU09"
+   ]
+  },
+  {
+   "name": "Sorvel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LU09"
+   ]
+  },
+  {
+   "name": "Halvane Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "LU09"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Altrine Corporation",
+   "predicate": "competes_with",
+   "object": "Norrick Foundry and Steel Works",
+   "passages": [
+    "LU09"
+   ]
+  },
+  {
+   "subject": "Altrine Corporation",
+   "predicate": "competes_with",
+   "object": "Quarrin Corporation",
+   "passages": [
+    "LU09"
+   ]
+  },
+  {
+   "subject": "Altrine Corporation",
+   "predicate": "competes_with",
+   "object": "Sorvel Corporation",
+   "passages": [
+    "LU09"
+   ]
+  }
+ ],
+ "no_other_relationships": {
+  "passages": [
+   "LU09"
+  ]
+ }
+}

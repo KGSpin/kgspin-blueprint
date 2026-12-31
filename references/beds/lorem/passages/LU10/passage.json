@@ -1,0 +1,24 @@
+{
+ "passage": "LU10",
+ "fields": [
+  "relationships.competes_with.formation.list_unit_claim"
+ ],
+ "bundle_variant": "rivals-by-list",
+ "readings": [
+  {
+   "flow": "lorem_deep",
+   "subject": "Altrine Corporation",
+   "predicate": "competes_with",
+   "object": "Halvane Corporation",
+   "reason": "list_unit"
+  },
+  {
+   "flow": "lorem_deep",
+   "subject": "Altrine Corporation",
+   "predicate": "competes_with",
+   "object": "Morrick Corporation",
+   "reason": "list_unit"
+  }
+ ],
+ "note": "Control: a list of two."
+}

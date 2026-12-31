@@ -1,0 +1,31 @@
+{
+ "passage": "LU09",
+ "fields": [
+  "relationships.competes_with.formation.list_unit_claim"
+ ],
+ "bundle_variant": "rivals-by-list",
+ "readings": [
+  {
+   "flow": "lorem_deep",
+   "subject": "Altrine Corporation",
+   "predicate": "competes_with",
+   "object": "Norrick Foundry and Steel Works",
+   "reason": "list_unit"
+  },
+  {
+   "flow": "lorem_deep",
+   "subject": "Altrine Corporation",
+   "predicate": "competes_with",
+   "object": "Quarrin Corporation",
+   "reason": "list_unit"
+  },
+  {
+   "flow": "lorem_deep",
+   "subject": "Altrine Corporation",
+   "predicate": "competes_with",
+   "object": "Sorvel Corporation",
+   "reason": "list_unit"
+  }
+ ],
+ "note": "As LU07 with a rival whose own name holds the joining word: the word inside the name does not end the list."
+}
