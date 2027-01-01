@@ -1,0 +1,8 @@
+{
+ "passage": "DN01",
+ "fields": [
+  "relationship_defaults.precision.assertion.statement_links"
+ ],
+ "main_entity": "Orvik Corporation",
+ "note": "A denied statement that itself denies: two verbs are negated, one inside the other, and the fact stands."
+}

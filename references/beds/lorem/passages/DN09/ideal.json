@@ -1,0 +1,26 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "DN09",
+ "entities": [
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "DN09"
+   ]
+  },
+  {
+   "name": "Harvell Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "DN09"
+   ]
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": {
+  "passages": [
+   "DN09"
+  ]
+ }
+}

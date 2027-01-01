@@ -1,0 +1,42 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "RO03",
+ "entities": [
+  {
+   "name": "Tarnwick Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "RO03"
+   ]
+  },
+  {
+   "name": "Fennel",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "RO03"
+   ]
+  },
+  {
+   "name": "Sorrel",
+   "type": "COMMERCIAL_OFFERING",
+   "passages": [
+    "RO03"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Fennel",
+   "predicate": "derives_from",
+   "object": "Sorrel",
+   "passages": [
+    "RO03"
+   ]
+  }
+ ],
+ "no_other_relationships": {
+  "passages": [
+   "RO03"
+  ]
+ }
+}

@@ -15,9 +15,9 @@
  },
  "summary": {
   "fields": 989,
-  "TAGGED": 351,
-  "PENDING": 638,
-  "passages": 645
+  "TAGGED": 354,
+  "PENDING": 635,
+  "passages": 663
  },
  "fields": {
   "ontology.ORG.stoplist.whole_surface": {
@@ -1934,8 +1934,10 @@
   },
   "relationships.acquired.reading_order_first_seat": {
    "slot": "relationships/<REL_NAME>/reading_order_first_seat",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "RO05"
+   ]
   },
   "relationships.acquired.model_label": {
    "slot": "relationships/<REL_NAME>/model_label",
@@ -3251,8 +3253,10 @@
   },
   "relationships.competes_with.reading_order_first_seat": {
    "slot": "relationships/<REL_NAME>/reading_order_first_seat",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "RO07"
+   ]
   },
   "relationships.competes_with.embedded_master": {
    "slot": "relationships/<REL_NAME>/embedded_master",
@@ -4086,8 +4090,11 @@
   },
   "relationships.bound_offering.formation.possessive_is_rel_marker": {
    "slot": "relationships/<REL_NAME>/formation/possessive_is_rel_marker",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "RV01",
+    "RV02"
+   ]
   },
   "relationships.bound_offering.formation.possessor_seat": {
    "slot": "relationships/<REL_NAME>/formation/possessor_seat",
@@ -4915,7 +4922,12 @@
    "slot": "relationships/<REL_NAME>/reading_order_first_seat",
    "status": "TAGGED",
    "passages": [
-    "UD01"
+    "UD01",
+    "RO01",
+    "RO02",
+    "RO03",
+    "RO04",
+    "RO06"
    ]
   },
   "relationships.derives_from.model_label": {
@@ -6532,7 +6544,9 @@
     "AS52",
     "AS53",
     "AS57",
-    "AS72"
+    "AS72",
+    "DN07",
+    "DN08"
    ]
   },
   "relationship_defaults.precision.assertion.denial_weight": {
@@ -6611,7 +6625,12 @@
     "NG15",
     "NG16",
     "PS37",
-    "AS90"
+    "AS90",
+    "DN02",
+    "DN03",
+    "DN04",
+    "DN05",
+    "DN06"
    ]
   },
   "relationship_defaults.precision.assertion.statement_links": {
@@ -6623,7 +6642,9 @@
     "AS38",
     "AS57",
     "AS75",
-    "AS76"
+    "AS76",
+    "DN01",
+    "DN09"
    ]
   },
   "relationship_defaults.precision.licensing_cue.contrast_weight": {

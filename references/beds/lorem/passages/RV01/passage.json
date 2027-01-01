@@ -1,0 +1,9 @@
+{
+ "passage": "RV01",
+ "fields": [
+  "relationships.bound_offering.formation.possessive_is_rel_marker"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "role-votes-possessive",
+ "note": "The possessive states the relationship, and its cue has each of the two names vote on its type."
+}

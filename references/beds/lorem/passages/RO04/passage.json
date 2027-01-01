@@ -1,0 +1,9 @@
+{
+ "passage": "RO04",
+ "fields": [
+  "relationships.derives_from.reading_order_first_seat"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "reading-order-none",
+ "note": "The parse makes one name the object and nothing says what was trained: the other name of the list is not its subject."
+}

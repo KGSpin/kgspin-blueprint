@@ -1,0 +1,42 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "RO07",
+ "entities": [
+  {
+   "name": "Tarnwick Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "RO07"
+   ]
+  },
+  {
+   "name": "Dunmore Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "RO07"
+   ]
+  },
+  {
+   "name": "Calloway Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "RO07"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Calloway Corporation",
+   "predicate": "competes_with",
+   "object": "Dunmore Corporation",
+   "passages": [
+    "RO07"
+   ]
+  }
+ ],
+ "no_other_relationships": {
+  "passages": [
+   "RO07"
+  ]
+ }
+}

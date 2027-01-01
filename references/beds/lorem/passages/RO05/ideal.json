@@ -1,0 +1,33 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "RO05",
+ "entities": [
+  {
+   "name": "Tarnwick Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "RO05"
+   ]
+  },
+  {
+   "name": "Dunmore Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "RO05"
+   ]
+  },
+  {
+   "name": "Calloway Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "RO05"
+   ]
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": {
+  "passages": [
+   "RO05"
+  ]
+ }
+}

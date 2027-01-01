@@ -1,0 +1,9 @@
+{
+ "passage": "RV02",
+ "fields": [
+  "relationships.bound_offering.formation.possessive_is_rel_marker"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "role-votes-possessive",
+ "note": "RV01's relationship stated by its verb."
+}

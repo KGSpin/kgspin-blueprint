@@ -1,0 +1,9 @@
+{
+ "passage": "DN08",
+ "fields": [
+  "relationship_defaults.precision.assertion.denial_words"
+ ],
+ "main_entity": "Castrel Corporation",
+ "bundle_variant": "marker-links-two",
+ "note": "The listed \"no\" stands two links from the verb, and denies the listed \"denied\"."
+}

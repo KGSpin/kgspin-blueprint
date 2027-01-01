@@ -1,0 +1,9 @@
+{
+ "passage": "RO06",
+ "fields": [
+  "relationships.derives_from.reading_order_first_seat"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "reading-order-subject",
+ "note": "RO04's text where reading order gives the first name a seat. Known limit, recorded as a miss on the fan-out flow: its binder gives the seat the parse leaves open to the other name."
+}

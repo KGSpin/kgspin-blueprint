@@ -1,0 +1,9 @@
+{
+ "passage": "RO07",
+ "fields": [
+  "relationships.competes_with.reading_order_first_seat"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "reading-order-none",
+ "note": "An undirected relationship has no seat to choose, so the setting `none` keeps no pair apart. Known limit, recorded as a miss on the discovery flow, which does not pair the two names of a list."
+}

@@ -1,0 +1,9 @@
+{
+ "passage": "RO05",
+ "fields": [
+  "relationships.acquired.reading_order_first_seat"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "reading-order-none",
+ "note": "Two names before the cue, one of them the subject by the parse: the other is not the object."
+}

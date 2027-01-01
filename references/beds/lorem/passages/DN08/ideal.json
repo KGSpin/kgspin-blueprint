@@ -1,0 +1,35 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "DN08",
+ "entities": [
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "DN08"
+   ]
+  },
+  {
+   "name": "Orvik Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "DN08"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Castrel Corporation",
+   "predicate": "acquired",
+   "object": "Orvik Corporation",
+   "passages": [
+    "DN08"
+   ]
+  }
+ ],
+ "no_other_relationships": {
+  "passages": [
+   "DN08"
+  ]
+ }
+}

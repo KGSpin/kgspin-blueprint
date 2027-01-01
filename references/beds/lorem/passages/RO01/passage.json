@@ -1,0 +1,9 @@
+{
+ "passage": "RO01",
+ "fields": [
+  "relationships.derives_from.reading_order_first_seat"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "reading-order-none",
+ "note": "Two names of one type on one side of the cue, and no seat is given by reading order."
+}

@@ -1,0 +1,26 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "DN06",
+ "entities": [
+  {
+   "name": "Castrel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "DN06"
+   ]
+  },
+  {
+   "name": "Pellam Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "DN06"
+   ]
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": {
+  "passages": [
+   "DN06"
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "passage": "DN02",
+ "fields": [
+  "relationship_defaults.precision.assertion.marker_links"
+ ],
+ "main_entity": "Orvik Corporation",
+ "bundle_variant": "marker-links-two",
+ "note": "Two negation words on one verb are one denial."
+}
