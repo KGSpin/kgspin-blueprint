@@ -1,13 +1,13 @@
 {
   "artifact": "kgspin-domain-bundle-surface",
   "export_format": 5,
-  "schema_version": "6.3.56",
+  "schema_version": "6.3.57",
   "surface_contract": "v1",
-  "source": "references/schemas/v6.3.56.yaml",
+  "source": "references/schemas/v6.3.57.yaml",
   "purpose": "WHO may change each slot of the domain-bundle schema. the judge and the editor refuse an amendment on any other surface. Read this rather than re-deriving the tunable set re-deriving it is what this artifact exists to stop.",
   "surfaces": {
     "TUNABLE": {
-      "count": 182,
+      "count": 160,
       "slots": [
         "entry_matching",
         "entry_matching/keywords",
@@ -106,23 +106,18 @@
         "relationship_defaults/precision/assertion",
         "relationship_defaults/precision/assertion/denial_weight",
         "relationship_defaults/precision/assertion/denial_words",
-        "relationship_defaults/precision/assertion/enabled",
         "relationship_defaults/precision/assertion/marker_links",
         "relationship_defaults/precision/assertion/speculation_weight",
         "relationship_defaults/precision/assertion/speculation_words",
         "relationship_defaults/precision/assertion/statement_links",
         "relationship_defaults/precision/citation_shape_sieve",
-        "relationship_defaults/precision/citation_shape_sieve/enabled",
         "relationship_defaults/precision/citation_shape_sieve/reject_pattern",
         "relationship_defaults/precision/generic_endpoint_sieve",
-        "relationship_defaults/precision/generic_endpoint_sieve/enabled",
         "relationship_defaults/precision/generic_endpoint_sieve/generic_noun_lexicon",
         "relationship_defaults/precision/licensing_cue",
         "relationship_defaults/precision/licensing_cue/bare_and_is_a_boundary",
         "relationship_defaults/precision/licensing_cue/clause_separators",
         "relationship_defaults/precision/licensing_cue/contrast_weight",
-        "relationship_defaults/precision/licensing_cue/cue_window_tokens",
-        "relationship_defaults/precision/licensing_cue/enabled",
         "relationship_defaults/precision/licensing_cue/inversion_cues",
         "relationship_defaults/precision/licensing_cue/refuse_cross_clause",
         "relationship_defaults/precision/licensing_cue/require_cue_in_clause",
@@ -153,27 +148,10 @@
         "relationships/<REL_NAME>/formation/subject_clause_gap_tokens",
         "relationships/<REL_NAME>/model_label",
         "relationships/<REL_NAME>/precision",
-        "relationships/<REL_NAME>/precision/assertion",
-        "relationships/<REL_NAME>/precision/assertion/denial_weight",
-        "relationships/<REL_NAME>/precision/assertion/denial_words",
-        "relationships/<REL_NAME>/precision/assertion/enabled",
-        "relationships/<REL_NAME>/precision/assertion/marker_links",
-        "relationships/<REL_NAME>/precision/assertion/speculation_weight",
-        "relationships/<REL_NAME>/precision/assertion/speculation_words",
-        "relationships/<REL_NAME>/precision/assertion/statement_links",
-        "relationships/<REL_NAME>/precision/citation_shape_sieve",
-        "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
-        "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern",
         "relationships/<REL_NAME>/precision/generic_endpoint_sieve",
-        "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
         "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
         "relationships/<REL_NAME>/precision/licensing_cue",
         "relationships/<REL_NAME>/precision/licensing_cue/bare_and_is_a_boundary",
-        "relationships/<REL_NAME>/precision/licensing_cue/clause_separators",
-        "relationships/<REL_NAME>/precision/licensing_cue/contrast_weight",
-        "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens",
-        "relationships/<REL_NAME>/precision/licensing_cue/enabled",
-        "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
         "relationships/<REL_NAME>/precision/licensing_cue/refuse_cross_clause",
         "relationships/<REL_NAME>/precision/licensing_cue/require_cue_in_clause",
         "relationships/<REL_NAME>/precision/licensing_cue/weight",
@@ -437,7 +415,7 @@
   },
   "experimental": {
     "marker": "experimental: true on a slot of the schema, and a slot under a marked slot is experimental too; on a map slot, experimental: [key, ...] marks those keys of its key domain (listed as <slot>/<key>)",
-    "count": 49,
+    "count": 48,
     "slots": [
       "mentions_record",
       "mentions_record/enabled",
@@ -479,7 +457,6 @@
       "relationships/<REL_NAME>/fields/when",
       "relationships/<REL_NAME>/formation/clause_licence_weight",
       "relationships/<REL_NAME>/precision/licensing_cue/bare_and_is_a_boundary",
-      "relationships/<REL_NAME>/precision/licensing_cue/clause_separators",
       "relationships/<REL_NAME>/precision/licensing_cue/refuse_cross_clause",
       "relationships/<REL_NAME>/precision/licensing_cue/require_cue_in_clause",
       "relationships/<REL_NAME>/precision/licensing_cue/weight",
@@ -2550,21 +2527,21 @@
     },
     "relationship_defaults/precision": {
       "surface": "TUNABLE",
-      "why": "What every relationship's edge-side levers read, unless its own block overrides a key.",
+      "why": "What every relationship's edge-side levers read, unless its own block writes one of the keys it may write.",
       "overrides": {},
       "tuning_mode": "policy",
       "tuning_mode_why": "Container with a MIXED interior; every child carries its own mode. This value governs only a leaf that resolves to the container itself (an unmodelled interior key) — a block-level shape change, so policy."
     },
     "relationship_defaults/precision/assertion": {
       "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
+      "why": "What a sentence says of the readings it states: that they are not so, or only that they might be.",
       "overrides": {},
       "tuning_mode": "policy",
-      "tuning_mode_why": "Container: switch, weights and reaches (policy), words (local)."
+      "tuning_mode_why": "Container: weights and reaches (policy), words (local)."
     },
     "relationship_defaults/precision/assertion/denial_weight": {
       "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
+      "why": "What a denial takes off a reading.",
       "overrides": {},
       "tuning_mode": "policy",
       "tuning_mode_why": "An amount of confidence no probability measures; swept.",
@@ -2579,7 +2556,7 @@
     },
     "relationship_defaults/precision/assertion/denial_words": {
       "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
+      "why": "The words that deny a statement, beside the parser's own negation mark.",
       "overrides": {},
       "tuning_mode": "local",
       "tuning_mode_why": "One word or phrase per entry, on or off.",
@@ -2589,21 +2566,9 @@
         ]
       }
     },
-    "relationship_defaults/precision/assertion/enabled": {
-      "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "A switch of the block; structural, swept.",
-      "failure_modes": {
-        "enable": [
-          "FP-POL-NONASSERTED"
-        ]
-      }
-    },
     "relationship_defaults/precision/assertion/marker_links": {
       "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
+      "why": "How far along the parse a marker may hang from the words it speaks of.",
       "overrides": {},
       "tuning_mode": "policy",
       "tuning_mode_why": "A reach in links of the parse; swept.",
@@ -2618,7 +2583,7 @@
     },
     "relationship_defaults/precision/assertion/speculation_weight": {
       "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
+      "why": "What a supposition takes off a reading.",
       "overrides": {},
       "tuning_mode": "policy",
       "tuning_mode_why": "An amount of confidence no probability measures; swept.",
@@ -2633,7 +2598,7 @@
     },
     "relationship_defaults/precision/assertion/speculation_words": {
       "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
+      "why": "The words that only suppose a statement.",
       "overrides": {},
       "tuning_mode": "local",
       "tuning_mode_why": "One word or phrase per entry, on or off.",
@@ -2645,7 +2610,7 @@
     },
     "relationship_defaults/precision/assertion/statement_links": {
       "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
+      "why": "How far up the parse a statement is read as part of another.",
       "overrides": {},
       "tuning_mode": "policy",
       "tuning_mode_why": "A reach in links of the parse; swept.",
@@ -2660,31 +2625,14 @@
     },
     "relationship_defaults/precision/citation_shape_sieve": {
       "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
+      "why": "The citation shapes no endpoint may have.",
       "overrides": {},
       "tuning_mode": "policy",
-      "tuning_mode_why": "Container: `enabled` (policy) and `reject_pattern` (local); the sieve's presence is policy.",
-      "failure_modes": {
-        "set": [
-          "FP-LAY-NONCONTENT"
-        ]
-      }
-    },
-    "relationship_defaults/precision/citation_shape_sieve/enabled": {
-      "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "A precision sieve's switch; structural, swept.",
-      "failure_modes": {
-        "enable": [
-          "FP-LAY-NONCONTENT"
-        ]
-      }
+      "tuning_mode_why": "Container; the pattern list (local) is its one setting."
     },
     "relationship_defaults/precision/citation_shape_sieve/reject_pattern": {
       "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
+      "why": "The citation shapes a bundle takes from the language-independent pack, and its choice among them; rides in the precision block.",
       "overrides": {},
       "tuning_mode": "local",
       "tuning_mode_why": "One pattern per entry, on or off; the editor's list.",
@@ -2699,24 +2647,7 @@
       "why": "Read for every relationship that does not write the key itself.",
       "overrides": {},
       "tuning_mode": "policy",
-      "tuning_mode_why": "Container: `enabled` (policy) and the lexicon (local); the sieve's presence is policy.",
-      "failure_modes": {
-        "set": [
-          "FP-PRD-UNLICENSED"
-        ]
-      }
-    },
-    "relationship_defaults/precision/generic_endpoint_sieve/enabled": {
-      "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "A precision sieve's switch; structural, swept.",
-      "failure_modes": {
-        "enable": [
-          "FP-PRD-UNLICENSED"
-        ]
-      }
+      "tuning_mode_why": "Container; the lexicon (local) is its one setting."
     },
     "relationship_defaults/precision/generic_endpoint_sieve/generic_noun_lexicon": {
       "surface": "TUNABLE",
@@ -2732,10 +2663,10 @@
     },
     "relationship_defaults/precision/licensing_cue": {
       "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
+      "why": "The contrast, and the bundle-wide value of the licence.",
       "overrides": {},
       "tuning_mode": "policy",
-      "tuning_mode_why": "Container: window and switch (policy), inversion cues (local)."
+      "tuning_mode_why": "Container: costs and clause rules (policy), contrast phrases and clause words (local)."
     },
     "relationship_defaults/precision/licensing_cue/bare_and_is_a_boundary": {
       "surface": "TUNABLE",
@@ -2752,11 +2683,11 @@
     },
     "relationship_defaults/precision/licensing_cue/clause_separators": {
       "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
+      "why": "The words of the language that open a clause; read by execution/_licensing_clause_window.py.",
       "overrides": {},
       "experimental": true,
       "tuning_mode": "local",
-      "tuning_mode_why": "Domain vocabulary, one word or phrase per entry.",
+      "tuning_mode_why": "One word or phrase per entry, on or off.",
       "failure_modes": {
         "add": [
           "FP-PRD-UNLICENSED"
@@ -2765,7 +2696,7 @@
     },
     "relationship_defaults/precision/licensing_cue/contrast_weight": {
       "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
+      "why": "What a contrast across a reading takes off it.",
       "overrides": {},
       "tuning_mode": "policy",
       "tuning_mode_why": "An amount of confidence no probability measures; swept.",
@@ -2778,36 +2709,9 @@
         ]
       }
     },
-    "relationship_defaults/precision/licensing_cue/cue_window_tokens": {
-      "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "A window width in tokens; no probability to measure, swept.",
-      "failure_modes": {
-        "raise": [
-          "FP-PRD-UNLICENSED"
-        ],
-        "lower": [
-          "FN-PRD-BELOWFLOOR"
-        ]
-      }
-    },
-    "relationship_defaults/precision/licensing_cue/enabled": {
-      "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "The licensing-cue sieve's switch; structural, swept.",
-      "failure_modes": {
-        "enable": [
-          "FP-PRD-UNLICENSED"
-        ]
-      }
-    },
     "relationship_defaults/precision/licensing_cue/inversion_cues": {
       "surface": "TUNABLE",
-      "why": "Read for every relationship that does not write the key itself.",
+      "why": "The contrast phrases a bundle takes from its language pack, and its choice among them; rides in the precision block.",
       "overrides": {},
       "tuning_mode": "local",
       "tuning_mode_why": "One cue per entry, on or off.",
@@ -3612,168 +3516,12 @@
       "tuning_mode": "policy",
       "tuning_mode_why": "Container with a MIXED interior; every child carries its own mode. This value governs only a leaf that resolves to the container itself (an unmodelled interior key) — a block-level shape change, so policy."
     },
-    "relationships/<REL_NAME>/precision/assertion": {
-      "surface": "TUNABLE",
-      "why": "What a sentence says of the readings it states: that they are not so, or only that they might be.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "Container: switch, weights and reaches (policy), words (local)."
-    },
-    "relationships/<REL_NAME>/precision/assertion/denial_weight": {
-      "surface": "TUNABLE",
-      "why": "What a denial takes off a reading.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "An amount of confidence no probability measures; swept.",
-      "failure_modes": {
-        "raise": [
-          "FP-POL-NONASSERTED"
-        ],
-        "lower": [
-          "FN-PRD-BELOWFLOOR"
-        ]
-      }
-    },
-    "relationships/<REL_NAME>/precision/assertion/denial_words": {
-      "surface": "TUNABLE",
-      "why": "The words that deny a statement, beside the parser's own negation mark.",
-      "overrides": {},
-      "tuning_mode": "local",
-      "tuning_mode_why": "One word or phrase per entry, on or off.",
-      "failure_modes": {
-        "add": [
-          "FP-POL-NONASSERTED"
-        ]
-      }
-    },
-    "relationships/<REL_NAME>/precision/assertion/enabled": {
-      "surface": "TUNABLE",
-      "why": "Whether a sentence that denies or only supposes a reading counts against it.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "A switch of the block; structural, swept.",
-      "failure_modes": {
-        "enable": [
-          "FP-POL-NONASSERTED"
-        ]
-      }
-    },
-    "relationships/<REL_NAME>/precision/assertion/marker_links": {
-      "surface": "TUNABLE",
-      "why": "How far along the parse a marker may hang from the words it speaks of.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "A reach in links of the parse; swept.",
-      "failure_modes": {
-        "raise": [
-          "FP-POL-NONASSERTED"
-        ],
-        "lower": [
-          "FN-PRD-BELOWFLOOR"
-        ]
-      }
-    },
-    "relationships/<REL_NAME>/precision/assertion/speculation_weight": {
-      "surface": "TUNABLE",
-      "why": "What a supposition takes off a reading.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "An amount of confidence no probability measures; swept.",
-      "failure_modes": {
-        "raise": [
-          "FP-POL-NONASSERTED"
-        ],
-        "lower": [
-          "FN-PRD-BELOWFLOOR"
-        ]
-      }
-    },
-    "relationships/<REL_NAME>/precision/assertion/speculation_words": {
-      "surface": "TUNABLE",
-      "why": "The words that only suppose a statement.",
-      "overrides": {},
-      "tuning_mode": "local",
-      "tuning_mode_why": "One word or phrase per entry, on or off.",
-      "failure_modes": {
-        "add": [
-          "FP-POL-NONASSERTED"
-        ]
-      }
-    },
-    "relationships/<REL_NAME>/precision/assertion/statement_links": {
-      "surface": "TUNABLE",
-      "why": "How far up the parse a statement is read as part of another.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "A reach in links of the parse; swept.",
-      "failure_modes": {
-        "raise": [
-          "FP-POL-NONASSERTED"
-        ],
-        "lower": [
-          "FN-PRD-BELOWFLOOR"
-        ]
-      }
-    },
-    "relationships/<REL_NAME>/precision/citation_shape_sieve": {
-      "surface": "TUNABLE",
-      "why": "Read inside the precision block at flow/native_bundle.py:348.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "Container: `enabled` (policy) and `reject_pattern` (local); the sieve's presence is policy.",
-      "failure_modes": {
-        "set": [
-          "FP-LAY-NONCONTENT"
-        ]
-      }
-    },
-    "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled": {
-      "surface": "TUNABLE",
-      "why": "The sieve's switch; normalised at flow/native_bundle.py:352.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "A precision sieve's switch; structural, swept.",
-      "failure_modes": {
-        "enable": [
-          "FP-LAY-NONCONTENT"
-        ]
-      }
-    },
-    "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern": {
-      "surface": "TUNABLE",
-      "why": "The citation shapes a bundle takes from the language-independent pack, and its choice among them; rides in the precision block.",
-      "overrides": {},
-      "tuning_mode": "local",
-      "tuning_mode_why": "One pattern per entry, on or off; the editor's list.",
-      "failure_modes": {
-        "set": [
-          "FP-LAY-NONCONTENT"
-        ]
-      }
-    },
     "relationships/<REL_NAME>/precision/generic_endpoint_sieve": {
       "surface": "TUNABLE",
       "why": "Read inside the precision block at flow/native_bundle.py:348.",
       "overrides": {},
       "tuning_mode": "policy",
-      "tuning_mode_why": "Container: `enabled` (policy) and the lexicon (local); the sieve's presence is policy.",
-      "failure_modes": {
-        "set": [
-          "FP-PRD-UNLICENSED"
-        ]
-      }
-    },
-    "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled": {
-      "surface": "TUNABLE",
-      "why": "The sieve's switch; normalised at flow/native_bundle.py:352.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "A precision sieve's switch; structural, swept.",
-      "failure_modes": {
-        "enable": [
-          "FP-PRD-UNLICENSED"
-        ]
-      }
+      "tuning_mode_why": "Container; the lexicon (local) is its one setting."
     },
     "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon": {
       "surface": "TUNABLE",
@@ -3792,7 +3540,7 @@
       "why": "Read inside the precision block at flow/native_bundle.py:348; consumed by execution/_licensing_clause_window.py:249.",
       "overrides": {},
       "tuning_mode": "policy",
-      "tuning_mode_why": "Container: window and switch (policy), inversion cues (local)."
+      "tuning_mode_why": "Container: the cost of a lost licence and the clause rules (policy)."
     },
     "relationships/<REL_NAME>/precision/licensing_cue/bare_and_is_a_boundary": {
       "surface": "TUNABLE",
@@ -3804,73 +3552,6 @@
       "failure_modes": {
         "enable": [
           "FP-PRD-UNLICENSED"
-        ]
-      }
-    },
-    "relationships/<REL_NAME>/precision/licensing_cue/clause_separators": {
-      "surface": "TUNABLE",
-      "why": "Domain vocabulary, tuned; read by execution/_licensing_clause_window.py.",
-      "overrides": {},
-      "experimental": true,
-      "tuning_mode": "local",
-      "tuning_mode_why": "Domain vocabulary, one word or phrase per entry.",
-      "failure_modes": {
-        "add": [
-          "FP-PRD-UNLICENSED"
-        ]
-      }
-    },
-    "relationships/<REL_NAME>/precision/licensing_cue/contrast_weight": {
-      "surface": "TUNABLE",
-      "why": "What a contrast across a reading takes off it.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "An amount of confidence no probability measures; swept.",
-      "failure_modes": {
-        "raise": [
-          "FP-ARG-INVERTED"
-        ],
-        "lower": [
-          "FN-PRD-BELOWFLOOR"
-        ]
-      }
-    },
-    "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens": {
-      "surface": "TUNABLE",
-      "why": "The window width in tokens; rides in the block read at flow/native_bundle.py:343.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "A window width in tokens; no probability to measure, swept.",
-      "failure_modes": {
-        "raise": [
-          "FP-PRD-UNLICENSED"
-        ],
-        "lower": [
-          "FN-PRD-BELOWFLOOR"
-        ]
-      }
-    },
-    "relationships/<REL_NAME>/precision/licensing_cue/enabled": {
-      "surface": "TUNABLE",
-      "why": "The cue window's switch; normalised at flow/native_bundle.py:352.",
-      "overrides": {},
-      "tuning_mode": "policy",
-      "tuning_mode_why": "The licensing-cue sieve's switch; structural, swept.",
-      "failure_modes": {
-        "enable": [
-          "FP-PRD-UNLICENSED"
-        ]
-      }
-    },
-    "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues": {
-      "surface": "TUNABLE",
-      "why": "The contrast phrases a bundle takes from its language pack, and its choice among them; rides in the precision block.",
-      "overrides": {},
-      "tuning_mode": "local",
-      "tuning_mode_why": "One cue per entry, on or off.",
-      "failure_modes": {
-        "add": [
-          "FP-ARG-INVERTED"
         ]
       }
     },
@@ -4443,16 +4124,6 @@
       "ruling": "compiles to `direction: undirected` for one schema version (6.3.27) with a deprecation note, then is refused\")"
     },
     {
-      "key": "window_tokens",
-      "path": "relationships.<REL_NAME>.precision.licensing_cue.window_tokens",
-      "disposition": "RENAMED",
-      "destination": "cue_window_tokens",
-      "since": "6.3.3",
-      "legal_through": "6.3.2",
-      "reason": "window_tokens and sentence_size_estimate are dead\"). The two are different things in different artifacts and only one of them is alive, so v6.8's parity classifier read this live domain field as BLOCKED. The domain field is the one that moved, because the pipeline knob is dead and dead names are not renamed.",
-      "ruling": "WINDOW-TOKENS-NAME-COLLISION follow-on"
-    },
-    {
       "key": "dominance_ratio",
       "path": "identity_resolution.dominance_ratio",
       "disposition": "DEPRECATED",
@@ -4604,9 +4275,9 @@
     }
   ],
   "stats": {
-    "slots": 362,
-    "retired": 18,
-    "slots_tunable": 182,
+    "slots": 340,
+    "retired": 17,
+    "slots_tunable": 160,
     "slots_bootstrap_only": 159,
     "slots_agentic": 4,
     "slots_deployment": 3,
@@ -4763,7 +4434,7 @@
         ]
       },
       "policy": {
-        "count": 83,
+        "count": 66,
         "slots": [
           "entry_matching",
           "entry_matching/keywords",
@@ -4799,19 +4470,14 @@
           "relationship_defaults/precision",
           "relationship_defaults/precision/assertion",
           "relationship_defaults/precision/assertion/denial_weight",
-          "relationship_defaults/precision/assertion/enabled",
           "relationship_defaults/precision/assertion/marker_links",
           "relationship_defaults/precision/assertion/speculation_weight",
           "relationship_defaults/precision/assertion/statement_links",
           "relationship_defaults/precision/citation_shape_sieve",
-          "relationship_defaults/precision/citation_shape_sieve/enabled",
           "relationship_defaults/precision/generic_endpoint_sieve",
-          "relationship_defaults/precision/generic_endpoint_sieve/enabled",
           "relationship_defaults/precision/licensing_cue",
           "relationship_defaults/precision/licensing_cue/bare_and_is_a_boundary",
           "relationship_defaults/precision/licensing_cue/contrast_weight",
-          "relationship_defaults/precision/licensing_cue/cue_window_tokens",
-          "relationship_defaults/precision/licensing_cue/enabled",
           "relationship_defaults/precision/licensing_cue/refuse_cross_clause",
           "relationship_defaults/precision/licensing_cue/require_cue_in_clause",
           "relationship_defaults/precision/licensing_cue/weight",
@@ -4825,21 +4491,9 @@
           "relationships/<REL_NAME>/formation/subject_clause_gap_tokens",
           "relationships/<REL_NAME>/model_label",
           "relationships/<REL_NAME>/precision",
-          "relationships/<REL_NAME>/precision/assertion",
-          "relationships/<REL_NAME>/precision/assertion/denial_weight",
-          "relationships/<REL_NAME>/precision/assertion/enabled",
-          "relationships/<REL_NAME>/precision/assertion/marker_links",
-          "relationships/<REL_NAME>/precision/assertion/speculation_weight",
-          "relationships/<REL_NAME>/precision/assertion/statement_links",
-          "relationships/<REL_NAME>/precision/citation_shape_sieve",
-          "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
           "relationships/<REL_NAME>/precision/generic_endpoint_sieve",
-          "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
           "relationships/<REL_NAME>/precision/licensing_cue",
           "relationships/<REL_NAME>/precision/licensing_cue/bare_and_is_a_boundary",
-          "relationships/<REL_NAME>/precision/licensing_cue/contrast_weight",
-          "relationships/<REL_NAME>/precision/licensing_cue/cue_window_tokens",
-          "relationships/<REL_NAME>/precision/licensing_cue/enabled",
           "relationships/<REL_NAME>/precision/licensing_cue/refuse_cross_clause",
           "relationships/<REL_NAME>/precision/licensing_cue/require_cue_in_clause",
           "relationships/<REL_NAME>/precision/licensing_cue/weight",
@@ -4851,7 +4505,7 @@
         ]
       },
       "local": {
-        "count": 49,
+        "count": 44,
         "slots": [
           "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/anchors",
           "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/every_anchor",
@@ -4896,12 +4550,7 @@
           "relationships/<REL_NAME>/cues/tokens/ref",
           "relationships/<REL_NAME>/cues/tokens/stem",
           "relationships/<REL_NAME>/cues/tokens/token",
-          "relationships/<REL_NAME>/precision/assertion/denial_words",
-          "relationships/<REL_NAME>/precision/assertion/speculation_words",
-          "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern",
-          "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
-          "relationships/<REL_NAME>/precision/licensing_cue/clause_separators",
-          "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues"
+          "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon"
         ]
       }
     },

@@ -54,6 +54,7 @@ FINANCIAL_VERSIONS = {
     "6.3.54": "33d1ae0378e03ff8d4be01d18740f0693035d66c9531b395a78d521a10d9f7d0",
     "6.3.55": "e1083199185e6846d1b9b3446ba4f49001b505c68b1a094e8f06f82aaefbeb76",
     "6.3.56": "d2e7a8d272a87526feaa156819365316194604c31f60fdb9a70c6b5b597d2de9",
+    "6.3.57": "3c254ed89cdd211b258db5e05f4317a133474ed7291a12a5e784b84dd28b09b1",
 }
 
 _MAX_PATHS = 40
@@ -171,7 +172,7 @@ def test_the_finance_example_reads_the_packs_denial_words_and_forms_the_compound
     bundle = json.loads((REPO / BUNDLES["financial"][1]).read_text(encoding="utf-8"))
     pack = yaml.safe_load((REPO / "references/common/linguistic/en@7.0.0.yaml").read_text(encoding="utf-8"))
     said = bundle["relationship_defaults"]["precision"]["assertion"]
-    assert said["enabled"] == "enabled"
+    assert (said["denial_weight"], said["speculation_weight"]) == (1.0, 1.0)
     for key, name in (("denial_words", "negation_markers"), ("speculation_words", "speculation_markers")):
         assert set(said[key]) == set(pack["lists"][name]["entries"]), key
     fields = yaml.safe_load((REPO / "references/lexicon/relationship-fields-en-0.2.0/fields.yaml").read_text(encoding="utf-8"))

@@ -5,19 +5,19 @@
  "bundle": {
   "name": "lorem",
   "domain_version": "6.3.54.0-test.1",
-  "bundle_schema_version": "6.3.56",
+  "bundle_schema_version": "6.3.57",
   "instance": "references/beds/lorem/bundle/lorem.yaml",
-  "instance_sha256": "f34e60a82c012ea0a115731582b872ec7d6e25fabce13594d519a0f0864fc359"
+  "instance_sha256": "d3280f0f9d5e4c98451a8ea76fe0d3dbe39be157856f2bfb306ca180c3badc6a"
  },
  "status_vocabulary": {
   "TAGGED": "At least one passage names the field in its passage.json `fields` list.",
   "PENDING": "No passage names the field. The bundle still compiles; kgspin-core's field-coverage check counts the field as having no passage."
  },
  "summary": {
-  "fields": 1010,
-  "TAGGED": 361,
-  "PENDING": 649,
-  "passages": 633
+  "fields": 989,
+  "TAGGED": 349,
+  "PENDING": 640,
+  "passages": 628
  },
  "fields": {
   "ontology.ORG.stoplist.whole_surface": {
@@ -1093,14 +1093,6 @@
     "LM11"
    ]
   },
-  "relationship_defaults.precision.generic_endpoint_sieve.enabled": {
-   "slot": "relationship_defaults/precision/generic_endpoint_sieve/enabled",
-   "status": "TAGGED",
-   "passages": [
-    "OF12",
-    "OF13"
-   ]
-  },
   "relationship_defaults.precision.generic_endpoint_sieve.generic_noun_lexicon": {
    "slot": "relationship_defaults/precision/generic_endpoint_sieve/generic_noun_lexicon",
    "status": "TAGGED",
@@ -1108,18 +1100,6 @@
     "OF12",
     "OF13"
    ]
-  },
-  "relationship_defaults.precision.licensing_cue.enabled": {
-   "slot": "relationship_defaults/precision/licensing_cue/enabled",
-   "status": "TAGGED",
-   "passages": [
-    "CT01"
-   ]
-  },
-  "relationship_defaults.precision.licensing_cue.cue_window_tokens": {
-   "slot": "relationship_defaults/precision/licensing_cue/cue_window_tokens",
-   "status": "PENDING",
-   "passages": []
   },
   "relationship_defaults.precision.licensing_cue.inversion_cues": {
    "slot": "relationship_defaults/precision/licensing_cue/inversion_cues",
@@ -1192,21 +1172,16 @@
   },
   "relationship_defaults.precision.licensing_cue.clause_separators": {
    "slot": "relationship_defaults/precision/licensing_cue/clause_separators",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "LW03",
+    "LW04"
+   ]
   },
   "relationship_defaults.precision.licensing_cue.bare_and_is_a_boundary": {
    "slot": "relationship_defaults/precision/licensing_cue/bare_and_is_a_boundary",
    "status": "PENDING",
    "passages": []
-  },
-  "relationship_defaults.precision.citation_shape_sieve.enabled": {
-   "slot": "relationship_defaults/precision/citation_shape_sieve/enabled",
-   "status": "TAGGED",
-   "passages": [
-    "CU04",
-    "CU05"
-   ]
   },
   "relationship_defaults.precision.citation_shape_sieve.reject_pattern": {
    "slot": "relationship_defaults/precision/citation_shape_sieve/reject_pattern",
@@ -1274,8 +1249,8 @@
    "status": "PENDING",
    "passages": []
   },
-  "relationships.holds_position_at.precision.licensing_cue.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
+  "relationships.holds_position_at.precision.licensing_cue.weight": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/weight",
    "status": "TAGGED",
    "passages": [
     "EV73"
@@ -2779,14 +2754,6 @@
     "LW01"
    ]
   },
-  "relationships.offers.precision.licensing_cue.clause_separators": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/clause_separators",
-   "status": "TAGGED",
-   "passages": [
-    "LW03",
-    "LW04"
-   ]
-  },
   "relationships.offers.precision.licensing_cue.bare_and_is_a_boundary": {
    "slot": "relationships/<REL_NAME>/precision/licensing_cue/bare_and_is_a_boundary",
    "status": "TAGGED",
@@ -3524,18 +3491,13 @@
    "status": "PENDING",
    "passages": []
   },
-  "relationships.advises.precision.generic_endpoint_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+  "relationships.advises.precision.generic_endpoint_sieve.generic_noun_lexicon": {
+   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
    "status": "PENDING",
    "passages": []
   },
-  "relationships.advises.precision.licensing_cue.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.advises.precision.citation_shape_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+  "relationships.advises.precision.licensing_cue.weight": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/weight",
    "status": "PENDING",
    "passages": []
   },
@@ -3751,18 +3713,13 @@
    "status": "PENDING",
    "passages": []
   },
-  "relationships.overlap_floor_low.precision.generic_endpoint_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+  "relationships.overlap_floor_low.precision.generic_endpoint_sieve.generic_noun_lexicon": {
+   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
    "status": "PENDING",
    "passages": []
   },
-  "relationships.overlap_floor_low.precision.licensing_cue.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.overlap_floor_low.precision.citation_shape_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+  "relationships.overlap_floor_low.precision.licensing_cue.weight": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/weight",
    "status": "PENDING",
    "passages": []
   },
@@ -3978,18 +3935,13 @@
    "status": "PENDING",
    "passages": []
   },
-  "relationships.overlap_floor_high.precision.generic_endpoint_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+  "relationships.overlap_floor_high.precision.generic_endpoint_sieve.generic_noun_lexicon": {
+   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
    "status": "PENDING",
    "passages": []
   },
-  "relationships.overlap_floor_high.precision.licensing_cue.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.overlap_floor_high.precision.citation_shape_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+  "relationships.overlap_floor_high.precision.licensing_cue.weight": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/weight",
    "status": "PENDING",
    "passages": []
   },
@@ -4215,18 +4167,13 @@
    "status": "PENDING",
    "passages": []
   },
-  "relationships.bound_offering.precision.generic_endpoint_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+  "relationships.bound_offering.precision.generic_endpoint_sieve.generic_noun_lexicon": {
+   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
    "status": "PENDING",
    "passages": []
   },
-  "relationships.bound_offering.precision.licensing_cue.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.bound_offering.precision.citation_shape_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+  "relationships.bound_offering.precision.licensing_cue.weight": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/weight",
    "status": "PENDING",
    "passages": []
   },
@@ -4451,18 +4398,13 @@
    "status": "PENDING",
    "passages": []
   },
-  "relationships.bound_subsidiary.precision.generic_endpoint_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+  "relationships.bound_subsidiary.precision.generic_endpoint_sieve.generic_noun_lexicon": {
+   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
    "status": "PENDING",
    "passages": []
   },
-  "relationships.bound_subsidiary.precision.licensing_cue.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.bound_subsidiary.precision.citation_shape_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+  "relationships.bound_subsidiary.precision.licensing_cue.weight": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/weight",
    "status": "PENDING",
    "passages": []
   },
@@ -4696,18 +4638,13 @@
    "status": "PENDING",
    "passages": []
   },
-  "relationships.bound_leader.precision.generic_endpoint_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+  "relationships.bound_leader.precision.generic_endpoint_sieve.generic_noun_lexicon": {
+   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
    "status": "PENDING",
    "passages": []
   },
-  "relationships.bound_leader.precision.licensing_cue.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.bound_leader.precision.citation_shape_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+  "relationships.bound_leader.precision.licensing_cue.weight": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/weight",
    "status": "PENDING",
    "passages": []
   },
@@ -4910,18 +4847,13 @@
    "status": "PENDING",
    "passages": []
   },
-  "relationships.bound_person.precision.generic_endpoint_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/enabled",
+  "relationships.bound_person.precision.generic_endpoint_sieve.generic_noun_lexicon": {
+   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
    "status": "PENDING",
    "passages": []
   },
-  "relationships.bound_person.precision.licensing_cue.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/enabled",
-   "status": "PENDING",
-   "passages": []
-  },
-  "relationships.bound_person.precision.citation_shape_sieve.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/citation_shape_sieve/enabled",
+  "relationships.bound_person.precision.licensing_cue.weight": {
+   "slot": "relationships/<REL_NAME>/precision/licensing_cue/weight",
    "status": "PENDING",
    "passages": []
   },
@@ -6058,13 +5990,6 @@
     "NM29"
    ]
   },
-  "relationships.divested.precision.licensing_cue.inversion_cues": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
-   "status": "TAGGED",
-   "passages": [
-    "CU03"
-   ]
-  },
   "ontology.effective_lists.PERSON.document_name_matching.min_matched_tokens": {
    "slot": "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/document_name_matching/min_matched_tokens",
    "status": "TAGGED",
@@ -6574,13 +6499,6 @@
    "status": "PENDING",
    "passages": []
   },
-  "relationship_defaults.precision.assertion.enabled": {
-   "slot": "relationship_defaults/precision/assertion/enabled",
-   "status": "TAGGED",
-   "passages": [
-    "AS77"
-   ]
-  },
   "relationship_defaults.precision.assertion.denial_words": {
    "slot": "relationship_defaults/precision/assertion/denial_words",
    "status": "TAGGED",
@@ -6603,7 +6521,8 @@
    "status": "TAGGED",
    "passages": [
     "ST03",
-    "ST04"
+    "ST04",
+    "AS77"
    ]
   },
   "relationship_defaults.precision.assertion.speculation_words": {
@@ -6695,13 +6614,6 @@
     "AS78"
    ]
   },
-  "relationships.acquired.precision.assertion.denial_weight": {
-   "slot": "relationships/<REL_NAME>/precision/assertion/denial_weight",
-   "status": "TAGGED",
-   "passages": [
-    "AS79"
-   ]
-  },
   "relationships.is_subsidiary_of.fields.tense": {
    "slot": "relationships/<REL_NAME>/fields/tense",
    "status": "TAGGED",
@@ -6718,55 +6630,6 @@
     "AS18",
     "AS20",
     "NG02"
-   ]
-  },
-  "relationships.acquired.precision.assertion.enabled": {
-   "slot": "relationships/<REL_NAME>/precision/assertion/enabled",
-   "status": "TAGGED",
-   "passages": [
-    "AS79"
-   ]
-  },
-  "relationships.acquired.precision.assertion.denial_words": {
-   "slot": "relationships/<REL_NAME>/precision/assertion/denial_words",
-   "status": "TAGGED",
-   "passages": [
-    "AS87"
-   ]
-  },
-  "relationships.acquired.precision.assertion.speculation_words": {
-   "slot": "relationships/<REL_NAME>/precision/assertion/speculation_words",
-   "status": "TAGGED",
-   "passages": [
-    "AS88"
-   ]
-  },
-  "relationships.acquired.precision.assertion.speculation_weight": {
-   "slot": "relationships/<REL_NAME>/precision/assertion/speculation_weight",
-   "status": "TAGGED",
-   "passages": [
-    "AS88"
-   ]
-  },
-  "relationships.acquired.precision.assertion.marker_links": {
-   "slot": "relationships/<REL_NAME>/precision/assertion/marker_links",
-   "status": "TAGGED",
-   "passages": [
-    "AS79"
-   ]
-  },
-  "relationships.acquired.precision.assertion.statement_links": {
-   "slot": "relationships/<REL_NAME>/precision/assertion/statement_links",
-   "status": "TAGGED",
-   "passages": [
-    "AS91"
-   ]
-  },
-  "relationships.acquired.precision.licensing_cue.contrast_weight": {
-   "slot": "relationships/<REL_NAME>/precision/licensing_cue/contrast_weight",
-   "status": "TAGGED",
-   "passages": [
-    "AS89"
    ]
   },
   "entry_matching.type_anchors.match": {
@@ -6895,6 +6758,13 @@
    "status": "TAGGED",
    "passages": [
     "LM19"
+   ]
+  },
+  "relationships.offers.precision.generic_endpoint_sieve.generic_noun_lexicon": {
+   "slot": "relationships/<REL_NAME>/precision/generic_endpoint_sieve/generic_noun_lexicon",
+   "status": "TAGGED",
+   "passages": [
+    "CU03"
    ]
   }
  }

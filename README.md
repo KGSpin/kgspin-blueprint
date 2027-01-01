@@ -31,7 +31,7 @@ import kgspin_blueprint as bp
 bp.example_bundle("financial")   # .../kgspin_blueprint/examples/financial.compiled.json
 bp.genre_path("sec_filing")        # .../kgspin_blueprint/references/genres/sec_filing.GENRE.yaml
 bp.flow_path("fan_out_deep")       # .../kgspin_blueprint/references/flows/fan_out_deep.FLOW.yaml
-bp.schema_path("6.3.56")           # .../kgspin_blueprint/references/schemas/v6.3.56.yaml
+bp.schema_path("6.3.57")           # .../kgspin_blueprint/references/schemas/v6.3.57.yaml
 bp.genres(), bp.flows(), bp.examples()
 ```
 
@@ -60,10 +60,10 @@ produces from the YAML deterministically: the same instance and packs always com
 
 ```
 references/
-  schemas/v6.3.56.yaml                 the bundle schema: every field, its type, starting value and documentation
-  schemas/v6.3.56.surface.json         the same schema as a flat list of fields, and the experimental ones
-  schemas/v6.3.56.entry-grammar.json   the grammar of list entries and references
-  schemas/v6.3.54.*                    the same three at 6.3.54, kept as history (a bundle is read at 6.3.56)
+  schemas/v6.3.57.yaml                 the bundle schema: every field, its type, starting value and documentation
+  schemas/v6.3.57.surface.json         the same schema as a flat list of fields, and the experimental ones
+  schemas/v6.3.57.entry-grammar.json   the grammar of list entries and references
+  schemas/v6.3.54.*                    the same three at 6.3.54, kept as history (a bundle is read at 6.3.57)
   schemas/ea-sidecar-v1.json           the schema of the per-run usage sidecar
   common/linguistic/                   the language packs a bundle includes (global@1.0.0, en@7.0.0, en-defaults@1.1.0)
   common/failure-mode-taxonomy-v3.yaml the failure codes the schema's `failure_modes` cite (definitions only)
@@ -93,7 +93,7 @@ tests/                                 the tests that run on this tree
 ```
 
 Start with [docs/authoring-a-bundle.md](https://github.com/kgspin/kgspin-blueprint/blob/main/docs/authoring-a-bundle.md). The field reference is the schema itself,
-[references/schemas/v6.3.56.yaml](https://github.com/kgspin/kgspin-blueprint/blob/main/references/schemas/v6.3.56.yaml): every field carries its documentation there.
+[references/schemas/v6.3.57.yaml](https://github.com/kgspin/kgspin-blueprint/blob/main/references/schemas/v6.3.57.yaml): every field carries its documentation there.
 
 ## The example bundles
 
@@ -112,13 +112,13 @@ compiled file relates to its YAML.
 
 ## The fields: who sets what
 
-A bundle is one YAML file; the schema, `references/schemas/v6.3.56.yaml`, documents every field it may declare. The
-schema declares 398 fields and marks each with who sets it:
+A bundle is one YAML file; the schema, `references/schemas/v6.3.57.yaml`, documents every field it may declare. The
+schema declares 376 fields and marks each with who sets it:
 
 | Mark in the schema | Fields | Who sets it | What it is |
 |---|---:|---|---|
 | `BOOTSTRAP_ONLY` | 159 | a person | Meaning: types, relationships, their definitions, seat types and direction, what the models' labels stand for, the bundle's identity |
-| `TUNABLE`, tuning mode `local` or `policy` | 136 | a person | Words and labels: cues, anchors, keywords, stoplists, negation, model labels, self-reference words |
+| `TUNABLE`, tuning mode `local` or `policy` | 114 | a person | Words and labels: cues, anchors, keywords, stoplists, negation, model labels, self-reference words |
 | `TUNABLE`, tuning mode `calibrated` | 46 | measurement | Numbers: evidence weights, confidence floors, thresholds, seat-choice weights, set against graded examples; master growth's thresholds and counts, set against a growth readout |
 | `STRUCTURAL`, `DEPLOYMENT` | 17 | set once | Structure: how relationships form, the packs a deployment reads, what a tool stamps |
 | `REFERENCE` | 36 | the language packs | Word lists a bundle includes rather than writes (`include: linguistic/en-defaults@1.1.0`) |

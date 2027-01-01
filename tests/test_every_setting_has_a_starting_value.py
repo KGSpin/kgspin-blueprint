@@ -11,7 +11,7 @@ import yaml
 from scripts.compiler import compile, conformance, declared, fill, rel_floors, required
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "6.3.56"
+VERSION = "6.3.57"
 SCHEMA = yaml.safe_load((ROOT / f"references/schemas/v{VERSION}.yaml").read_text(encoding="utf-8"))
 TYPE, REL = "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/", "relationships/<REL_NAME>/"
 SHIPPED = [ROOT / "examples" / name for name in ("financial.yaml", "twowiki.yaml")] + [
@@ -189,7 +189,7 @@ def test_the_fill_step_writes_a_types_surface_policy_as_whole():
 
 
 def test_MUST_FAIL_the_fill_step_refuses_a_bundle_at_an_older_schema(tmp_path, capsys):
-    text = (ROOT / "examples" / "twowiki.yaml").read_text(encoding="utf-8").replace("6.3.56", "6.3.54")
+    text = (ROOT / "examples" / "twowiki.yaml").read_text(encoding="utf-8").replace("6.3.57", "6.3.54")
     path = tmp_path / "b.yaml"
     path.write_text(text, encoding="utf-8")
     assert fill.main([str(path)]) == 2 and path.read_text(encoding="utf-8") == text

@@ -1,8 +1,9 @@
 {
  "passage": "CU03",
  "fields": [
-  "relationships.divested.precision.licensing_cue.inversion_cues"
+  "relationships.offers.precision.generic_endpoint_sieve.generic_noun_lexicon"
  ],
- "bundle_variant": "contrast-own-list",
- "note": "`divested` writes its own list, \"rather than\" alone. It replaces the bundle-wide list for that relationship, so \"without\" no longer denies the first sentence; `acquired` still reads the bundle-wide list, and \"without\" denies the second."
+ "bundle_variant": "offers-own-generic-words",
+ "main_entity": "Orvik Corporation",
+ "note": "`offers` writes its own list of generic words, \"starter\" and \"kit\". It replaces the bundle-wide list for that relationship: \"Starter Kit\" is refused, and \"gpu\", a word of the shared list, stands as a product (OF12 refuses it)."
 }

@@ -1,4 +1,4 @@
-"""What schema 6.3.56 moves from 6.3.54, and the two files derived from it."""
+"""What schema 6.3.57 moves from 6.3.54, and the two files derived from it."""
 from __future__ import annotations
 
 import hashlib
@@ -10,7 +10,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "references" / "schemas"
 
-#: Every starting number 6.3.56 moves, as (6.3.54, 6.3.56).
+#: Every starting number 6.3.57 moves, as (6.3.54, 6.3.57).
 MOVED = {
     ("evidence_family_defaults", "gliner", "value"): (0.7, 0.8),
     ("relationship_floor_defaults", "by_source", "model_proposal", "value"): (0.5, 0.4),
@@ -26,7 +26,7 @@ def _json(name: str) -> dict:
 
 
 def test_only_the_named_starting_numbers_of_6_3_54_move():
-    old, new = _schema("6.3.54"), _schema("6.3.56")
+    old, new = _schema("6.3.54"), _schema("6.3.57")
 
     def at(node, path):
         for key in path:
@@ -47,21 +47,31 @@ def test_only_the_named_starting_numbers_of_6_3_54_move():
         "backend", "model", "revision")}
 
 
-#: The record of a type's in-document name matching, and its override per genre.
-SHARED_PRECISION = ["relationship_defaults/precision" + tail for tail in (
-    "", "/generic_endpoint_sieve", "/generic_endpoint_sieve/enabled", "/generic_endpoint_sieve/generic_noun_lexicon",
-    "/licensing_cue", *(f"/licensing_cue/{key}" for key in (
-        "enabled", "cue_window_tokens", "inversion_cues", "weight", "refuse_cross_clause", "require_cue_in_clause",
-        "clause_separators", "bare_and_is_a_boundary", "contrast_weight")),
-    "/assertion", *(f"/assertion/{key}" for key in (
-        "enabled", "denial_words", "denial_weight", "speculation_words", "speculation_weight", "marker_links",
-        "statement_links")),
-    "/citation_shape_sieve", "/citation_shape_sieve/enabled", "/citation_shape_sieve/reject_pattern")]
-#: what a sentence says of its own statement, and what a contrast costs: new, and one relationship may write its own
-OWN_PRECISION = {"relationships/<REL_NAME>/" + shared.removeprefix("relationship_defaults/") for shared in SHARED_PRECISION
-                 if "/assertion" in shared or shared.endswith("/contrast_weight")}
+DEFAULTS, OWN = "relationship_defaults/precision", "relationships/<REL_NAME>/precision"
+#: every setting of the four blocks, all of them bundle-wide; a relationship may write its own value of the ones in OWN_KEYS
+KEYS = {"generic_endpoint_sieve": ("generic_noun_lexicon",),
+        "licensing_cue": ("inversion_cues", "contrast_weight", "weight", "refuse_cross_clause", "require_cue_in_clause",
+                          "clause_separators", "bare_and_is_a_boundary"),
+        "assertion": ("denial_words", "denial_weight", "speculation_words", "speculation_weight", "marker_links",
+                      "statement_links"),
+        "citation_shape_sieve": ("reject_pattern",)}
+OWN_KEYS = {"generic_endpoint_sieve": KEYS["generic_endpoint_sieve"],
+            "licensing_cue": ("weight", "refuse_cross_clause", "require_cue_in_clause", "bare_and_is_a_boundary")}
+
+
+def _tree(level: str, keys: dict) -> set[str]:
+    return {level, *(f"{level}/{lever}" for lever in keys), *(f"{level}/{lever}/{key}" for lever in keys for key in keys[lever])}
+
+
+SHARED_PRECISION, OWN_PRECISION = _tree(DEFAULTS, KEYS), _tree(OWN, OWN_KEYS)
+#: what a relationship no longer writes: the switches, the window, and what is a fact of the language
+OWN_GONE = {f"{OWN}/{gone}" for gone in (
+    "generic_endpoint_sieve/enabled", "licensing_cue/enabled", "licensing_cue/cue_window_tokens", "licensing_cue/inversion_cues",
+    "licensing_cue/clause_separators", "citation_shape_sieve", "citation_shape_sieve/enabled",
+    "citation_shape_sieve/reject_pattern")}
 #: a relationship's word list with a window of tokens, which the assertion block took the place of
 GONE = {"relationships/<REL_NAME>/negation" + tail for tail in ("", "/position", "/window")}
+#: The record of a type's in-document name matching, and its override per genre.
 NAME_MATCHING = {f"ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/{slot}{key}"
                  for slot in ("document_name_matching", "document_name_matching_by_genre/<GENRE_ID>")
                  for key in ("", "/key_steps", "/min_matched_tokens", "/min_full_words", "/naming")} | {
@@ -102,37 +112,43 @@ LIST_ROWS = {"protagonist/self_reference", *(f"{tier}/stoplist" for tier in _TIE
 
 
 def test_the_surface_file_and_the_entry_grammar_carry_the_same_records():
-    old, new = _json("v6.3.54.surface.json"), _json("v6.3.56.surface.json")
+    old, new = _json("v6.3.54.surface.json"), _json("v6.3.57.surface.json")
     assert {k for k in old.keys() | new.keys() if old.get(k) != new.get(k)} == {
-        "schema_version", "source", "slots", "stats", "surfaces", "tuning_modes", "experimental"}
+        "schema_version", "source", "slots", "stats", "surfaces", "tuning_modes", "experimental", "retired"}
+    # the old name of the licensing window went with the window
+    assert [r["key"] for r in old["retired"] if r not in new["retired"]] == ["window_tokens"]
     assert old["slots"].keys() - new["slots"].keys() == {
         "gliner_label_mode", "gliner_label_aliases", "ner_models/models", "relation_model/backend",
-        "relation_model/model", "relation_model/revision", *GONE}
+        "relation_model/model", "relation_model/revision", *GONE, *OWN_GONE}
     assert new["slots"].keys() - old["slots"].keys() == {
         "ner_models/label_map", "tuned_with", "vocabulary/name_titles", "vocabulary/person_name_patterns",
         "vocabulary/initial_patterns", "vocabulary/family_name_position",
         "vocabulary/joined_initials_patterns", "vocabulary/generation_suffixes", *NAME_MATCHING, *SHARED_PRECISION, *ENTRY_NUMBERS,
-        *CAPITALS, *OWN_PRECISION,
+        *CAPITALS,
         *ENTRY_LISTS}
-    # the two levels of the precision levers say the same of each field, but for where it is read
-    for shared in SHARED_PRECISION:
-        own = new["slots"]["relationships/<REL_NAME>/" + shared.removeprefix("relationship_defaults/")]
-        assert {**own, "why": new["slots"][shared]["why"]} == new["slots"][shared]
+    # a relationship writes the settings whose right value depends on what it means, and the two levels say the same of each
+    assert {k for k in new["slots"] if k.startswith(OWN)} == OWN_PRECISION
+    for own in OWN_PRECISION:
+        shared = new["slots"][DEFAULTS + own.removeprefix(OWN)]
+        said = ("why",) if "/" in own.removeprefix(OWN + "/") else ("why", "tuning_mode_why")   # a block names its own rows
+        assert {**new["slots"][own], **{key: shared[key] for key in said}} == shared, own
     assert {**new["experimental"], "count": 0, "slots": []} == {**old["experimental"], "count": 0, "slots": []}
     assert set(new["experimental"]["slots"]) ^ set(old["experimental"]["slots"]) == {
-        s for s in SHARED_PRECISION if new["slots"][s].get("experimental")}
+        s for s in SHARED_PRECISION if new["slots"][s].get("experimental")} | {OWN + "/licensing_cue/clause_separators"}
     # what the models' labels mean is a bundle setting; which models run is the flow's
     block = {"ner_models", "ner_models/dependency_roles", "ner_models/merge", "relation_model"}
     assert {new["slots"][k]["surface"] for k in block} == {"BOOTSTRAP_ONLY", "TUNABLE"}
+    # the sieve's block was a switch when it was written as one word, and the switch had a failure code
+    sieve = f"{OWN}/generic_endpoint_sieve"
+    assert old["slots"][sieve] == {**new["slots"][sieve], "failure_modes": {"set": ["FP-PRD-UNLICENSED"]},
+                                   "tuning_mode_why": old["slots"][sieve]["tuning_mode_why"]}
     moved = {k for k in new["slots"] if k in old["slots"] and old["slots"][k] != new["slots"][k]} - block - LIST_ROWS - {
-        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights", LIST_CLAIM}
+        "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/evidence_weights", LIST_CLAIM, sieve}
     assert moved == {"agentic", "agentic/post_prompt", "agentic/pre_prompt",
                      "identity_resolution/null_prior",
                      "ontology/<SPACY_TYPE>/<DOMAIN_TYPE>/surface_policy",
                      "relationships/<REL_NAME>/formation/possessive_is_rel_marker",
-                     "relationships/<REL_NAME>/precision/citation_shape_sieve/reject_pattern",
-                     "relationships/<REL_NAME>/precision/licensing_cue/inversion_cues",
-                     "relationships/<REL_NAME>/signal_strength"}
+                     f"{OWN}/licensing_cue", "relationships/<REL_NAME>/signal_strength"}
     # the engine reads the list switch now: the record names an event it writes, and the miss that the switch cures
     assert new["slots"][LIST_CLAIM] == {**old["slots"][LIST_CLAIM], "read_events": ["sibling_vote/list_unit_member"],
                                         "failure_modes": {"enable": ["FN-PRD-CONSTRUCTION"]}}
@@ -144,7 +160,7 @@ def test_the_surface_file_and_the_entry_grammar_carry_the_same_records():
     whys = ("why", "tuning_mode_why")
     assert all({**old["slots"][k], **{w: new["slots"][k][w] for w in whys if w in new["slots"][k]}} == new["slots"][k]
                for k in moved)
-    old, new = _json("v6.3.54.entry-grammar.json"), _json("v6.3.56.entry-grammar.json")
+    old, new = _json("v6.3.54.entry-grammar.json"), _json("v6.3.57.entry-grammar.json")
     assert {k for k in old.keys() | new.keys() if old.get(k) != new.get(k)} == {
         "schema_version", "provenance", "compositions", "slots", "entry_effects"}
     # one slot per list, a stoplist's three groups apart; each says what kind of list it is
@@ -152,7 +168,7 @@ def test_the_surface_file_and_the_entry_grammar_carry_the_same_records():
     for stoplist in [path for path in paths if path.endswith(".stoplist")]:
         paths = paths - {stoplist} | {f"{stoplist}.{group}" for group in _GROUPS}
     assert {s["path"] for s in new["slots"]} == paths
-    allowed = _schema("6.3.56")["entry_adornments"]["sugars"]
+    allowed = _schema("6.3.57")["entry_adornments"]["sugars"]
     for slot in new["slots"]:
         for key in ("match", "case", "zero_determiner", "require_proper_modifier", "capture_patterns", "referent"):
             assert key not in allowed.get(slot["sugar"], {}), (slot["path"], key)
@@ -163,5 +179,20 @@ def test_the_surface_file_and_the_entry_grammar_carry_the_same_records():
     a, b = changed[1]
     assert b == {**a, "comparison": a["comparison"].replace(
         "mass >= confidence_floor.mass (no epsilon)", "mass > confidence_floor.mass (strictly greater, no epsilon)")}
-    for key, name in (("schema_sha256", "v6.3.56.yaml"), ("surface_export_sha256", "v6.3.56.surface.json")):
+    for key, name in (("schema_sha256", "v6.3.57.yaml"), ("surface_export_sha256", "v6.3.57.surface.json")):
         assert new["provenance"][key] == hashlib.sha256((SCHEMAS / name).read_bytes()).hexdigest()
+
+
+def test_every_setting_of_the_precision_blocks_is_always_required():
+    schema, switches = _schema("6.3.57"), {"enabled", "cue_window_tokens"}
+    for level, keys in ((schema["relationship_defaults"]["precision"], KEYS),
+                        (schema["relationships"]["<REL_NAME>"]["precision"], OWN_KEYS)):
+        assert {k for k in KEYS if k in level} == set(keys)
+        for lever, names in keys.items():
+            assert not switches & level[lever].keys() and set(names) <= level[lever].keys()
+    # the starting value and the rule stand in one of the two rows, and the rule is never a condition
+    for lever, names in KEYS.items():
+        for key in names:
+            rows = [r for r in (schema["relationship_defaults"]["precision"][lever][key],
+                                schema["relationships"]["<REL_NAME>"]["precision"].get(lever, {}).get(key)) if r]
+            assert [r["required"] for r in rows if "bootstrap" in r] == [True], (lever, key)

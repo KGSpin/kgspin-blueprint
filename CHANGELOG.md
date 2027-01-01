@@ -5,6 +5,32 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **The precision levers have no switch.** Schema 6.3.57 removes `enabled` from `generic_endpoint_sieve`, `licensing_cue`,
+  `assertion` and `citation_shape_sieve`, in `relationship_defaults.precision` and on a relationship, and the bare
+  `enabled | disabled` a sieve took in its place. Their lists and costs are the only settings, every one is required, and a
+  missing one is refused by name. A lever that does nothing is written with them: an empty list, or a cost of 0. A list
+  with nothing in it, and a cost of 0, ask nothing of the text.
+- **`licensing_cue.cue_window_tokens` is gone.** It counted words before a trigger word in a text with no parse, and no
+  shipped flow that reads trigger words leaves its text unparsed.
+- **What is a fact of the language is written once.** All of `assertion`, `citation_shape_sieve.reject_pattern`, and
+  `inversion_cues`, `contrast_weight` and `clause_separators` of `licensing_cue` stand in `relationship_defaults.precision`
+  alone; a relationship that writes one is refused by name. A relationship may still write its own `generic_noun_lexicon`,
+  and its own `weight`, `refuse_cross_clause`, `require_cue_in_clause` and `bare_and_is_a_boundary`.
+- A bundle at 6.3.56 is refused: 6.3.57 is the schema floor and takes the place of 6.3.56. The schema's
+  header says how a bundle moves. The 2Wiki example, whose four levers were off, writes empty lists and costs of 0; the finance
+  example (now version 6.3.57) loses the removed lines. Neither gives a different graph.
+- `fill` starts a bundle that writes no `precision` block with every list empty, and with a lost licence, a denial and a
+  supposition at their starting costs. It wrote the four switches off before.
+- Bed: CU03 shows a relationship's own generic words (it showed a relationship's own contrast phrases); LW03
+  and LW04 take their clause words from the bundle-wide list; AS77 and EV73 write costs of 0 where they switched a block
+  off. AS79, AS87, AS88, AS89 and AS91 are gone: they showed one relationship writing its own `assertion` or
+  `contrast_weight`, and AS02, AS07, AS27, AS78 and AS75 show the same sentences at the level that is left.
+  EV12 ("Rather than Jane Pell, Castrel Corporation is a subsidiary of Darvale Corporation.") loses a `bound_person` edge to
+  Jane Pell on `lorem_deep`, which its ideal graph names as absent: the contrast phrases, bundle-wide now, are asked of the
+  seven relationships of the lorem bundle that had switched them off.
+
 ### Added
 
 - **A list of names and the pairs of a sentence are switched apart (schema 6.3.56).**
@@ -13,7 +39,7 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
   6.3.20, but the engine refused a bundle that wrote it, and `type_signature` armed both. It is now a setting every
   relationship writes. The bundles here write it with the value of their `type_signature`, so they extract as before. A
   `cues` block on a relationship that arms the list only is one the engine scores, and the linter and the compiler accept it.
-  6.3.56 is the schema floor and takes the place of 6.3.55; the finance example is version 6.3.56. This needs the
+  This needs the
   kgspin-core commit that reads the setting.
 - Bed: passages LU08 to LU14 on where a list ends: with the member its first joining word brings in ("B, C and D, and E opened
   the doors" lists three). LU07, which showed the fault, now meets its expected graph, and LU13 shows the cost, a list written

@@ -1,4 +1,4 @@
-"""Schema 6.3.56: experimental fields, the relationship fields, the mentions record switch and master growth.
+"""Schema 6.3.57: experimental fields, the relationship fields, the mentions record switch and master growth.
 
 One mechanism: a schema slot carries `experimental: true` (and every slot under it is experimental), or a map slot
 carries `experimental: [key, ...]` for those keys of its key domain. A bundle carries no experimental flag of its own
@@ -29,8 +29,8 @@ from scripts.compiler import (
     rel_fields,
 )
 
-SCHEMA = ROOT / "references" / "schemas" / "v6.3.56.yaml"
-SURFACE = ROOT / "references" / "schemas" / "v6.3.56.surface.json"
+SCHEMA = ROOT / "references" / "schemas" / "v6.3.57.yaml"
+SURFACE = ROOT / "references" / "schemas" / "v6.3.57.surface.json"
 LOREM = ROOT / "references" / "beds" / "lorem" / "bundle" / "lorem.yaml"
 LOREM_COMPILED = ROOT / "references" / "beds" / "lorem" / "bundle" / "lorem.compiled.json"
 TWOWIKI = ROOT / "examples" / "twowiki.yaml"
@@ -44,14 +44,14 @@ SEAT_CHOICE = ("relationship_defaults/seat_choice", "relationships/<REL_NAME>/se
 #: The key a map slot's marker names: `sentence_distance`, a key of `seat_choice.weights`.
 KEY_MARKED = sorted(f"{s}/weights/sentence_distance" for s in SEAT_CHOICE)
 LICENSING = ("refuse_cross_clause", "require_cue_in_clause", "clause_separators", "bare_and_is_a_boundary", "weight")
-#: Every experimental field of 6.3.56 (added in 6.3.49, the timeline in 6.3.51, the licensing window's settings in
+#: Every experimental field of 6.3.57 (added in 6.3.49, the timeline in 6.3.51, the licensing window's settings in
 #: 6.3.52, the two licence weights in 6.3.53), written out by hand.
 EXPERIMENTAL_SLOTS = sorted(
     [f"relationships/<REL_NAME>/fields/{f}" for f in FIELDS]
     + ["relationships/<REL_NAME>/timeline", "relationships/<REL_NAME>/timeline/family",
        "relationships/<REL_NAME>/timeline/marks"]
     + [f"{level}/precision/licensing_cue/{k}" for level in ("relationship_defaults", "relationships/<REL_NAME>")
-       for k in LICENSING]
+       for k in LICENSING if (level, k) != ("relationships/<REL_NAME>", "clause_separators")]
     + ["relationships/<REL_NAME>/formation/clause_licence_weight"]
     + [f"{s}/sentence_window" for s in SEAT_CHOICE] + KEY_MARKED
     + ["mentions_record", "mentions_record/enabled", "mentions_record/labels"]
@@ -120,7 +120,7 @@ def test_MUST_FAIL_a_marker_other_than_true_or_a_map_slots_key_list_is_a_schema_
     for part in slot.split("/"):
         node = node[part]
     node["experimental"] = value
-    path = tmp_path / "v6.3.56.yaml"
+    path = tmp_path / "v6.3.57.yaml"
     path.write_text(yaml.safe_dump(raw, sort_keys=False, allow_unicode=True), encoding="utf-8")
     with pytest.raises(ValueError, match="the marker is `true`, or on a map slot a list of the key names it marks"):
         dictionary.load(path)
@@ -244,7 +244,9 @@ def test_the_lorem_bundle_lists_the_experimental_slots_it_writes():
                  "seat_choice.weights.sentence_distance")
         + _slots(("acquired", "advises", "competes_with", "divested", "holds_position_at", "is_subsidiary_of",
                   "offers"), "timeline")
-        + SHARED_LICENSING + ["relationships.acquired.precision.licensing_cue.weight"]
+        + SHARED_LICENSING
+        + _slots(("acquired", "advises", "bound_leader", "bound_offering", "bound_person", "bound_subsidiary",
+                  "overlap_floor_high", "overlap_floor_low"), "precision.licensing_cue.weight")
         + _slots(("acquired", "divested"), "formation.clause_licence_weight"))
     # the shared lorem bundle leaves the record off; the bed's variant bundle/variants/mentions-record switches it on
     assert compiled["mentions_record"] == {"enabled": False, "labels": ["DATE", "MONEY", "PERCENT", "TIME"]}
@@ -265,7 +267,7 @@ EXAMPLE_LISTINGS = {
     "financial.compiled.json": sorted(
         EVERY_EXAMPLE + SHARED_LICENSING + _slots(FINANCIAL, "timeline", *(f"fields.{f}" for f in FIELDS))
         + _slots(("acquired", "divested"), "formation.clause_licence_weight")),
-    "twowiki.compiled.json": TWOWIKI_SLOTS,
+    "twowiki.compiled.json": sorted(TWOWIKI_SLOTS + SHARED_LICENSING),
 }
 
 

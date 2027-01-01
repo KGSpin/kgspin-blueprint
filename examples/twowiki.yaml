@@ -1,7 +1,7 @@
 include:
 - include: linguistic/en-defaults@1.1.0
 identity:
-  bundle_schema_version: 6.3.56
+  bundle_schema_version: 6.3.57
   name: twowiki
   domain: twowiki
   domain_version: 6.3.48
@@ -747,10 +747,25 @@ ontology:
   suppress: []
 relationship_defaults:
   precision:
-    generic_endpoint_sieve: {enabled: disabled}
-    licensing_cue: {enabled: disabled}
-    assertion: {enabled: disabled}
-    citation_shape_sieve: {enabled: disabled}
+    generic_endpoint_sieve:
+      generic_noun_lexicon: []
+    licensing_cue:
+      inversion_cues: []
+      contrast_weight: 0.0
+      weight: 0.0
+      refuse_cross_clause: true
+      require_cue_in_clause: true
+      clause_separators: []
+      bare_and_is_a_boundary: false
+    assertion:
+      denial_words: []
+      denial_weight: 0.0
+      speculation_words: []
+      speculation_weight: 0.0
+      marker_links: 1
+      statement_links: 1
+    citation_shape_sieve:
+      reject_pattern: []
   seat_choice:
     list_member_seat: object
     lone_candidate_keeps_type: true

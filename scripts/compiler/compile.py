@@ -2021,8 +2021,8 @@ def _precision_list_problems(where: str, declared: dict, compiled: dict) -> list
                                 "downstream as a domain decision, and the domain made none")
             continue
         if carried is None:
-            problems.append(f"{at} declared in the instance and DROPPED from the artifact (v6.3.3 lever content) — an "
-                            "enabled sieve with no content admits everything, which is the exact ACTS-ADMITS defect "
+            problems.append(f"{at} declared in the instance and DROPPED from the artifact (v6.3.3 lever content) — a "
+                            "sieve with no content admits everything, which is the exact ACTS-ADMITS defect "
                             "this field was added to close")
             continue
         records = [e for e in written if isinstance(e, dict) and set(e) in ({"ref"}, {"not"})]
@@ -2067,22 +2067,12 @@ def _seat_choice_carry_problems(artifact: dict, source: dict) -> list[str]:
 
 
 def _precision_list(precision: object, lever: str, list_field: str) -> list | None:
-    """One lever's content list, through BOTH legal spellings of its switch.
-
-    v6.3.2 wrote the two sieves as bare enums (`generic_endpoint_sieve:
-    enabled`); v6.3.3 makes them blocks and keeps the enum legal, because a
-    version that claims to be additive may not make a conforming 6.3.2 file
-    non-conforming. So a caller asking "what is in this lexicon" must not have
-    to know which spelling the author used: the bare enum carries no list, which
-    is `None` — "the domain said nothing" — and never `[]`, which would be "the
-    domain declared an empty lexicon". Those are different facts and the whole
-    finding is that an empty one admits everything.
-    """
+    """One lever's content list as this level writes it; `None` where it writes none, which is not an empty list."""
     if not isinstance(precision, dict):
         return None
     block = precision.get(lever)
     if not isinstance(block, dict):
-        return None            # bare-enum spelling, or the lever is absent
+        return None
     value = block.get(list_field)
     return value if isinstance(value, list) else None
 

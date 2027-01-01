@@ -10,22 +10,15 @@
    ]
   },
   {
-   "name": "Harvell Corporation",
-   "type": "COMPANY",
+   "name": "GPU",
+   "type": "COMMERCIAL_OFFERING",
    "passages": [
     "CU03"
    ]
   },
   {
-   "name": "Pellam Corporation",
-   "type": "COMPANY",
-   "passages": [
-    "CU03"
-   ]
-  },
-  {
-   "name": "Castrel Corporation",
-   "type": "COMPANY",
+   "name": "Starter Kit",
+   "type": "COMMERCIAL_OFFERING",
    "passages": [
     "CU03"
    ]
@@ -34,8 +27,8 @@
  "relationships": [
   {
    "subject": "Orvik Corporation",
-   "predicate": "divested",
-   "object": "Pellam Corporation",
+   "predicate": "offers",
+   "object": "GPU",
    "passages": [
     "CU03"
    ]
@@ -43,9 +36,9 @@
  ],
  "absent_relationships": [
   {
-   "subject": "Castrel Corporation",
-   "predicate": "acquired",
-   "object": "Harvell Corporation",
+   "subject": "Orvik Corporation",
+   "predicate": "offers",
+   "object": "Starter Kit",
    "passages": [
     "CU03"
    ]

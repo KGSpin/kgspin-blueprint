@@ -15,7 +15,7 @@ from scripts.compiler import compile, conformance
 from scripts.compiler import document_name_matching as names
 
 REPO = Path(__file__).resolve().parents[2]
-SCHEMA = REPO / "references/schemas/v6.3.56.yaml"
+SCHEMA = REPO / "references/schemas/v6.3.57.yaml"
 FINANCE = REPO / "examples/financial.yaml"
 GOOD = {"key_steps": ["strip_titles", "fold_accents", "fold_case", "split_initials", "ordered_tokens", "lone_token"],
         "min_matched_tokens": 2, "min_full_words": 1, "naming": "fullest_tokens"}

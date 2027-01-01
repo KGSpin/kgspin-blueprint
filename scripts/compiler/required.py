@@ -107,8 +107,8 @@ def _starting_value(doc: dict, path: tuple) -> Any:
 
 
 def edits(doc: dict) -> list[tuple[tuple, Any]]:
-    """Every missing setting with the value the bootstrap step writes, as `(path, value)`. A precision setting that
-    stands at neither of its two levels is written once, for every relationship."""
+    """Every missing setting with the value the bootstrap step writes, as `(path, value)`. A precision setting a
+    relationship reads and finds at neither level is written once, for every relationship."""
     out: list[tuple[tuple, Any]] = []
     for path in missing(doc):
         if path[0] == "relationships" and path[2] == "precision":

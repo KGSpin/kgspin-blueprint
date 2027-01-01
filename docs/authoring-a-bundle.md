@@ -1,7 +1,7 @@
 # Authoring a bundle
 
 A bundle is one YAML file, an *instance* of the bundle schema. This guide covers the shape of an instance at schema
-6.3.56 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.56.yaml`, which
+6.3.57 and how to check it. The field-by-field reference is the schema, `references/schemas/v6.3.57.yaml`, which
 carries the full documentation of every field.
 
 Start from the example, `examples/twowiki.yaml`, and change it.
@@ -12,7 +12,7 @@ Start from the example, `examples/twowiki.yaml`, and change it.
 include:
 - include: linguistic/en-defaults@1.1.0     # the word lists the bundle reads, by reference to a language pack
 identity:
-  bundle_schema_version: 6.3.56             # the schema the file conforms to
+  bundle_schema_version: 6.3.57             # the schema the file conforms to
   name: <bundle name>
   domain: <domain>
   domain_version: 1.0.0
@@ -108,7 +108,7 @@ It inserts lines and changes nothing that is there. It does the same for a flow,
 The schema marks a field experimental on the field's own definition, with one key beside its documentation:
 
 ```yaml
-    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.56.yaml
+    when:                       # relationships.<REL_NAME>.fields.when, in references/schemas/v6.3.57.yaml
       experimental: true
       value: boolean
 ```
@@ -125,8 +125,8 @@ message.
 
 The compiled bundle lists the experimental fields a bundle writes, as dotted paths, under `experimental_fields`
 (absent when it writes none), and each compiled relationship field carries the marker, `{experimental: true}`, so
-the engine can stamp it on the values it writes. `references/schemas/v6.3.56.surface.json` lists every experimental
-field under `experimental`. At 6.3.56 they are (added in 6.3.49 unless
+the engine can stamp it on the values it writes. `references/schemas/v6.3.57.surface.json` lists every experimental
+field under `experimental`. At 6.3.57 they are (added in 6.3.49 unless
 stated):
 
 - **The sentence window**, `seat_choice.sentence_window` (in `relationship_defaults` and per relationship), and the
@@ -157,18 +157,19 @@ stated):
   become integer parts per million there (`0.85` is 850000).
 
 - **The timeline**, `relationships.<REL_NAME>.timeline` (added in 6.3.51): see the next section.
-- **The licensing window's settings**, `relationship_defaults.precision.licensing_cue` (added in 6.3.52; the engine
+- **The licence's settings**, `relationship_defaults.precision.licensing_cue` (added in 6.3.52; the engine
   read them before a schema declared them). `refuse_cross_clause` and `require_cue_in_clause`, both true to start from,
   switch off one check each: that the two names stand in one clause, and that the trigger word stands in it too. `clause_separators` lists words that open a new clause beside `;`, `:` and a dash;
   `bare_and_is_a_boundary` lets a comma or a list word ("and", "or") written there count, which also cuts a list of
-  objects apart. All four act only where `licensing_cue.enabled` is on.
+  objects apart. `clause_separators` is written bundle-wide alone; a relationship may write the other three itself. All four
+  act only where a lost licence costs something (`weight` is not 0).
 - **The contrast phrases**, `relationship_defaults.precision.licensing_cue.inversion_cues`. The English pack lists three
   (`linguistic/en@7.0.0#contrast_markers`: "rather than", "instead of", "without"). A phrase denies the words it introduces and nothing else, read from the sentence's parse. "Orvik
   Corporation acquired Harvell Corporation rather than Pellam Corporation" keeps the first purchase and denies the
   second, whichever way the engine came to it; "divested, instead of acquired, Harvell Corporation" denies `acquired`
   and keeps `divested`. A fact stated wholly inside the contrast stands. Declare phrases that come before what they set
   aside: one that comes after it ("is nowhere to be seen") introduces nothing and denies nothing. A flow that does not parse
-  (the LLM flows) reads no contrast and says so in its ledger. `cue_window_tokens` has no part in it. `licensing_cue.contrast_weight` is what a
+  (the LLM flows) reads no contrast and says so in its ledger. `licensing_cue.contrast_weight` is what a
   reading loses to it: 1 denies the reading, 0 lets it stand.
 - **What the sentence says of its own statement**, `relationship_defaults.precision.assertion` (added in 6.3.55, in place
   of `relationships.<REL_NAME>.negation`, a word list with a window of tokens). Read from the parse, one sentence at a time:
@@ -179,6 +180,7 @@ stated):
   - `marker_links` is how many links of the parse a marker may stand from a word of the statement, and `statement_links`
     how many steps the statement is followed up to the verb it completes ("it is not true that ..."). At 0 a marker must be a word
     of the statement itself, and the statement is read alone.
+  Where both weights are 0 nothing is asked of the sentence.
   A relationship that is over or still to come is **kept**: its `tense` field reads "former", "used to" and "until" as
   past, and "will" and "plans to" as future. Those words are the relationship-field data's (`past_markers`, `end_markers`,
   `future_auxiliaries`, `infinitive_markers`), so put none of them in `denial_words`: the fact would be refused before its
@@ -193,21 +195,34 @@ stated):
 
 ## The precision levers: written once, and where one relationship differs
 
-Three checks refuse or weaken a relationship: the generic-word sieve, the licensing window and the citation sieve. Their
-settings are the `precision` block. Write it once, in `relationship_defaults.precision`. A relationship writes, in its own
-`precision`, only the keys in which it differs:
+Four checks refuse or weaken a relationship: the generic-word sieve, the licensing cue, what a sentence says of its own
+statement, and the citation sieve. Their settings are the `precision` block. Write it once, in
+`relationship_defaults.precision`. A relationship writes, in its own `precision`, only the keys in which it differs, and only
+these may differ, because their right value depends on what the relationship means:
+
+| Key | Why one relationship may differ |
+|---|---|
+| `generic_endpoint_sieve.generic_noun_lexicon` | a word that is generic for one relationship is a real endpoint of another |
+| `licensing_cue.weight` | what a trigger word outside the clause is worth depends on the trigger words |
+| `licensing_cue.refuse_cross_clause`, `require_cue_in_clause`, `bare_and_is_a_boundary` | whether the relationship is stated across clauses, or of a list of objects |
+
+Everything else in the block is a fact of the language and the same for every relationship: the contrast phrases and
+their cost, the words that open a clause, all of `assertion`, and the citation shapes. On a relationship they are refused by name.
+
+There is no switch. A list with nothing in it, or a cost of 0, is a check that does nothing: `generic_noun_lexicon: []`;
+`inversion_cues: []`; `weight: 0.0`; `denial_weight: 0.0` with `speculation_weight: 0.0` (the parser's own "not" denies
+without a listed word, so an empty `denial_words` alone does not switch the denial off); `reject_pattern: []`.
 
 ```yaml
 relationship_defaults:
   precision:
-    generic_endpoint_sieve: {enabled: enabled, generic_noun_lexicon: [bandwidth, latency]}
+    generic_endpoint_sieve: {generic_noun_lexicon: [bandwidth, latency]}
     licensing_cue:
-      enabled: enabled
       inversion_cues: [{ref: linguistic/en@7.0.0#contrast_markers}]
       weight: refuse
       # ... the other keys
+    # ... assertion
     citation_shape_sieve:
-      enabled: enabled
       reject_pattern: [{ref: linguistic/global@1.0.0#citation_patterns}]
 relationships:
   acquired:
@@ -219,8 +234,8 @@ relationships:
   on a relationship **replaces** the shared list and adds nothing to it. To add a word for one relationship, write the
   reference again and the word after it.
 - A key the engine reads that stands at neither level is refused, at compile and at load, by the relationship's name and
-  the key's. Nothing is filled in. A key of a lever that is switched off is not read and may be left out.
-- The three lists (`generic_noun_lexicon`, `inversion_cues`, `reject_pattern`) take a language pack's list by `{ref}`.
+  the key's. Nothing is filled in.
+- The lists (`generic_noun_lexicon`, `inversion_cues`, `denial_words`, `speculation_words`, `reject_pattern`) take a language pack's list by `{ref}`.
   `{not: <entry>}` after it switches one entry off, by its word or its pattern's `key`, without a copy of the list:
   `inversion_cues: [{ref: linguistic/en@7.0.0#contrast_markers}, {not: without}]`. A `not` that matches nothing is
   refused. `references/common/domain/` holds lists of a field of work, taken the same way:

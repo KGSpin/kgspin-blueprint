@@ -2,9 +2,9 @@
 
 | File | What |
 |---|---|
-| `v6.3.56.yaml` | The bundle schema, version 6.3.56: every field a bundle may declare, its type, default, allowed values and documentation, and which fields are experimental. A bundle names it with `identity.bundle_schema_version: 6.3.56`. |
-| `v6.3.56.surface.json` | The same fields as a flat list, one record per field path, with the field's surface (what kind of value it is and who sets it); `experimental` lists the experimental fields, and each one's record says so. |
-| `v6.3.56.entry-grammar.json` | The grammar of list entries, `{ref}` references and includes, and the reference lists each pack contributes. |
+| `v6.3.57.yaml` | The bundle schema, version 6.3.57: every field a bundle may declare, its type, default, allowed values and documentation, and which fields are experimental. A bundle names it with `identity.bundle_schema_version: 6.3.57`. |
+| `v6.3.57.surface.json` | The same fields as a flat list, one record per field path, with the field's surface (what kind of value it is and who sets it); `experimental` lists the experimental fields, and each one's record says so. |
+| `v6.3.57.entry-grammar.json` | The grammar of list entries, `{ref}` references and includes, and the reference lists each pack contributes. |
 | `v6.3.54.yaml`, `v6.3.54.surface.json`, `v6.3.54.entry-grammar.json` | The same three files at version 6.3.54, kept as history. |
 | `PUBLIC-CHECKSUMS.json` | The sha256 of each of the schema files above and of `ea-sidecar-v1.json`. |
 | `ea-sidecar-v1.json` | Not a bundle schema: the JSON Schema of the per-run usage sidecar a consumer may write beside a run. It is outside the bundle and outside its hash. |
@@ -12,8 +12,17 @@
 These files are the schema of record. Changes are made here by pull request, and the three files of a version are changed
 together so they agree. `PUBLIC-CHECKSUMS.json` lets a reader verify the files.
 
-**Versions.** 6.3.56 is the current schema and the schema floor. It makes one field of 6.3.55 a setting a bundle must
-write, `relationships.<REL>.formation.list_unit_claim`, because the engine now reads it: a cue that heads a list of names
+**Versions.** 6.3.57 is the current schema and the schema floor. The four precision blocks (`generic_endpoint_sieve`,
+`licensing_cue`, `assertion`, `citation_shape_sieve`) lose their `enabled` switch: their lists and costs are the only
+settings, every one is required, and an empty list or a cost of 0 is the lever that does nothing.
+`licensing_cue.cue_window_tokens`, which no shipped flow read, is gone. What is a fact of the language is written in
+`relationship_defaults.precision` alone: `assertion`, `citation_shape_sieve`, and `inversion_cues`, `contrast_weight` and
+`clause_separators` of `licensing_cue`. A relationship may still write its own `generic_noun_lexicon` and its own `weight`,
+`refuse_cross_clause`, `require_cue_in_clause` and `bare_and_is_a_boundary`. A removed key, and a bundle-wide key on a
+relationship, are refused by name. The schema's header says how a 6.3.56 bundle moves.
+
+6.3.56 made one field of 6.3.55 a setting a bundle must
+write, `relationships.<REL>.formation.list_unit_claim`, because the engine reads it from there on: a cue that heads a list of names
 claims the list. Until now the engine refused a bundle that wrote it, and `type_signature` armed the list and the pairs
 of a sentence together. Now each has its own switch: `list_unit_claim` the list, `type_signature` the pairs, either
 alone, both, or neither. No field is added or removed and no other field changes. A 6.3.55 bundle moves to

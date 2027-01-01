@@ -1,8 +1,0 @@
-{
- "passage": "AS87",
- "fields": [
-  "relationships.acquired.precision.assertion.denial_words"
- ],
- "bundle_variant": "assertion-of-one-relationship",
- "note": "AS07 where the relationship writes its own words."
-}

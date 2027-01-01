@@ -1,5 +1,5 @@
 # ============================================================================
-# DOMAIN BUNDLE SCHEMA v6.3.56
+# DOMAIN BUNDLE SCHEMA v6.3.57
 #
 # The data dictionary of the domain-bundle schema: every field a bundle may
 # declare, its type, its legal values, who may change it, and what it does.
@@ -8,7 +8,7 @@
 # verify the file.
 # ============================================================================
 artifact: domain_bundle
-schema_version: "6.3.56"
+schema_version: "6.3.57"
 status: rc
 
 # ---------------------------------------------------------------------------
@@ -64,11 +64,38 @@ surface_contract: v1
 #
 #
 # DOCUMENTATION, like `surface:`: no command of this package reads
-# `tuning_mode:`. The version's `v6.3.56.surface.json` beside this file lists
+# `tuning_mode:`. The version's `v6.3.57.surface.json` beside this file lists
 # the mode per slot.
 # ---------------------------------------------------------------------------
 tuning_mode_contract: v1
 
+# ---------------------------------------------------------------------------
+# NEW IN 6.3.57 — THE PRECISION LEVERS HAVE NO SWITCH, AND ONE LEVEL EACH.
+#
+# REMOVED, in `relationship_defaults.precision` and in `relationships.<REL>.precision`:
+#   `enabled` of `generic_endpoint_sieve`, `licensing_cue`, `assertion` and
+#   `citation_shape_sieve`, and the bare enum the two sieves took in its place;
+#   `licensing_cue.cue_window_tokens`, which no shipped flow read.
+# The lists and the costs are the only settings of these blocks, and every one is
+# required. A lever that does nothing is written with them: an empty list, or a
+# cost of 0. A list with nothing in it is asked nothing, and neither is a cost of 0.
+#
+# WRITTEN BUNDLE-WIDE ALONE, in `relationship_defaults.precision`, because they are
+# facts of the language and the same for every relationship: all of `assertion`,
+# `citation_shape_sieve.reject_pattern`, and `inversion_cues`, `contrast_weight`
+# and `clause_separators` of `licensing_cue`. A relationship that writes one is
+# refused, naming it. `generic_noun_lexicon`, and `weight`, `refuse_cross_clause`,
+# `require_cue_in_clause` and `bare_and_is_a_boundary` of `licensing_cue`, depend on
+# what a relationship means: written bundle-wide, and by a relationship that differs.
+#
+# A 6.3.56 bundle moves by its version line, by deleting `enabled` and
+# `cue_window_tokens`, and, where a switch stood at `disabled`, by writing the
+# neutral settings: `generic_noun_lexicon: []`; `inversion_cues: []` with
+# `contrast_weight: 0.0` and `weight: 0.0`; `denial_words: []` and
+# `speculation_words: []` with both weights 0.0; `reject_pattern: []`.
+# (`denial_weight: 0.0` is needed: the parser's own mark, "not", denies without a
+# listed word.) No other field, type or starting value changed.
+#
 # ---------------------------------------------------------------------------
 # NEW IN 6.3.55 — EVERY SETTING THE ENGINE READS IS WRITTEN IN THE BUNDLE.
 #
@@ -307,7 +334,7 @@ tuning_mode_contract: v1
 # when the instance writes none. Where an experimental field compiles to an
 # entry of its own (each relationship field, `relationships.<REL>.fields.<FIELD>`)
 # that entry carries `experimental`, copied from this marker, so the engine can
-# stamp it on what it emits. `v6.3.56.surface.json` beside this file lists every
+# stamp it on what it emits. `v6.3.57.surface.json` beside this file lists every
 # experimental slot under its `experimental` key and on each slot's record.
 #
 # The marker's value is `true`, or on a map slot a non-empty list of key names.
@@ -954,14 +981,6 @@ legacy_key_index:
       why: "A DOMAIN WORD in a generic engine vocabulary: the value named a referent class (\"company\") where the mechanism reads the predicate's own subject types. Replaced by the types themselves (a domain type, a spaCy parent, or a list of either). both are relabelled to `COMPANY`, which on `offers` (subject_types [COMPANY]) resolves to the identical possessor set."
       ruling: "Documented in the field description."
   renamed_from:
-    - key: window_tokens
-      now: cue_window_tokens
-      under: licensing_cue
-      path: relationships.<REL_NAME>.precision.licensing_cue.window_tokens
-      since: "6.3.3"
-      legal_through: "6.3.2"
-      why: "window_tokens and sentence_size_estimate are dead\"). The two are different things in different artifacts and only one of them is alive, so v6.8's parity classifier read this live domain field as BLOCKED. The domain field is the one that moved, because the pipeline knob is dead and dead names are not renamed."
-      ruling: "WINDOW-TOKENS-NAME-COLLISION follow-on"
     - key: subject_type
       now: subject_types
       path: relationships.<REL_NAME>.subject_type
@@ -4160,53 +4179,33 @@ relationships:
         execution/_native_precision.py:139.
       description: >-
         NEW IN 6.3.2. The EDGE-SIDE precision levers as this rel reads them. FROM 6.3.55 THE BUNDLE WRITES THEM ONCE,
-        in `relationship_defaults.precision`, and a rel writes only the keys in which it differs. TWO LEVELS, ONE
-        RULE: the value of a key is the rel's own where the rel writes the key, else the bundle-wide one. A LIST the
-        rel writes REPLACES the bundle-wide list, it is not added to it; a rel that wants the shared entries and one
-        more writes the same `{ref}` and its own entry. REQUIRED at one of the two: a key the engine reads that is
-        written at neither level is refused at compile and at load, with the rel and the key named. Nothing is filled
-        in. In the order they run: the two sieves refuse a pair of endpoints; the licensing cue and the assertion
-        judge each reading.
+        in `relationship_defaults.precision`, and a rel writes only the keys in which it differs. FROM 6.3.57 it may
+        write the five keys whose right value depends on what the rel means, and no other:
+        `generic_endpoint_sieve.generic_noun_lexicon`, and `weight`, `refuse_cross_clause`, `require_cue_in_clause`
+        and `bare_and_is_a_boundary` of `licensing_cue`. What a contrast, a denial or a supposition is, which words
+        open a clause and what a citation looks like are facts of the language and are written bundle-wide alone. TWO
+        LEVELS, ONE RULE: the value of a key is the rel's own where the rel writes the key, else the bundle-wide one.
+        A LIST the rel writes REPLACES the bundle-wide list, it is not added to it; a rel that wants the shared
+        entries and one more writes the same `{ref}` and its own entry. REQUIRED at one of the two: a key the engine
+        reads that is written at neither level is refused at compile and at load, with the rel and the key named.
+        Nothing is filled in.
       generic_endpoint_sieve:
         required: true
         surface: TUNABLE
-        failure_modes:
-          set: [FP-PRD-UNLICENSED]
         tuning_mode: policy
         tuning_mode_why: >-
-          Container: `enabled` (policy) and the lexicon (local); the sieve's presence is policy.
+          Container; the lexicon (local) is its one setting.
         read_site: "relationships.<REL>.precision"
         surface_why: >-
           Read inside the precision block at flow/native_bundle.py:348.
         description: >-
           REQUIRED, here or in `relationship_defaults.precision`; a missing value is refused at compile. Refuse a
           binding whose endpoint surface is a bare generic noun (`Memory`, `Services`) rather than a named entity.
-          Ledger reason code preserved from the legacy pass. TWO SPELLINGS, both legal - the 6.3.2 bare enum (the
-          field's value IS the switch) and the 6.3.3 BLOCK below, which carries the lexicon the sieve consults. Core's
-          reader normalises the bare enum into the block's `enabled` child. NEW IN 6.3.3 the block form and
-          `generic_noun_lexicon`; an enabled sieve with an EMPTY lexicon matches nothing and admits everything, which
-          is what v6.8 measured (ACTS-ADMITS).
-        value: enum enabled | disabled
-        example: enabled
-        enabled:
-          required: true
-          bootstrap: disabled
-          surface: TUNABLE
-          failure_modes:
-            enable: [FP-PRD-UNLICENSED]
-          tuning_mode: policy
-          tuning_mode_why: >-
-            A precision sieve's switch; structural, swept.
-          read_site: "relationships.<REL>.precision"
-          surface_why: >-
-            The sieve's switch; normalised at flow/native_bundle.py:352.
-          description: >-
-            REQUIRED, here or in `relationship_defaults.precision`; a missing value is refused at compile. Whether the
-            sieve runs for this rel. Present only in the block spelling; the bare enum IS this value.
-          value: enum enabled | disabled
-          example: enabled
+          Ledger reason code preserved from the legacy pass. The list is the whole of it: with an EMPTY
+          `generic_noun_lexicon` nothing is refused. The `enabled` switch, and the bare enum in its place, are gone
+          from 6.3.57.
         generic_noun_lexicon:
-          required: {when: {enabled: [enabled]}}
+          required: true
           bootstrap: []
           surface: TUNABLE
           entry_type: words
@@ -4220,10 +4219,10 @@ relationships:
             Domain vocabulary, tuned like a stoplist; rides in the block read at
             flow/native_bundle.py:343.
           description: >-
-            NEW IN 6.3.3. REQUIRED where `enabled` is `enabled`, here or in `relationship_defaults.precision`; a
-            missing value is refused at compile. The generic nouns this rel refuses as an endpoint surface,
-            lowercased, matched against the WHOLE endpoint surface and never a substring of it. DOMAIN VOCABULARY,
-            TUNED like a stoplist. A rel for which one of the shared words is a real endpoint writes its own list. An
+            NEW IN 6.3.3. REQUIRED, here or in `relationship_defaults.precision`; a missing value is refused at
+            compile. The generic nouns this rel refuses as an endpoint surface, lowercased, matched against the WHOLE
+            endpoint surface and never a substring of it. DOMAIN VOCABULARY, TUNED like a stoplist. With no entry
+            nothing is refused. A rel for which one of the shared words is a real endpoint writes its own list. An
             entry is a word, a `{ref: <file>@<X.Y.Z>#<list>}` to a pack's word list, or `{not: <word>}`, which takes
             one referenced word out. Entries are CLASS NOUNS ONLY; an instance identifier here is a G-F gate
             violation.
@@ -4234,110 +4233,20 @@ relationships:
         surface: TUNABLE
         tuning_mode: policy
         tuning_mode_why: >-
-          Container: window and switch (policy), inversion cues (local).
+          Container: the cost of a lost licence and the clause rules (policy).
         read_site: "relationships.<REL>.precision"
         surface_why: >-
           Read inside the precision block at flow/native_bundle.py:348; consumed by
           execution/_licensing_clause_window.py:249.
         description: >-
-          REQUIRED, here or in `relationship_defaults.precision`; a missing value is refused at compile. Two checks on
-          what a sentence states. THE CONTRAST, asked of every reading of the relationship, whichever way it was
-          formed: a phrase of `inversion_cues` ("rather than", "instead of") denies a reading whose parts, its two
-          names and its relationship word, stand on both sides of the words the phrase introduces. Those words are
-          read from the sentence's parse. A denied reading loses `contrast_weight`; `weight` does not apply. A reading wholly
-          inside those words, or wholly outside them, is untouched. THE LICENCE, asked only of a reading a trigger
-          word formed, at that word: the word and both names stand in one clause; a list member stands where its
-          list's header stands. A reading that fails is worth `weight` less.
-        enabled:
-          required: true
-          bootstrap: disabled
-          surface: TUNABLE
-          failure_modes:
-            enable: [FP-PRD-UNLICENSED]
-          tuning_mode: policy
-          tuning_mode_why: >-
-            The licensing-cue sieve's switch; structural, swept.
-          read_site: "relationships.<REL>.precision"
-          surface_why: >-
-            The cue window's switch; normalised at flow/native_bundle.py:352.
-          description: >-
-            REQUIRED, here or in `relationship_defaults.precision`; a missing value is refused at compile. Whether the
-            two checks, the contrast and the licence, run for this rel.
-          value: enum enabled | disabled
-          example: enabled
-        cue_window_tokens:
-          required: {when: {enabled: [enabled]}}
-          surface: TUNABLE
-          failure_modes:
-            raise: [FP-PRD-UNLICENSED]
-            lower: [FN-PRD-BELOWFLOOR]
-          tuning_mode: policy
-          tuning_mode_why: >-
-            A window width in tokens; no probability to measure, swept.
-          read_site: "relationships.<REL>.precision"
-          surface_why: >-
-            The window width in tokens; rides in the block read at
-            flow/native_bundle.py:343.
-          description: >-
-            REQUIRED where `enabled` is `enabled`, here or in `relationship_defaults.precision`; a missing value is
-            refused at compile. NO EFFECT in a flow that parses its sentences, which is every shipped flow that reads
-            trigger words: there the parse says what a phrase of `inversion_cues` introduces. It applies only where a
-            sentence has no parse, to a reading a trigger word formed: a phrase standing within this many tokens
-            before the trigger word costs that reading its licence, whatever the phrase introduces. RENAMED IN 6.3.3
-            from `window_tokens`, which collided by name with the DEAD pipeline knob of the same name and made v6.8
-            classify this live domain field as BLOCKED. See `legacy_key_index:`.
-          value: integer >= 0
-          bootstrap: 4
-          example: 8
-        inversion_cues:
-          required: {when: {enabled: [enabled]}}
-          bootstrap: []
-          surface: TUNABLE
-          entry_type: words
-          failure_modes:
-            add: [FP-ARG-INVERTED]
-          tuning_mode: local
-          tuning_mode_why: >-
-            One cue per entry, on or off.
-          read_site: "relationships.<REL>.precision"
-          surface_why: >-
-            The contrast phrases a bundle takes from its language pack, and its choice among them; rides in the
-            precision block.
-          description: >-
-            NEW IN 6.3.3. REQUIRED where `enabled` is `enabled`, here or in `relationship_defaults.precision`; a
-            missing value is refused at compile. The contrast phrases. Each denies the words it introduces and nothing
-            else: a reading of this relationship whose parts (its two names and its relationship word) stand on both
-            sides of those words loses `contrast_weight`, whichever way it was formed, and a reading wholly inside or wholly
-            outside them stands. The words are read from the sentence's parse. Declare phrases that come before what
-            they set aside; one that comes after it introduces nothing and denies nothing. A flow that does not parse
-            cannot read what a phrase introduces and denies nothing by it; there `cue_window_tokens` applies. THE
-            PHRASES ARE A FACT OF THE LANGUAGE and stand in the language pack (`contrast_markers`); a bundle
-            references the list, `{ref: linguistic/en@7.0.0#contrast_markers}`, switches one phrase off with `{not:
-            <phrase>}`, and may add its own beside them. With NO phrases nothing is denied. Phrases, lowercased,
-            matched as contiguous token runs. Entries are GENERIC comparison language, never a named party.
-          value: list of strings, `{ref}` and `{not}` records
-          example: [{ref: "linguistic/en@7.0.0#contrast_markers"}, {not: "without"}, "as an alternative to"]
-        contrast_weight:
-          required: {when: {enabled: [enabled]}}
-          bootstrap: 1.0
-          surface: TUNABLE
-          failure_modes: {raise: [FP-ARG-INVERTED], lower: [FN-PRD-BELOWFLOOR]}
-          tuning_mode: policy
-          tuning_mode_why: >-
-            An amount of confidence no probability measures; swept.
-          declared_since: "6.3.55"
-          read_site: "relationships.<REL>.precision"
-          surface_why: >-
-            What a contrast across a reading takes off it.
-          description: >-
-            NEW IN 6.3.55. REQUIRED where `enabled` is `enabled`, here or in `relationship_defaults.precision`; a
-            missing value is refused at compile and at load. What a contrast across a reading takes off its worth, in
-            confidence (on a summed floor, in mass). At 1.0 the reading is worth 0 and reaches no floor, a floor of 0
-            included. At 0.0 a contrast costs nothing.
-          value: number >= 0
-          example: 0.5
+          REQUIRED, here or in `relationship_defaults.precision`; a missing value is refused at compile. THE LICENCE,
+          asked only of a reading a trigger word formed, at that word: the word and both names stand in one clause; a
+          list member stands where its list's header stands. A reading that fails is worth `weight` less; at a
+          `weight` of 0 nothing is asked. The other check on what a sentence states, the contrast, is written
+          bundle-wide alone, in `relationship_defaults.precision.licensing_cue`. The `enabled` switch and
+          `cue_window_tokens` are gone from 6.3.57.
         weight:
-          required: {when: {enabled: [enabled]}}
+          required: true
           bootstrap: refuse
           experimental: true
           surface: TUNABLE
@@ -4352,17 +4261,17 @@ relationships:
           surface_why: >-
             A magnitude of the lever; read by execution/_licensing_clause_window.py.
           description: >-
-            NEW IN 6.3.53. EXPERIMENTAL. REQUIRED where `enabled` is `enabled`, here or in
-            `relationship_defaults.precision`; a missing value is refused at compile. `refuse` = the reading is worth
-            0. What a lost licence takes off the worth of the reading that lost it, in confidence (on a summed floor,
-            in mass). Nothing is taken below 0, and a reading taken to 0 reaches no floor. What a contrast
-            costs is `contrast_weight`. The output keeps `confidence` (what the reading stated), `against` (what
-            was taken off) and `worth` (what is left) as three fields; `worth` is the number a consumer should
-            threshold and sort on.
+            NEW IN 6.3.53. EXPERIMENTAL. REQUIRED, here or in `relationship_defaults.precision`; a missing value is
+            refused at compile. `refuse` = the reading is worth 0; 0 = a lost licence costs nothing, and none is
+            asked. What a lost licence takes off the worth of the reading that lost it, in confidence (on a summed
+            floor, in mass). Nothing is taken below 0, and a reading taken to 0 reaches no floor. What a contrast
+            costs is `contrast_weight`. The output keeps `confidence` (what the reading stated), `against` (what was
+            taken off) and `worth` (what is left) as three fields; `worth` is the number a consumer should threshold
+            and sort on.
           value: number >= 0 OR enum refuse
           example: 0.5
         refuse_cross_clause:
-          required: {when: {enabled: [enabled]}}
+          required: true
           bootstrap: true
           experimental: true
           surface: TUNABLE
@@ -4376,14 +4285,14 @@ relationships:
           surface_why: >-
             A switch of the clause window; read by execution/_licensing_clause_window.py.
           description: >-
-            NEW IN 6.3.52. EXPERIMENTAL. REQUIRED where `enabled` is `enabled`, here or in
-            `relationship_defaults.precision`; a missing value is refused at compile. Whether a reading whose two
-            endpoints stand in different clauses loses its licence. `false` lets such a reading keep it. Clauses end
-            at `;`, `:`, a dash and the relationship's own `clause_separators`.
+            NEW IN 6.3.52. EXPERIMENTAL. REQUIRED, here or in `relationship_defaults.precision`; a missing value is
+            refused at compile. Whether a reading whose two endpoints stand in different clauses loses its licence.
+            `false` lets such a reading keep it. Clauses end at `;`, `:`, a dash and the words of `clause_separators`,
+            in `relationship_defaults.precision`.
           value: boolean
           example: false
         require_cue_in_clause:
-          required: {when: {enabled: [enabled]}}
+          required: true
           bootstrap: true
           experimental: true
           surface: TUNABLE
@@ -4397,35 +4306,13 @@ relationships:
           surface_why: >-
             A switch of the clause window; read by execution/_licensing_clause_window.py.
           description: >-
-            NEW IN 6.3.52. EXPERIMENTAL. REQUIRED where `enabled` is `enabled`, here or in
-            `relationship_defaults.precision`; a missing value is refused at compile. Whether a reading a trigger word
-            formed loses its licence when both endpoints share a clause and that word stands outside it.
+            NEW IN 6.3.52. EXPERIMENTAL. REQUIRED, here or in `relationship_defaults.precision`; a missing value is
+            refused at compile. Whether a reading a trigger word formed loses its licence when both endpoints share a
+            clause and that word stands outside it.
           value: boolean
           example: false
-        clause_separators:
-          required: {when: {enabled: [enabled]}}
-          bootstrap: []
-          experimental: true
-          surface: TUNABLE
-          failure_modes:
-            add: [FP-PRD-UNLICENSED]
-          tuning_mode: local
-          tuning_mode_why: >-
-            Domain vocabulary, one word or phrase per entry.
-          read_site: "relationships.<REL>.precision"
-          declared_since: "6.3.52"
-          surface_why: >-
-            Domain vocabulary, tuned; read by execution/_licensing_clause_window.py.
-          description: >-
-            NEW IN 6.3.52. EXPERIMENTAL. REQUIRED where `enabled` is `enabled`, here or in
-            `relationship_defaults.precision`; a missing value is refused at compile. Words that open a new clause for
-            this relationship's window, beside the fixed marks (`;`, `:`, a dash). A comma or a word that joins the
-            members of a list ("and", "or") is left out unless `bare_and_is_a_boundary` is true, because it would cut
-            a list of objects apart.
-          value: list of strings
-          example: [whereas, while]
         bare_and_is_a_boundary:
-          required: {when: {enabled: [enabled]}}
+          required: true
           bootstrap: false
           experimental: true
           surface: TUNABLE
@@ -4439,233 +4326,12 @@ relationships:
           surface_why: >-
             A switch of the clause window; read by execution/_licensing_clause_window.py.
           description: >-
-            NEW IN 6.3.52. EXPERIMENTAL. REQUIRED where `enabled` is `enabled`, here or in
-            `relationship_defaults.precision`; a missing value is refused at compile. `true` lets a comma or a list
-            word written in `clause_separators` ("and", "or") end a clause. It separates two statements joined by
-            "and", and it also cuts "acquired A and B" between A and B. It does nothing where `clause_separators`
-            names no such word.
+            NEW IN 6.3.52. EXPERIMENTAL. REQUIRED, here or in `relationship_defaults.precision`; a missing value is
+            refused at compile. `true` lets a comma or a list word written in the bundle's `clause_separators` ("and",
+            "or") end a clause for this relationship. It separates two statements joined by "and", and it also cuts
+            "acquired A and B" between A and B. It does nothing where `clause_separators` names no such word.
           value: boolean
           example: true
-      assertion:
-        required: true
-        surface: TUNABLE
-        tuning_mode: policy
-        tuning_mode_why: >-
-          Container: switch, weights and reaches (policy), words (local).
-        declared_since: "6.3.55"
-        read_site: "relationships.<REL>.precision"
-        surface_why: >-
-          What a sentence says of the readings it states: that they are not so, or only that they might be.
-        description: >-
-          NEW IN 6.3.55. REQUIRED, here or in `relationship_defaults.precision`; a missing value is refused at compile
-          and at load. Whether the sentence of a reading states it as a fact. Read from the sentence's parse, one
-          sentence at a time, for every reading, whichever way it was formed. A MARKER is the word the parser marks as
-          a negation, or an entry of `denial_words` or `speculation_words`; it speaks of a reading when it stands
-          among, or hangs on, the words that relate the reading's two names. A marker on a name denies the names
-          behind it and no others ("A, not B, acquired C"; "competitors include A and B, but not C"). A denying verb
-          that is itself denied states the fact ("did not fail to acquire"). In a sentence that is not parsed nothing
-          is read. It takes the place of `relationships.<REL_NAME>.negation`, a list of words looked for within some
-          tokens of the trigger word, which is gone: a past fact ("formerly", "no longer") is kept and marked by its
-          `tense` field.
-        enabled:
-          required: true
-          bootstrap: disabled
-          surface: TUNABLE
-          failure_modes: {enable: [FP-POL-NONASSERTED]}
-          tuning_mode: policy
-          tuning_mode_why: >-
-            A switch of the block; structural, swept.
-          declared_since: "6.3.55"
-          read_site: "relationships.<REL>.precision"
-          surface_why: >-
-            Whether a sentence that denies or only supposes a reading counts against it.
-          description: >-
-            NEW IN 6.3.55. REQUIRED, here or in `relationship_defaults.precision`; a missing value is refused at
-            compile and at load. Whether the readings of this rel are asked what their sentence says of them.
-          value: enum enabled | disabled
-          example: enabled
-        denial_words:
-          required: {when: {enabled: [enabled]}}
-          bootstrap: []
-          surface: TUNABLE
-          entry_type: words
-          failure_modes: {add: [FP-POL-NONASSERTED]}
-          tuning_mode: local
-          tuning_mode_why: >-
-            One word or phrase per entry, on or off.
-          declared_since: "6.3.55"
-          read_site: "relationships.<REL>.precision"
-          surface_why: >-
-            The words that deny a statement, beside the parser's own negation mark.
-          description: >-
-            NEW IN 6.3.55. REQUIRED where `enabled` is `enabled`, here or in `relationship_defaults.precision`; a
-            missing value is refused at compile and at load. The words and phrases that say a statement is not so
-            ("no", "failed to", "denied"). The word the parser itself marks as a negation ("not", "never", "n't")
-            needs no entry. A word that says a fact HAS ENDED ("formerly", "ceased to") does not belong here: such a
-            fact is kept and its `tense` field reads past. THE WORDS ARE A FACT OF THE LANGUAGE and stand in the
-            language pack (`negation_markers`); a bundle references the list, switches one off with `{not: <word>}`
-            and may add its own. With no entry only the parser's mark denies. Matched as whole words, whatever their
-            case.
-          value: list of strings, `{ref}` and `{not}` records
-          example: [{ref: "linguistic/en@7.0.0#negation_markers"}, {not: "denied"}]
-        denial_weight:
-          required: {when: {enabled: [enabled]}}
-          bootstrap: 1.0
-          surface: TUNABLE
-          failure_modes: {raise: [FP-POL-NONASSERTED], lower: [FN-PRD-BELOWFLOOR]}
-          tuning_mode: policy
-          tuning_mode_why: >-
-            An amount of confidence no probability measures; swept.
-          declared_since: "6.3.55"
-          read_site: "relationships.<REL>.precision"
-          surface_why: >-
-            What a denial takes off a reading.
-          description: >-
-            NEW IN 6.3.55. REQUIRED where `enabled` is `enabled`, here or in `relationship_defaults.precision`; a
-            missing value is refused at compile and at load. What a denial takes off the worth of a reading, in
-            confidence (on a summed floor, in mass). At 1.0 a denied reading is worth 0 and reaches no floor, a floor
-            of 0 included. At 0.0 a denial costs nothing.
-          value: number >= 0
-          example: 0.5
-        speculation_words:
-          required: {when: {enabled: [enabled]}}
-          bootstrap: []
-          surface: TUNABLE
-          entry_type: words
-          failure_modes: {add: [FP-POL-NONASSERTED]}
-          tuning_mode: local
-          tuning_mode_why: >-
-            One word or phrase per entry, on or off.
-          declared_since: "6.3.55"
-          read_site: "relationships.<REL>.precision"
-          surface_why: >-
-            The words that only suppose a statement.
-          description: >-
-            NEW IN 6.3.55. REQUIRED where `enabled` is `enabled`, here or in `relationship_defaults.precision`; a
-            missing value is refused at compile and at load. The words and phrases that say a statement might be so,
-            or would be on a condition ("may", "could", "would", "if", "considering"). A word that says a fact WILL BE
-            ("will", "agreed to") does not belong here: such a fact is kept and its `tense` field reads future. The
-            words stand in the language pack (`speculation_markers`), as `denial_words` do. With no entry nothing is
-            read as supposed.
-          value: list of strings, `{ref}` and `{not}` records
-          example: [{ref: "linguistic/en@7.0.0#speculation_markers"}, {not: "would"}]
-        speculation_weight:
-          required: {when: {enabled: [enabled]}}
-          bootstrap: 1.0
-          surface: TUNABLE
-          failure_modes: {raise: [FP-POL-NONASSERTED], lower: [FN-PRD-BELOWFLOOR]}
-          tuning_mode: policy
-          tuning_mode_why: >-
-            An amount of confidence no probability measures; swept.
-          declared_since: "6.3.55"
-          read_site: "relationships.<REL>.precision"
-          surface_why: >-
-            What a supposition takes off a reading.
-          description: >-
-            NEW IN 6.3.55. REQUIRED where `enabled` is `enabled`, here or in `relationship_defaults.precision`; a
-            missing value is refused at compile and at load. What a supposition takes off the worth of a reading, as
-            `denial_weight` does for a denial. A reading that is denied and supposed loses `denial_weight` alone.
-          value: number >= 0
-          example: 0.5
-        marker_links:
-          required: {when: {enabled: [enabled]}}
-          bootstrap: 1
-          surface: TUNABLE
-          failure_modes: {raise: [FP-POL-NONASSERTED], lower: [FN-PRD-BELOWFLOOR]}
-          tuning_mode: policy
-          tuning_mode_why: >-
-            A reach in links of the parse; swept.
-          declared_since: "6.3.55"
-          read_site: "relationships.<REL>.precision"
-          surface_why: >-
-            How far along the parse a marker may hang from the words it speaks of.
-          description: >-
-            NEW IN 6.3.55. REQUIRED where `enabled` is `enabled`, here or in `relationship_defaults.precision`; a
-            missing value is refused at compile and at load. How many links of the sentence's parse may join a marker
-            to the statement it speaks of. 1 = it hangs on a word of the statement ("did <not> acquire"). Raised, a
-            marker of a neighbouring word reaches it too. 0 = only a listed verb that is itself a word of the
-            statement counts ("<failed to> acquire").
-          value: integer >= 0
-          example: 2
-        statement_links:
-          required: {when: {enabled: [enabled]}}
-          bootstrap: 1
-          surface: TUNABLE
-          failure_modes: {raise: [FP-POL-NONASSERTED], lower: [FN-PRD-BELOWFLOOR]}
-          tuning_mode: policy
-          tuning_mode_why: >-
-            A reach in links of the parse; swept.
-          declared_since: "6.3.55"
-          read_site: "relationships.<REL>.precision"
-          surface_why: >-
-            How far up the parse a statement is read as part of another.
-          description: >-
-            NEW IN 6.3.55. REQUIRED where `enabled` is `enabled`, here or in `relationship_defaults.precision`; a
-            missing value is refused at compile and at load. How many statements above the reading's own are read with
-            it: the verb it completes ("it is not <true> that A acquired B") or the verb its noun is the subject of
-            ("the divestiture of A by B did not <occur>"). 0 = only the words that join the reading's names and its
-            relationship word.
-          value: integer >= 0
-          example: 0
-      citation_shape_sieve:
-        required: true
-        surface: TUNABLE
-        failure_modes:
-          set: [FP-LAY-NONCONTENT]
-        tuning_mode: policy
-        tuning_mode_why: >-
-          Container: `enabled` (policy) and `reject_pattern` (local); the sieve's presence is policy.
-        read_site: "relationships.<REL>.precision"
-        surface_why: >-
-          Read inside the precision block at flow/native_bundle.py:348.
-        description: >-
-          REQUIRED, here or in `relationship_defaults.precision`; a missing value is refused at compile. Refuse a
-          binding whose endpoint carries a citation shape (`X et al`, a reference-list residue). These are never
-          entities of the domain and were the fourth class of that diagnosis. TWO SPELLINGS, both legal - the 6.3.2
-          bare enum and the 6.3.3 BLOCK below, exactly as `generic_endpoint_sieve`. NEW IN 6.3.3 the block form and
-          `reject_pattern`; an enabled sieve with NO patterns rejects nothing.
-        value: enum enabled | disabled
-        example: enabled
-        enabled:
-          required: true
-          bootstrap: disabled
-          surface: TUNABLE
-          failure_modes:
-            enable: [FP-LAY-NONCONTENT]
-          tuning_mode: policy
-          tuning_mode_why: >-
-            A precision sieve's switch; structural, swept.
-          read_site: "relationships.<REL>.precision"
-          surface_why: >-
-            The sieve's switch; normalised at flow/native_bundle.py:352.
-          description: >-
-            REQUIRED, here or in `relationship_defaults.precision`; a missing value is refused at compile. Whether the
-            sieve runs for this rel. Present only in the block spelling; the bare enum IS this value.
-          value: enum enabled | disabled
-          example: enabled
-        reject_pattern:
-          required: {when: {enabled: [enabled]}}
-          bootstrap: []
-          surface: TUNABLE
-          entry_type: pattern
-          failure_modes:
-            set: [FP-LAY-NONCONTENT]
-          tuning_mode: local
-          tuning_mode_why: >-
-            One pattern per entry, on or off; the editor's list.
-          read_site: "relationships.<REL>.precision"
-          surface_why: >-
-            The citation shapes a bundle takes from the language-independent pack, and its choice among them; rides in
-            the precision block.
-          description: >-
-            NEW IN 6.3.3. REQUIRED where `enabled` is `enabled`, here or in `relationship_defaults.precision`; a
-            missing value is refused at compile. The citation SHAPES an endpoint surface is refused for: regular
-            expressions, looked for anywhere in the surface, ignoring case. FROM 6.3.55 an entry is a pattern record,
-            as in every pattern list: `{key, pattern, meaning, enabled?}`, or a `{ref: <file>@<X.Y.Z>#<list>}` to a
-            pack's pattern list (`citation_patterns` of the global pack), or `{not: <key>}`, which takes one
-            referenced pattern out. A pattern that does not compile is refused.
-          value: list of {key, pattern, meaning, enabled?} records, `{ref}` and `{not}` records
-          example: [{ref: "linguistic/global@1.0.0#citation_patterns"}]
     self_loop:
       required: true
       bootstrap: refuse
@@ -6780,6 +6446,7 @@ embedded_master_factors:
     example: {arxiv_paper: {common_alias_penalty: {value: 0.5, lineage: bootstrap}}}
 
 relationship_defaults:
+  required: true
   surface: TUNABLE
   tuning_mode: policy
   tuning_mode_why: >-
@@ -6788,10 +6455,11 @@ relationship_defaults:
   read_site: "Documented in the field description."
   surface_why: >-
     Defaults every predicate reads unless its own block overrides them.
-  description: "NEW IN 6.3.45. The defaults every predicate's `relationships.<REL_NAME>` block inherits, carried as the top-level `relationship_defaults` key of the compiled artifact. It holds `precision` (from 6.3.55) and `seat_choice`; a predicate's own block overrides either key by key."
-  value: "map {seat_choice?, precision?}"
-  example: {seat_choice: {weights: {role: {value: 1.0}}}, precision: {generic_endpoint_sieve: {enabled: disabled}}}
+  description: "NEW IN 6.3.45. REQUIRED. The defaults every predicate's `relationships.<REL_NAME>` block inherits, carried as the top-level `relationship_defaults` key of the compiled artifact. It holds `precision` (from 6.3.55) and `seat_choice`; a predicate's own block overrides, key by key, those of either that a relationship may write."
+  value: "map {precision, seat_choice?}"
+  example: {seat_choice: {weights: {role: {value: 1.0}}}, precision: {generic_endpoint_sieve: {generic_noun_lexicon: []}}}
   precision:
+    required: true
     surface: TUNABLE
     tuning_mode: policy
     tuning_mode_why: >-
@@ -6800,18 +6468,22 @@ relationship_defaults:
     declared_since: "6.3.55"
     read_site: "relationship_defaults.precision"
     surface_why: >-
-      What every relationship's edge-side levers read, unless its own block overrides a key.
+      What every relationship's edge-side levers read, unless its own block writes one of the keys it may write.
     description: >-
-      NEW IN 6.3.55. The EDGE-SIDE precision levers, written once for every relationship. A relationship reads each
-      key from here unless its own `relationships.<REL_NAME>.precision` writes the key; a list it writes there
-      replaces the one here. A key the engine reads that a relationship finds at neither level is refused at compile
-      and at load. What each lever does is said at `relationships.<REL_NAME>.precision`.
+      NEW IN 6.3.55. REQUIRED. The EDGE-SIDE precision levers, written once for every relationship. A relationship
+      reads each key from here; the few it may write itself, in its own `relationships.<REL_NAME>.precision`, take the
+      place of the ones here, a list included. A key the engine reads that a relationship finds at neither level is
+      refused at compile and at load. THREE THINGS ARE FACTS OF THE LANGUAGE and are written here alone, from 6.3.57:
+      the contrast and the words that open a clause (`licensing_cue`: `inversion_cues`, `contrast_weight`,
+      `clause_separators`), what a denial or a supposition costs (`assertion`), and the shape of a citation
+      (`citation_shape_sieve`). A relationship that writes one of them is refused, by name. The generic nouns and the
+      licence depend on what a relationship means; what those keys do is said at `relationships.<REL_NAME>.precision`.
+      NO SWITCH: an empty list, or a cost of 0, is a lever that does nothing.
     generic_endpoint_sieve:
       surface: TUNABLE
-      failure_modes: {set: [FP-PRD-UNLICENSED]}
       tuning_mode: policy
       tuning_mode_why: >-
-        Container: `enabled` (policy) and the lexicon (local); the sieve's presence is policy.
+        Container; the lexicon (local) is its one setting.
       declared_since: "6.3.55"
       read_site: "relationship_defaults.precision"
       surface_why: >-
@@ -6819,23 +6491,6 @@ relationship_defaults:
       description: >-
         NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.generic_endpoint_sieve`, which
         says what it does. Every relationship that does not write the key reads this one.
-      value: enum enabled | disabled
-      example: enabled
-      enabled:
-        surface: TUNABLE
-        failure_modes: {enable: [FP-PRD-UNLICENSED]}
-        tuning_mode: policy
-        tuning_mode_why: >-
-          A precision sieve's switch; structural, swept.
-        declared_since: "6.3.55"
-        read_site: "relationship_defaults.precision"
-        surface_why: >-
-          Read for every relationship that does not write the key itself.
-        description: >-
-          NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.generic_endpoint_sieve.enabled`,
-          which says what it does. Every relationship that does not write the key reads this one.
-        value: enum enabled | disabled
-        example: enabled
       generic_noun_lexicon:
         surface: TUNABLE
         entry_type: words
@@ -6854,49 +6509,25 @@ relationship_defaults:
         value: list of strings, `{ref}` and `{not}` records
         example: [memory, services, solutions, products, technologies]
     licensing_cue:
+      required: true
       surface: TUNABLE
       tuning_mode: policy
       tuning_mode_why: >-
-        Container: window and switch (policy), inversion cues (local).
+        Container: costs and clause rules (policy), contrast phrases and clause words (local).
       declared_since: "6.3.55"
       read_site: "relationship_defaults.precision"
       surface_why: >-
-        Read for every relationship that does not write the key itself.
+        The contrast, and the bundle-wide value of the licence.
       description: >-
-        NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.licensing_cue`, which says what it
-        does. Every relationship that does not write the key reads this one.
-      enabled:
-        surface: TUNABLE
-        failure_modes: {enable: [FP-PRD-UNLICENSED]}
-        tuning_mode: policy
-        tuning_mode_why: >-
-          The licensing-cue sieve's switch; structural, swept.
-        declared_since: "6.3.55"
-        read_site: "relationship_defaults.precision"
-        surface_why: >-
-          Read for every relationship that does not write the key itself.
-        description: >-
-          NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.licensing_cue.enabled`, which
-          says what it does. Every relationship that does not write the key reads this one.
-        value: enum enabled | disabled
-        example: enabled
-      cue_window_tokens:
-        surface: TUNABLE
-        failure_modes: {raise: [FP-PRD-UNLICENSED], lower: [FN-PRD-BELOWFLOOR]}
-        tuning_mode: policy
-        tuning_mode_why: >-
-          A window width in tokens; no probability to measure, swept.
-        declared_since: "6.3.55"
-        read_site: "relationship_defaults.precision"
-        surface_why: >-
-          Read for every relationship that does not write the key itself.
-        description: >-
-          NEW IN 6.3.55. The bundle-wide value of
-          `relationships.<REL_NAME>.precision.licensing_cue.cue_window_tokens`, which says what it does. Every
-          relationship that does not write the key reads this one.
-        value: integer >= 0
-        example: 8
+        NEW IN 6.3.55. REQUIRED. Two checks on what a sentence states. THE CONTRAST, asked of every reading of every
+        relationship, whichever way it was formed: a phrase of `inversion_cues` ("rather than", "instead of") denies a
+        reading whose parts, its two names and its relationship word, stand on both sides of the words the phrase
+        introduces. Those words are read from the sentence's parse. A denied reading loses `contrast_weight`; `weight`
+        does not apply. A reading wholly inside those words, or wholly outside them, is untouched. THE LICENCE, which
+        a relationship may set for itself, is described at `relationships.<REL_NAME>.precision.licensing_cue`.
       inversion_cues:
+        required: true
+        bootstrap: []
         surface: TUNABLE
         entry_type: words
         failure_modes: {add: [FP-ARG-INVERTED]}
@@ -6906,13 +6537,25 @@ relationship_defaults:
         declared_since: "6.3.55"
         read_site: "relationship_defaults.precision"
         surface_why: >-
-          Read for every relationship that does not write the key itself.
+          The contrast phrases a bundle takes from its language pack, and its choice among them; rides in the
+          precision block.
         description: >-
-          NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.licensing_cue.inversion_cues`,
-          which says what it does. Every relationship that does not write the key reads this one.
+          NEW IN 6.3.3. REQUIRED; a missing value is refused at compile and at load. FROM 6.3.57 IT IS WRITTEN HERE
+          ALONE, once for every relationship. The contrast phrases. Each denies the words it introduces and nothing
+          else: a reading whose parts (its two names and its relationship word) stand on both sides of those words
+          loses `contrast_weight`, whichever way it was formed, and a reading wholly inside or wholly outside them
+          stands. The words are read from the sentence's parse. Declare phrases that come before what they set aside;
+          one that comes after it introduces nothing and denies nothing. A flow that does not parse cannot read what a
+          phrase introduces and denies nothing by it. THE PHRASES ARE A FACT OF THE LANGUAGE and stand in the language
+          pack (`contrast_markers`); a bundle references the list, `{ref: linguistic/en@7.0.0#contrast_markers}`,
+          switches one phrase off with `{not: <phrase>}`, and may add its own beside them. With NO phrases nothing is
+          denied. Phrases, lowercased, matched as contiguous token runs. Entries are GENERIC comparison language,
+          never a named party.
         value: list of strings, `{ref}` and `{not}` records
         example: [{ref: linguistic/en@7.0.0#contrast_markers}, {not: without}, as an alternative to]
       contrast_weight:
+        required: true
+        bootstrap: 1.0
         surface: TUNABLE
         failure_modes: {raise: [FP-ARG-INVERTED], lower: [FN-PRD-BELOWFLOOR]}
         tuning_mode: policy
@@ -6921,10 +6564,12 @@ relationship_defaults:
         declared_since: "6.3.55"
         read_site: "relationship_defaults.precision"
         surface_why: >-
-          Read for every relationship that does not write the key itself.
+          What a contrast across a reading takes off it.
         description: >-
-          NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.licensing_cue.contrast_weight`,
-          which says what it does. Every relationship that does not write the key reads this one.
+          NEW IN 6.3.55. REQUIRED; a missing value is refused at compile and at load. FROM 6.3.57 IT IS WRITTEN HERE
+          ALONE, once for every relationship. What a contrast across a reading takes off its worth, in confidence (on
+          a summed floor, in mass). At 1.0 the reading is worth 0 and reaches no floor, a floor of 0 included. At 0.0
+          a contrast costs nothing.
         value: number >= 0
         example: 0.5
       weight:
@@ -6978,20 +6623,23 @@ relationship_defaults:
         value: boolean
         example: false
       clause_separators:
+        required: true
+        bootstrap: []
         surface: TUNABLE
         failure_modes: {add: [FP-PRD-UNLICENSED]}
         experimental: true
         tuning_mode: local
         tuning_mode_why: >-
-          Domain vocabulary, one word or phrase per entry.
+          One word or phrase per entry, on or off.
         declared_since: "6.3.55"
         read_site: "relationship_defaults.precision"
         surface_why: >-
-          Read for every relationship that does not write the key itself.
+          The words of the language that open a clause; read by execution/_licensing_clause_window.py.
         description: >-
-          NEW IN 6.3.55. The bundle-wide value of
-          `relationships.<REL_NAME>.precision.licensing_cue.clause_separators`, which says what it does. Every
-          relationship that does not write the key reads this one.
+          NEW IN 6.3.52. EXPERIMENTAL. REQUIRED; a missing value is refused at compile and at load. FROM 6.3.57 IT IS
+          WRITTEN HERE ALONE, once for every relationship. Words that open a new clause, beside the fixed marks (`;`,
+          `:`, a dash). A comma or a word that joins the members of a list ("and", "or") is left out for every
+          relationship whose `bare_and_is_a_boundary` is false, because it would cut a list of objects apart.
         value: list of strings
         example: [whereas, while]
       bare_and_is_a_boundary:
@@ -7012,33 +6660,29 @@ relationship_defaults:
         value: boolean
         example: true
     assertion:
+      required: true
       surface: TUNABLE
       tuning_mode: policy
       tuning_mode_why: >-
-        Container: switch, weights and reaches (policy), words (local).
+        Container: weights and reaches (policy), words (local).
       declared_since: "6.3.55"
       read_site: "relationship_defaults.precision"
       surface_why: >-
-        Read for every relationship that does not write the key itself.
+        What a sentence says of the readings it states: that they are not so, or only that they might be.
       description: >-
-        NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.assertion`, which says what it
-        does. Every relationship that does not write the key reads this one.
-      enabled:
-        surface: TUNABLE
-        failure_modes: {enable: [FP-POL-NONASSERTED]}
-        tuning_mode: policy
-        tuning_mode_why: >-
-          A switch of the block; structural, swept.
-        declared_since: "6.3.55"
-        read_site: "relationship_defaults.precision"
-        surface_why: >-
-          Read for every relationship that does not write the key itself.
-        description: >-
-          NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.assertion.enabled`, which says
-          what it does. Every relationship that does not write the key reads this one.
-        value: enum enabled | disabled
-        example: enabled
+        NEW IN 6.3.55. REQUIRED; a missing value is refused at compile and at load. FROM 6.3.57 IT IS WRITTEN HERE
+        ALONE, once for every relationship. Whether the sentence of a reading states it as a fact. Read from the
+        sentence's parse, one sentence at a time, for every reading, whichever way it was formed. A MARKER is the word
+        the parser marks as a negation, or an entry of `denial_words` or `speculation_words`; it speaks of a reading
+        when it stands among, or hangs on, the words that relate the reading's two names. A marker on a name denies
+        the names behind it and no others ("A, not B, acquired C"; "competitors include A and B, but not C"). A
+        denying verb that is itself denied states the fact ("did not fail to acquire"). In a sentence that is not
+        parsed nothing is read. It takes the place of `relationships.<REL_NAME>.negation`, a list of words looked for
+        within some tokens of the trigger word, which is gone: a past fact ("formerly", "no longer") is kept and
+        marked by its `tense` field. Where both weights are 0 nothing is asked.
       denial_words:
+        required: true
+        bootstrap: []
         surface: TUNABLE
         entry_type: words
         failure_modes: {add: [FP-POL-NONASSERTED]}
@@ -7048,13 +6692,20 @@ relationship_defaults:
         declared_since: "6.3.55"
         read_site: "relationship_defaults.precision"
         surface_why: >-
-          Read for every relationship that does not write the key itself.
+          The words that deny a statement, beside the parser's own negation mark.
         description: >-
-          NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.assertion.denial_words`, which
-          says what it does. Every relationship that does not write the key reads this one.
+          NEW IN 6.3.55. REQUIRED; a missing value is refused at compile and at load. FROM 6.3.57 IT IS WRITTEN HERE
+          ALONE, once for every relationship. The words and phrases that say a statement is not so ("no", "failed to",
+          "denied"). The word the parser itself marks as a negation ("not", "never", "n't") needs no entry. A word
+          that says a fact HAS ENDED ("formerly", "ceased to") does not belong here: such a fact is kept and its
+          `tense` field reads past. THE WORDS ARE A FACT OF THE LANGUAGE and stand in the language pack
+          (`negation_markers`); a bundle references the list, switches one off with `{not: <word>}` and may add its
+          own. With no entry only the parser's mark denies. Matched as whole words, whatever their case.
         value: list of strings, `{ref}` and `{not}` records
         example: [{ref: "linguistic/en@7.0.0#negation_markers"}, {not: "denied"}]
       denial_weight:
+        required: true
+        bootstrap: 1.0
         surface: TUNABLE
         failure_modes: {raise: [FP-POL-NONASSERTED], lower: [FN-PRD-BELOWFLOOR]}
         tuning_mode: policy
@@ -7063,13 +6714,17 @@ relationship_defaults:
         declared_since: "6.3.55"
         read_site: "relationship_defaults.precision"
         surface_why: >-
-          Read for every relationship that does not write the key itself.
+          What a denial takes off a reading.
         description: >-
-          NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.assertion.denial_weight`, which
-          says what it does. Every relationship that does not write the key reads this one.
+          NEW IN 6.3.55. REQUIRED; a missing value is refused at compile and at load. FROM 6.3.57 IT IS WRITTEN HERE
+          ALONE, once for every relationship. What a denial takes off the worth of a reading, in confidence (on a
+          summed floor, in mass). At 1.0 a denied reading is worth 0 and reaches no floor, a floor of 0 included. At
+          0.0 a denial costs nothing.
         value: number >= 0
         example: 0.5
       speculation_words:
+        required: true
+        bootstrap: []
         surface: TUNABLE
         entry_type: words
         failure_modes: {add: [FP-POL-NONASSERTED]}
@@ -7079,13 +6734,18 @@ relationship_defaults:
         declared_since: "6.3.55"
         read_site: "relationship_defaults.precision"
         surface_why: >-
-          Read for every relationship that does not write the key itself.
+          The words that only suppose a statement.
         description: >-
-          NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.assertion.speculation_words`,
-          which says what it does. Every relationship that does not write the key reads this one.
+          NEW IN 6.3.55. REQUIRED; a missing value is refused at compile and at load. FROM 6.3.57 IT IS WRITTEN HERE
+          ALONE, once for every relationship. The words and phrases that say a statement might be so, or would be on a
+          condition ("may", "could", "would", "if", "considering"). A word that says a fact WILL BE ("will", "agreed
+          to") does not belong here: such a fact is kept and its `tense` field reads future. The words stand in the
+          language pack (`speculation_markers`), as `denial_words` do. With no entry nothing is read as supposed.
         value: list of strings, `{ref}` and `{not}` records
         example: [{ref: "linguistic/en@7.0.0#speculation_markers"}, {not: "would"}]
       speculation_weight:
+        required: true
+        bootstrap: 1.0
         surface: TUNABLE
         failure_modes: {raise: [FP-POL-NONASSERTED], lower: [FN-PRD-BELOWFLOOR]}
         tuning_mode: policy
@@ -7094,13 +6754,16 @@ relationship_defaults:
         declared_since: "6.3.55"
         read_site: "relationship_defaults.precision"
         surface_why: >-
-          Read for every relationship that does not write the key itself.
+          What a supposition takes off a reading.
         description: >-
-          NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.assertion.speculation_weight`,
-          which says what it does. Every relationship that does not write the key reads this one.
+          NEW IN 6.3.55. REQUIRED; a missing value is refused at compile and at load. FROM 6.3.57 IT IS WRITTEN HERE
+          ALONE, once for every relationship. What a supposition takes off the worth of a reading, as `denial_weight`
+          does for a denial. A reading that is denied and supposed loses `denial_weight` alone.
         value: number >= 0
         example: 0.5
       marker_links:
+        required: true
+        bootstrap: 1
         surface: TUNABLE
         failure_modes: {raise: [FP-POL-NONASSERTED], lower: [FN-PRD-BELOWFLOOR]}
         tuning_mode: policy
@@ -7109,13 +6772,18 @@ relationship_defaults:
         declared_since: "6.3.55"
         read_site: "relationship_defaults.precision"
         surface_why: >-
-          Read for every relationship that does not write the key itself.
+          How far along the parse a marker may hang from the words it speaks of.
         description: >-
-          NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.assertion.marker_links`, which
-          says what it does. Every relationship that does not write the key reads this one.
+          NEW IN 6.3.55. REQUIRED; a missing value is refused at compile and at load. FROM 6.3.57 IT IS WRITTEN HERE
+          ALONE, once for every relationship. How many links of the sentence's parse may join a marker to the
+          statement it speaks of. 1 = it hangs on a word of the statement ("did <not> acquire"). Raised, a marker of a
+          neighbouring word reaches it too. 0 = only a listed verb that is itself a word of the statement counts
+          ("<failed to> acquire").
         value: integer >= 0
         example: 2
       statement_links:
+        required: true
+        bootstrap: 1
         surface: TUNABLE
         failure_modes: {raise: [FP-POL-NONASSERTED], lower: [FN-PRD-BELOWFLOOR]}
         tuning_mode: policy
@@ -7124,43 +6792,31 @@ relationship_defaults:
         declared_since: "6.3.55"
         read_site: "relationship_defaults.precision"
         surface_why: >-
-          Read for every relationship that does not write the key itself.
+          How far up the parse a statement is read as part of another.
         description: >-
-          NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.assertion.statement_links`,
-          which says what it does. Every relationship that does not write the key reads this one.
+          NEW IN 6.3.55. REQUIRED; a missing value is refused at compile and at load. FROM 6.3.57 IT IS WRITTEN HERE
+          ALONE, once for every relationship. How many statements above the reading's own are read with it: the verb
+          it completes ("it is not <true> that A acquired B") or the verb its noun is the subject of ("the divestiture
+          of A by B did not <occur>"). 0 = only the words that join the reading's names and its relationship word.
         value: integer >= 0
         example: 0
     citation_shape_sieve:
+      required: true
       surface: TUNABLE
-      failure_modes: {set: [FP-LAY-NONCONTENT]}
       tuning_mode: policy
       tuning_mode_why: >-
-        Container: `enabled` (policy) and `reject_pattern` (local); the sieve's presence is policy.
+        Container; the pattern list (local) is its one setting.
       declared_since: "6.3.55"
       read_site: "relationship_defaults.precision"
       surface_why: >-
-        Read for every relationship that does not write the key itself.
+        The citation shapes no endpoint may have.
       description: >-
-        NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.citation_shape_sieve`, which says
-        what it does. Every relationship that does not write the key reads this one.
-      value: enum enabled | disabled
-      example: enabled
-      enabled:
-        surface: TUNABLE
-        failure_modes: {enable: [FP-LAY-NONCONTENT]}
-        tuning_mode: policy
-        tuning_mode_why: >-
-          A precision sieve's switch; structural, swept.
-        declared_since: "6.3.55"
-        read_site: "relationship_defaults.precision"
-        surface_why: >-
-          Read for every relationship that does not write the key itself.
-        description: >-
-          NEW IN 6.3.55. The bundle-wide value of `relationships.<REL_NAME>.precision.citation_shape_sieve.enabled`,
-          which says what it does. Every relationship that does not write the key reads this one.
-        value: enum enabled | disabled
-        example: enabled
+        NEW IN 6.3.55. REQUIRED. FROM 6.3.57 IT IS WRITTEN HERE ALONE, once for every relationship. Refuse a binding
+        whose endpoint carries a citation shape (`X et al`, a reference-list residue). These are never entities of the
+        domain. The list is the whole of it: with NO patterns nothing is refused.
       reject_pattern:
+        required: true
+        bootstrap: []
         surface: TUNABLE
         entry_type: pattern
         failure_modes: {set: [FP-LAY-NONCONTENT]}
@@ -7170,11 +6826,15 @@ relationship_defaults:
         declared_since: "6.3.55"
         read_site: "relationship_defaults.precision"
         surface_why: >-
-          Read for every relationship that does not write the key itself.
+          The citation shapes a bundle takes from the language-independent pack, and its choice among them; rides in
+          the precision block.
         description: >-
-          NEW IN 6.3.55. The bundle-wide value of
-          `relationships.<REL_NAME>.precision.citation_shape_sieve.reject_pattern`, which says what it does. Every
-          relationship that does not write the key reads this one.
+          NEW IN 6.3.3. REQUIRED; a missing value is refused at compile and at load. FROM 6.3.57 IT IS WRITTEN HERE
+          ALONE, once for every relationship. The citation SHAPES an endpoint surface is refused for: regular
+          expressions, looked for anywhere in the surface, ignoring case. FROM 6.3.55 an entry is a pattern record, as
+          in every pattern list: `{key, pattern, meaning, enabled?}`, or a `{ref: <file>@<X.Y.Z>#<list>}` to a pack's
+          pattern list (`citation_patterns` of the global pack), or `{not: <key>}`, which takes one referenced pattern
+          out. A pattern that does not compile is refused. With no pattern nothing is refused.
         value: >-
           list of {key, pattern, meaning, enabled?} records, `{ref}` and `{not}` records
         example: [{ref: linguistic/global@1.0.0#citation_patterns}]

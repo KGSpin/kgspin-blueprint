@@ -37,11 +37,12 @@ ARCHIVE_DIR = REPO_ROOT / "references" / "schemas"
 #: second — and the entry below is how that move is made explicit rather than
 #: implied.
 FROZEN_ARCHIVES: dict[str, str] = {
-    # The current schema and the schema floor: it names every setting a bundle must write (`required:`) with the value the
-    # bootstrap writes there. 6.3.56 marks `formation.list_unit_claim`, which the engine now reads, `required:`; 6.3.55
-    # (c56f41e118b81b9b8a397d89fb3d0a6ca2db1e4f12ffc760d59ce6e6afb366c9) was the first with those marks and is no longer
-    # shipped. 6.3.54 ships beside it as history.
-    "v6.3.56.yaml": "2dbde523a6115bdfb200de2fdd28adb474cfc8989decd5611ba753f0cf189e1a",
+    # The current schema and the schema floor: the precision levers have no switch, and each of their settings has the level it
+    # belongs to. 6.3.56 (2dbde523a6115bdfb200de2fdd28adb474cfc8989decd5611ba753f0cf189e1a) marked
+    # `formation.list_unit_claim`, which the engine reads, `required:`, and 6.3.55
+    # (c56f41e118b81b9b8a397d89fb3d0a6ca2db1e4f12ffc760d59ce6e6afb366c9) was the first to name every setting a bundle must
+    # write with the value the bootstrap writes there. Neither is shipped any longer. 6.3.54 ships beside it as history.
+    "v6.3.57.yaml": "af55a8b3ca5311d87d928e99ba36a81d3a2784a3411832e15a80e970061f418a",
     # 6.3.54 adds the stoplist's `match: last_word` to 6.3.53 and corrects the failure
     # codes of eleven of its fields
     # (12ccaef2dbeab7adbbb2781dc1dfbf0e377fd41e38b9e4842cb9ad8eb09288d4). 6.3.53 added the two licence weights to 6.3.52

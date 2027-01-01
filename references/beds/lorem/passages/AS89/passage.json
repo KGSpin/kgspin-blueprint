@@ -1,8 +1,0 @@
-{
- "passage": "AS89",
- "fields": [
-  "relationships.acquired.precision.licensing_cue.contrast_weight"
- ],
- "bundle_variant": "assertion-of-one-relationship",
- "note": "AS78 where one relationship writes the weight."
-}

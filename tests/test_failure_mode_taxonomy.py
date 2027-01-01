@@ -12,7 +12,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TAXONOMY = ROOT / "references" / "common" / "failure-mode-taxonomy-v3.yaml"
-CITING = (ROOT / "references" / "schemas" / "v6.3.56.yaml", ROOT / "references" / "schemas" / "v6.3.56.surface.json")
+CITING = (ROOT / "references" / "schemas" / "v6.3.57.yaml", ROOT / "references" / "schemas" / "v6.3.57.surface.json")
 #: a failure code: direction, stage, name (`FN-MEN-MISSED`)
 CODE = re.compile(r"\bF[NP]-[A-Z]{3}-[A-Z]+\b")
 REQUIRED = {"id", "stage", "direction", "definition", "not"}
@@ -88,15 +88,13 @@ HOLDS_BACK = {
     f"{_REL}/excludes",
     f"{_REL}/formation/clause_licence_weight",
     f"{_REL}/formation/subject_gate",
-    *{f"{p}/{s}" for p in _PRECISION
-      for s in ("citation_shape_sieve/enabled", "generic_endpoint_sieve/enabled",
-                "generic_endpoint_sieve/generic_noun_lexicon")},
+    *{f"{p}/generic_endpoint_sieve/generic_noun_lexicon" for p in _PRECISION},
     *{f"{p}/licensing_cue/{s}" for p in _PRECISION
-      for s in ("bare_and_is_a_boundary", "clause_separators", "cue_window_tokens", "contrast_weight", "enabled",
-                "inversion_cues", "refuse_cross_clause", "require_cue_in_clause", "weight")},
-    *{f"{p}/assertion/{s}" for p in _PRECISION
-      for s in ("denial_weight", "denial_words", "enabled", "marker_links", "speculation_weight", "speculation_words",
-                "statement_links")},
+      for s in ("bare_and_is_a_boundary", "refuse_cross_clause", "require_cue_in_clause", "weight")},
+    *{f"relationship_defaults/precision/{s}" for s in (
+        "licensing_cue/clause_separators", "licensing_cue/contrast_weight", "licensing_cue/inversion_cues",
+        *(f"assertion/{key}" for key in ("denial_weight", "denial_words", "marker_links", "speculation_weight",
+                                         "speculation_words", "statement_links")))},
     *{f"{_REL}/seat_prior_seeding_floor/{s}" for s in ("object", "subject")},
     *{f"{_REL}/seats/{s}/confidence_floor:<DOMAIN_TYPE>" for s in ("object", "subject")},
     *{f"{_REL}/seats/{s}/dominance_ratio" for s in ("object", "subject")},

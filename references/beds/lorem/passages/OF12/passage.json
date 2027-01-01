@@ -1,7 +1,6 @@
 {
  "passage": "OF12",
  "fields": [
-  "relationship_defaults.precision.generic_endpoint_sieve.enabled",
   "relationship_defaults.precision.generic_endpoint_sieve.generic_noun_lexicon"
  ],
  "main_entity": "Orvik Corporation",

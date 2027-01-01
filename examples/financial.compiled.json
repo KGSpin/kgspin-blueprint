@@ -1,12 +1,12 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 5,
-  "bundle_schema_version": "6.3.56",
+  "bundle_schema_version": "6.3.57",
   "identity": {
-    "bundle_schema_version": "6.3.56",
+    "bundle_schema_version": "6.3.57",
     "name": "financial",
     "domain": "financial",
-    "domain_version": "6.3.56",
+    "domain_version": "6.3.57",
     "description": "Finance: companies, offerings, leadership, and their relations.",
     "analyst_persona": "a financial analyst of companies, the people who lead them, the offerings they sell and the transactions between them"
   },
@@ -7387,7 +7387,6 @@
   "relationship_defaults": {
     "precision": {
       "generic_endpoint_sieve": {
-        "enabled": "enabled",
         "generic_noun_lexicon": [
           "gpu",
           "llm",
@@ -7450,8 +7449,6 @@
         "generic_noun_lexicon__removed": []
       },
       "licensing_cue": {
-        "enabled": "enabled",
-        "cue_window_tokens": 4,
         "inversion_cues": [
           "rather than",
           "instead of",
@@ -7480,7 +7477,6 @@
         "inversion_cues__removed": []
       },
       "assertion": {
-        "enabled": "enabled",
         "denial_words": [
           "no",
           "neither",
@@ -7562,7 +7558,6 @@
         "speculation_words__removed": []
       },
       "citation_shape_sieve": {
-        "enabled": "enabled",
         "reject_pattern": [
           {
             "key": "et_al",
@@ -7790,7 +7785,7 @@
     "relationships.offers.timeline"
   ],
   "compile_provenance": {
-    "source_digest": "95e71017663bd3d0",
+    "source_digest": "621221c1bdd1651a",
     "list_fields": {
       "files": {
         "domain/computing@1.0.0": {
@@ -7799,7 +7794,7 @@
         },
         "linguistic/en-defaults@1.1.0": {
           "path": "linguistic/en-defaults@1.1.0.yaml",
-          "sha256": "21b9d51b6a507a62ad0eb03172b6d5443ba886a4a6be299103cb8f6389227893"
+          "sha256": "efcc17efddaf31cab83b764740675af9f37f068dc3f936c7fadee0882d460b78"
         },
         "linguistic/en@7.0.0": {
           "path": "linguistic/en@7.0.0.yaml",

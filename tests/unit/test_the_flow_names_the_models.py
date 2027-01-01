@@ -152,4 +152,4 @@ def test_no_shipped_bundle_carries_a_record():
 def test_the_linter_accepts_a_written_record(tmp_path):
     path = tmp_path / "b.yaml"
     path.write_text(EXAMPLE.read_text(encoding="utf-8") + yaml.safe_dump({"tuned_with": _stamp()}), encoding="utf-8")
-    assert not [f for f in Conformance(ROOT / "references/schemas/v6.3.56.yaml").check_instance(path) if "tuned_with" in str(f)]
+    assert not [f for f in Conformance(ROOT / "references/schemas/v6.3.57.yaml").check_instance(path) if "tuned_with" in str(f)]

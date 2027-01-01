@@ -8,7 +8,7 @@
 # The passages are made-up text, each with a hand-written ideal graph. Every list value is declared inline, so no
 # pack release can change what this bundle sets.
 identity:
-  bundle_schema_version: 6.3.56
+  bundle_schema_version: 6.3.57
   name: lorem
   domain: lorem
   domain_version: 6.3.54.0-test.1
@@ -4591,7 +4591,6 @@ ontology:
 relationship_defaults:
   precision:
     generic_endpoint_sieve:
-      enabled: enabled
       generic_noun_lexicon:
       - gpu
       - llm
@@ -4605,8 +4604,6 @@ relationship_defaults:
       - kernel
       - inference
     licensing_cue:
-      enabled: enabled
-      cue_window_tokens: 4
       inversion_cues:
       - ref: linguistic/en@7.0.0#contrast_markers
       contrast_weight: 1.0
@@ -4616,7 +4613,6 @@ relationship_defaults:
       clause_separators: []
       bare_and_is_a_boundary: false
     assertion:
-      enabled: enabled
       denial_words:
       - ref: linguistic/en@7.0.0#negation_markers
       denial_weight: 1.0
@@ -4626,7 +4622,6 @@ relationship_defaults:
       marker_links: 1
       statement_links: 1
     citation_shape_sieve:
-      enabled: enabled
       reject_pattern:
       - ref: linguistic/global@1.0.0#citation_patterns
 relationships:
@@ -5250,9 +5245,8 @@ relationships:
     embedded_master: 'off'
     seat_prior_seeding_floor: {subject: any, object: any}
     precision:
-      generic_endpoint_sieve: {enabled: disabled}
-      licensing_cue: {enabled: disabled}
-      citation_shape_sieve: {enabled: disabled}
+      generic_endpoint_sieve: {generic_noun_lexicon: []}
+      licensing_cue: {weight: 0.0}
     self_loop: refuse
     excludes: []
     cue_fold: []
@@ -5307,9 +5301,8 @@ relationships:
     embedded_master: 'off'
     seat_prior_seeding_floor: {subject: any, object: any}
     precision:
-      generic_endpoint_sieve: {enabled: disabled}
-      licensing_cue: {enabled: disabled}
-      citation_shape_sieve: {enabled: disabled}
+      generic_endpoint_sieve: {generic_noun_lexicon: []}
+      licensing_cue: {weight: 0.0}
     self_loop: refuse
     cue_fold: []
     contradictors: []
@@ -5363,9 +5356,8 @@ relationships:
     embedded_master: 'off'
     seat_prior_seeding_floor: {subject: any, object: any}
     precision:
-      generic_endpoint_sieve: {enabled: disabled}
-      licensing_cue: {enabled: disabled}
-      citation_shape_sieve: {enabled: disabled}
+      generic_endpoint_sieve: {generic_noun_lexicon: []}
+      licensing_cue: {weight: 0.0}
     self_loop: refuse
     cue_fold: []
     contradictors: []
@@ -5427,9 +5419,8 @@ relationships:
     embedded_master: 'off'
     seat_prior_seeding_floor: {subject: any, object: any}
     precision:
-      generic_endpoint_sieve: {enabled: disabled}
-      licensing_cue: {enabled: disabled}
-      citation_shape_sieve: {enabled: disabled}
+      generic_endpoint_sieve: {generic_noun_lexicon: []}
+      licensing_cue: {weight: 0.0}
     self_loop: refuse
     excludes: []
     cue_fold: []
@@ -5497,9 +5488,8 @@ relationships:
     embedded_master: 'off'
     seat_prior_seeding_floor: {subject: any, object: any}
     precision:
-      generic_endpoint_sieve: {enabled: disabled}
-      licensing_cue: {enabled: disabled}
-      citation_shape_sieve: {enabled: disabled}
+      generic_endpoint_sieve: {generic_noun_lexicon: []}
+      licensing_cue: {weight: 0.0}
     self_loop: refuse
     excludes: []
     cue_fold: []
@@ -5560,9 +5550,8 @@ relationships:
     embedded_master: 'off'
     seat_prior_seeding_floor: {subject: any, object: any}
     precision:
-      generic_endpoint_sieve: {enabled: disabled}
-      licensing_cue: {enabled: disabled}
-      citation_shape_sieve: {enabled: disabled}
+      generic_endpoint_sieve: {generic_noun_lexicon: []}
+      licensing_cue: {weight: 0.0}
     self_loop: refuse
     excludes: []
     cue_fold: []
@@ -5623,9 +5612,8 @@ relationships:
     embedded_master: 'off'
     seat_prior_seeding_floor: {subject: any, object: any}
     precision:
-      generic_endpoint_sieve: {enabled: disabled}
-      licensing_cue: {enabled: disabled}
-      citation_shape_sieve: {enabled: disabled}
+      generic_endpoint_sieve: {generic_noun_lexicon: []}
+      licensing_cue: {weight: 0.0}
     self_loop: refuse
     excludes: []
     cue_fold: []

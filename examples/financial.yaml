@@ -1,10 +1,10 @@
 include:
 - include: linguistic/en-defaults@1.1.0
 identity:
-  bundle_schema_version: 6.3.56
+  bundle_schema_version: 6.3.57
   name: financial
   domain: financial
-  domain_version: 6.3.56
+  domain_version: 6.3.57
   description: 'Finance: companies, offerings, leadership, and their relations.'
   analyst_persona: a financial analyst of companies, the people who lead them, the offerings they sell
     and the transactions between them
@@ -1049,12 +1049,9 @@ ner_models:
 relationship_defaults:
   precision:
     generic_endpoint_sieve:
-      enabled: enabled
       generic_noun_lexicon:
       - ref: domain/computing@1.0.0#generic_nouns
     licensing_cue:
-      enabled: enabled
-      cue_window_tokens: 4
       inversion_cues:
       - ref: linguistic/en@7.0.0#contrast_markers
       contrast_weight: 1.0
@@ -1064,7 +1061,6 @@ relationship_defaults:
       clause_separators: []
       bare_and_is_a_boundary: false
     assertion:
-      enabled: enabled
       denial_words:
       - ref: linguistic/en@7.0.0#negation_markers
       denial_weight: 1.0
@@ -1074,7 +1070,6 @@ relationship_defaults:
       marker_links: 1
       statement_links: 1
     citation_shape_sieve:
-      enabled: enabled
       reject_pattern:
       - ref: linguistic/global@1.0.0#citation_patterns
   seat_choice:

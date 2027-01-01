@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from scripts.compiler import compile, conformance, dictionary, shapes
 
-SCHEMA = ROOT / "references" / "schemas" / "v6.3.56.yaml"
+SCHEMA = ROOT / "references" / "schemas" / "v6.3.57.yaml"
 TWOWIKI = ROOT / "examples" / "twowiki.yaml"
 FINANCIAL = ROOT / "examples" / "financial.yaml"
 SHIPPED = (TWOWIKI, FINANCIAL, ROOT / "references" / "beds" / "lorem" / "bundle" / "lorem.yaml")
@@ -71,7 +71,7 @@ CASES = {
 
 
 def _expected_text(dotted: str) -> str:
-    return f"{conformance.UNDECLARED}: `{dotted}` is not declared in schema 6.3.56"
+    return f"{conformance.UNDECLARED}: `{dotted}` is not declared in schema 6.3.57"
 
 
 @pytest.mark.parametrize("case", sorted(CASES))

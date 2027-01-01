@@ -1,9 +1,0 @@
-{
- "passage": "AS88",
- "fields": [
-  "relationships.acquired.precision.assertion.speculation_words",
-  "relationships.acquired.precision.assertion.speculation_weight"
- ],
- "bundle_variant": "assertion-of-one-relationship",
- "note": "AS27 where the relationship writes its own words."
-}

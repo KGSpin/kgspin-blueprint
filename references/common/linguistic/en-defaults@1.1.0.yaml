@@ -1,5 +1,5 @@
 version: 1.1.0
-description: 'The en defaults include: every list field the 6.3.55 schema declares, set to its reference into
+description: 'The en defaults include: every list field the 6.3.57 schema declares, set to its reference into
   global@1.0.0 and en@7.0.0. Derived from the schema''s field table, never chosen by hand. A bundle includes it in one
   line and may override any field. `determiners` is the two determiner lists together; `list_introducers` has no list in those
   packs and is written empty. The

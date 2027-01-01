@@ -19,7 +19,7 @@ blueprint version, and runs two checks:
 ## Layout
 
 ```
-bundle/lorem.yaml                    the lorem bundle instance, at schema 6.3.56
+bundle/lorem.yaml                    the lorem bundle instance, at schema 6.3.57
 bundle/lorem.compiled.json           its compiled form, the bytes the tests load
 flow/lorem_deep.FLOW.yaml            the flow a passage runs on: discovery_deep with graduation floor 0 and
                                      signature blocks read as sentences (a
@@ -138,7 +138,7 @@ of them, and a company behind "of", are cut into their names, and a title alone 
 compound-name passages (CR01 to CR12) say when
 "<Maker> <Product>" is one name and when it is two; the `compound-*` variants change the product type's `surface_policy`,
 the relationship that joins the two types, or the evidence. The passages CU01 to CU05 are on the precision levers written once
-for every relationship: one contrast phrase switched off, a relationship's own list in place of the shared one, and the
+for every relationship: one contrast phrase switched off, a relationship's own generic words in place of the shared ones, and the
 citation shape. The passages MT01 to MT05 are on a main entity the text writes
 with a title in front, where the person types keep titles in their names (`titles-kept-main-entity`), with controls that
 have no title. The passages AP01 to AP05 are on a noun in apposition ("<A>, the <B> subsidiary, ..."), which says what the
@@ -150,7 +150,7 @@ word brings in, so the subject of a second statement ("..., and <D> opened the d
 limit, a list written with two joining words.
 PS50 to PS52 are on a possessive before a title and a name
 ("<Company>'s Chairman <Name>"): the title makes no second person. On the fan-out flows PS51, whose title has two words,
-shows a known limit: the person is not found. The passages AS02 to AS91 are on what a sentence says of its own statement: it is denied or only supposed
+shows a known limit: the person is not found. The passages AS02 to AS90 are on what a sentence says of its own statement: it is denied or only supposed
 (there is no such relationship), over or still to come (there is one, and its `tense` says which). Seven of them show known
 limits, and their notes say so. The bundle is a made-up domain for engine
 testing; its identity block marks it as a test bundle.

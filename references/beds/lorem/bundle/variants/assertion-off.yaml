@@ -1,8 +1,12 @@
 # EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
 # runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
 # the result with this repository's compiler into its work folder; the compiled variant is never committed.
-# What a sentence says of its readings is not asked.
+# A denial and a supposition cost nothing, so what a sentence says of its readings is not asked. The words alone cannot
+# say so: the parser's own mark ("not") denies without a listed word.
 relationship_defaults:
   precision:
     assertion:
-      enabled: disabled
+      denial_words: []
+      denial_weight: 0.0
+      speculation_words: []
+      speculation_weight: 0.0

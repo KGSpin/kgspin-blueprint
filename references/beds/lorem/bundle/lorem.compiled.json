@@ -1,9 +1,9 @@
 {
   "artifact": "compiled_domain_bundle",
   "artifact_format": 5,
-  "bundle_schema_version": "6.3.56",
+  "bundle_schema_version": "6.3.57",
   "identity": {
-    "bundle_schema_version": "6.3.56",
+    "bundle_schema_version": "6.3.57",
     "name": "lorem",
     "domain": "lorem",
     "domain_version": "6.3.54.0-test.1",
@@ -5378,13 +5378,12 @@
       },
       "precision": {
         "generic_endpoint_sieve": {
-          "enabled": "disabled"
+          "generic_noun_lexicon": [],
+          "generic_noun_lexicon__origins": [],
+          "generic_noun_lexicon__removed": []
         },
         "licensing_cue": {
-          "enabled": "disabled"
-        },
-        "citation_shape_sieve": {
-          "enabled": "disabled"
+          "weight": 0.0
         }
       },
       "self_loop": "refuse",
@@ -5500,13 +5499,12 @@
       ],
       "precision": {
         "generic_endpoint_sieve": {
-          "enabled": "disabled"
+          "generic_noun_lexicon": [],
+          "generic_noun_lexicon__origins": [],
+          "generic_noun_lexicon__removed": []
         },
         "licensing_cue": {
-          "enabled": "disabled"
-        },
-        "citation_shape_sieve": {
-          "enabled": "disabled"
+          "weight": 0.0
         }
       },
       "self_loop": "refuse",
@@ -5621,13 +5619,12 @@
       ],
       "precision": {
         "generic_endpoint_sieve": {
-          "enabled": "disabled"
+          "generic_noun_lexicon": [],
+          "generic_noun_lexicon__origins": [],
+          "generic_noun_lexicon__removed": []
         },
         "licensing_cue": {
-          "enabled": "disabled"
-        },
-        "citation_shape_sieve": {
-          "enabled": "disabled"
+          "weight": 0.0
         }
       },
       "self_loop": "refuse",
@@ -5740,13 +5737,12 @@
       ],
       "precision": {
         "generic_endpoint_sieve": {
-          "enabled": "disabled"
+          "generic_noun_lexicon": [],
+          "generic_noun_lexicon__origins": [],
+          "generic_noun_lexicon__removed": []
         },
         "licensing_cue": {
-          "enabled": "disabled"
-        },
-        "citation_shape_sieve": {
-          "enabled": "disabled"
+          "weight": 0.0
         }
       },
       "self_loop": "refuse",
@@ -5873,13 +5869,12 @@
       ],
       "precision": {
         "generic_endpoint_sieve": {
-          "enabled": "disabled"
+          "generic_noun_lexicon": [],
+          "generic_noun_lexicon__origins": [],
+          "generic_noun_lexicon__removed": []
         },
         "licensing_cue": {
-          "enabled": "disabled"
-        },
-        "citation_shape_sieve": {
-          "enabled": "disabled"
+          "weight": 0.0
         }
       },
       "self_loop": "refuse",
@@ -6891,13 +6886,12 @@
       "anchors": [],
       "precision": {
         "generic_endpoint_sieve": {
-          "enabled": "disabled"
+          "generic_noun_lexicon": [],
+          "generic_noun_lexicon__origins": [],
+          "generic_noun_lexicon__removed": []
         },
         "licensing_cue": {
-          "enabled": "disabled"
-        },
-        "citation_shape_sieve": {
-          "enabled": "disabled"
+          "weight": 0.0
         }
       },
       "self_loop": "refuse",
@@ -6996,13 +6990,12 @@
       "anchors": [],
       "precision": {
         "generic_endpoint_sieve": {
-          "enabled": "disabled"
+          "generic_noun_lexicon": [],
+          "generic_noun_lexicon__origins": [],
+          "generic_noun_lexicon__removed": []
         },
         "licensing_cue": {
-          "enabled": "disabled"
-        },
-        "citation_shape_sieve": {
-          "enabled": "disabled"
+          "weight": 0.0
         }
       },
       "self_loop": "refuse",
@@ -7696,7 +7689,6 @@
   "relationship_defaults": {
     "precision": {
       "generic_endpoint_sieve": {
-        "enabled": "enabled",
         "generic_noun_lexicon": [
           "gpu",
           "llm",
@@ -7759,8 +7751,6 @@
         "generic_noun_lexicon__removed": []
       },
       "licensing_cue": {
-        "enabled": "enabled",
-        "cue_window_tokens": 4,
         "inversion_cues": [
           "rather than",
           "instead of",
@@ -7789,7 +7779,6 @@
         "inversion_cues__removed": []
       },
       "assertion": {
-        "enabled": "enabled",
         "denial_words": [
           "no",
           "neither",
@@ -7871,7 +7860,6 @@
         "speculation_words__removed": []
       },
       "citation_shape_sieve": {
-        "enabled": "enabled",
         "reject_pattern": [
           {
             "key": "et_al",
@@ -8001,7 +7989,12 @@
     "relationships.acquired.seat_choice.sentence_window",
     "relationships.acquired.seat_choice.weights.sentence_distance",
     "relationships.acquired.timeline",
+    "relationships.advises.precision.licensing_cue.weight",
     "relationships.advises.timeline",
+    "relationships.bound_leader.precision.licensing_cue.weight",
+    "relationships.bound_offering.precision.licensing_cue.weight",
+    "relationships.bound_person.precision.licensing_cue.weight",
+    "relationships.bound_subsidiary.precision.licensing_cue.weight",
     "relationships.competes_with.fields.amount",
     "relationships.competes_with.fields.tense",
     "relationships.competes_with.fields.title",
@@ -8036,10 +8029,12 @@
     "relationships.offers.fields.title",
     "relationships.offers.fields.version",
     "relationships.offers.fields.when",
-    "relationships.offers.timeline"
+    "relationships.offers.timeline",
+    "relationships.overlap_floor_high.precision.licensing_cue.weight",
+    "relationships.overlap_floor_low.precision.licensing_cue.weight"
   ],
   "compile_provenance": {
-    "source_digest": "f34e60a82c012ea0",
+    "source_digest": "d3280f0f9d5e4c98",
     "master_snapshots": [
       {
         "type": "COMMERCIAL_OFFERING",

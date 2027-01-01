@@ -1,11 +1,12 @@
 # EXPERIMENTAL lorem bundle variant: an overlay on ../lorem.yaml (only the keys that differ). kgspin-core's lorem
 # runner merges it onto lorem.yaml (maps merge key by key; any other value, a list included, replaces) and compiles
 # the result with this repository's compiler into its work folder; the compiled variant is never committed.
-# `divested` writes contrast phrases of its own. They replace the bundle-wide list for that relationship; every other
+# `offers` writes generic words of its own. They replace the bundle-wide list for that relationship; every other
 # relationship still reads the bundle-wide one.
 relationships:
-  divested:
+  offers:
     precision:
-      licensing_cue:
-        inversion_cues:
-        - rather than
+      generic_endpoint_sieve:
+        generic_noun_lexicon:
+        - starter
+        - kit

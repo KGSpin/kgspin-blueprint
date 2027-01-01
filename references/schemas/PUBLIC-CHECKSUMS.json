@@ -1,16 +1,16 @@
 {
  "artifact": "public-schema-checksums",
  "generator": "maintained by hand; no script in this repository regenerates it. These files are the schema of record and changes are made here by pull request; a changed file gets its new sha256 here in the same change, so a reader can verify the files. tests/test_schema_archive_immutability.py checks every file against it.",
- "version": "6.3.56",
+ "version": "6.3.57",
  "files": {
-  "v6.3.56.yaml": {
-   "sha256": "2dbde523a6115bdfb200de2fdd28adb474cfc8989decd5611ba753f0cf189e1a"
+  "v6.3.57.yaml": {
+   "sha256": "af55a8b3ca5311d87d928e99ba36a81d3a2784a3411832e15a80e970061f418a"
   },
-  "v6.3.56.surface.json": {
-   "sha256": "8fa76b640f2d20c9a833da6aa349a85be74f94ff462f7997c2a1981e9b36d09b"
+  "v6.3.57.surface.json": {
+   "sha256": "21fe4081b29b3a310af3581b9154468349a2b362dcdc4e282b5d9f7fb248146e"
   },
-  "v6.3.56.entry-grammar.json": {
-   "sha256": "516d60e550d3725ba96896324611982a7f9a2b0231c3d2285bf4853905a122f6"
+  "v6.3.57.entry-grammar.json": {
+   "sha256": "63f0c128b10410eb5bc833f615591ef2c2ddbf559fc218b153e912fc314eebec"
   },
   "v6.3.54.yaml": {
    "sha256": "d37ee764936c09a00334e20135f4f880d987167b6bb81c768af39c4500ac4aa5"
