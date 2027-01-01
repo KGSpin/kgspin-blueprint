@@ -15,9 +15,9 @@
  },
  "summary": {
   "fields": 989,
-  "TAGGED": 349,
-  "PENDING": 640,
-  "passages": 628
+  "TAGGED": 351,
+  "PENDING": 638,
+  "passages": 645
  },
  "fields": {
   "ontology.ORG.stoplist.whole_surface": {
@@ -1206,8 +1206,11 @@
   },
   "relationships.holds_position_at.protagonist_role": {
    "slot": "relationships/<REL_NAME>/protagonist_role",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "PF14",
+    "PF15"
+   ]
   },
   "relationships.holds_position_at.excludes": {
    "slot": "relationships/<REL_NAME>/excludes",
@@ -1865,7 +1868,16 @@
    "slot": "relationships/<REL_NAME>/protagonist_role",
    "status": "TAGGED",
    "passages": [
-    "PS47"
+    "PS47",
+    "PF01",
+    "PF02",
+    "PF03",
+    "PF04",
+    "PF05",
+    "PF06",
+    "PF07",
+    "PF08",
+    "PF09"
    ]
   },
   "relationships.acquired.excludes": {
@@ -2712,7 +2724,11 @@
     "OF04",
     "OF06",
     "OF07",
-    "OF08"
+    "OF08",
+    "PF10",
+    "PF11",
+    "PF12",
+    "PF13"
    ]
   },
   "relationships.offers.excludes": {
@@ -3912,8 +3928,11 @@
   },
   "relationships.overlap_floor_high.protagonist_role": {
    "slot": "relationships/<REL_NAME>/protagonist_role",
-   "status": "PENDING",
-   "passages": []
+   "status": "TAGGED",
+   "passages": [
+    "PF16",
+    "PF17"
+   ]
   },
   "relationships.overlap_floor_high.reading_order_first_seat": {
    "slot": "relationships/<REL_NAME>/reading_order_first_seat",

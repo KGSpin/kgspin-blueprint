@@ -1,0 +1,50 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PF17",
+ "entities": [
+  {
+   "name": "Marlow Consortium",
+   "type": "ALPHA",
+   "passages": [
+    "PF17"
+   ]
+  },
+  {
+   "name": "Dunmore League",
+   "type": "BETA",
+   "passages": [
+    "PF17"
+   ]
+  },
+  {
+   "name": "Calloway League",
+   "type": "BETA",
+   "passages": [
+    "PF17"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Marlow Consortium",
+   "predicate": "overlap_floor_high",
+   "object": "Dunmore League",
+   "passages": [
+    "PF17"
+   ]
+  },
+  {
+   "subject": "Marlow Consortium",
+   "predicate": "overlap_floor_high",
+   "object": "Calloway League",
+   "passages": [
+    "PF17"
+   ]
+  }
+ ],
+ "no_other_relationships": {
+  "passages": [
+   "PF17"
+  ]
+ }
+}

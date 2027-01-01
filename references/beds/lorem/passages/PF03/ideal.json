@@ -1,0 +1,35 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PF03",
+ "entities": [
+  {
+   "name": "Tarnwick Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PF03"
+   ]
+  },
+  {
+   "name": "Dunmore Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PF03"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Dunmore Corporation",
+   "predicate": "acquired",
+   "object": "Tarnwick Corporation",
+   "passages": [
+    "PF03"
+   ]
+  }
+ ],
+ "no_other_relationships": {
+  "passages": [
+   "PF03"
+  ]
+ }
+}

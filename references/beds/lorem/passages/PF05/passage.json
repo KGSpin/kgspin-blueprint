@@ -1,0 +1,9 @@
+{
+ "passage": "PF05",
+ "fields": [
+  "relationships.acquired.protagonist_role"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "main-entity-object",
+ "note": "PF03's text with `object`."
+}

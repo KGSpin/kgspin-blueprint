@@ -1,0 +1,42 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PF06",
+ "entities": [
+  {
+   "name": "Tarnwick Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PF06"
+   ]
+  },
+  {
+   "name": "Calloway Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PF06"
+   ]
+  },
+  {
+   "name": "Dunmore Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PF06"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Calloway Corporation",
+   "predicate": "acquired",
+   "object": "Dunmore Corporation",
+   "passages": [
+    "PF06"
+   ]
+  }
+ ],
+ "no_other_relationships": {
+  "passages": [
+   "PF06"
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PF08",
+ "entities": [
+  {
+   "name": "Tarnwick Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PF08"
+   ]
+  },
+  {
+   "name": "Dunmore Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PF08"
+   ]
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": {
+  "passages": [
+   "PF08"
+  ]
+ }
+}

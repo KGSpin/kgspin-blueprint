@@ -1,0 +1,9 @@
+{
+ "passage": "PF12",
+ "fields": [
+  "relationships.offers.protagonist_role"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "main-entity-object",
+ "note": "PF10's text with `object`: that seat is written."
+}

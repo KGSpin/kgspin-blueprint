@@ -1,0 +1,9 @@
+{
+ "passage": "PF09",
+ "fields": [
+  "relationships.acquired.protagonist_role"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "main-entity-subject",
+ "note": "The empty subject is the main entity's before it is the second member's of the object's list."
+}

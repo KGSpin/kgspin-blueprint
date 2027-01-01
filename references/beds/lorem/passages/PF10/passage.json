@@ -1,0 +1,9 @@
+{
+ "passage": "PF10",
+ "fields": [
+  "relationships.offers.protagonist_role"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "main-entity-either",
+ "note": "`either` where the seats take different types."
+}

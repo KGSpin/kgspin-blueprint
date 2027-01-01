@@ -1,0 +1,33 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PF16",
+ "entities": [
+  {
+   "name": "Tarnwick Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PF16"
+   ]
+  },
+  {
+   "name": "Dunmore League",
+   "type": "BETA",
+   "passages": [
+    "PF16"
+   ]
+  },
+  {
+   "name": "Calloway League",
+   "type": "BETA",
+   "passages": [
+    "PF16"
+   ]
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": {
+  "passages": [
+   "PF16"
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PF07",
+ "entities": [
+  {
+   "name": "Tarnwick Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PF07"
+   ]
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": {
+  "passages": [
+   "PF07"
+  ]
+ }
+}

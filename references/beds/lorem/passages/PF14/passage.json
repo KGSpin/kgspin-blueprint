@@ -1,0 +1,9 @@
+{
+ "passage": "PF14",
+ "fields": [
+  "relationships.holds_position_at.protagonist_role"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "main-entity-object",
+ "note": "The object left empty where the seats take different types: the main entity is of the object's type."
+}

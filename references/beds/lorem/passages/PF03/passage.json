@@ -1,0 +1,9 @@
+{
+ "passage": "PF03",
+ "fields": [
+  "relationships.acquired.protagonist_role"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "main-entity-either",
+ "note": "`either`, and the sentence leaves the object empty: the main entity takes that one."
+}

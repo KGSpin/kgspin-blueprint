@@ -1,0 +1,9 @@
+{
+ "passage": "PF16",
+ "fields": [
+  "relationships.overlap_floor_high.protagonist_role"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "main-entity-none",
+ "note": "Two names of one type under a relationship between two types of one family: neither takes the seat of the other type."
+}

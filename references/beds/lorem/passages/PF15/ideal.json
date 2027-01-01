@@ -1,0 +1,26 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "PF15",
+ "entities": [
+  {
+   "name": "Tarnwick Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "PF15"
+   ]
+  },
+  {
+   "name": "Dana Quillon",
+   "type": "CORPORATE_LEADER",
+   "passages": [
+    "PF15"
+   ]
+  }
+ ],
+ "relationships": [],
+ "no_other_relationships": {
+  "passages": [
+   "PF15"
+  ]
+ }
+}

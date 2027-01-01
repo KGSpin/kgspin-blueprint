@@ -1,0 +1,9 @@
+{
+ "passage": "PF08",
+ "fields": [
+  "relationships.acquired.protagonist_role"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "main-entity-either",
+ "note": "`either` in a passive sentence that names no buyer: the company stands in the subject's place and is the object, so no seat is open to the main entity."
+}

@@ -1,0 +1,9 @@
+{
+ "passage": "PF17",
+ "fields": [
+  "relationships.overlap_floor_high.protagonist_role"
+ ],
+ "main_entity": "Marlow Consortium",
+ "bundle_variant": "main-entity-alpha",
+ "note": "PF16's sentence with a main entity of the subject's type: it takes the empty seat."
+}

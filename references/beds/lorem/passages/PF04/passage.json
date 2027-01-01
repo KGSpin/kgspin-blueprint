@@ -1,0 +1,9 @@
+{
+ "passage": "PF04",
+ "fields": [
+  "relationships.acquired.protagonist_role"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "main-entity-subject",
+ "note": "PF03's text with `subject`: that seat is written, and the empty one is not the main entity's."
+}

@@ -1,0 +1,9 @@
+{
+ "passage": "PF15",
+ "fields": [
+  "relationships.holds_position_at.protagonist_role"
+ ],
+ "main_entity": "Tarnwick Corporation",
+ "bundle_variant": "main-entity-none",
+ "note": "PF14's text with `none`."
+}
