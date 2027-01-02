@@ -17,7 +17,7 @@
   "fields": 989,
   "TAGGED": 354,
   "PENDING": 635,
-  "passages": 663
+  "passages": 668
  },
  "fields": {
   "ontology.ORG.stoplist.whole_surface": {
@@ -5290,7 +5290,11 @@
     "RF61",
     "RF63",
     "RF64",
-    "RF65"
+    "RF65",
+    "RF66",
+    "RF68",
+    "RF69",
+    "RF70"
    ]
   },
   "relationships.acquired.fields.tense": {
@@ -5336,7 +5340,12 @@
     "AS23",
     "AS24",
     "AS83",
-    "AS37"
+    "AS37",
+    "RF66",
+    "RF67",
+    "RF68",
+    "RF69",
+    "RF70"
    ]
   },
   "relationships.acquired.fields.when": {
@@ -5381,7 +5390,12 @@
     "RF61",
     "RF63",
     "RF64",
-    "RF65"
+    "RF65",
+    "RF66",
+    "RF67",
+    "RF68",
+    "RF69",
+    "RF70"
    ]
   },
   "relationships.acquired.fields.version": {

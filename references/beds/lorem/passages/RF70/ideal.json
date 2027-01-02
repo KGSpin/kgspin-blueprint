@@ -1,0 +1,46 @@
+{
+ "format": "kgspin-lorem-ideal/2",
+ "passage": "RF70",
+ "entities": [
+  {
+   "name": "Talbrin Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "RF70"
+   ]
+  },
+  {
+   "name": "Orvel Corporation",
+   "type": "COMPANY",
+   "passages": [
+    "RF70"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "Talbrin Corporation",
+   "predicate": "acquired",
+   "object": "Orvel Corporation",
+   "passages": [
+    "RF70"
+   ],
+   "fields": [
+    {
+     "field": "when",
+     "value": {
+      "on": "2019"
+     }
+    },
+    {
+     "field": "amount",
+     "value": {
+      "value": "5000000",
+      "currency": "USD",
+      "approximate": false
+     }
+    }
+   ]
+  }
+ ]
+}

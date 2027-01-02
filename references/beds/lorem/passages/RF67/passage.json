@@ -1,0 +1,8 @@
+{
+ "passage": "RF67",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, as RF66 with no amount: 2021 is the date of the suit."
+}

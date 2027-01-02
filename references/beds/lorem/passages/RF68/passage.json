@@ -1,0 +1,9 @@
+{
+ "passage": "RF68",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, as RF66 with one date: the amount is a payment to the company, not its price."
+}

@@ -1,0 +1,9 @@
+{
+ "passage": "RF66",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields: the verb between the names, \"paid\", does not state the acquisition; the relative clause on the second name does, and dates it. The payment gives neither date nor price."
+}

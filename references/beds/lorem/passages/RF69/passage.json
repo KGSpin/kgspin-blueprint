@@ -1,0 +1,9 @@
+{
+ "passage": "RF69",
+ "fields": [
+  "relationships.acquired.fields.when",
+  "relationships.acquired.fields.amount",
+  "relationships.acquired.fields.tense"
+ ],
+ "note": "Relationship fields, control of RF66: here the verb between the names states the acquisition, and the relative clause says something else."
+}

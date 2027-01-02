@@ -41,6 +41,9 @@ All notable changes to kgspin-blueprint are recorded here. The format follows
   `cues` block on a relationship that arms the list only is one the engine scores, and the linter and the compiler accept it.
   This needs the
   kgspin-core commit that reads the setting.
+- Bed: passages RF66 to RF70 on the verb a relationship's date and amount are read from: a relative clause on one of the names
+  ("paid $5 million in 2021 to B, which it acquired in 2019"), and two controls. RF52 meets its expected graph now. This needs the
+  kgspin-core commit that reads the clause.
 - Bed: passages LU08 to LU14 on where a list ends: with the member its first joining word brings in ("B, C and D, and E opened
   the doors" lists three). LU07, which showed the fault, now meets its expected graph, and LU13 shows the cost, a list written
   with "and" twice. This needs the kgspin-core commit that ends the list there.
